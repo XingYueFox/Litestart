@@ -3255,6 +3255,12 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   };
 
   const bingCNSearchUrl = 'https://cn.bing.com/search?q=';
+  const engineHomeUrls = {
+    bing: 'https://www.bing.com/',
+    baidu: 'https://www.baidu.com/',
+    google: 'https://www.google.com/'
+  };
+  const bingCNHomeUrl = 'https://cn.bing.com/';
 
   // 切换弹出层动画
   function togglePopover(popoverToToggle, otherPopover) {
@@ -6682,27 +6688,46 @@ searchInput?.addEventListener('input', () => {
     });
   }
 
+  // 当前引擎的主页地址；自定义引擎取其搜索 URL 的站点根路径
+  function getEngineHomeUrl(engine) {
+    if (engine === 'custom') {
+      const raw = customEngineConfig.url;
+      if (!raw) return engineHomeUrls.bing;
+      try {
+        return new URL(raw.replace('%s', '')).origin + '/';
+      } catch (err) {
+        return raw.split('?')[0].split('#')[0].replace(/%s/g, '') || engineHomeUrls.bing;
+      }
+    }
+    if (engine === 'bing' && forceBingCN) return bingCNHomeUrl;
+    return engineHomeUrls[engine] || engineHomeUrls.bing;
+  }
+
   // 执行搜索逻辑
   function doSearch(queryText = searchInput ? searchInput.value.trim() : '') {
     const query = queryText;
-    if (query) {
-      saveSearchHistory(query);
-      closeSuggestions();
+    const engine = selectEngine ? selectEngine.value : 'bing';
+    closeSuggestions();
 
-      const engine = selectEngine ? selectEngine.value : 'bing';
-      let targetUrl;
-
-      if (engine === 'custom' && customEngineConfig.url) {
-        targetUrl = customEngineConfig.url.replace('%s', encodeURIComponent(query));
-      } else {
-        let baseUrl = engineSearchUrls[engine] || engineSearchUrls.bing;
-        if (engine === 'bing' && forceBingCN) {
-          baseUrl = bingCNSearchUrl;
-        }
-        targetUrl = baseUrl + encodeURIComponent(query);
-      }
-      window.location.href = targetUrl;
+    if (!query) {
+      window.location.href = getEngineHomeUrl(engine);
+      return;
     }
+
+    saveSearchHistory(query);
+
+    let targetUrl;
+
+    if (engine === 'custom' && customEngineConfig.url) {
+      targetUrl = customEngineConfig.url.replace('%s', encodeURIComponent(query));
+    } else {
+      let baseUrl = engineSearchUrls[engine] || engineSearchUrls.bing;
+      if (engine === 'bing' && forceBingCN) {
+        baseUrl = bingCNSearchUrl;
+      }
+      targetUrl = baseUrl + encodeURIComponent(query);
+    }
+    window.location.href = targetUrl;
   }
 
   // 语言选择与应用初始化
