@@ -1,4 +1,4 @@
-const APP_VERSION = '27.0.160';      // 发行版本
+const APP_VERSION = '27.0.221';      // 发行版本
 const GITHUB_REPO = 'XingYueFox/Litestart';
 
 const logos = {
@@ -80,7 +80,7 @@ const i18nData = {
     aboutDesc: '一个简洁、快速的浏览器起始页。',
     developers: '开发者',
     relatedLinks: '相关链接',
-    litever: '版本 27.0.160 | 更新时间：2026-11-21',
+    litever: '版本 27.0.221 | 更新时间：2026-12-06',
     and: '和',
     searchPlaceholder: '今天想用 {name} 搜索什么？',
     searchPlaceholderNight: '今晚想用 {name} 搜索什么？',
@@ -241,6 +241,7 @@ const i18nData = {
     //自定义搜索引擎图片部分
     customTitleImage: '自定义标题图片',
     selectImageFile: '选择图片',
+    changeImage: '修改图片',
     removeImage: '删除图片',
     noImageSelected: '未选择图片',
   },
@@ -287,7 +288,7 @@ const i18nData = {
     aboutDesc: '一個簡潔、快速的瀏覽器起始頁。',
     developers: '開發者',
     relatedLinks: '相關連結',
-    litever: '版本 27.0.160 | 更新時間：2026-11-21',
+    litever: '版本 27.0.221 | 更新時間：2026-12-06',
     and: '與',
     searchPlaceholder: '今天想用 {name} 搜尋什麼？',
     searchPlaceholderNight: '今晚想用 {name} 搜尋什麼？',
@@ -432,6 +433,7 @@ const i18nData = {
     ok: '確定',
     customTitleImage: '自訂標題圖片',
     selectImageFile: '選擇圖片',
+    changeImage: '修改圖片',
     removeImage: '刪除圖片',
     noImageSelected: '未選擇圖片',
  },
@@ -479,7 +481,7 @@ const i18nData = {
     aboutDesc: 'A simple and fast browser start page.',
     developers: 'Developers',
     relatedLinks: 'Related Links',
-    litever: 'Version 27.0.160 | Updated: 2026-11-21',
+    litever: 'Version 27.0.221 | Updated: 2026-12-06',
     and: '&',
     searchPlaceholder: 'What do you want to search with {name} today?',
     searchPlaceholderNight: 'What do you want to search with {name} tonight?',
@@ -624,6 +626,7 @@ const i18nData = {
     ok: 'OK',
     customTitleImage: 'Custom Title Image',
     selectImageFile: 'Select Image',
+    changeImage: 'Change Image',
     removeImage: 'Remove Image',
     noImageSelected: 'No Image Selected',
 
@@ -672,7 +675,7 @@ const i18nData = {
     aboutDesc: 'シンプルで高速なブラウザスタートページです。',
     developers: '開発者',
     relatedLinks: '関連リンク',
-    litever: 'バージョン 27.0.160 | 更新日: 2026-11-21',
+    litever: 'バージョン 27.0.221 | 更新日: 2026-12-06',
     and: 'と',
     searchPlaceholder: '今日は {name} で何を検索しますか？',
     searchPlaceholderNight: '今夜は {name} で何を検索しますか？',
@@ -817,6 +820,7 @@ const i18nData = {
     ok: 'OK',
     customTitleImage: 'カスタムタイトル画像',
     selectImageFile: '画像を選択',
+    changeImage: '画像を変更',
     removeImage: '画像を削除',
     noImageSelected: '画像が選択されていません',
   },
@@ -864,7 +868,7 @@ const i18nData = {
     aboutDesc: 'Простая и быстрая страница запуска браузера.',
     developers: 'Разработчики',
     relatedLinks: 'Полезные ссылки',
-    litever: 'Версия 27.0.160 | Обновлено: 2026-11-21',
+    litever: 'Версия 27.0.221 | Обновлено: 2026-12-06',
     and: 'и',
     searchPlaceholder: 'Что поищем сегодня через {name}?',
     searchPlaceholderNight: 'Что поищем вечером через {name}?',
@@ -1010,6 +1014,7 @@ const i18nData = {
     bing: 'Bing',
     customTitleImage: 'Пользовательское изображение заголовка',
     selectImageFile: 'Выбрать изображение',
+    changeImage: 'Изменить изображение',
     removeImage: 'Удалить изображение',
     noImageSelected: 'Изображение не выбрано',
 
@@ -2345,10 +2350,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnEngineDelete = document.getElementById('btn-engine-delete');
 
   // 自定义标题图片相关 DOM
+  const engineLogoPreview = document.getElementById('engine-logo-preview');
+  const engineLogoMenu = document.getElementById('engine-logo-menu');
   const engineLogoImg = document.getElementById('engine-logo-img');
   const engineLogoEmpty = document.getElementById('engine-logo-empty');
-  const btnUploadEngineLogo = document.getElementById('btn-upload-engine-logo');
-  const btnRemoveEngineLogo = document.getElementById('btn-remove-engine-logo');
   const inputEngineLogoFile = document.getElementById('input-engine-logo-file');
   let tempEngineLogo = ''; // 弹窗内的临时标题图片（DataURL）
 
@@ -3300,17 +3305,19 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (!logoContainer) return;
     if (engine === 'custom') {
       logoContainer.innerHTML = '';
-      if (customEngineConfig.logo) {
-        const img = document.createElement('img');
-        img.src = customEngineConfig.logo;
-        img.alt = '';
-        img.className = 'custom-engine-logo';
-        // 加载失败时静默清空，避免显示破图
-        img.onerror = () => { logoContainer.innerHTML = ''; };
-        logoContainer.appendChild(img);
-      }
+      const hasLogo = Boolean(customEngineConfig.logo);
+      logoContainer.hidden = !hasLogo;
+      if (!hasLogo) return;
+      const img = document.createElement('img');
+      img.src = customEngineConfig.logo;
+      img.alt = '';
+      img.className = 'custom-engine-logo';
+      // 加载失败时静默清空，避免显示破图
+      img.onerror = () => { logoContainer.innerHTML = ''; logoContainer.hidden = true; };
+      logoContainer.appendChild(img);
       return;
     }
+    logoContainer.hidden = false;
     if (logos[engine] !== undefined) {
       logoContainer.innerHTML = logos[engine];
     }
@@ -3743,7 +3750,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     else renderPreview('img/background.webp', '默认背景预览');
   }
 
-  // 进入动画：可见区域从中心扩展，遮罩由 .revealing 驱动
+  // 进入动画：媒体就绪后整体渐显，遮罩状态由 .revealing 驱动
   function playReveal(el) {
     if (!el) return;
     el.classList.remove('revealing', 'paused');
@@ -4928,12 +4935,15 @@ inputOnlineUrl?.addEventListener('input', () => {
       engineLogoImg.src = tempEngineLogo;
       engineLogoImg.style.display = 'block';
       engineLogoEmpty.style.display = 'none';
-      if (btnRemoveEngineLogo) btnRemoveEngineLogo.style.display = 'inline-flex';
     } else {
       engineLogoImg.removeAttribute('src');
       engineLogoImg.style.display = 'none';
       engineLogoEmpty.style.display = 'block';
-      if (btnRemoveEngineLogo) btnRemoveEngineLogo.style.display = 'none';
+    }
+    if (engineLogoPreview) {
+      const labelKey = tempEngineLogo ? 'changeImage' : 'selectImageFile';
+      engineLogoPreview.setAttribute('data-i18n-aria', labelKey);
+      engineLogoPreview.setAttribute('aria-label', currentDict()[labelKey]);
     }
   }
 
@@ -4951,6 +4961,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     tipEngineName?.classList.remove('active');
     tipEngineUrl?.classList.remove('active');
     if (btnEngineDelete) btnEngineDelete.style.display = fromEdit ? 'inline-flex' : 'none';
+    hideContextMenu(engineLogoMenu);
     customEngineModal?.classList.add('active');
     setTimeout(() => inputEngineName?.focus(), 50);
   }
@@ -4959,6 +4970,7 @@ inputOnlineUrl?.addEventListener('input', () => {
   // 如果此时仍没有可用的自定义配置（例如用户直接取消），就把引擎选择退回切换前的那个，
   // 否则界面会停在"自定义"上、首页既没有搜索引擎也没有 Logo
   function closeCustomEngineModal() {
+    hideContextMenu(engineLogoMenu);
     customEngineModal?.classList.remove('active');
     if (!customEngineConfig.url && engineBeforeCustom) {
       const target = engineBeforeCustom;
@@ -4993,9 +5005,36 @@ inputOnlineUrl?.addEventListener('input', () => {
     updateCustomEngineOption();
     closeCustomEngineModal();
   });
-  // ===== 自定义标题图片：选择 / 删除 =====
-  btnUploadEngineLogo?.addEventListener('click', () => {
+  // ===== 自定义标题图片：点击窗格选择/替换图片 =====
+  engineLogoPreview?.addEventListener('click', () => {
     inputEngineLogoFile?.click();
+  });
+  engineLogoPreview?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      inputEngineLogoFile?.click();
+    }
+  });
+  engineLogoPreview?.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    showContextMenu(engineLogoMenu, e.clientX, e.clientY);
+  });
+  engineLogoMenu?.addEventListener('click', (e) => {
+    const btn = e.target instanceof Element ? e.target.closest('.context-menu-item') : null;
+    if (!btn) return;
+    hideContextMenu(engineLogoMenu);
+    if (btn.dataset.action === 'change') {
+      inputEngineLogoFile?.click();
+    } else if (btn.dataset.action === 'remove') {
+      tempEngineLogo = '';
+      updateEngineLogoPreview();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!engineLogoMenu?.classList.contains('active')) return;
+    if (e.target instanceof Element && e.target.closest('#engine-logo-menu')) return;
+    hideContextMenu(engineLogoMenu);
   });
 
   inputEngineLogoFile?.addEventListener('change', async (e) => {
@@ -5013,11 +5052,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       console.error('标题图片处理失败:', err);
     }
     inputEngineLogoFile.value = '';
-  });
-
-  btnRemoveEngineLogo?.addEventListener('click', () => {
-    tempEngineLogo = '';
-    updateEngineLogoPreview();
   });
 
   customEngineForm?.addEventListener('submit', (e) => {

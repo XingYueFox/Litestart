@@ -195,13 +195,7 @@
       display: none;
     }
 
-    /* 进入动画：可见区域从中心扩展到全屏，边缘为大范围羽化 */
-    @property --bg-reveal {
-      syntax: '<percentage>';
-      initial-value: 600%;
-      inherits: false;
-    }
-
+    /* 进入动画：整体渐显 + 轻微放大 */
     /* 媒体就绪前不显示：避免加载过程中就露出半张图 */
     #bg-video.pending, #bg-image.pending {
       opacity: 0;
@@ -213,33 +207,25 @@
     }
 
     #bg-video.revealing, #bg-image.revealing {
-      -webkit-mask-image: radial-gradient(ellipse at center,
-        #000 calc(var(--bg-reveal) * 0.3), transparent var(--bg-reveal));
-      mask-image: radial-gradient(ellipse at center,
-        #000 calc(var(--bg-reveal) * 0.3), transparent var(--bg-reveal));
-      /* 椭圆的长短轴跟随元素宽高比，横向铺展；遮罩从半径的 30% 处开始渐隐，
-         到 100% 处完全透明，70% 的范围用于柔化边缘。
-         终值 600% 时实心区达到半径的 180%，展开完成后屏幕内保持完整不透明 */
-      animation: bg-reveal 1.3s ease-out both, bg-fade-in 0.6s ease-out both;
+      animation: bg-fade-in 0.6s ease-out both, bg-zoom-out 0.6s ease-out both;
     }
 
-    /* 扩展：可见区域的半径增大 */
-    @keyframes bg-reveal {
-      from { --bg-reveal: 0%; }
-      to   { --bg-reveal: 600%; }
-    }
-
-    /* 渐显：整体不透明度提升，与扩展同时推进、先结束 */
+    /* 渐显：整体不透明度提升 */
     @keyframes bg-fade-in {
       from { opacity: 0; }
       to   { opacity: 1; }
+    }
+
+    /* 缩小：从略大尺寸回到实际尺寸 */
+    @keyframes bg-zoom-out {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1); }
     }
 
     /* 开启"减少动态效果"时直接显示 */
     @media (prefers-reduced-motion: reduce) {
       #bg-video.revealing, #bg-image.revealing {
         animation: none;
-        --bg-reveal: 600%;
       }
     }
 
@@ -1633,6 +1619,10 @@
       -webkit-user-select: none;
     }
 
+    #logo[hidden] {
+      display: none !important;
+    }
+
     /* Logo 内的图片（Google / 百度等）不参与拖拽，也不拦截指针事件 */
     #logo img {
       -webkit-user-drag: none;
@@ -1684,7 +1674,9 @@
 
     .custom-engine-logo {
       height: 90px;
-      max-width: 400px;
+      width: auto;
+      max-width: none;
+      flex: 0 0 auto;
       object-fit: contain;
     }
 
@@ -3547,7 +3539,7 @@
             <!-- 底部版权/链接区域 -->
             <div class="settings-footer">
               <div class="settings-footer-links settings-footer-center">
-                <a href="#" id="btn-footer-about">· Litestart 27.0 ·</a>
+                <a href="#" id="btn-footer-about">· Litestart 27.0.221 ·</a>
               </div>
             </div>
             <!-- ===== 二级页：背景设置（内联在设置面板内） ===== -->
@@ -3977,6 +3969,18 @@
       </button>
     </div>
 
+    <!-- 自定义标题图片预览框右键菜单 -->
+    <div class="context-menu" id="engine-logo-menu" role="menu">
+      <button type="button" class="context-menu-item" data-action="change" role="menuitem">
+        <svg fill="currentColor" viewBox="0 -960 960 960" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+        <span data-i18n="changeImage">修改图片</span>
+      </button>
+      <button type="button" class="context-menu-item" data-action="remove" role="menuitem">
+        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21q-.825 0-1.412-.587T5 19V6q-.425 0-.712-.288T4 5t.288-.712T5 4h4q0-.425.288-.712T10 3h4q.425 0 .713.288T15 4h4q.425 0 .713.288T20 5t-.288.713T19 6v13q0 .825-.587 1.413T17 21zM17 6H7v13h10zm-6.287 10.713Q11 16.425 11 16V9q0-.425-.288-.712T10 8t-.712.288T9 9v7q0 .425.288.713T10 17t.713-.288m4 0Q15 16.426 15 16V9q0-.425-.288-.712T14 8t-.712.288T13 9v7q0 .425.288.713T14 17t.713-.288M7 6v13z"/></svg>
+        <span data-i18n="removeImage">删除图片</span>
+      </button>
+    </div>
+
     <!-- 自定义搜索引擎配置 Modal 对话框 -->
     <div id="custom-engine-modal" class="modal-overlay">
       <div class="modal-dialog">
@@ -3984,15 +3988,10 @@
         <form id="custom-engine-form" novalidate>
           <!-- 自定义标题图片 -->
           <div class="form-group" style="margin-bottom: 20px;">
-            <label class="form-label" data-i18n="customTitleImage">自定义标题图片</label>
-            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-              <div style="min-width: 120px; height: 56px; border-radius: 6px; background-color: var(--settings-thumb-bg); border: 1px solid var(--settings-card-border); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px; box-sizing: border-box;">
-                <span id="engine-logo-empty" style="font-size: 11px; color: var(--settings-text-secondary); text-align: center;" data-i18n="noImageSelected">未选择图片</span>
-                <img id="engine-logo-img" src="" alt="" style="max-height: 100%; max-width: 200px; object-fit: contain; display: none;">
-              </div>
-              <div style="display: flex; gap: 8px;">
-                <button type="button" class="btn btn-secondary" id="btn-upload-engine-logo" data-i18n="selectImageFile">选择图片</button>
-                <button type="button" class="btn btn-secondary" id="btn-remove-engine-logo" data-i18n="removeImage" style="display: none;">删除图片</button>
+            <div style="display: flex; flex-direction: column; align-items: stretch; gap: 10px;">
+              <div id="engine-logo-preview" role="button" tabindex="0" aria-label="选择图片" data-i18n-aria="selectImageFile" style="position: relative; width: 100%; height: 90px; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;">
+                <span id="engine-logo-empty" style="font-size: 14px; color: var(--settings-text-secondary); text-align: center;" data-i18n="selectImageFile">选择图片</span>
+                <img id="engine-logo-img" src="" alt="" style="max-height: 100%; max-width: 100%; object-fit: contain; display: none;">
               </div>
               <input type="file" id="input-engine-logo-file" class="file-input-hidden" accept="image/*">
             </div>
@@ -4039,7 +4038,7 @@
     <div id="modal-about" class="modal-overlay">
       <div class="modal-dialog about-dialog">
         <div class="modal-header" data-i18n="aboutTitle">关于 Litestart</div>
-        <p style="margin: 0; opacity: 0.7; font-size: 13px;" data-i18n="litever">版本 27.0.160 | 更新时间：2026-11-21</p><br>
+        <p style="margin: 0; opacity: 0.7; font-size: 13px;" data-i18n="litever">版本 27.0.221 | 更新时间：2026-12-06</p><br>
 
         <!-- 可用更新提示框 -->
         <div id="update-notice" class="update-notice" style="display: none;">
