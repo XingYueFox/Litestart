@@ -10,8 +10,8 @@
 
 | 位置 | 存放内容 |
 | --- | --- |
-| 根目录 | `index.html`、`manifest.json`、`manifest-fx.json`、`README.md`、`LICENSE`、`NOTICE`、`AGENTS.md` |
-| `js/` | 全部脚本：`early.js`（首帧前置）、`script.js`（主逻辑）、`mcu.js`（Material Color Utilities，第三方，不改） |
+| 根目录 | `index.html`、`manifest.json`、`README.md`、`LICENSE`、`NOTICE`、`AGENTS.md` |
+| `js/` | 全部脚本：`early.js`（首帧前置）、`script.js`（主逻辑）、`background.js`（搜索联想代理 Service Worker）、`mcu.js`（Material Color Utilities，第三方，不改） |
 | `img/` | 图标、壁纸、界面图片 |
 | `_locales/` | 多语言文案 |
 | `docs/` | 文档与信息文件：`README_EN.md`、`legal/`（隐私政策及历史许可证）、`pics/`（截图）、`get/`（商店下载图） |
@@ -109,8 +109,8 @@
 | --- | --- |
 | `js/script.js` 的 `APP_VERSION` | 一处 |
 | `js/script.js` 五语种 `litever` | 含更新日期，日期取发布当天 |
-| `index.html` 页脚 `LiteStart x.y.z` | 一处 |
-| `index.html` 设置页版本行 | 与 `litever` 同格式 |
+| `index.html` 页脚 `Litestart x.y.z` | 一处 |
+| `index.html` 关于弹窗版本行 | 与 `litever` 同格式 |
 
 替换时注意：
 

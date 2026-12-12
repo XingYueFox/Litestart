@@ -1,4 +1,4 @@
-const APP_VERSION = '27.0.221';      // 发行版本
+const APP_VERSION = '27.0.249';      // 发行版本
 const GITHUB_REPO = 'XingYueFox/Litestart';
 
 const logos = {
@@ -44,8 +44,6 @@ const i18nData = {
     back: '返回',
     quicklinkStyle: '快速链接样式',
     showQuicklinks: '显示快速链接',
-    off: '关闭',
-    on: '打开',
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '显示时间',
@@ -57,36 +55,27 @@ const i18nData = {
     inspirational: '展望',
     focused: '聚焦',
     appreciate: '窗台',
-    presets: '预设',
     background: '背景',
-    enableBackground: '启用背景',
     language: '页面语言',
     langAuto: '默认（跟随设备）',
     cookieNotice: '隐私政策',
     license: '开源协议',
     repoAddress: '在 GitHub 中查看',
-    helpFeedback: '帮助&反馈',
-    presentedBy: '由',
+    helpFeedback: '问题反馈',
     xingyuefox: '星月_Fox',
     AomiRaku: '羽梦千景',
-    forYou: '为您呈现',
-    disclaimer: '此扩展与 Microsoft 无关。',
     aboutTitle: '关于 Litestart',
     download: '下载',
-    updateOptions: '更新选项',
     skipThisUpdate: '暂时忽略',
-    skipRestore: '恢复提醒',
     updateAvailable: '可用更新',
     aboutDesc: '一个简洁、快速的浏览器起始页。',
-    developers: '开发者',
-    relatedLinks: '相关链接',
-    litever: '版本 27.0.221 | 更新时间：2026-12-06',
-    and: '和',
+    developersLabel: '开发者：',
+    aboutLicenseNotice: '本开源项目采用 Apache License 2.0 协议',
+    litever: '版本 27.0.249 | 更新时间：2026-12-12',
     searchPlaceholder: '今天想用 {name} 搜索什么？',
     searchPlaceholderNight: '今晚想用 {name} 搜索什么？',
     searchPlaceholderAprilFool: '哼！今天你什么都别想搜！',
     customEngineWithName: '自定义（{name}）',
-    themeMode: '主题模式',
     themeAuto: '系统',
     themeLight: '浅色',
     themeDark: '深色',
@@ -99,8 +88,6 @@ const i18nData = {
     wallpaper: '壁纸',
     color: '颜色',
     mdColor: '自适应颜色',
-    mdColorOff: '关闭',
-    mdColorWallpaper: '壁纸',
     mdColorCustom: '手动',
     mdPresets: '预设配色',
     mdPresetDefault: '默认',
@@ -108,12 +95,10 @@ const i18nData = {
     mdPresetPurple: '丁香紫',
     mdPresetGreen: '苔绿',
     mdPresetRed: '陶红',
-    mdHueSlider: '自定义',
     uploadFile: '选择文件',
     editCustomLink: '编辑自定义链接',
     editShortcut: '编辑快速链接',
     name: '名称',
-    bingCN: 'Bing',
     icon: '图标',
     iconAuto: '自动解析',
     iconFirstChar: '首字符',
@@ -173,9 +158,7 @@ const i18nData = {
     engineUrl: '搜索 URL (%s 替换搜索关键词)',
     errorEngineUrlFormat: '请输入搜索 URL，必须包含 %s',
     bingDaily: '必应每日壁纸',
-    localImage: '背景图片',
     baidu: 'Baidu',
-    customUrl: '自定义',
     customOnlineWallpaper: '自定义在线壁纸',
     imageOrVideoUrl: '图片或视频URL',
     enterUrl: '输入图片或视频URL',
@@ -191,12 +174,9 @@ const i18nData = {
     gotIt: '好',
     enhancedBlurTip: '此选项可能会对设备功耗有轻微影响。',
     addlink: '添加',
-    addQuicklink: '添加快速链接',
 
     // 个人资料菜单
     manageProfiles: '备份与重置',
-
-   // 编辑个人资料弹窗
 
     // 管理配置文件弹窗
     manageProfilesTitle: '配置备份与重置',
@@ -221,7 +201,6 @@ const i18nData = {
     restoreDoneDesc: '配置已恢复，页面即将刷新以应用所有设置。',
 
     // 编辑页面布局弹窗
-    layout: '页面布局',
     editLayout: '编辑页面布局',
     searchBoxPosition: '搜索框位置',
     showSearchBox: '显示搜索框',
@@ -236,14 +215,11 @@ const i18nData = {
     hideAddButton: '隐藏此按钮',
     addButtonHiddenTitle: '添加按钮已隐藏',
     addButtonHiddenDesc: '添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 编辑页面布局 中重新开启此按钮。',
-    ok: '确定',
 
-    //自定义搜索引擎图片部分
-    customTitleImage: '自定义标题图片',
+    // 自定义搜索引擎图片部分
     selectImageFile: '选择图片',
     changeImage: '修改图片',
     removeImage: '删除图片',
-    noImageSelected: '未选择图片',
   },
   'zh-TW': {
     pageTitle: '新分頁',
@@ -252,8 +228,6 @@ const i18nData = {
     back: '返回',
     quicklinkStyle: '快速連結樣式',
     showQuicklinks: '顯示快速連結',
-    off: '關閉',
-    on: '開啟',
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '顯示時間',
@@ -265,36 +239,27 @@ const i18nData = {
     inspirational: '展望',
     focused: '聚焦',
     appreciate: '窗台',
-    presets: '預設',
     background: '背景',
-    enableBackground: '啟用背景',
     language: '頁面語言',
     langAuto: '預設（隨設備設定）',
     cookieNotice: '隱私政策',
     license: '開源協議',
     repoAddress: '在 GitHub 中檢視',
-    helpFeedback: '說明與意見回饋',
-    presentedBy: '由',
+    helpFeedback: '問題回饋',
     xingyuefox: '星月_Fox',
     AomiRaku: '羽梦千景',
-    forYou: '為您呈現',
-    disclaimer: '此擴充功能與 Microsoft 無關。',
     aboutTitle: '關於 Litestart',
     download: '下載',
-    updateOptions: '更新選項',
     skipThisUpdate: '暫時忽略',
-    skipRestore: '恢復提醒',
     updateAvailable: '可用更新',
     aboutDesc: '一個簡潔、快速的瀏覽器起始頁。',
-    developers: '開發者',
-    relatedLinks: '相關連結',
-    litever: '版本 27.0.221 | 更新時間：2026-12-06',
-    and: '與',
+    developersLabel: '開發者：',
+    aboutLicenseNotice: '本開源專案採用 Apache License 2.0 授權',
+    litever: '版本 27.0.249 | 更新時間：2026-12-12',
     searchPlaceholder: '今天想用 {name} 搜尋什麼？',
     searchPlaceholderNight: '今晚想用 {name} 搜尋什麼？',
     searchPlaceholderAprilFool: '哼！今天你什麼都別想搜！',
     customEngineWithName: '自訂（{name}）',
-    themeMode: '主題模式',
     themeAuto: '系統',
     themeLight: '淺色',
     themeDark: '深色',
@@ -307,8 +272,6 @@ const i18nData = {
     wallpaper: '桌布',
     color: '顏色',
     mdColor: '自適應顏色',
-    mdColorOff: '關閉',
-    mdColorWallpaper: '桌布',
     mdColorCustom: '手動',
     mdPresets: '預設配色',
     mdPresetDefault: '預設',
@@ -316,12 +279,10 @@ const i18nData = {
     mdPresetPurple: '丁香紫',
     mdPresetGreen: '苔綠',
     mdPresetRed: '陶紅',
-    mdHueSlider: '自訂',
     uploadFile: '選擇檔案',
     editCustomLink: '編輯自訂連結',
     editShortcut: '編輯快速連結',
     name: '名稱',
-    bingCN: 'Bing',
     icon: '圖示',
     iconAuto: '自動解析',
     iconFirstChar: '首字元',
@@ -381,10 +342,8 @@ const i18nData = {
     engineUrl: '搜尋 URL (%s 替換搜尋關鍵字)',
     errorEngineUrlFormat: '請輸入搜尋 URL，必須包含 %s',
     bingDaily: 'Bing每日桌布',
-    localImage: '背景圖片',
     baidu: 'Baidu',
     bing: 'Bing',
-    customUrl: '自訂',
     customOnlineWallpaper: '自訂線上桌布',
     imageOrVideoUrl: '圖片或影片網址',
     enterUrl: '輸入圖片或影片網址',
@@ -399,7 +358,6 @@ const i18nData = {
     gotIt: '好',
     enhancedBlurTip: '此選項可能會對裝置耗電有輕微影響。',
     addlink: '新增',
-    addQuicklink: '新增快速連結',
     manageProfiles: '備份與重設',
     manageProfilesTitle: '設定備份與重設',
     selectOperation: '選擇要執行的操作',
@@ -415,7 +373,6 @@ const i18nData = {
     refreshNow: '立即重新整理',
     restoreDoneTitle: '設定還原完成',
     restoreDoneDesc: '設定已還原，頁面即將重新整理以套用所有設定。',
-    layout: '頁面佈局',
     editLayout: '編輯頁面佈局',
     searchBoxPosition: '搜尋框位置',
     showSearchBox: '顯示搜尋框',
@@ -430,12 +387,9 @@ const i18nData = {
     hideAddButton: '隱藏此按鈕',
     addButtonHiddenTitle: '新增按鈕已隱藏',
     addButtonHiddenDesc: '新增按鈕已隱藏，可右鍵空白處新增快速連結。<br>也可在 設定 - 編輯頁面佈局 中重新開啟此按鈕。',
-    ok: '確定',
-    customTitleImage: '自訂標題圖片',
     selectImageFile: '選擇圖片',
     changeImage: '修改圖片',
     removeImage: '刪除圖片',
-    noImageSelected: '未選擇圖片',
  },
   'en': {
     pageTitle: 'New Tab',
@@ -444,8 +398,6 @@ const i18nData = {
     back: 'Back',
     quicklinkStyle: 'Quicklink style',
     showQuicklinks: 'Show quicklinks',
-    off: 'Off',
-    on: 'On',
     rows1: 'One row',
     rows2: 'Multiple rows',
     showTimeCapsule: 'Show Time',
@@ -457,37 +409,27 @@ const i18nData = {
     inspirational: 'Inspirational',
     focused: 'Focused',
     appreciate: 'Windowsill',
-    presets: 'Presets',
-
     background: 'Background',
-    enableBackground: 'Enable background',
     language: 'Language',
     langAuto: 'Default (System)',
     cookieNotice: 'Privacy Policy',
     license: 'License',
     repoAddress: 'View on GitHub',
-    helpFeedback: 'Help & Feedback',
-    presentedBy: 'Presented by',
+    helpFeedback: 'Feedback',
     xingyuefox: 'XingYue_Fox',
     AomiRaku: 'Raku Inkyetta',
-    forYou: '',
-    disclaimer: 'This extension is not affiliated with Microsoft.',
     aboutTitle: 'About Litestart',
     download: 'Download',
-    updateOptions: 'Update options',
     skipThisUpdate: 'Pause for today',
-    skipRestore: 'Resume reminders',
     updateAvailable: 'Update available',
     aboutDesc: 'A simple and fast browser start page.',
-    developers: 'Developers',
-    relatedLinks: 'Related Links',
-    litever: 'Version 27.0.221 | Updated: 2026-12-06',
-    and: '&',
+    developersLabel: 'Developers: ',
+    aboutLicenseNotice: 'Licensed under the Apache License 2.0',
+    litever: 'Version 27.0.249 | Updated: 2026-12-12',
     searchPlaceholder: 'What do you want to search with {name} today?',
     searchPlaceholderNight: 'What do you want to search with {name} tonight?',
     searchPlaceholderAprilFool: "Hmph! You're not searching anything today!",
     customEngineWithName: 'Custom ({name})',
-    themeMode: 'Theme',
     themeAuto: 'System',
     themeLight: 'Light',
     themeDark: 'Dark',
@@ -500,8 +442,6 @@ const i18nData = {
     wallpaper: 'Wallpaper',
     color: 'Color',
     mdColor: 'Adaptive color',
-    mdColorOff: 'Off',
-    mdColorWallpaper: 'Wallpaper',
     mdColorCustom: 'Manual',
     mdPresets: 'Presets',
     mdPresetDefault: 'Default',
@@ -509,7 +449,6 @@ const i18nData = {
     mdPresetPurple: 'Lilac',
     mdPresetGreen: 'Moss',
     mdPresetRed: 'Terracotta',
-    mdHueSlider: 'Custom',
     uploadFile: 'Select file',
     editCustomLink: 'Edit custom link',
     editShortcut: 'Edit quick link',
@@ -573,14 +512,11 @@ const i18nData = {
     engineUrl: 'Search URL (%s replacing query)',
     errorEngineUrlFormat: 'Search URL must contain %s',
     bingDaily: 'Bing daily wallpaper',
-    localImage: 'Background image',
     baidu: 'Baidu',
     bing: 'Bing',
-    customUrl: 'Custom',
     customOnlineWallpaper: 'Custom online wallpaper',
     imageOrVideoUrl: 'Image or video URL',
     enterUrl: 'Enter image or video URL',
-    bingCN: 'Bing',
     forceBingCN: 'Force Bing China',
     forceBingCNDesc: '<b>On</b>: Forces cn.bing.com<br><b>Off</b>: Automatically selects based on network conditions.<br>This option prevents proxy settings from interfering with automatic redirection of www.bing.com to cn.bing.com.',
     enhancedVisibility: 'Enhance Element Visibility',
@@ -592,7 +528,6 @@ const i18nData = {
     gotIt: 'OK',
     enhancedBlurTip: 'This option may slightly increase power consumption.',
     addlink: 'Add',
-    addQuicklink: 'Add quicklink',
     manageProfiles: 'Backup & Reset',
     manageProfilesTitle: 'Backup & Reset',
     selectOperation: 'Select an action',
@@ -608,7 +543,6 @@ const i18nData = {
     refreshNow: 'Refresh Now',
     restoreDoneTitle: 'Restore Complete',
     restoreDoneDesc: 'Configuration restored. The page will refresh to apply all settings.',
-    layout: 'Layout',
     editLayout: 'Edit Layout',
     searchBoxPosition: 'Search Box Position',
     showSearchBox: 'Show search box',
@@ -623,13 +557,9 @@ const i18nData = {
     hideAddButton: 'Hide this button',
     addButtonHiddenTitle: 'Add button hidden',
     addButtonHiddenDesc: 'The add button is hidden. Right-click the background to create a quicklink.<br>You can also re-enable it in Settings - Edit Layout.',
-    ok: 'OK',
-    customTitleImage: 'Custom Title Image',
     selectImageFile: 'Select Image',
     changeImage: 'Change Image',
     removeImage: 'Remove Image',
-    noImageSelected: 'No Image Selected',
-
   },
   'ja': {
     pageTitle: '新しいタブ',
@@ -638,8 +568,6 @@ const i18nData = {
     back: '戻る',
     quicklinkStyle: 'クイックリンクの表示',
     showQuicklinks: 'クイックリンクを表示',
-    off: 'オフ',
-    on: 'オン',
     rows1: '1 行',
     rows2: '複数行',
     showTimeCapsule: '時間を表示',
@@ -651,37 +579,27 @@ const i18nData = {
     inspirational: 'シンプル',
     focused: 'フォーカス',
     appreciate: '窓辺',
-    presets: 'プリセット',
-
     background: '背景',
-    enableBackground: '背景を有効にする',
     language: '言語',
     langAuto: 'デフォルト（システムに従う）',
     cookieNotice: 'プライバシーポリシー',
     license: 'License',
     repoAddress: 'GitHub で表示',
-    helpFeedback: 'ヘルプとフィードバック',
-    presentedBy: '提供:',
+    helpFeedback: 'フィードバック',
     xingyuefox: 'XingYue_Fox',
     AomiRaku: 'Raku Inkyetta',
-    forYou: '',
-    disclaimer: 'この拡張機能は Microsoft とは関係ありません。',
     aboutTitle: 'Litestart について',
     download: 'ダウンロード',
-    updateOptions: '更新オプション',
     skipThisUpdate: '今日は表示しない',
-    skipRestore: '通知を再開',
     updateAvailable: 'アップデートがあります',
     aboutDesc: 'シンプルで高速なブラウザスタートページです。',
-    developers: '開発者',
-    relatedLinks: '関連リンク',
-    litever: 'バージョン 27.0.221 | 更新日: 2026-12-06',
-    and: 'と',
+    developersLabel: '開発者：',
+    aboutLicenseNotice: 'Apache License 2.0 のもとで公開されています',
+    litever: 'バージョン 27.0.249 | 更新日: 2026-12-12',
     searchPlaceholder: '今日は {name} で何を検索しますか？',
     searchPlaceholderNight: '今夜は {name} で何を検索しますか？',
     searchPlaceholderAprilFool: 'ふん！今日は何も検索させてあげない！',
     customEngineWithName: 'カスタム（{name}）',
-    themeMode: 'テーマ',
     themeAuto: 'システム',
     themeLight: 'ライト',
     themeDark: 'ダーク',
@@ -694,8 +612,6 @@ const i18nData = {
     wallpaper: '壁紙',
     color: '色',
     mdColor: 'アダプティブカラー',
-    mdColorOff: 'オフ',
-    mdColorWallpaper: '壁紙',
     mdColorCustom: '手動',
     mdPresets: 'プリセット',
     mdPresetDefault: '既定',
@@ -703,7 +619,6 @@ const i18nData = {
     mdPresetPurple: 'ライラック',
     mdPresetGreen: 'モス',
     mdPresetRed: 'テラコッタ',
-    mdHueSlider: 'カスタム',
     uploadFile: 'ファイルを選択',
     editCustomLink: 'カスタムリンクを編集',
     editShortcut: 'クイックリンクを編集',
@@ -767,14 +682,11 @@ const i18nData = {
     engineUrl: '検索 URL (%s が検索語に置換されます)',
     errorEngineUrlFormat: '検索 URL には %s を含める必要があります',
     bingDaily: 'Bingの今日の壁紙',
-    localImage: '背景画像',
     baidu: 'Baidu',
     bing: 'Bing',
-    customUrl: 'カスタム',
     customOnlineWallpaper: 'カスタムオンライン壁紙',
     imageOrVideoUrl: '画像または動画のURL',
     enterUrl: '画像または動画のURLを入力',
-    bingCN: 'Bing',
     forceBingCN: 'Bing中国版を強制使用',
     forceBingCNDesc: '<b>ON</b>：cn.bing.com を強制使用<br><b>OFF</b>：ネットワーク環境に応じて自動的に選択<br>このオプションにより、プロキシ設定による www.bing.com から cn.bing.com への自動リダイレクトの妨げを防ぎます。',
     enhancedVisibility: '要素の視認性を向上',
@@ -786,7 +698,6 @@ const i18nData = {
     gotIt: 'OK',
     enhancedBlurTip: 'このオプションは消費電力にわずかな影響を与える可能性があります。',
     addlink: '追加',
-    addQuicklink: 'クイックリンクを追加',
     manageProfiles: 'バックアップとリセット',
     manageProfilesTitle: 'バックアップとリセット',
     selectOperation: '実行する操作を選択',
@@ -802,7 +713,6 @@ const i18nData = {
     refreshNow: '今すぐ更新',
     restoreDoneTitle: '設定の復元が完了しました',
     restoreDoneDesc: '設定を復元しました。すべての設定を反映するためページを更新します。',
-    layout: 'レイアウト',
     editLayout: 'レイアウトを編集',
     searchBoxPosition: '検索ボックスの位置',
     showSearchBox: '検索ボックスを表示',
@@ -817,12 +727,9 @@ const i18nData = {
     hideAddButton: 'このボタンを非表示',
     addButtonHiddenTitle: '追加ボタンを非表示にしました',
     addButtonHiddenDesc: '追加ボタンは非表示です。背景を右クリックしてクイックリンクを作成できます。<br>「設定 - レイアウトを編集」で再度有効にできます。',
-    ok: 'OK',
-    customTitleImage: 'カスタムタイトル画像',
     selectImageFile: '画像を選択',
     changeImage: '画像を変更',
     removeImage: '画像を削除',
-    noImageSelected: '画像が選択されていません',
   },
   'ru': {
     pageTitle: 'Новая вкладка',
@@ -831,8 +738,6 @@ const i18nData = {
     back: 'Назад',
     quicklinkStyle: 'Вид быстрых ссылок',
     showQuicklinks: 'Показывать быстрые ссылки',
-    off: 'Выкл',
-    on: 'Вкл',
     rows1: 'Одна строка',
     rows2: 'Несколько строк',
     showTimeCapsule: 'Показать время',
@@ -844,37 +749,27 @@ const i18nData = {
     inspirational: 'Вдохновение',
     focused: 'Фокус',
     appreciate: 'Подоконник',
-    presets: 'Пресеты',
-
     background: 'Фон',
-    enableBackground: 'Включить фон',
     language: 'Язык',
     langAuto: 'По умолчанию (системный)',
     cookieNotice: 'Политика конфиденциальности',
     license: 'Лицензия',
     repoAddress: 'Открыть на GitHub',
-    helpFeedback: 'Справка и отзывы',
-    presentedBy: 'Создатель:',
+    helpFeedback: 'Обратная связь',
     xingyuefox: 'XingYue_Fox',
     AomiRaku: 'Raku Inkyetta',
-    forYou: '',
-    disclaimer: 'Это расширение не связано с Microsoft.',
     aboutTitle: 'О Litestart',
     download: 'Скачать',
-    updateOptions: 'Параметры обновления',
     skipThisUpdate: 'Отложить до завтра',
-    skipRestore: 'Возобновить напоминания',
     updateAvailable: 'Доступно обновление',
     aboutDesc: 'Простая и быстрая страница запуска браузера.',
-    developers: 'Разработчики',
-    relatedLinks: 'Полезные ссылки',
-    litever: 'Версия 27.0.221 | Обновлено: 2026-12-06',
-    and: 'и',
+    developersLabel: 'Разработчики: ',
+    aboutLicenseNotice: 'Распространяется по лицензии Apache License 2.0',
+    litever: 'Версия 27.0.249 | Обновлено: 2026-12-12',
     searchPlaceholder: 'Что поищем сегодня через {name}?',
     searchPlaceholderNight: 'Что поищем вечером через {name}?',
     searchPlaceholderAprilFool: 'Хм! Сегодня ты ничего не найдёшь!',
     customEngineWithName: 'Свой ({name})',
-    themeMode: 'Тема',
     themeAuto: 'Системная',
     themeLight: 'Светлая',
     themeDark: 'Тёмная',
@@ -887,8 +782,6 @@ const i18nData = {
     wallpaper: 'Обои',
     color: 'Цвет',
     mdColor: 'Адаптивный цвет',
-    mdColorOff: 'Выкл.',
-    mdColorWallpaper: 'Обои',
     mdColorCustom: 'Вручную',
     mdPresets: 'Пресеты',
     mdPresetDefault: 'По умолчанию',
@@ -896,7 +789,6 @@ const i18nData = {
     mdPresetPurple: 'Сиреневый',
     mdPresetGreen: 'Мшистый',
     mdPresetRed: 'Терракота',
-    mdHueSlider: 'Свой цвет',
     uploadFile: 'Выбрать файл',
     editCustomLink: 'Изменить свою ссылку',
     editShortcut: 'Изменить быструю ссылку',
@@ -960,13 +852,10 @@ const i18nData = {
     engineUrl: 'URL поиска (%s вместо запроса)',
     errorEngineUrlFormat: 'URL должен содержать %s',
     bingDaily: 'Ежедневные обои Bing',
-    localImage: 'Фоновое изображение',
     baidu: 'Baidu',
-    customUrl: 'Пользовательский',
     customOnlineWallpaper: 'Пользовательские онлайн-обои',
     imageOrVideoUrl: 'URL изображения или видео',
     enterUrl: 'Введите URL изображения или видео',
-    bingCN: 'Bing',
     forceBingCN: 'Принудительно использовать Bing China',
     forceBingCNDesc: '<b>Вкл.</b>: Принудительно использует cn.bing.com<br><b>Выкл.</b>: Автоматический выбор в зависимости от сетевых условий<br>Этот параметр предотвращает проблемы с прокси, мешающие автоматическому редиректу www.bing.com на cn.bing.com.',
     enhancedVisibility: 'Повысить видимость элементов',
@@ -978,7 +867,6 @@ const i18nData = {
     gotIt: 'Хорошо',
     enhancedBlurTip: 'Эта опция может незначительно увеличить энергопотребление.',
     addlink: 'Добавить',
-    addQuicklink: 'Добавить быструю ссылку',
     manageProfiles: 'Резервная копия',
     manageProfilesTitle: 'Резервное копирование и сброс',
     selectOperation: 'Выберите действие',
@@ -994,7 +882,6 @@ const i18nData = {
     refreshNow: 'Обновить сейчас',
     restoreDoneTitle: 'Восстановление завершено',
     restoreDoneDesc: 'Настройки восстановлены. Страница будет обновлена для применения всех параметров.',
-    layout: 'Макет',
     editLayout: 'Изменить макет',
     searchBoxPosition: 'Положение поисковой строки',
     showSearchBox: 'Показывать поисковую строку',
@@ -1009,15 +896,10 @@ const i18nData = {
     hideAddButton: 'Скрыть кнопку',
     addButtonHiddenTitle: 'Кнопка добавления скрыта',
     addButtonHiddenDesc: 'Кнопка добавления скрыта. Создайте быструю ссылку правым щелчком по фону.<br>Её можно снова включить в разделе «Настройки — Изменить макет».',
-    ok: 'ОК',
-    // ...
     bing: 'Bing',
-    customTitleImage: 'Пользовательское изображение заголовка',
     selectImageFile: 'Выбрать изображение',
     changeImage: 'Изменить изображение',
     removeImage: 'Удалить изображение',
-    noImageSelected: 'Изображение не выбрано',
-
   }
 };
 
@@ -1040,11 +922,6 @@ function getResolvedLanguageCode(langConfig) {
 }
 
 // 界面渲染函数
-// 按当前存储的语言重新应用一次文案
-function reapplyLanguage() {
-  applyLanguage(getSavedLang());
-}
-
 function applyLanguage(langConfig) {
   const langCode = getResolvedLanguageCode(langConfig);
   const dict = i18nData[langCode] || i18nData['zh-CN'];
@@ -1065,11 +942,7 @@ function applyLanguage(langConfig) {
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     const key = el.getAttribute('data-i18n-html');
     if (dict[key] !== undefined) {
-      const arrow = el.querySelector('.tooltip-arrow');
       el.innerHTML = dict[key];
-      if (arrow) {
-        el.insertBefore(arrow, el.firstChild);
-      }
     }
   });
 
@@ -1155,12 +1028,10 @@ function applyLanguage(langConfig) {
         // 默认在图标上方显示
         let left = rect.left + rect.width / 2 - tipWidth / 2;
         let top = rect.top - tipHeight - 10;
-        let below = false;
 
         // 如果上方空间不足（<8px），且下方空间充足，则改为下方显示
         if (top < 8 && rect.bottom + tipHeight + 10 < window.innerHeight) {
           top = rect.bottom + 10;
-          below = true;
         }
 
         // 水平方向边界约束，防止超出视口
@@ -1168,13 +1039,6 @@ function applyLanguage(langConfig) {
 
         tooltip.style.left = left + 'px';
         tooltip.style.top = top + 'px';
-
-        // 根据显示方向切换箭头朝向
-        if (below) {
-          tooltip.classList.add('tooltip-below');
-        } else {
-          tooltip.classList.remove('tooltip-below');
-        }
       };
 
       // 指针停留 200ms 后才显示，快速划过时不弹出
@@ -1366,6 +1230,18 @@ const WallpaperDB = {
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
+  },
+
+  async clear() {
+    if (!this._db) {
+      try { await this.init(); } catch { return; }
+    }
+    return new Promise((resolve, reject) => {
+      const tx = this._db.transaction('blob', 'readwrite');
+      tx.objectStore('blob').clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
   }
 };
 
@@ -1440,7 +1316,10 @@ async function loadWallpaperData() {
 
   try {
     const blob = await WallpaperDB.load();
-    if (!blob) return meta;
+    if (!blob) {
+      Storage.set('ntp_custom_wallpaper', null);
+      return null;
+    }
     return {
       type: meta.type,
       url: URL.createObjectURL(blob),
@@ -1449,7 +1328,7 @@ async function loadWallpaperData() {
     };
   } catch (e) {
     console.error('壁纸读取失败:', e);
-    return meta;
+    return null;
   }
 }
 // 保留的本地壁纸：切到其它来源后仍可原样切回。
@@ -1595,6 +1474,9 @@ function decodeInput(str) {
       clearDropdownInlineStyles(dd);
       dd._display?.classList.remove('active');
     });
+    if (!exceptDisplay) {
+      document.getElementById('icon-preset-panel')?.classList.remove('active');
+    }
   }
 
   // 按可用空间摆放下拉面板：宽度贴合内容、与触发器右边缘对齐、必要时向上展开。
@@ -1705,6 +1587,15 @@ function decodeInput(str) {
             optionEl.addEventListener('click', (e) => e.stopPropagation());
             return;
           }
+          if (selectId === 'select-icon-mode' && opt.value === 'preset') {
+            optionEl.addEventListener('click', (e) => {
+              e.stopPropagation();
+              window.dispatchEvent(new CustomEvent('liteStart:openIconPreset', {
+                detail: { rect: optionEl.getBoundingClientRect() }
+              }));
+            });
+            return;
+          }
           optionEl.addEventListener('click', (e) => {
             e.stopPropagation();
             nativeSelect.value = opt.value;
@@ -1746,8 +1637,8 @@ function decodeInput(str) {
             buildDropdown();
           } else {
             positionDropdown();
-            dropdown.querySelectorAll('.custom-select-option').forEach((optEl, i) => {
-              optEl.classList.toggle('selected', i === nativeSelect.selectedIndex);
+            dropdown.querySelectorAll('.custom-select-option').forEach((optEl) => {
+              optEl.classList.toggle('selected', optEl.getAttribute('data-value') === nativeSelect.value);
             });
           }
           activateDropdown();
@@ -1758,8 +1649,8 @@ function decodeInput(str) {
       nativeSelect.addEventListener('change', () => {
         updateDisplayText();
         if (dropdown) {
-          dropdown.querySelectorAll('.custom-select-option').forEach((optEl, i) => {
-            optEl.classList.toggle('selected', i === nativeSelect.selectedIndex);
+          dropdown.querySelectorAll('.custom-select-option').forEach((optEl) => {
+            optEl.classList.toggle('selected', optEl.getAttribute('data-value') === nativeSelect.value);
           });
         }
       });
@@ -1842,10 +1733,12 @@ function refreshCustomSelects() {
     // 会让下次打开时仍是旧语言的选项文本（表现为"必须刷新页面"）。
     document.querySelectorAll('.custom-select-dropdown[data-for-select="' + selectId + '"]')
       .forEach(dropdown => {
-        dropdown.querySelectorAll('.custom-select-option').forEach((optEl, i) => {
-          const src = nativeSelect.options[i];
+        const options = Array.from(nativeSelect.options);
+        dropdown.querySelectorAll('.custom-select-option').forEach((optEl) => {
+          const val = optEl.getAttribute('data-value');
+          const src = options.find(o => o.value === val);
           if (src) optEl.textContent = src.textContent.trim();
-          optEl.classList.toggle('selected', i === nativeSelect.selectedIndex);
+          optEl.classList.toggle('selected', val === nativeSelect.value);
         });
       });
   });
@@ -2078,6 +1971,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 系统开启"减少动态效果"时直接切换，不做过渡
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       applySettingsPageClasses(name);
+      if (name === 'main') setupThemeOptionScroll();
       popoverSettings.scrollTop = 0;
       updateSettingsScrollbar();
       revealSettingsScrollbar();
@@ -2097,6 +1991,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     popoverSettings.classList.add('page-fading');
     applySettingsPageClasses(name);
+    if (name === 'main') setupThemeOptionScroll();
     popoverSettings.scrollTop = 0;
 
     void popoverSettings.offsetHeight;
@@ -2148,6 +2043,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 已展开的下拉优先由通用 ESC 逻辑关闭；已在主页时交回给其它处理（关闭面板等）
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    if (document.querySelector('.modal-overlay.active')) return;
     if (!popoverSettings?.classList.contains('active')) return;
     if (document.querySelector('.custom-select-dropdown.active')) return;
     if (!popoverSettings.classList.contains('in-subpage')) return;
@@ -2403,7 +2299,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateNotice = document.getElementById('update-notice');
   const updateVersionText = document.getElementById('update-version-text');
   const updateDownloadBtn = document.getElementById('update-download-btn');
-  const updateSkipTip = document.getElementById('update-skip-tip');
   const updateSplitBtn = document.getElementById('update-split-btn');
   const updateSplitToggle = document.getElementById('update-split-toggle');
   const updateSkipMenu = document.getElementById('update-skip-menu');
@@ -2649,6 +2544,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--fill-popup-color': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
       '--neutral-layer-floating': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
       '--neutral-layer-floating-hover': dark ? darkT(20) : tintC('surfaceContainerHigh', 10),
+      '--plain-quicklink-bg': dark ? darkT(16) : tintC('surfaceContainer', 13),
+      '--plain-quicklink-hover-bg': dark ? darkT(20) : tintC('surfaceContainerHighest', 13),
       // 取色后光晕用主色：浅色下是深色饱和色，深色下是浅色饱和色
       '--search-box-glow': c('primary') + (dark ? '24' : '38'),
       // 悬停底色取同色相的容器层级，避免彩色模式下跳到中性色
@@ -2661,7 +2558,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--switch-knob-bg': dark ? darkT(13) : c('surfaceContainerLow'),
       // 按钮/选项的悬停填充：onSurface 带透明度叠在任意底色上，色相跟随当前配色
       '--neutral-fill-hover': c('onSurface') + '1C',
+      '--neutral-fill-hover-active': c('onSurface') + '12',
       '--neutral-fill-rest': c('onSurface') + '0D',
+      '--neutral-fill-rest-active': c('onSurface') + '07',
       // 面板底色：与卡片反向取值，保证「卡片浮于面板之上」——
       // 深色下面板比卡片暗一档（符合 M3 海拔越高越亮的规范），浅色下保持卡片更浅的现有观感
       '--settings-panel-bg': dark ? darkT(16) : tintC('surfaceContainerHigh', 10),
@@ -2848,7 +2747,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (id !== mdWallpaperSeedId()) return;
     Storage.set(MD_WALLPAPER_SEED_KEY, { v: MD_SEED_CACHE_VERSION, id: id, seed: seedHex });
   }
-  let mdApplyTimer = null;
   // 上次已应用的配色标识，避免重复重建样式表
   let lastMdAppliedKey = '';
   // 背景进入动画计时器：控制搜索框阴影的出现时机
@@ -2933,14 +2831,20 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   function applyMdColor() {
     const storedMode = Storage.get(MD_MODE_KEY, 'off');
-    // 模式优先级：off（原生主题）> wallpaper（壁纸取色，需背景启用）> custom（色板种子色）
+    // 模式优先级：off（原生主题）> wallpaper（壁纸取色，需背景启用且非视频）> custom（色板种子色）
     let wallpaperAvailable = false;
+    let isVideoWallpaper = false;
     try {
       wallpaperAvailable = !!bgEnabled;
+      isVideoWallpaper = !!(customWallpaperData
+        ? customWallpaperData.type === 'video'
+        : Storage.get('ntp_custom_wallpaper', null)?.type === 'video');
     } catch (e) {
       // 初始化阶段 bgEnabled 尚未声明，退回读取存储值
       wallpaperAvailable = !!Storage.get('ntp_bg_enabled', false);
+      isVideoWallpaper = Storage.get('ntp_custom_wallpaper', null)?.type === 'video';
     }
+    wallpaperAvailable = wallpaperAvailable && !isVideoWallpaper;
     const mode = storedMode === 'off' ? 'off'
                : (storedMode === 'wallpaper' && wallpaperAvailable ? 'wallpaper' : 'custom');
     // 非壁纸取色时同步记录当前模式，保证关闭开关时能还原到同一档
@@ -3192,6 +3096,13 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     const pref = Storage.get(THEME_KEY, 'auto');
     const resolved = resolveTheme(pref);
     document.documentElement.setAttribute('data-theme', resolved);
+    const faviconEl = document.getElementById('favicon');
+    if (faviconEl) {
+      const targetIcon = resolved === 'dark' ? 'img/icon_d.svg' : 'img/icon_l.svg';
+      if (!faviconEl.getAttribute('href')?.startsWith(targetIcon)) {
+        faviconEl.href = targetIcon;
+      }
+    }
 
     themeOptionEls.forEach(el => {
       const on = el.getAttribute('data-theme-val') === pref;
@@ -3698,10 +3609,15 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     setTimeout(() => node.remove(), PREVIEW_FADE_MS);
   }
 
-  // 让预览框里的旧图片与旧提示一起淡出
+  // 让预览框里的旧媒体与旧提示一起淡出
   function fadeOutPreviewContent() {
     if (!wallpaperPreviewContainer) return;
-    wallpaperPreviewContainer.querySelectorAll('img, .wallpaper-preview-status').forEach(fadeOutPreviewNode);
+    wallpaperPreviewContainer.querySelectorAll('img, video, .wallpaper-preview-status').forEach(node => {
+      if (node.tagName === 'VIDEO') {
+        try { node.pause(); } catch (e) {}
+      }
+      fadeOutPreviewNode(node);
+    });
   }
 
   // 预览框的状态提示（加载中 / 加载失败）
@@ -3712,32 +3628,40 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     return wrap;
   }
 
-  // 渲染预览：旧内容淡出，新图片先挂到文档再等就绪（脱离文档的图片不保证触发 load），
-  // 就绪后淡入；就绪前用提示层盖住，避免露出上一张
-  function renderPreview(url, alt) {
+  // 渲染预览：旧内容淡出，新媒体先挂到文档再等就绪，就绪后淡入
+  function renderPreview(url, alt, isVideo = false) {
     if (!wallpaperPreviewContainer) return;
     fadeOutPreviewContent();
 
     const status = createPreviewStatus('LOADING');
     status.style.opacity = '0';
-    const img = document.createElement('img');
-    img.alt = alt || '背景预览';
-    img.style.opacity = '0';
-    img.addEventListener('load', () => {
-      img.style.opacity = '1';
+    const media = document.createElement(isVideo ? 'video' : 'img');
+    if (isVideo) {
+      media.autoplay = true;
+      media.loop = true;
+      media.muted = true;
+      media.playsInline = true;
+    } else {
+      media.alt = alt || '背景预览';
+    }
+    media.style.opacity = '0';
+    const readyEvt = isVideo ? 'loadeddata' : 'load';
+    media.addEventListener(readyEvt, () => {
+      media.style.opacity = '1';
       fadeOutPreviewNode(status);
-    });
-    img.addEventListener('error', () => {
-      img.remove();
+      if (isVideo) media.play().catch(() => {});
+    }, { once: true });
+    media.addEventListener('error', () => {
+      media.remove();
       status.textContent = 'NOT FOUND';
       status.style.opacity = '1';
-    });
-    wallpaperPreviewContainer.appendChild(img);
+    }, { once: true });
+    wallpaperPreviewContainer.appendChild(media);
     wallpaperPreviewContainer.appendChild(status);
     // 强制回流让初始透明度生效，再触发淡入
     void status.offsetWidth;
     status.style.opacity = '1';
-    img.src = url;
+    media.src = url;
   }
 
   function setPreviewLoading() {
@@ -3752,8 +3676,11 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 预览展示当前选择的壁纸，与背景是否启用无关
   function renderWallpaperPreview() {
-    if (customWallpaperData) renderPreview(customWallpaperData.url, '背景预览');
-    else renderPreview('img/background.webp', '默认背景预览');
+    if (customWallpaperData) {
+      renderPreview(customWallpaperData.url, '背景预览', customWallpaperData.type === 'video');
+    } else {
+      renderPreview('img/background.webp', '默认背景预览', false);
+    }
   }
 
   // 进入动画：媒体就绪后整体渐显，遮罩状态由 .revealing 驱动
@@ -3830,7 +3757,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
         }
       }
       syncWallpaperSourceSelect();
-      reapplyLanguage();
       return;
     }
 
@@ -3848,18 +3774,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
           bgVideo.play().catch(() => {});
           revealWhenReady(bgVideo, 15000);
         }
-      }
-
-      if (wallpaperPreviewContainer) {
-        const previewVideo = document.createElement('video');
-        previewVideo.src = customWallpaperData.url;
-        previewVideo.autoplay = true;
-        previewVideo.loop = true;
-        previewVideo.muted = true;
-        previewVideo.playsInline = true;
-        previewVideo.style.cssText = 'width:100%;height:100%;object-fit:cover;';
-        wallpaperPreviewContainer.textContent = '';
-        wallpaperPreviewContainer.appendChild(previewVideo);
       }
     } else {
       if (!alreadyRendered) {
@@ -3893,10 +3807,12 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
         localStorage.removeItem(key);
       }
     });
-    // 自定义壁纸的二进制存放在 IndexedDB，也需要一并清除；
+    localWallpaperBlob = null;
+    localWallpaperType = null;
+    // 自定义壁纸与保留的本地壁纸备份均存放在 IndexedDB，一并清空；
     // 个别环境（无痕/存储受限）下 IndexedDB 可能长时间无响应，最多等待 1.5s，避免卡住完成弹窗
     await Promise.race([
-      WallpaperDB.remove().catch(() => {}),
+      WallpaperDB.clear().catch(() => {}),
       new Promise(resolve => setTimeout(resolve, 1500))
     ]);
   }
@@ -3958,6 +3874,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_engine',
     'ntp_layout',
     'ntp_quicklinks',
+    'ntp_quicklinks_rows_v2',
     'ntp_quicklink_position',
     'ntp_quicklinks_list',
     'ntp_online_wallpaper_url',
@@ -3967,8 +3884,12 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_show_menu_button',
     'ntp_show_logo',
     'ntp_show_add_button',
+    'ntp_add_button_notice_muted',
     'ntp_show_quicklinks',
     'ntp_theme',
+    'ntp_md_color_mode',
+    'ntp_md_prev_mode',
+    'ntp_md_seed',
     'ntp_search_visible',
     'ntp_force_bing_cn',
     'ntp_bg_enabled',
@@ -4168,7 +4089,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     Storage.set('ntp_bg_enabled', bgEnabled);
     applyBackgroundState();
     if (bgEnabled) ensureBingDailyFresh();
-    reapplyLanguage();
   }
 
   toggleBgSwitch?.addEventListener('change', onBgEnabledToggle);
@@ -4178,14 +4098,12 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     enhancedVisibility = e.target.checked;
     Storage.set('ntp_enhanced_visibility', enhancedVisibility);
     applyEnhancedVisibility();
-    reapplyLanguage();
   });
 
   toggleEnhancedBlur?.addEventListener('change', (e) => {
     enhancedBlur = e.target.checked;
     Storage.set('ntp_enhanced_blur', enhancedBlur);
     applyEnhancedVisibility();
-    reapplyLanguage();
   });
 
   toggleBgVignette?.addEventListener('change', (e) => {
@@ -4198,7 +4116,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   btnOpenBgModal?.addEventListener('click', () => {
     showSettingsPage('bg');
     renderWallpaper();
-    reapplyLanguage();
   });
 
   // 背景二级页标题栏的返回按钮：回到主设置页
@@ -4263,14 +4180,15 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
           type: isVideo ? 'video' : 'image',
           url: URL.createObjectURL(blob)
         };
-        resetBgVignette();
-        applyBackgroundState();
+        commitWallpaperAsActive();
       } else {
         alert('壁纸保存失败，请重试。');
       }
     } catch (err) {
       console.error('壁纸处理失败:', err);
       alert('壁纸处理失败，请重试或选择其他图片。');
+    } finally {
+      inputWallpaperFile.value = '';
     }
   });
 
@@ -4294,10 +4212,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       }
       updateWallpaperFileRow();
       if (hadWallpaper) {
-        // 先让界面回到默认壁纸，存储清理随后进行
+        await saveWallpaperData(null);
         resetBgVignette();
         applyBackgroundState();
-        await saveWallpaperData(null);
+        refreshMdColorFromWallpaper();
       }
     } else if (value === 'local') {
       updateWallpaperFileRow();
@@ -4347,10 +4265,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     resetBgVignette();
     applyBackgroundState();
     if (toggleBgSwitch) toggleBgSwitch.checked = true;
-    reapplyLanguage();
-    // 壁纸已切换到新图：「跟随壁纸」模式下重新取色。
-    // 不等 bg-image 的 load 事件——renderWallpaper 对同源/同 URL 可能复用节点，
-    // 这里统一主动触发更可靠。
     refreshMdColorFromWallpaper();
   }
 
@@ -4375,8 +4289,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     const type = localWallpaperType || 'image';
     revokeBlobUrl(customWallpaperData?.url);
     customWallpaperData = { type: type, url: URL.createObjectURL(localWallpaperBlob) };
-    commitWallpaperAsActive();
     await saveWallpaperData({ type: type, blob: localWallpaperBlob });
+    commitWallpaperAsActive();
   }
 
   // 应用一个自定义链接作为壁纸
@@ -4384,8 +4298,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     const isVideo = /\.(mp4|webm|ogg|mov|avi|mkv)$/i.test(url);
     revokeBlobUrl(customWallpaperData?.url);
     customWallpaperData = { type: isVideo ? 'video' : 'image', url: url };
-    commitWallpaperAsActive();
     await saveWallpaperData(customWallpaperData);
+    commitWallpaperAsActive();
   }
 
 
@@ -4411,8 +4325,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       copyright: result.copyright,
       fetchDate: getTodayStr()
     };
-    saveWallpaperData(customWallpaperData);
-    // 与本地/在线壁纸走相同的收尾流程，不额外改动「增强元素可见性」等设置
+    await saveWallpaperData(customWallpaperData);
     commitWallpaperAsActive();
     return true;
   }
@@ -4458,7 +4371,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   btnOnlineCancel?.addEventListener('click', closeOnlineModal);
 
   // 表单提交
-  onlineWallpaperForm?.addEventListener('submit', (e) => {
+  onlineWallpaperForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   // URL 原样保存；预览改用 DOM 赋值，不再拼进 HTML
   // 注意用 let：下面缺协议时会重新赋值（const 会抛 TypeError 让整个提交静默中断）
@@ -4504,15 +4417,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   revokeBlobUrl(customWallpaperData?.url);
   customWallpaperData = { type: isVideo ? 'video' : 'image', url: url };
   Storage.set(ONLINE_WALLPAPER_KEY, url);
-  saveWallpaperData(customWallpaperData);
-  if (!bgEnabled) {
-    bgEnabled = true;
-    Storage.set('ntp_bg_enabled', true);
-  }
-  resetBgVignette();
-  applyBackgroundState();
-  if (toggleBgSwitch) toggleBgSwitch.checked = true;
-  reapplyLanguage();
+  await saveWallpaperData(customWallpaperData);
+  wallpaperSourceBeforeOnline = null;
+  commitWallpaperAsActive();
   closeOnlineModal();
 });
 
@@ -4586,8 +4493,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     if (quicklinksElem) {
       quicklinksElem.setAttribute('rows', showQuicklinks ? effectiveRow : '0');
     }
-    // 首帧占位到此交给真实内容决定高度
-    document.documentElement.removeAttribute('data-quicklinks-lines');
     if (selectQuicklinks) {
       selectQuicklinks.value = effectiveRow;
     }
@@ -4631,8 +4536,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     if (logoContainer) {
       logoContainer.style.display = (showLogo && searchVisible) ? '' : 'none';
     }
-    // 首帧预置到此失效，显隐改由内联样式控制
-    document.documentElement.removeAttribute('data-logo-hidden');
   }
 
   // 两种情况下"显示 Logo"开关都没有意义，置灰禁用（但不去改它的开关值）：
@@ -4709,9 +4612,8 @@ inputOnlineUrl?.addEventListener('input', () => {
     applyQuicklinkPosition();
     renderQuicklinks(true);
 
-    // 同步界面（开关勾选、状态文字、下拉文本）
+    // 同步界面（开关勾选、下拉文本）
     applySearchVisibility();
-    reapplyLanguage();
 
     // 按当前配置重新判定选中态
     syncLayoutPresetSelection();
@@ -4781,12 +4683,10 @@ inputOnlineUrl?.addEventListener('input', () => {
     closeLayoutDropdowns();
     // 同步为当前实际布局
     if (selectLayout) {
-      selectLayout.value = searchVisible
-        ? (document.body.getAttribute('data-layout') || 'focused')
-        : 'hidden';
+      selectLayout.value = document.body.getAttribute('data-layout') || 'focused';
     }
+    refreshCustomSelects();
     showSettingsPage('layout');
-    reapplyLanguage();
   });
 
   btnCloseLayoutModal?.addEventListener('click', closeLayoutModal);
@@ -4814,7 +4714,6 @@ inputOnlineUrl?.addEventListener('input', () => {
   toggleForceBingCN?.addEventListener('change', (e) => {
     forceBingCN = e.target.checked;
     Storage.set('ntp_force_bing_cn', forceBingCN);
-    reapplyLanguage(); 
   });
 
   btnEditEngine?.addEventListener('click', () => {
@@ -4824,7 +4723,6 @@ inputOnlineUrl?.addEventListener('input', () => {
   toggleHistorySwitch?.addEventListener('change', (e) => {
     historyEnabled = e.target.checked;
     Storage.set('ntp_history_enabled', historyEnabled);
-    reapplyLanguage();
     fetchAndShowSuggestions();
   });
 
@@ -4854,7 +4752,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     toggleTimeCapsuleSwitch.addEventListener('change', (e) => {
       showTimeCapsule = e.target.checked;
       Storage.set('ntp_show_time_capsule', showTimeCapsule);
-      reapplyLanguage();
       applyTimeCapsuleVisibility();
     });
   }
@@ -4868,7 +4765,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     toggleMenuButtonSwitch.addEventListener('change', (e) => {
       showMenuButton = e.target.checked;
       Storage.set('ntp_show_menu_button', showMenuButton);
-      reapplyLanguage();
       applyMenuButtonVisibility();
     });
   }
@@ -4882,7 +4778,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       Storage.set('ntp_search_visible', searchVisible);
       applySearchVisibility();
       syncLayoutPresetSelection();
-      reapplyLanguage();
     });
   }
 
@@ -4895,7 +4790,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       Storage.set('ntp_show_logo', showLogo);
       applyLogoVisibility();
       syncLayoutPresetSelection();
-      reapplyLanguage();
     });
   }
 
@@ -4909,7 +4803,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       applyQuicklinkPosition();
       renderQuicklinks(true);
       syncLayoutPresetSelection();
-      reapplyLanguage();
     });
   }
 
@@ -4921,7 +4814,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       showAddButton = e.target.checked;
       Storage.set('ntp_show_add_button', showAddButton);
       renderQuicklinks(true);
-      reapplyLanguage();
     });
   }
 
@@ -4957,7 +4849,7 @@ inputOnlineUrl?.addEventListener('input', () => {
   // fromEdit 为 true 表示用户是从"编辑自定义搜索引擎"按钮进来的；
   // 首次选"自定义"时是弹窗拦着让用户配置，这时显示删除按钮会反直觉，所以不显示
   function openCustomEngineModal(fromEdit) {
-    if (inputEngineName) inputEngineName.value = customEngineConfig.name || '';
+    if (inputEngineName) inputEngineName.value = decodeInput(customEngineConfig.name || '');
     if (inputEngineUrl) inputEngineUrl.value = customEngineConfig.url || '';
     // 恢复已保存的标题图片到临时变量
     tempEngineLogo = customEngineConfig.logo || '';
@@ -5176,8 +5068,9 @@ inputOnlineUrl?.addEventListener('input', () => {
     linkElem.className = 'quicklink-item';
     linkElem.setAttribute('data-id', item.id);
 
-    const safeTitle = sanitizeInput(item.title);
-    const initialChar = (safeTitle || 'W').charAt(0).toUpperCase();
+    const rawTitle = decodeInput(item.title || '');
+    const safeTitle = sanitizeInput(rawTitle);
+    const initialChar = (Array.from(rawTitle.trim())[0] || 'W').toUpperCase();
     // 图标模式：auto = 解析站点图标（失败回退首字符）；text = 首字符；preset = 内置预置图标
     const faviconUrl = (item.iconMode === 'text' || item.iconMode === 'preset') ? '' : getFaviconUrl(item.url);
     const presetStyle = item.iconPresetStyle === 'regular' ? 'regular' : 'filled';
@@ -5218,7 +5111,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     linkElem.addEventListener('dragend', onDragEnd);
     linkElem.addEventListener('dragover', onDragOver);
     linkElem.addEventListener('dragenter', onDragEnter);
-    linkElem.addEventListener('dragleave', onDragLeave);
     linkElem.addEventListener('drop', onDrop);
     // 触屏：长按呼出菜单；长按后继续拖动则进入排序
     let touchTimer = null;
@@ -5226,7 +5118,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     let touchStartY = 0;
     let touchLongPress = false;
     let touchDragging = false;
-    let touchTarget = null;
     const LONG_PRESS_MS = 500;      // 长按判定时长
     const MOVE_THRESHOLD = 10;      // 超过该位移视为移动，取消长按判定
 
@@ -5237,7 +5128,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       touchStartY = t.clientY;
       touchLongPress = false;
       touchDragging = false;
-      touchTarget = null;
       clearTimeout(touchTimer);
       touchTimer = setTimeout(() => {
         touchLongPress = true;
@@ -5268,7 +5158,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       const hit = document.elementFromPoint(t.clientX, t.clientY);
       const target = hit && hit.closest ? hit.closest('.quicklink-item') : null;
       if (target && target.dataset.id && target.dataset.id !== item.id) {
-        touchTarget = target;
         previewDropPosition(target, t.clientX);
       }
     }, { passive: false });
@@ -5283,7 +5172,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       previewDropKey = null;
       touchLongPress = false;
       touchDragging = false;
-      touchTarget = null;
     };
     linkElem.addEventListener('touchend', endTouch, { passive: true });
     linkElem.addEventListener('touchcancel', endTouch, { passive: true });
@@ -5494,12 +5382,8 @@ function onDragStart(e) {
 function onDragEnd(e) {
   const item = e.currentTarget;
   item.classList.remove('dragging');
-  // 清理所有高亮
-  document.querySelectorAll('.quicklink-item').forEach(el => {
-    el.classList.remove('drag-over');
-    el.removeAttribute('data-drop');
-  });
   draggedId = null;
+  previewDropKey = null;
 }
 
 // 按鼠标落在目标项的左半/右半，决定"插到前面"还是"插到后面"
@@ -5544,16 +5428,18 @@ function previewDropPosition(target, clientX) {
   return true;
 }
 
-// 松手时按 DOM 当前顺序回写数组，完成排序
+// 松手时按 DOM 当前顺序回写数组，完成排序（保留单行模式未渲染的超出项）
 function commitDropOrder() {
   if (!quicklinksElem) return;
   const ids = Array.from(quicklinksElem.querySelectorAll('.quicklink-item[data-id]'))
     .map(el => el.dataset.id);
-  if (!ids.length || ids.length !== quicklinksList.length) return;
+  if (!ids.length) return;
   const byId = new Map(quicklinksList.map(item => [item.id, item]));
-  const reordered = ids.map(id => byId.get(id)).filter(Boolean);
-  if (reordered.length !== quicklinksList.length) return;
-  quicklinksList = reordered;
+  const reorderedShown = ids.map(id => byId.get(id)).filter(Boolean);
+  if (reorderedShown.length !== ids.length) return;
+  const renderedSet = new Set(ids);
+  const hiddenRest = quicklinksList.filter(item => !renderedSet.has(item.id));
+  quicklinksList = reorderedShown.concat(hiddenRest);
   Storage.set('ntp_quicklinks_list', quicklinksList);
   renderQuicklinks(true);
 }
@@ -5579,24 +5465,8 @@ function onDragEnter(e) {
   }
 }
 
-function onDragLeave(e) {
-  const target = e.currentTarget;
-  // 指针从项本身移到它自己的子元素（图标/标题）时 dragleave 也会冒泡上来，
-  // 此时不该清掉落点，否则竖线会闪一下
-  if (e.relatedTarget && target.contains(e.relatedTarget)) {
-    return;
-  }
-  target.classList.remove('drag-over');
-  target.removeAttribute('data-drop');
-}
-
-
 function onDrop(e) {
   e.preventDefault();
-  const target = e.currentTarget;
-  const after = target.getAttribute('data-drop') === 'after';
-  target.classList.remove('drag-over');
-  target.removeAttribute('data-drop');
   commitDropOrder();
 }
 // ========== 拖拽事件处理函数结束 ==========
@@ -5705,14 +5575,6 @@ function onDrop(e) {
     if (target.closest(contextMenuExclude)) return;
     hideQuicklinkMenu();
     syncBackgroundMenuItems();
-    // 下载项只在壁纸来自网络时提供：在线链接或必应每日壁纸
-    const wallpaperType = customWallpaperData?.type;
-    const wallpaperUrl = customWallpaperData?.url || '';
-    const canDownloadWallpaper = wallpaperType === 'bing_daily'
-      || (wallpaperType === 'image' && /^https?:/i.test(wallpaperUrl));
-    const downloadItem = backgroundMenu?.querySelector('[data-action="download-image"]');
-    if (downloadItem) downloadItem.hidden = !canDownloadWallpaper;
-
     showContextMenu(backgroundMenu, e.clientX, e.clientY);
   });
 
@@ -5757,10 +5619,16 @@ function onDrop(e) {
     clearTimeout(backgroundTouchTimer);
   }, { passive: true });
 
-  // 视频壁纸没有可下载的图像，弹出背景菜单前同步该项显隐
+  // 下载项只在背景启用且壁纸来自网络时提供（在线图片或必应每日壁纸）
   function syncBackgroundMenuItems() {
+    const wallpaperType = customWallpaperData?.type;
+    const wallpaperUrl = customWallpaperData?.url || '';
+    const canDownloadWallpaper = !!bgEnabled && (
+      wallpaperType === 'bing_daily' ||
+      (wallpaperType === 'image' && /^https?:/i.test(wallpaperUrl))
+    );
     const item = backgroundMenu?.querySelector('[data-action="download-image"]');
-    if (item) item.hidden = !!customWallpaperData && customWallpaperData.type === 'video';
+    if (item) item.hidden = !canDownloadWallpaper;
   }
 
   // 从壁纸地址推断保存文件名；blob/data 地址或取不到名字时用 wallpaper + 扩展名兜底
@@ -5817,7 +5685,6 @@ function onDrop(e) {
       const applyBackgroundPage = () => {
         showSettingsPage('bg');
         renderWallpaper();
-        reapplyLanguage();
       };
       // 面板刚展开时延后切页，避免切页的高度处理打断展开动画
       if (wasOpen) applyBackgroundPage();
@@ -5924,7 +5791,6 @@ function onDrop(e) {
     Storage.set('ntp_show_add_button', false);
     if (toggleAddButtonSwitch) toggleAddButtonSwitch.checked = false;
     renderQuicklinks(true);
-    reapplyLanguage();
     if (!Storage.get(ADD_BUTTON_NOTICE_KEY, false)) {
       modalAddButtonHidden?.classList.add('active');
     }
@@ -6045,7 +5911,7 @@ function onDrop(e) {
     iconPresetPanel.style.top = top + 'px';
   }
 
-  // 悬停到「预置」选项时展开二级面板（事件委托：下拉浮层是动态创建的）
+  // 悬停或点击「预置」选项时展开二级面板
   document.addEventListener('mouseover', (e) => {
     const opt = e.target instanceof Element ? e.target.closest('.custom-select-option') : null;
     if (!opt) return;
@@ -6054,6 +5920,9 @@ function onDrop(e) {
     } else {
       hideIconPresetPanel();
     }
+  });
+  window.addEventListener('liteStart:openIconPreset', (e) => {
+    if (e.detail?.rect) showIconPresetPanel(e.detail.rect);
   });
 
   // 鼠标在选项与面板之间移动时不要立刻收起，给一点缓冲
@@ -6097,7 +5966,7 @@ function onDrop(e) {
   // 打开"编辑快速链接"弹窗，填充当前数据并显示删除按钮
   function openEditModal(item) {
     currentEditingId = item.id;
-    if (inputName) inputName.value = item.title;
+    if (inputName) inputName.value = decodeInput(item.title || '');
     if (inputUrl) inputUrl.value = item.url;
     if (selectIconMode) {
       selectIconMode.value = (item.iconMode === 'text' || item.iconMode === 'preset') ? item.iconMode : 'auto';
@@ -6143,8 +6012,9 @@ function onDrop(e) {
 
     const title = sanitizeInput(inputName.value.trim());
     const rawIconMode = selectIconMode?.value;
-    const iconMode = (rawIconMode === 'text' || rawIconMode === 'preset') ? rawIconMode : 'auto';
+    let iconMode = (rawIconMode === 'text' || rawIconMode === 'preset') ? rawIconMode : 'auto';
     const iconPreset = iconMode === 'preset' ? (iconPresetId || '') : '';
+    if (iconMode === 'preset' && !iconPreset) iconMode = 'auto';
     const savedPresetStyle = iconMode === 'preset'
       ? (iconPresetStyle === 'regular' ? 'regular' : 'filled')
       : '';
@@ -6211,6 +6081,36 @@ function onDrop(e) {
     closeModal();
   });
 
+  // 模态弹窗 Escape 关闭（按叠放优先级处理，避免穿透到底层设置面板）
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (document.querySelector('.custom-select-dropdown.active')) return;
+    if (modalRestoreWarn?.classList.contains('active')) {
+      modalRestoreWarn.classList.remove('active');
+      return;
+    }
+    if (modalResetDone?.classList.contains('active') || modalRestoreDone?.classList.contains('active')) {
+      window.location.reload();
+      return;
+    }
+    if (modalOverlay?.classList.contains('active')) {
+      closeModal();
+    } else if (modalOnlineWallpaper?.classList.contains('active')) {
+      closeOnlineModal();
+    } else if (customEngineModal?.classList.contains('active')) {
+      closeCustomEngineModal();
+    } else if (modalAbout?.classList.contains('active')) {
+      modalAbout.classList.remove('active');
+      closeUpdateSkipMenu();
+    } else if (modalResetConfirm?.classList.contains('active')) {
+      modalResetConfirm.classList.remove('active');
+    } else if (modalManageProfiles?.classList.contains('active')) {
+      closeManageProfilesModal();
+    } else if (modalAddButtonHidden?.classList.contains('active')) {
+      modalAddButtonHidden.classList.remove('active');
+    }
+  });
+
   renderQuicklinks();
 
   // B4.搜索框历史记录与搜索建议词条
@@ -6268,7 +6168,8 @@ function onDrop(e) {
     });
 
     suggestionItems.forEach(item => {
-      if (!totalItems.some(i => i.text.toLowerCase() === item.toLowerCase())) {
+      const norm = decodeInput(item).toLowerCase();
+      if (!totalItems.some(i => decodeInput(i.text).toLowerCase() === norm)) {
         totalItems.push({ text: item, isHistory: false });
       }
     });
@@ -6454,13 +6355,15 @@ function onDrop(e) {
     return Array.isArray(data?.s) ? data.s : [];
   }
 
-  // 获取搜索联想建议：扩展环境经 background 代理，网页环境走 JSONP
+  // 获取搜索联想建议：扩展环境仅经 background 代理（避免 MV3 CSP 拦截外域脚本），静态网页环境走 JSONP
   async function fetchSearchSuggestions(engine, query) {
+    const isExtensionEnv = typeof chrome !== 'undefined' && Boolean(chrome.runtime && chrome.runtime.id);
+    if (isExtensionEnv) {
+      const proxied = await requestSuggestFromProxy(engine, query);
+      return Array.isArray(proxied) ? proxied : [];
+    }
     const q = encodeURIComponent(query);
     try {
-      const proxied = await requestSuggestFromProxy(engine, query);
-      if (proxied) return proxied;
-
       if (engine === 'baidu') {
         const data = await jsonpFetch(`https://suggestion.baidu.com/su?wd=${q}&p=3&cb={cb}`, { charset: 'gbk' });
         return parseBaiduSuggestions(data);
@@ -6478,7 +6381,6 @@ function onDrop(e) {
       if (engine === 'google') {
         const data = await jsonpFetch(`https://suggestqueries.google.com/complete/search?client=youtube&q=${q}&callback={cb}`);
         if (Array.isArray(data) && Array.isArray(data[1])) {
-          // client=youtube 返回 [词, 相关度] 二元组数组，client=chrome 返回纯字符串数组，两者都兼容
           return data[1].map(item => Array.isArray(item) ? item[0] : item).filter(Boolean);
         }
       }
@@ -6500,7 +6402,8 @@ function onDrop(e) {
     let matchedHistory = [];
     if (historyEnabled) {
       if (query) {
-        matchedHistory = searchHistory.filter(h => h.toLowerCase().includes(query.toLowerCase())).slice(0, 5);
+        const qLower = query.toLowerCase();
+        matchedHistory = searchHistory.filter(h => decodeInput(h).toLowerCase().includes(qLower)).slice(0, 5);
       } else {
         matchedHistory = searchHistory.slice(0, 5);
       }
@@ -6573,7 +6476,7 @@ function onDrop(e) {
       quicklinkGlowTarget.style.setProperty('--pointer-x', ((quicklinkGlowX - rect.left) / rect.width * 100).toFixed(2) + '%');
       quicklinkGlowTarget.style.setProperty('--pointer-y', ((quicklinkGlowY - rect.top) / rect.height * 100).toFixed(2) + '%');
     });
-
+  });
 
   // 点击后光晕进入 2s 冷却：避免按下动画刚结束就立刻回到指针位置
   let quicklinkGlowCooldownTimer = 0;
@@ -6616,7 +6519,6 @@ function onDrop(e) {
     // 指针离开该项就解除冷却，下次移入立刻恢复
     clearTimeout(quicklinkGlowCooldownTimer);
     item.classList.remove('glow-cooldown');
-  });
   });
 
   fakebox?.addEventListener('click', () => {
@@ -6681,7 +6583,7 @@ searchInput?.addEventListener('input', () => {
     items.forEach((item, index) => {
       if (index === selectedSuggestionIndex) {
         item.classList.add('selected');
-        if (searchInput) searchInput.value = decodeInput(item.querySelector('.suggestion-text').textContent);
+        if (searchInput) searchInput.value = item.querySelector('.suggestion-text').textContent;
       } else {
         item.classList.remove('selected');
       }
@@ -6740,7 +6642,6 @@ searchInput?.addEventListener('input', () => {
       const val = e.target.value;
       localStorage.setItem(LANG_KEY, val);
       applyLanguage(val);
-      renderWallpaper();      // 同步刷新壁纸类型标题（该文本由脚本写入，不随 data-i18n 自动更新）
     });
   }
 
@@ -6854,7 +6755,7 @@ function initSwitchDrag() {
     // 阻止 label 默认行为，松手时自行决定是否切换
     e.preventDefault();
     // 只记候选，先不改状态、不加类 —— 要等位移超过阈值才真正进入拖动
-    ctx = { sw, input, slider, moved: false, dragging: false, startX: e.clientX };
+    ctx = { sw, input, slider, dragging: false, startX: e.clientX };
     // 捕获指针，拖出控件也能继续跟手；个别环境会抛错，忽略即可
     try { slider.setPointerCapture(e.pointerId); } catch (_) { /* 忽略 */ }
   });
@@ -6865,7 +6766,6 @@ function initSwitchDrag() {
       // 还没进入拖动：位移不够就当什么都没发生（防抖）
       if (Math.abs(e.clientX - ctx.startX) <= DRAG_THRESHOLD) return;
       ctx.dragging = true;
-      ctx.moved = true;
       ctx.sw.classList.add('dragging');
     }
     ctx.sw.style.setProperty('--p', String(progressAt(ctx.sw, e.clientX)));
@@ -6873,7 +6773,7 @@ function initSwitchDrag() {
 
   document.addEventListener('pointerup', e => {
     if (!ctx) return;
-    const { sw, input, dragging, moved } = ctx;
+    const { input, dragging } = ctx;
 
     if (dragging) {
       // 按最终位置提交
@@ -6923,7 +6823,7 @@ function getEngineDisplayName() {
   const engine = sel ? sel.value : 'bing';
   if (engine === 'custom') {
     const cfg = Storage.get('ntp_custom_engine_config', {}) || {};
-    return cfg.name || 'Custom';
+    return decodeInput(cfg.name || '') || 'Custom';
   }
   const names = { bing: 'Bing', baidu: 'Baidu', google: 'Google' };
   return names[engine] || 'Bing';
@@ -6971,11 +6871,9 @@ function updateIconPresetOption() {
 // 主题模式按钮的文案在俄语等语言下会比格子宽；量出溢出距离交给 CSS 来回滚动。
 // 与 applyLanguage / refreshCustomSelects 同级：applyLanguage 内部要调用它。
 function setupThemeOptionScroll() {
-  // 注意：要量"裁切窗口"(.theme-option-label) —— 内层是 inline-block + nowrap，
-  // 宽度恒等于全部文字宽，scrollWidth - clientWidth 永远是 0，量它测不出溢出。
   document.querySelectorAll('.theme-option-label').forEach(label => {
     const inner = label.querySelector('.theme-option-label-inner');
-    if (!inner) return;
+    if (!inner || label.clientWidth === 0) return;
     const overflow = label.scrollWidth - label.clientWidth;
     if (overflow > 1) {
       // 居中导致两端各溢出 half，来回各走 half（+2px 余量，确保能看到首尾字符）
@@ -7030,7 +6928,7 @@ function updateCustomEngineOption() {
   if (!opt) return;
   const dict = currentDict();
   const cfg = Storage.get('ntp_custom_engine_config', {}) || {};
-  const name = cfg.name;
+  const name = decodeInput(cfg.name || '');
   opt.textContent = name
     ? String(dict.customEngineWithName || '').replace('{name}', name)
     : (dict.custom || '自定义');
