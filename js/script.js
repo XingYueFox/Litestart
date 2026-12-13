@@ -39,7 +39,7 @@ function getSavedLang() {
 const i18nData = {
   'zh-CN': {
     pageTitle: '新标签页',
-    settingsTitle: '页面设置',
+    settingsTitle: '设置',
     close: '关闭',
     back: '返回',
     quicklinkStyle: '样式',
@@ -227,7 +227,7 @@ const i18nData = {
   },
   'zh-TW': {
     pageTitle: '新分頁',
-    settingsTitle: '頁面設定',
+    settingsTitle: '設定',
     close: '關閉',
     back: '返回',
     quicklinkStyle: '樣式',
@@ -401,7 +401,7 @@ const i18nData = {
  },
   'en': {
     pageTitle: 'New Tab',
-    settingsTitle: 'Page Settings',
+    settingsTitle: 'Settings',
     close: 'Close',
     back: 'Back',
     quicklinkStyle: 'Style',
@@ -749,7 +749,7 @@ const i18nData = {
   },
   'ru': {
     pageTitle: 'Новая вкладка',
-    settingsTitle: 'Настройки страницы',
+    settingsTitle: 'Настройки',
     close: 'Закрыть',
     back: 'Назад',
     quicklinkStyle: 'Стиль',

@@ -3424,16 +3424,13 @@
     }
 
     /* 进入二级页时隐藏主设置页区块 */
+    #popover-settings.in-subpage > .settings-header,
     #popover-settings.in-subpage > .settings-content,
     #popover-settings.in-subpage > .settings-footer {
       display: none;
     }
 
-    #popover-settings > .settings-content {
-      padding-top: 12px;
-    }
-
-    /* 二级页标题栏：返回按钮与标题依次靠左 */
+    /* 标题栏：主页与二级页统一靠左，min-height 与返回按钮同高 */
     #popover-settings .settings-header {
       display: flex;
       align-items: center;
@@ -3443,18 +3440,24 @@
       box-sizing: border-box;
     }
 
+    #popover-settings > .settings-header {
+      padding-left: 18px;
+    }
+
     #popover-settings .settings-title {
       text-align: left;
     }
 
 
     /* 页面切换时的内容淡入（0.2s，与面板高度过渡同时进行） */
+    #popover-settings > .settings-header,
     #popover-settings > .settings-content,
     #popover-settings > .settings-footer,
     #popover-settings > .settings-page {
       transition: opacity 0.2s ease;
     }
 
+    #popover-settings.page-fading > .settings-header,
     #popover-settings.page-fading > .settings-content,
     #popover-settings.page-fading > .settings-footer,
     #popover-settings.page-fading > .settings-page {
@@ -3685,6 +3688,9 @@
           <div id="popover-settings" class="popover-panel">
             <!-- 悬浮滚动条：不占内容宽度，位置与长度由脚本同步 -->
             <div id="settings-scrollbar" aria-hidden="true"><div id="settings-scrollbar-thumb"></div></div>
+            <div class="settings-header">
+              <h2 class="settings-title" data-i18n="settingsTitle">设置</h2>
+            </div>
 
             <div class="settings-content">
               <!-- 页面布局入口 -->
