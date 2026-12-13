@@ -82,9 +82,6 @@
       --neutral-fill-hover: rgba(0, 0, 0, 0.11);   /* 按钮 Hover 填充 */
       --neutral-fill-hover-active: rgba(0, 0, 0, 0.07);   /* Hover 填充按下态 */
 
-      /* ===== 建议列表语义色 ===== */
-      --suggestion-footer-color: #0078d4;
-
       /* ===== 阴影与遮罩 ===== */
       --shadow16: 0 0 2px rgba(0, 0, 0, 0.12), 0 0 16px rgba(0, 0, 0, 0.14);
       --dropdown-shadow: 0 0 12px rgba(0, 0, 0, 0.12);
@@ -182,7 +179,6 @@
         --suggestion-bg: #2b2b2b;
         --suggestion-text-color: var(--neutral-foreground-rest);
         --suggestion-hover: #454545;
-        --suggestion-footer-color: #4f8cf6;
 
         --search-box-shadow: 0 0 14px rgba(0, 0, 0, 0.09);
         --search-box-glow: rgba(255, 255, 255, 0.13);
@@ -578,8 +574,7 @@
       background-color: var(--settings-card-bg);
       border: none;
       border-radius: 8px;
-      /* 左右由子元素统一提供 12px，行可铺满整宽 */
-      padding: 6px 0;
+      padding: 0;
       overflow: hidden;
       box-sizing: border-box;
     }
@@ -863,7 +858,7 @@
       justify-content: space-between;
       box-sizing: border-box;
       width: 100%;
-      min-height: 38px;
+      min-height: 40px;
       margin: 0;
       padding: 0 12px;
       border-radius: 0;
@@ -876,6 +871,10 @@
       font-size: 13px;
       color: var(--settings-text-primary);
       font-weight: 500;
+    }
+
+    .setting-label-group > svg {
+      flex-shrink: 0;
     }
 
     .switch-container {
@@ -1008,7 +1007,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       background-color: var(--input-bg);        /* 凹槽底色 */
-      margin: 6px 12px;
+      margin: 12px;
     }
 
     /* 滑块：由 idx-N 类驱动位移，切换时平滑滑动
@@ -1115,7 +1114,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       background-color: var(--input-bg);
-      margin: 6px 12px 6px;
+      margin: 12px;
     }
 
     /* 预设的滑块：与主题模式同一套（容器 6px − padding 3px = 3px 圆角） */
@@ -1280,7 +1279,7 @@
     .setting-row > .settings-nav-row {
       flex: 1 1 0%;
       min-width: 0;
-      min-height: 38px;
+      min-height: 40px;
       /* 负外边距抵消行 12px 内边距与分隔线 12px 间距：
          hover 底色左顶卡片边缘、右顶分隔线，内容位置由内边距保持 */
       margin: 0 -12px;
@@ -1305,7 +1304,7 @@
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      min-height: 38px;
+      min-height: 40px;
       margin: 0;
       padding: 0 12px;
       border: none;
@@ -1349,7 +1348,7 @@
        圆点 = onPrimaryContainer（tone 10/90），保证明暗对比且色调柔和。*/
     /* 卡片左右留白由子元素提供，此处与 .setting-row 同宽 */
     #md-custom-settings {
-      padding: 6px 12px;
+      padding: 12px;
     }
 
     .md-preset-grid {
@@ -2274,28 +2273,6 @@
       }
     }
 
-    .suggestions-footer {
-      padding: 10px 16px 12px;
-      border-top: 1px solid var(--modal-border);
-      font-size: 13px;
-    }
-
-    .clear-history-btn {
-      color: var(--suggestion-footer-color);
-      cursor: pointer;
-      user-select: none;
-      font-weight: 500;
-      border-radius: 4px;
-      padding: 1px 3px;
-      margin: -1px -3px;
-      transition: background-color 0.08s ease;
-    }
-
-    .clear-history-btn:hover {
-      text-decoration: none;
-      background-color: var(--neutral-fill-hover);
-    }
-
     /* 快速链接列表 */
     ntp-quicklinks {
       grid-row: 7; /* 宽度随窗口自适应 */
@@ -3096,12 +3073,16 @@
       flex-shrink: 0;
     }
 
+    /* 功能菜单内无图标设置行：左侧预留图标与间距宽度，与带图标项文字对齐 */
+    #popover-waffle .setting-label-group:not(:has(> svg)) {
+      padding-left: 26px;
+    }
+
     /* 菜单项分组：与设置面板的卡片同款底色与圆角 */
     .waffle-menu-group {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 4px;
+      padding: 0;
       border-radius: 8px;
       /* 悬停底色左右顶格，圆角由裁切保证不越出 */
       overflow: hidden;
@@ -3113,9 +3094,8 @@
       align-items: center;
       gap: 8px;
       box-sizing: border-box;
-      min-height: 38px;
-      /* 负外边距抵消分组内边距：底色左右通到分组边缘，内容位置不变 */
-      margin: 0 -4px;
+      min-height: 40px;
+      margin: 0;
       padding: 8px 12px;
       border-radius: 0;
       color: var(--settings-text-primary);
@@ -3486,7 +3466,7 @@
     #settings-page-bg .wallpaper-preview-box {
       width: auto;
       height: 150px;
-      margin: -6px 0 0;
+      margin: 0;
       border: none;
       border-radius: 0;
     }
@@ -3618,7 +3598,10 @@
             <div class="settings-card">
               <!-- 标题与下拉合并为同一行：左标签、右当前值 -->
               <div class="setting-row">
-                <div class="setting-label-group" data-i18n="searchEngine">搜索引擎</div>
+                <div class="setting-label-group">
+                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+                  <span data-i18n="searchEngine">搜索引擎</span>
+                </div>
                 <div class="custom-select-wrapper">
                   <select id="select-engine" class="select-box" tabindex="-1" aria-label="搜索引擎">
                     <option value="bing" data-i18n="bing">Bing</option>
@@ -3640,7 +3623,8 @@
               </button>
               <div id="force-bing-cn-row" class="setting-row" style="display:none;">
                 <div class="setting-label-group">
-                  <span data-i18n="forceBingCN">强制使用必应中国版</span>
+                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M796-148 568-376q-12-13-25.5-26.5T516-428q38-24 61-64t23-88q0-75-52.5-127.5T420-760q-75 0-127.5 52.5T240-580q0 6 .5 11.5T242-557q-18 2-39.5 8T164-535q-2-11-3-22t-1-23q0-109 75.5-184.5T420-840q109 0 184.5 75.5T680-580q0 43-13.5 81.5T629-428l223 224q11 11 11.5 27.5T852-148q-11 11-28 11t-28-11Zm-516-52q33 0 56.5-23.5T360-280q0-33-23.5-56.5T280-360q-33 0-56.5 23.5T200-280q0 33 23.5 56.5T280-200Zm-96 36-29 9q-13 4-25.5-1T110-172l-8-14q-7-12-5-26t13-23l22-19q-2-13-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T228-420l6-29q3-14 13.5-22.5T272-480h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 10.5T376-396l29-9q13-4 25.5 1t19.5 16l8 14q7 12 5 26t-13 23l-22 19q2 13 2 26t-2 26l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T332-140l-6 29q-3 14-13.5 22.5T288-80h-16q-14 0-24.5-9T234-112l-6-28q-12-5-22.5-10.5T184-164Z"/></svg>
+                  <span data-i18n="forceBingCN">使用必应中国版</span>
                   <span class="tooltip-icon" tabindex="0">
                     <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 3px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
                     <span class="tooltip-content" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。</span>
@@ -3655,7 +3639,10 @@
               </div>
               <!-- 搜索历史记录开关 -->
               <div class="setting-row">
-                <div class="setting-label-group" data-i18n="saveHistory">保存搜索历史记录</div>
+                <div class="setting-label-group">
+                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg>
+                  <span data-i18n="saveHistory">保存搜索历史记录</span>
+                </div>
                 <div class="switch-container">
                   <label class="switch">
                     <input type="checkbox" id="toggle-history-switch" checked>
@@ -3698,7 +3685,10 @@
               <!-- 页面布局入口 -->
               <div class="settings-card">
                 <button id="btn-open-layout-modal" class="settings-nav-row" type="button">
-                  <span data-i18n="editLayout">页面布局</span>
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160q-33 0-56.5-23.5T80-240Zm720-280v-200H160v200h640ZM400-240h400v-200H400v200Zm-240 0h160v-200H160v200Z"/></svg>
+                    <span data-i18n="editLayout">页面布局</span>
+                  </span>
                   <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                   </svg>
@@ -3710,7 +3700,10 @@
                 <div class="setting-row">
                   <!-- 左侧：标题 + chevron，整块可点进入背景设置二级页 -->
                   <button id="btn-open-bg-modal" class="settings-nav-row" type="button">
-                    <span data-i18n="background">背景</span>
+                    <span class="setting-label-group">
+                      <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0 0v-560 560Zm80-80h400q12 0 18-11t-2-21L586-459q-6-8-16-8t-16 8L450-320l-74-99q-6-8-16-8t-16 8l-80 107q-8 10-2 21t18 11Z"/></svg>
+                      <span data-i18n="background">背景</span>
+                    </span>
                     <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                       <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                     </svg>
@@ -3730,7 +3723,10 @@
               <!-- 颜色入口 -->
               <div class="settings-card">
                 <button id="btn-open-color-modal" class="settings-nav-row" type="button">
-                  <span data-i18n="color">颜色</span>
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z"/></svg>
+                    <span data-i18n="color">颜色</span>
+                  </span>
                   <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                   </svg>
@@ -3741,7 +3737,10 @@
               <div class="settings-card">
                 <!-- 标题与下拉合并为同一行 -->
                 <div class="setting-row">
-                  <div class="setting-label-group" data-i18n="language">页面语言</div>
+                  <div class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg>
+                    <span data-i18n="language">页面语言</span>
+                  </div>
                   <div class="custom-select-wrapper">
                     <select id="select-language" class="select-box" tabindex="-1" aria-label="界面语言">
                       <option value="auto" data-i18n="langAuto">默认（跟随设备）</option>
@@ -3798,7 +3797,7 @@
                     <img src="img/background.webp" alt="默认背景预览" style="width:100%;height:100%;object-fit:cover;">
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
-                  <div class="setting-row" style="margin-top: 6px;">
+                  <div class="setting-row">
                     <div class="setting-label-group" data-i18n="wallpaper">背景样式</div>
                     <div class="custom-select-wrapper">
                       <select id="select-wallpaper-source" class="select-box" tabindex="-1" aria-label="壁纸来源">
@@ -3817,7 +3816,7 @@
                   </div>
                   <input type="file" id="input-wallpaper-file" class="file-input-hidden" accept="image/*,video/*">
                   <!-- 「本地文件」显示选择文件；「自定义在线链接」显示编辑链接；恢复默认由下拉选「默认」完成 -->
-                  <div id="wallpaper-file-row" style="display: flex; gap: 8px; margin: 6px 0 6px; padding: 0 12px;">
+                  <div id="wallpaper-file-row" style="display: flex; gap: 8px; margin: 6px 0 12px; padding: 0 12px;">
                     <button type="button" class="btn btn-secondary" id="btn-upload-wallpaper" style="flex: 1;" data-i18n="uploadFile">选择文件</button>
                     <button type="button" class="btn btn-secondary" id="btn-edit-online-wallpaper" style="flex: 1; display: none;" data-i18n="editCustomLink">编辑自定义链接</button>
                   </div>
@@ -4118,9 +4117,6 @@
           <!-- 搜索推荐与历史词条下拉菜单 -->
           <div id="suggestions-box">
             <ul id="suggestion-list" class="suggestion-list"></ul>
-            <div class="suggestions-footer" id="suggestions-footer">
-              <span id="clear-history-btn" class="clear-history-btn" data-i18n="clearSearchHistory">清除搜索历史记录</span>
-            </div>
           </div>
         </div>
 

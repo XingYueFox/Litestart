@@ -82,7 +82,6 @@ const i18nData = {
     themeDark: '深色',
     searchInput: '搜索输入框',
     fillSuggestion: '填入搜索框',
-    clearSearchHistory: '清除搜索历史记录',
     defaultWallpaper: '默认',
     localFile: '本地文件',
     onlineWallpaper: '自定义在线链接',
@@ -164,7 +163,7 @@ const i18nData = {
     imageOrVideoUrl: '图片或视频URL',
     enterUrl: '输入图片或视频URL',
     bing: 'Bing',
-    forceBingCN: '强制使用必应中国版',
+    forceBingCN: '使用必应中国版',
     forceBingCNDesc: '<b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。',
     enhancedVisibility: '增强元素可见性',
     enhancedBlur: '衬底启用模糊',
@@ -270,7 +269,6 @@ const i18nData = {
     themeDark: '深色',
     searchInput: '搜尋輸入框',
     fillSuggestion: '填入搜尋框',
-    clearSearchHistory: '清除搜尋紀錄',
     defaultWallpaper: '預設',
     localFile: '本機檔案',
     onlineWallpaper: '自訂線上連結',
@@ -352,7 +350,7 @@ const i18nData = {
     customOnlineWallpaper: '自訂線上桌布',
     imageOrVideoUrl: '圖片或影片網址',
     enterUrl: '輸入圖片或影片網址',
-    forceBingCN: '強制使用必應中國版',
+    forceBingCN: '使用必應中國版',
     forceBingCNDesc: '<b>開啟</b>：強制使用必應中國版<br><b>關閉</b>：根據網路環境自動選擇。<br>此選項可以避免代理設定導致 www.bing.com 無法自動跳轉到 cn.bing.com。',
     enhancedVisibility: '增強元素可見性',
     enhancedBlur: '襯底啟用模糊',
@@ -444,7 +442,6 @@ const i18nData = {
     themeDark: 'Dark',
     searchInput: 'Search input',
     fillSuggestion: 'Fill into search box',
-    clearSearchHistory: 'Clear search history',
     defaultWallpaper: 'Default',
     localFile: 'Local file',
     onlineWallpaper: 'Custom online link',
@@ -526,7 +523,7 @@ const i18nData = {
     customOnlineWallpaper: 'Custom online wallpaper',
     imageOrVideoUrl: 'Image or video URL',
     enterUrl: 'Enter image or video URL',
-    forceBingCN: 'Force Bing China',
+    forceBingCN: 'Use Bing China',
     forceBingCNDesc: '<b>On</b>: Forces cn.bing.com<br><b>Off</b>: Automatically selects based on network conditions.<br>This option prevents proxy settings from interfering with automatic redirection of www.bing.com to cn.bing.com.',
     enhancedVisibility: 'Enhance Element Visibility',
     enhancedBlur: 'Enable backdrop blur',
@@ -618,7 +615,6 @@ const i18nData = {
     themeDark: 'ダーク',
     searchInput: '検索入力ボックス',
     fillSuggestion: '検索ボックスに入力',
-    clearSearchHistory: '検索履歴を消去',
     defaultWallpaper: 'デフォルト',
     localFile: 'ローカルファイル',
     onlineWallpaper: 'カスタムオンラインリンク',
@@ -700,7 +696,7 @@ const i18nData = {
     customOnlineWallpaper: 'カスタムオンライン壁紙',
     imageOrVideoUrl: '画像または動画のURL',
     enterUrl: '画像または動画のURLを入力',
-    forceBingCN: 'Bing中国版を強制使用',
+    forceBingCN: 'Bing中国版を使用',
     forceBingCNDesc: '<b>ON</b>：cn.bing.com を強制使用<br><b>OFF</b>：ネットワーク環境に応じて自動的に選択<br>このオプションにより、プロキシ設定による www.bing.com から cn.bing.com への自動リダイレクトの妨げを防ぎます。',
     enhancedVisibility: '要素の視認性を向上',
     enhancedBlur: '下地のぼかしを有効化',
@@ -792,7 +788,6 @@ const i18nData = {
     themeDark: 'Тёмная',
     searchInput: 'Поле поиска',
     fillSuggestion: 'Вставить в поле поиска',
-    clearSearchHistory: 'Очистить историю поиска',
     defaultWallpaper: 'По умолчанию',
     localFile: 'Локальный файл',
     onlineWallpaper: 'Своя онлайн-ссылка',
@@ -873,7 +868,7 @@ const i18nData = {
     customOnlineWallpaper: 'Пользовательские онлайн-обои',
     imageOrVideoUrl: 'URL изображения или видео',
     enterUrl: 'Введите URL изображения или видео',
-    forceBingCN: 'Принудительно использовать Bing China',
+    forceBingCN: 'Использовать Bing China',
     forceBingCNDesc: '<b>Вкл.</b>: Принудительно использует cn.bing.com<br><b>Выкл.</b>: Автоматический выбор в зависимости от сетевых условий<br>Этот параметр предотвращает проблемы с прокси, мешающие автоматическому редиректу www.bing.com на cn.bing.com.',
     enhancedVisibility: 'Повысить видимость элементов',
     enhancedBlur: 'Размытие подложки',
@@ -2324,8 +2319,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const fakebox = document.getElementById('fakebox');
   const searchInput = document.getElementById('search-input');
   const suggestionList = document.getElementById('suggestion-list');
-  const suggestionsFooter = document.getElementById('suggestions-footer');
-  const clearHistoryBtn = document.getElementById('clear-history-btn');
 
   // Modal相关DOM元素(快速链接
   const modalOverlay = document.getElementById('modal');
@@ -2653,11 +2646,11 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--settings-card-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--settings-card-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
       '--switch-knob-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerLowest'),
-      /* 状态层填充：onSurface 4% / 8% / 12% 阶梯 */
-      '--neutral-fill-rest': c('onSurface') + '14',
-      '--neutral-fill-rest-active': c('onSurface') + '0A',
-      '--neutral-fill-hover': c('onSurface') + '1F',
-      '--neutral-fill-hover-active': c('onSurface') + '14',
+      /* 状态层填充：基于 primary 的透明叠加（浅色档位避开面板底色） */
+      '--neutral-fill-rest': c('primary') + (dark ? '1A' : '2E'),
+      '--neutral-fill-rest-active': c('primary') + (dark ? '0F' : '1F'),
+      '--neutral-fill-hover': c('primary') + (dark ? '29' : '3D'),
+      '--neutral-fill-hover-active': c('primary') + (dark ? '1A' : '2E'),
       '--suggestion-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--suggestion-text-color': c(dark ? 'primaryFixed' : 'onPrimaryContainer'),
       '--suggestion-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
@@ -2699,8 +2692,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--btn-primary-hover': layer('primary', 'onPrimary', 0.08),
       /* 语义色 */
       '--btn-danger-color': c('error'),
-      '--btn-danger-hover': c('error') + '14',
-      '--suggestion-footer-color': c('tertiary')
+      '--btn-danger-hover': c('error') + '14'
     };
     return ':root[data-theme="' + (dark ? 'dark' : 'light') + '"]{' +
       Object.entries(vars).map(([k, v]) => k + ':' + v).join(';') + '}';
@@ -3178,16 +3170,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     console.warn('MD 配色初始化失败:', err);
   }
 
-  // 边角晕影只在深色模式渲染，浅色模式下对应开关置灰
-  function syncBgVignetteRow() {
-    const row = toggleBgVignette ? toggleBgVignette.closest('.setting-row') : null;
-    if (!row) return;
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    row.classList.toggle('disabled', !isDark);
-    if (isDark) row.removeAttribute('inert');
-    else row.setAttribute('inert', '');
-  }
-
   // 应用主题：写 <html data-theme>、同步按钮选中态、同步标签页图标
   function applyTheme() {
     const pref = Storage.get(THEME_KEY, 'auto');
@@ -3224,8 +3206,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (typeof renderMdSwatches === 'function') renderMdSwatches();
     // 配色变量按当前主题生成，切主题后需要按新主题重建一次
     if (typeof applyMdColor === 'function') applyMdColor();
-    // 边角晕影只在深色模式渲染，浅色下对应开关置灰
-    syncBgVignetteRow();
   }
 
   themeOptionEls.forEach(el => {
@@ -3450,8 +3430,13 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 快速链接位置：'auto' 跟随布局；'bottom' 固定在页面底部
   let quicklinkPosition = Storage.get('ntp_quicklink_position', 'auto');
   let historyEnabled = Storage.get('ntp_history_enabled', true);
+  const MAX_SEARCH_HISTORY = 20;
   let searchHistory = Storage.get('ntp_search_history', []);
   if (!Array.isArray(searchHistory)) searchHistory = [];   // 备份导入/手改可能写入非数组
+  if (searchHistory.length > MAX_SEARCH_HISTORY) {
+    searchHistory = searchHistory.slice(0, MAX_SEARCH_HISTORY);
+    Storage.set('ntp_search_history', searchHistory);
+  }
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
   let showMenuButton = Storage.get('ntp_show_menu_button', true);
   let forceBingCN = Storage.get('ntp_force_bing_cn', false);
@@ -6195,21 +6180,14 @@ function onDrop(e) {
   renderQuicklinks();
 
   // B4.搜索框历史记录与搜索建议词条
-  clearHistoryBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    searchHistory = [];
-    Storage.set('ntp_search_history', []);
-    fetchAndShowSuggestions();
-  });
-
-  // 将搜索关键词存入历史记录（去重、限长50条）
+  // 将搜索关键词存入历史记录（去重、限长20条）
   function saveSearchHistory(query) {
     if (!historyEnabled || !query) return;
     const safeQuery = sanitizeInput(query);
     searchHistory = searchHistory.filter(item => item.toLowerCase() !== safeQuery.toLowerCase());
     searchHistory.unshift(safeQuery);
-    if (searchHistory.length > 50) {
-      searchHistory.pop();
+    if (searchHistory.length > MAX_SEARCH_HISTORY) {
+      searchHistory = searchHistory.slice(0, MAX_SEARCH_HISTORY);
     }
     Storage.set('ntp_search_history', searchHistory);
   }
@@ -6320,10 +6298,6 @@ function onDrop(e) {
 
       suggestionList.appendChild(li);
     });
-
-    if (suggestionsFooter) {
-      suggestionsFooter.style.display = historyItems.length > 0 ? 'block' : 'none';
-    }
 
     // 面板高度不超过视口：按实际渲染高度从末尾裁掉多余条目，不出现滚动条
     const box = document.getElementById('suggestions-box');
