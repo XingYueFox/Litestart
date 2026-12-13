@@ -2750,7 +2750,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   const MD_PREV_MODE_KEY = 'ntp_md_prev_mode'; // 进入壁纸取色前的模式，用于关闭开关时还原
   const MD_SEED_KEY = 'ntp_md_seed';         // 自定义种子色（hex，如 #6750a4）
   const toggleMdDynamic = document.getElementById('toggle-md-dynamic');
-  const mdCustomSettings = document.getElementById('md-custom-settings');
   const mdHueSlider = document.getElementById('md-hue-slider');
   const mdCustomPanel = document.getElementById('md-custom-panel');
   const mdSwatches = document.querySelectorAll('.md-swatch');
@@ -3058,11 +3057,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
     syncMdWallpaperOption(wallpaperAvailable);
     if (toggleMdDynamic) toggleMdDynamic.checked = (mode === 'wallpaper');
-    if (mdCustomSettings) {
-      mdCustomSettings.classList.toggle('disabled', mode === 'wallpaper');
-      if (mode === 'wallpaper') mdCustomSettings.setAttribute('inert', '');
-      else mdCustomSettings.removeAttribute('inert');
-    }
     let styleEl = document.getElementById('md-color-style');
     if (mode === 'off' || !MCU_API) {
       // 默认模式：不接管配色，回到页面原生黑白主题
@@ -3155,9 +3149,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       build(MCU_API.argbFromHex(getMdSeed()));
     }
 
-    // 遵循壁纸取色时不参与色板选中判断：此时配色来自壁纸，
-    // 用旧的手动种子色去比对会把选中态错误地指向某个预设
+    // 遵循壁纸取色时取消全部色板选中态并收起自定义滑块，保持色板可直接点选
     if (mode === 'wallpaper') {
+      mdSwatches.forEach((sw) => sw.classList.remove('active'));
       setCustomPanelOpen(false);
       renderMdSwatches();
       return;
