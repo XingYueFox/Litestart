@@ -47,7 +47,6 @@ const i18nData = {
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '显示时间',
-    showMenuButton: '显示功能菜单按钮',
     searchEngine: '搜索引擎',
     custom: '自定义',
     editCustomEngine: '编辑自定义搜索引擎',
@@ -234,7 +233,6 @@ const i18nData = {
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '顯示時間',
-    showMenuButton: '顯示功能選單按鈕',
     searchEngine: '搜尋引擎',
     custom: '自訂',
     editCustomEngine: '編輯自訂搜尋引擎',
@@ -407,7 +405,6 @@ const i18nData = {
     rows1: 'One row',
     rows2: 'Multiple rows',
     showTimeCapsule: 'Show Time',
-    showMenuButton: 'Show function menu button',
     searchEngine: 'Search Engine',
     custom: 'Custom',
     editCustomEngine: 'Edit custom search engine',
@@ -580,7 +577,6 @@ const i18nData = {
     rows1: '1 行',
     rows2: '複数行',
     showTimeCapsule: '時間を表示',
-    showMenuButton: '機能メニューボタンを表示',
     searchEngine: '検索エンジン',
     custom: 'カスタム',
     editCustomEngine: 'カスタム検索エンジンを編集',
@@ -753,7 +749,6 @@ const i18nData = {
     rows1: 'Одна строка',
     rows2: 'Несколько строк',
     showTimeCapsule: 'Показать время',
-    showMenuButton: 'Показать кнопку меню функций',
     searchEngine: 'Поисковая система',
     custom: 'Пользовательская',
     editCustomEngine: 'Изменить поисковую систему',
@@ -3369,20 +3364,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
   }
 
-  // 根据设置控制菜单按钮（饼图标）的显示/隐藏
-  function applyMenuButtonVisibility() {
-    const btn = document.getElementById('waffle');
-    const popover = document.getElementById('popover-waffle');
-    if (!btn) return;
-    if (showMenuButton) {
-      btn.style.display = '';
-      if (popover) popover.style.display = '';
-    } else {
-      btn.style.display = 'none';
-      if (popover) popover.classList.remove('active');
-    }
-  }
-
   // 启动时间定时器（每分钟更新一次）
   function startTimeCapsuleTimer() {
     if (timeCapsuleTimer) clearInterval(timeCapsuleTimer);
@@ -3439,7 +3420,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     Storage.set('ntp_search_history', searchHistory);
   }
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
-  let showMenuButton = Storage.get('ntp_show_menu_button', true);
   let forceBingCN = Storage.get('ntp_force_bing_cn', false);
   
   let bgEnabled = Storage.get('ntp_bg_enabled', false);
@@ -3948,7 +3928,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_history_enabled',
     'ntp_search_history',
     'ntp_show_time_capsule',
-    'ntp_show_menu_button',
     'ntp_show_logo',
     'ntp_show_add_button',
     'ntp_add_button_notice_muted',
@@ -4823,19 +4802,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     });
   }
 
-  // 菜单按钮开关事件
-  const toggleMenuButtonSwitch = document.getElementById('toggle-menu-button-switch');
-
-  if (toggleMenuButtonSwitch) {
-    toggleMenuButtonSwitch.checked = showMenuButton;
-
-    toggleMenuButtonSwitch.addEventListener('change', (e) => {
-      showMenuButton = e.target.checked;
-      Storage.set('ntp_show_menu_button', showMenuButton);
-      applyMenuButtonVisibility();
-    });
-  }
-
     // "显示搜索框"开关：控制搜索栏显隐（原"关闭"选项改由它承担）
   if (toggleSearchSwitch) {
     toggleSearchSwitch.checked = searchVisible;
@@ -4889,8 +4855,6 @@ inputOnlineUrl?.addEventListener('input', () => {
   if (showTimeCapsule) {
     applyTimeCapsuleVisibility();
   }
-  // 应用菜单按钮初始可见性
-  applyMenuButtonVisibility();
   
   // 自定义搜索引擎对话框逻辑
   // 刷新弹窗内标题图片预览区
