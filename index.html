@@ -549,13 +549,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      line-height: 1;
-      padding: 16px 16px 12px 12px;
+      padding: 14px 16px 14px 12px;
     }
 
     .settings-title {
       font-size: 15px;
       font-weight: 600;
+      line-height: 1.3;
+      padding-bottom: 2px;
       color: var(--settings-text-primary);
       margin: 0;
     }
@@ -584,6 +585,18 @@
       font-weight: 500;
       color: var(--settings-text-primary);
       margin-bottom: 8px;
+    }
+
+    .settings-section-title {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--settings-text-secondary);
+      padding: 0 12px;
+      margin: 2px 0 -4px;
+    }
+
+    .settings-section-title:first-child {
+      margin-top: 0;
     }
 
     /* 下拉选择框 */
@@ -999,11 +1012,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       background-color: var(--input-bg);        /* 凹槽底色 */
-      margin: 0 12px 6px;
-    }
-
-    .settings-card > .settings-subblock + .theme-switch {
-      margin-top: 6px;
+      margin: 6px 12px;
     }
 
     /* 滑块：由 idx-N 类驱动位移，切换时平滑滑动
@@ -1362,34 +1371,77 @@
     .md-preset-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin-top: 8px;
+      gap: 4px;
     }
 
     .md-swatch {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 10px;
+      padding: 4px;
+      box-sizing: border-box;
+      border-radius: 8px;
       border: none;
       cursor: pointer;
-      /* 满格填充：色块通铺到卡片边缘，圆角由 overflow 裁切 */
-      padding: 0;
-      display: grid;
-      /* 覆盖 button 的 UA 默认 align-items:center，否则空 span 高度为 0 */
-      align-items: stretch;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1.15fr 1fr;
-      gap: 0;
-      background: transparent;
-      overflow: hidden;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-      /* 三色块：上格横贯整行，下两格并排；
-         --swatch-c1/c2/c3 由 JS 按种子色生成后写入 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      transition: transform 0.08s ease, background-color 0.08s ease;
     }
 
-    .md-swatch:active {
-      transform: scale(0.94);
+    .md-swatch-circle {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      align-items: stretch;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+    }
+
+    /* 选中态中心圆底 */
+    .md-swatch-circle::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      width: 58%;
+      height: 58%;
+      border-radius: 50%;
+      background-color: var(--settings-card-bg);
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+      transition: transform 0.14s ease, opacity 0.12s ease;
+      pointer-events: none;
+    }
+
+    /* 选中态中心对勾 */
+    .md-swatch-circle::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 2;
+      width: 38%;
+      height: 38%;
+      background-color: var(--accent-foreground-rest);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.4L6.4 11.6L12.8 4.8'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.4L6.4 11.6L12.8 4.8'/%3E%3C/svg%3E") center / contain no-repeat;
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+      transition: transform 0.14s ease, opacity 0.12s ease;
+      pointer-events: none;
+    }
+
+    .md-swatch.active .md-swatch-circle::before,
+    .md-swatch.active .md-swatch-circle::after {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
     }
 
     /* 顶部横贯色块：主题强调色 */
@@ -1407,14 +1459,23 @@
       background: var(--swatch-c3, transparent);
     }
 
-    /* 悬停：与选中态同构的双环，外环为半透明灰 */
+    /* 悬停衬底 */
     .md-swatch:hover {
-      box-shadow: 0 0 0 2px var(--settings-card-bg), 0 0 0 4px rgba(128, 128, 128, 0.45);
+      background-color: var(--neutral-fill-rest);
     }
 
-    /* 选中：外圈描边（用主题强调色，与 MD 选区风格一致） */
+    .md-swatch:active {
+      background-color: var(--neutral-fill-rest-active);
+      transform: scale(0.94);
+    }
+
+    /* 选中衬底 */
     .md-swatch.active {
-      box-shadow: 0 0 0 2px var(--settings-card-bg), 0 0 0 4px var(--accent-foreground-rest);
+      background-color: var(--neutral-fill-hover);
+    }
+
+    .md-swatch.active:active {
+      background-color: var(--neutral-fill-hover-active);
     }
 
     /* ===== 首位「默认」卡片 =====
@@ -1444,52 +1505,64 @@
     :root[data-theme="dark"] .md-swatch[data-seed="#006c4c"] { --swatch-c1: #a2d1b8; --swatch-c2: #2f5b47; --swatch-c3: #2a4035; }
     :root[data-theme="dark"] .md-swatch[data-seed="#b3261e"] { --swatch-c1: #f9b6ad; --swatch-c2: #76453f; --swatch-c3: #513430; }
 
-    /* ===== 末位「自定义」卡片：虚线描边 + 加号，点击展开滑块 ===== */
-    .md-swatch-custom {
-      /* 覆盖色卡的 grid 布局与底色，恢复居中 */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: none;
-      border: 1.5px dashed var(--settings-card-border);
+    /* 末位自定义色卡：未选中为虚线圆框，选中后呈三色圆环与中心色卡图标 */
+    .md-swatch-custom-circle {
+      outline: 1.5px dashed var(--settings-card-border);
+      outline-offset: -1.5px;
       color: var(--settings-text-secondary);
+      transition: outline-color 0.12s ease, color 0.08s ease;
+    }
+
+    .md-swatch-custom-circle > span {
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .md-swatch-custom-circle::after {
+      display: none;
     }
 
     .md-swatch-custom svg {
-      width: 18px;
-      height: 18px;
-      transition: transform 0.16s ease, color 0.1s ease;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 2;
+      width: 16px;
+      height: 16px;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.14s ease, color 0.1s ease;
     }
 
-    .md-swatch-custom:hover {
-      border-color: var(--settings-text-secondary);
+    .md-swatch-custom:hover .md-swatch-custom-circle {
+      outline-color: var(--settings-text-secondary);
       color: var(--settings-text-primary);
     }
 
-    /* 展开态：加号旋转成叉号，虚线变实线 */
-    .md-swatch-custom[aria-expanded="true"] {
-      border-style: solid;
-      border-color: var(--accent-foreground-rest);
+    .md-swatch-custom[aria-expanded="true"]:not(.active) .md-swatch-custom-circle {
+      outline-style: solid;
+      outline-color: var(--accent-foreground-rest);
       color: var(--accent-foreground-rest);
     }
 
-    .md-swatch-custom[aria-expanded="true"] svg {
-      transform: rotate(45deg);
+    .md-swatch-custom.active .md-swatch-custom-circle {
+      outline-color: transparent;
+      color: var(--accent-foreground-rest);
+    }
+
+    .md-swatch-custom.active .md-swatch-custom-circle > span {
+      opacity: 1;
+    }
+
+    .md-swatch-custom.active svg {
+      transform: translate(-50%, -50%) scale(0.75);
     }
 
     /* 展开的自定义面板 */
     .md-custom-panel {
-      /* 不能 overflow:hidden——会把两端的手柄裁掉 */
       margin-top: 12px;
-      animation: mdPanelIn 0.16s ease-out;
     }
 
     .md-custom-panel[hidden] { display: none; }
-
-    @keyframes mdPanelIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
 
     /* 壁纸模式下色板依然可直接点击选色（选中即自动切到「手动」），不置灰 */
 
@@ -3705,33 +3778,14 @@
                 </div>
               </div>
 
-              <!-- 主题模式（系统/浅色/深色）：一级菜单直接可切换 -->
+              <!-- 颜色入口 -->
               <div class="settings-card">
-                <!-- 颜色跳转与主题滑块上下分块，中间留出与卡片间距一致的 10px 空隙 -->
-                <div class="settings-subblock">
-                <!-- 颜色：跳转到颜色设置二级页（同一卡片，置于主题滑块上方） -->
                 <button id="btn-open-color-modal" class="settings-nav-row" type="button">
                   <span data-i18n="color">颜色</span>
                   <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                   </svg>
                 </button>
-                </div>
-
-                <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="主题模式">
-                    <button type="button" class="theme-option" data-theme-val="auto" role="radio" aria-checked="true">
-                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M408-412h146l25 73q3 8 10.5 13.5T606-320q15 0 23.5-12.5T633-359L519-661q-3-9-11-14t-17-5h-22q-9 0-17 5t-11 14L327-360q-5 14 3.5 27t24.5 13q10 0 17.5-5.5T383-340l25-72Zm18-52 52-150h4l52 150H426Zm-80 304H240q-33 0-56.5-23.5T160-240v-106l-77-78q-11-12-17-26.5T60-480q0-15 6-29.5T83-536l77-78v-106q0-33 23.5-56.5T240-800h106l78-77q12-11 26.5-17t29.5-6q15 0 29.5 6t26.5 17l78 77h106q33 0 56.5 23.5T800-720v106l77 78q11 12 17 26.5t6 29.5q0 15-6 29.5T877-424l-77 78v106q0 33-23.5 56.5T720-160H614l-78 77q-12 11-26.5 17T480-60q-15 0-29.5-6T424-83l-78-77Zm34-80 100 100 100-100h140v-140l100-100-100-100v-140H580L480-820 380-720H240v140L140-480l100 100v140h140Zm100-240Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeAuto">系统</span></span>
-                    </button>
-                    <button type="button" class="theme-option" data-theme-val="light" role="radio" aria-checked="false">
-                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM80-440q-17 0-28.5-11.5T40-480q0-17 11.5-28.5T80-520h80q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440H80Zm720 0q-17 0-28.5-11.5T760-480q0-17 11.5-28.5T800-520h80q17 0 28.5 11.5T920-480q0 17-11.5 28.5T880-440h-80ZM451.5-771.5Q440-783 440-800v-80q0-17 11.5-28.5T480-920q17 0 28.5 11.5T520-880v80q0 17-11.5 28.5T480-760q-17 0-28.5-11.5Zm0 720Q440-63 440-80v-80q0-17 11.5-28.5T480-200q17 0 28.5 11.5T520-160v80q0 17-11.5 28.5T480-40q-17 0-28.5-11.5ZM226-678l-43-42q-12-11-11.5-28t11.5-29q12-12 29-12t28 12l42 43q11 12 11 28t-11 28q-11 12-27.5 11.5T226-678Zm494 495-42-43q-11-12-11-28.5t11-27.5q11-12 27.5-11.5T734-282l43 42q12 11 11.5 28T777-183q-12 12-29 12t-28-12Zm-42-495q-12-11-11.5-27.5T678-734l42-43q11-12 28-11.5t29 11.5q12 12 12 29t-12 28l-43 42q-12 11-28 11t-28-11ZM183-183q-12-12-12-29t12-28l43-42q12-11 28.5-11t27.5 11q12 11 11.5 27.5T282-226l-42 43q-11 12-28 11.5T183-183Zm297-297Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeLight">浅色</span></span>
-                    </button>
-                    <button type="button" class="theme-option" data-theme-val="dark" role="radio" aria-checked="false">
-                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeDark">深色</span></span>
-                    </button>
-                  </div>
               </div>
 
               <!-- 页面语言选择卡片 -->
@@ -3909,6 +3963,7 @@
                   </div>
                 </div>
 
+                <div class="settings-section-title" data-i18n="layoutSectionSearch">搜索框</div>
                 <div class="settings-card">
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showSearchBox">显示搜索框</div>
@@ -3921,7 +3976,7 @@
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="searchBoxPosition">搜索框位置</div>
+                    <div class="setting-label-group" data-i18n="searchBoxPosition">位置</div>
                     <div class="custom-select-wrapper">
                       <select id="select-layout" class="select-box" tabindex="-1" aria-label="搜索框位置">
                         <option value="inspirational" data-i18n="layoutHanging">悬挂</option>
@@ -3946,6 +4001,7 @@
                   </div>
                 </div>
 
+                <div class="settings-section-title" data-i18n="layoutSectionQuicklinks">快速链接</div>
                 <div class="settings-card">
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showQuicklinks">显示快速链接</div>
@@ -3958,7 +4014,7 @@
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="quicklinkPosition">快速链接位置</div>
+                    <div class="setting-label-group" data-i18n="quicklinkPosition">位置</div>
                     <div class="custom-select-wrapper">
                       <select id="select-quicklink-position" class="select-box" tabindex="-1" aria-label="快速链接位置">
                         <option value="auto" data-i18n="qlPositionDefault">跟随搜索框</option>
@@ -3975,7 +4031,7 @@
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="quicklinkStyle">快速链接样式</div>
+                    <div class="setting-label-group" data-i18n="quicklinkStyle">样式</div>
                     <div class="custom-select-wrapper">
                       <select id="select-quicklinks" class="select-box" tabindex="-1" aria-label="快速链接数量">
                         <option value="1" data-i18n="rows1">一行</option>
@@ -4000,9 +4056,10 @@
                   </div>
                 </div>
 
+                <div class="settings-section-title" data-i18n="layoutSectionOther">其他</div>
                 <div class="settings-card">
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="showMenuButton">显示菜单按钮</div>
+                    <div class="setting-label-group" data-i18n="showMenuButton">显示功能菜单按钮</div>
                     <div class="switch-container">
                       <label class="switch">
                         <input type="checkbox" id="toggle-menu-button-switch" checked>
@@ -4031,7 +4088,33 @@
                 <h2 class="settings-title" data-i18n="color">颜色</h2>
               </div>
               <div class="settings-content">
-                <!-- 动态颜色开关：开启时从壁纸取色，下方预设置灰 -->
+                <div class="settings-card">
+                  <!-- 预设色板：动态颜色关闭时决定主题色（末位为自定义卡片） -->
+                  <div id="md-custom-settings">
+                    <div class="md-preset-grid">
+                      <button type="button" class="md-swatch md-swatch-default" data-mode="off" title="默认" data-i18n-title="mdPresetDefault"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch" data-seed="#5f6368" title="淡蓝" data-i18n-title="mdPresetBlue"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch" data-seed="#6750a4" title="丁香紫" data-i18n-title="mdPresetPurple"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch" data-seed="#006c4c" title="苔绿" data-i18n-title="mdPresetGreen"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch" data-seed="#b3261e" title="陶红" data-i18n-title="mdPresetRed"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch md-swatch-custom" data-custom="1" title="自定义" data-i18n-title="mdColorCustom" aria-expanded="false">
+                        <span class="md-swatch-circle md-swatch-custom-circle">
+                          <span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span>
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2.53 19.65l1.34.56v-9.03l-2.43 5.86c-.41 1.02.08 2.19 1.09 2.61m19.5-3.7L17.07 3.98a2.01 2.01 0 0 0-1.81-1.23c-.26 0-.53.04-.79.15L7.1 5.95a2 2 0 0 0-1.08 2.6l4.96 11.97a2 2 0 0 0 2.6 1.08l7.36-3.05a1.994 1.994 0 0 0 1.09-2.6m-9.2 3.8L7.87 7.79l7.35-3.04h.01l4.95 11.95z"/><circle cx="11" cy="9" r="1" fill="currentColor"/><path d="M5.88 19.75c0 1.1.9 2 2 2h1.45l-3.45-8.34z"/></svg>
+                        </span>
+                      </button>
+                    </div>
+
+                    <!-- 自定义面板：默认折叠，点末位卡片展开 -->
+                    <div class="md-custom-panel" id="md-custom-panel" hidden>
+                      <div class="md-hue-wrap">
+                        <input type="range" id="md-hue-slider" class="md-hue-slider" min="0" max="360" step="1" value="220" aria-label="色相">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 动态颜色开关：开启时从壁纸取色，上方预设置灰 -->
                 <div class="settings-card">
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="mdColor">自适应颜色</div>
@@ -4044,29 +4127,22 @@
                   </div>
                 </div>
 
-                <!-- 预设色板：动态颜色关闭时决定主题色（末位为自定义卡片） -->
+                <!-- 主题模式（系统/浅色/深色） -->
+                <div class="settings-section-title" data-i18n="themeMode">主题模式</div>
                 <div class="settings-card">
-                  <div id="md-custom-settings">
-                    <div class="settings-card-title" data-i18n="mdPresets">预设配色</div>
-                    <!-- 色块底色与圆点色由 JS 按种子色生成 MD3 tonal 结果写入 -->
-                    <div class="md-preset-grid">
-                      <button type="button" class="md-swatch md-swatch-default" data-mode="off" title="默认" data-i18n-title="mdPresetDefault"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch" data-seed="#5f6368" title="淡蓝" data-i18n-title="mdPresetBlue"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch" data-seed="#6750a4" title="丁香紫" data-i18n-title="mdPresetPurple"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch" data-seed="#006c4c" title="苔绿" data-i18n-title="mdPresetGreen"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch" data-seed="#b3261e" title="陶红" data-i18n-title="mdPresetRed"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch md-swatch-custom" data-custom="1" title="自定义" data-i18n-title="mdColorCustom" aria-expanded="false">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2.53 19.65l1.34.56v-9.03l-2.43 5.86c-.41 1.02.08 2.19 1.09 2.61m19.5-3.7L17.07 3.98a2.01 2.01 0 0 0-1.81-1.23c-.26 0-.53.04-.79.15L7.1 5.95a2 2 0 0 0-1.08 2.6l4.96 11.97a2 2 0 0 0 2.6 1.08l7.36-3.05a1.994 1.994 0 0 0 1.09-2.6m-9.2 3.8L7.87 7.79l7.35-3.04h.01l4.95 11.95z"/><circle cx="11" cy="9" r="1" fill="currentColor"/><path d="M5.88 19.75c0 1.1.9 2 2 2h1.45l-3.45-8.34z"/></svg>
-                      </button>
-                    </div>
-
-                    <!-- 自定义面板：默认折叠，点末位「+」卡片展开 -->
-                    <div class="md-custom-panel" id="md-custom-panel" hidden>
-                      <div class="md-hue-wrap">
-                        <input type="range" id="md-hue-slider" class="md-hue-slider" min="0" max="360" step="1" value="220" aria-label="色相">
-                        <!-- 自绘 M3E 竖条手柄：原生 thumb 设为透明，位置由 JS 按 value 同步 -->
-                      </div>
-                    </div>
+                  <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="主题模式">
+                    <button type="button" class="theme-option" data-theme-val="auto" role="radio" aria-checked="true">
+                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M408-412h146l25 73q3 8 10.5 13.5T606-320q15 0 23.5-12.5T633-359L519-661q-3-9-11-14t-17-5h-22q-9 0-17 5t-11 14L327-360q-5 14 3.5 27t24.5 13q10 0 17.5-5.5T383-340l25-72Zm18-52 52-150h4l52 150H426Zm-80 304H240q-33 0-56.5-23.5T160-240v-106l-77-78q-11-12-17-26.5T60-480q0-15 6-29.5T83-536l77-78v-106q0-33 23.5-56.5T240-800h106l78-77q12-11 26.5-17t29.5-6q15 0 29.5 6t26.5 17l78 77h106q33 0 56.5 23.5T800-720v106l77 78q11 12 17 26.5t6 29.5q0 15-6 29.5T877-424l-77 78v106q0 33-23.5 56.5T720-160H614l-78 77q-12 11-26.5 17T480-60q-15 0-29.5-6T424-83l-78-77Zm34-80 100 100 100-100h140v-140l100-100-100-100v-140H580L480-820 380-720H240v140L140-480l100 100v140h140Zm100-240Z"/></svg>
+                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeAuto">系统</span></span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme-val="light" role="radio" aria-checked="false">
+                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM80-440q-17 0-28.5-11.5T40-480q0-17 11.5-28.5T80-520h80q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440H80Zm720 0q-17 0-28.5-11.5T760-480q0-17 11.5-28.5T800-520h80q17 0 28.5 11.5T920-480q0 17-11.5 28.5T880-440h-80ZM451.5-771.5Q440-783 440-800v-80q0-17 11.5-28.5T480-920q17 0 28.5 11.5T520-880v80q0 17-11.5 28.5T480-760q-17 0-28.5-11.5Zm0 720Q440-63 440-80v-80q0-17 11.5-28.5T480-200q17 0 28.5 11.5T520-160v80q0 17-11.5 28.5T480-40q-17 0-28.5-11.5ZM226-678l-43-42q-12-11-11.5-28t11.5-29q12-12 29-12t28 12l42 43q11 12 11 28t-11 28q-11 12-27.5 11.5T226-678Zm494 495-42-43q-11-12-11-28.5t11-27.5q11-12 27.5-11.5T734-282l43 42q12 11 11.5 28T777-183q-12 12-29 12t-28-12Zm-42-495q-12-11-11.5-27.5T678-734l42-43q11-12 28-11.5t29 11.5q12 12 12 29t-12 28l-43 42q-12 11-28 11t-28-11ZM183-183q-12-12-12-29t12-28l43-42q12-11 28.5-11t27.5 11q12 11 11.5 27.5T282-226l-42 43q-11 12-28 11.5T183-183Zm297-297Z"/></svg>
+                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeLight">浅色</span></span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme-val="dark" role="radio" aria-checked="false">
+                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
+                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeDark">深色</span></span>
+                    </button>
                   </div>
                 </div>
               </div>

@@ -42,12 +42,12 @@ const i18nData = {
     settingsTitle: '页面设置',
     close: '关闭',
     back: '返回',
-    quicklinkStyle: '快速链接样式',
+    quicklinkStyle: '样式',
     showQuicklinks: '显示快速链接',
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '显示时间',
-    showMenuButton: '显示菜单按钮',
+    showMenuButton: '显示功能菜单按钮',
     searchEngine: '搜索引擎',
     custom: '自定义',
     editCustomEngine: '编辑自定义搜索引擎',
@@ -87,9 +87,9 @@ const i18nData = {
     onlineWallpaper: '自定义在线链接',
     wallpaper: '壁纸',
     color: '颜色',
+    themeMode: '主题模式',
     mdColor: '自适应颜色',
     mdColorCustom: '手动',
-    mdPresets: '预设配色',
     mdPresetDefault: '默认',
     mdPresetBlue: '淡蓝',
     mdPresetPurple: '丁香紫',
@@ -202,9 +202,12 @@ const i18nData = {
 
     // 编辑页面布局弹窗
     editLayout: '编辑页面布局',
-    searchBoxPosition: '搜索框位置',
+    layoutSectionSearch: '搜索框',
+    layoutSectionQuicklinks: '快速链接',
+    layoutSectionOther: '其他',
+    searchBoxPosition: '位置',
     showSearchBox: '显示搜索框',
-    quicklinkPosition: '快速链接位置',
+    quicklinkPosition: '位置',
     qlPositionDefault: '跟随搜索框',
     qlPositionBottom: '底部',
     qlPositionMiddle: '居中',
@@ -226,12 +229,12 @@ const i18nData = {
     settingsTitle: '頁面設定',
     close: '關閉',
     back: '返回',
-    quicklinkStyle: '快速連結樣式',
+    quicklinkStyle: '樣式',
     showQuicklinks: '顯示快速連結',
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '顯示時間',
-    showMenuButton: '顯示菜單按鈕',
+    showMenuButton: '顯示功能選單按鈕',
     searchEngine: '搜尋引擎',
     custom: '自訂',
     editCustomEngine: '編輯自訂搜尋引擎',
@@ -271,9 +274,9 @@ const i18nData = {
     onlineWallpaper: '自訂線上連結',
     wallpaper: '桌布',
     color: '顏色',
+    themeMode: '主題模式',
     mdColor: '自適應顏色',
     mdColorCustom: '手動',
-    mdPresets: '預設配色',
     mdPresetDefault: '預設',
     mdPresetBlue: '淡藍',
     mdPresetPurple: '丁香紫',
@@ -374,9 +377,12 @@ const i18nData = {
     restoreDoneTitle: '設定還原完成',
     restoreDoneDesc: '設定已還原，頁面即將重新整理以套用所有設定。',
     editLayout: '編輯頁面佈局',
-    searchBoxPosition: '搜尋框位置',
+    layoutSectionSearch: '搜尋框',
+    layoutSectionQuicklinks: '快速連結',
+    layoutSectionOther: '其他',
+    searchBoxPosition: '位置',
     showSearchBox: '顯示搜尋框',
-    quicklinkPosition: '快速連結位置',
+    quicklinkPosition: '位置',
     qlPositionDefault: '跟隨搜尋框',
     qlPositionBottom: '底部',
     qlPositionMiddle: '居中',
@@ -396,12 +402,12 @@ const i18nData = {
     settingsTitle: 'Page Settings',
     close: 'Close',
     back: 'Back',
-    quicklinkStyle: 'Quicklink style',
+    quicklinkStyle: 'Style',
     showQuicklinks: 'Show quicklinks',
     rows1: 'One row',
     rows2: 'Multiple rows',
     showTimeCapsule: 'Show Time',
-    showMenuButton: 'Show Menu Button',
+    showMenuButton: 'Show function menu button',
     searchEngine: 'Search Engine',
     custom: 'Custom',
     editCustomEngine: 'Edit custom search engine',
@@ -441,9 +447,9 @@ const i18nData = {
     onlineWallpaper: 'Custom online link',
     wallpaper: 'Wallpaper',
     color: 'Color',
+    themeMode: 'Theme mode',
     mdColor: 'Adaptive color',
     mdColorCustom: 'Manual',
-    mdPresets: 'Presets',
     mdPresetDefault: 'Default',
     mdPresetBlue: 'Pastel blue',
     mdPresetPurple: 'Lilac',
@@ -544,9 +550,12 @@ const i18nData = {
     restoreDoneTitle: 'Restore Complete',
     restoreDoneDesc: 'Configuration restored. The page will refresh to apply all settings.',
     editLayout: 'Edit Layout',
-    searchBoxPosition: 'Search Box Position',
+    layoutSectionSearch: 'Search box',
+    layoutSectionQuicklinks: 'Quick links',
+    layoutSectionOther: 'Other',
+    searchBoxPosition: 'Position',
     showSearchBox: 'Show search box',
-    quicklinkPosition: 'Quicklink position',
+    quicklinkPosition: 'Position',
     qlPositionDefault: 'Follow search box',
     qlPositionBottom: 'Bottom',
     qlPositionMiddle: 'Center',
@@ -566,12 +575,12 @@ const i18nData = {
     settingsTitle: '設定',
     close: '閉じる',
     back: '戻る',
-    quicklinkStyle: 'クイックリンクの表示',
+    quicklinkStyle: 'スタイル',
     showQuicklinks: 'クイックリンクを表示',
     rows1: '1 行',
     rows2: '複数行',
     showTimeCapsule: '時間を表示',
-    showMenuButton: 'メニューボタンを表示',
+    showMenuButton: '機能メニューボタンを表示',
     searchEngine: '検索エンジン',
     custom: 'カスタム',
     editCustomEngine: 'カスタム検索エンジンを編集',
@@ -611,9 +620,9 @@ const i18nData = {
     onlineWallpaper: 'カスタムオンラインリンク',
     wallpaper: '壁紙',
     color: '色',
+    themeMode: 'テーマモード',
     mdColor: 'アダプティブカラー',
     mdColorCustom: '手動',
-    mdPresets: 'プリセット',
     mdPresetDefault: '既定',
     mdPresetBlue: 'ペールブルー',
     mdPresetPurple: 'ライラック',
@@ -714,9 +723,12 @@ const i18nData = {
     restoreDoneTitle: '設定の復元が完了しました',
     restoreDoneDesc: '設定を復元しました。すべての設定を反映するためページを更新します。',
     editLayout: 'レイアウトを編集',
-    searchBoxPosition: '検索ボックスの位置',
+    layoutSectionSearch: '検索ボックス',
+    layoutSectionQuicklinks: 'クイックリンク',
+    layoutSectionOther: 'その他',
+    searchBoxPosition: '位置',
     showSearchBox: '検索ボックスを表示',
-    quicklinkPosition: 'クイックリンクの位置',
+    quicklinkPosition: '位置',
     qlPositionDefault: '検索ボックスに合わせる',
     qlPositionBottom: '下部',
     qlPositionMiddle: '中央',
@@ -736,12 +748,12 @@ const i18nData = {
     settingsTitle: 'Настройки страницы',
     close: 'Закрыть',
     back: 'Назад',
-    quicklinkStyle: 'Вид быстрых ссылок',
+    quicklinkStyle: 'Стиль',
     showQuicklinks: 'Показывать быстрые ссылки',
     rows1: 'Одна строка',
     rows2: 'Несколько строк',
     showTimeCapsule: 'Показать время',
-    showMenuButton: 'Показать кнопку меню',
+    showMenuButton: 'Показать кнопку меню функций',
     searchEngine: 'Поисковая система',
     custom: 'Пользовательская',
     editCustomEngine: 'Изменить поисковую систему',
@@ -781,9 +793,9 @@ const i18nData = {
     onlineWallpaper: 'Своя онлайн-ссылка',
     wallpaper: 'Обои',
     color: 'Цвет',
+    themeMode: 'Режим темы',
     mdColor: 'Адаптивный цвет',
     mdColorCustom: 'Вручную',
-    mdPresets: 'Пресеты',
     mdPresetDefault: 'По умолчанию',
     mdPresetBlue: 'Бледно-синий',
     mdPresetPurple: 'Сиреневый',
@@ -883,9 +895,12 @@ const i18nData = {
     restoreDoneTitle: 'Восстановление завершено',
     restoreDoneDesc: 'Настройки восстановлены. Страница будет обновлена для применения всех параметров.',
     editLayout: 'Изменить макет',
-    searchBoxPosition: 'Положение поисковой строки',
+    layoutSectionSearch: 'Поисковая строка',
+    layoutSectionQuicklinks: 'Быстрые ссылки',
+    layoutSectionOther: 'Другое',
+    searchBoxPosition: 'Положение',
     showSearchBox: 'Показывать поисковую строку',
-    quicklinkPosition: 'Положение быстрых ссылок',
+    quicklinkPosition: 'Положение',
     qlPositionDefault: 'Следовать за полем поиска',
     qlPositionBottom: 'Внизу',
     qlPositionMiddle: 'По центру',
@@ -1877,25 +1892,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const settingsPageLayout = document.getElementById('settings-page-layout');
   const settingsPageColor = document.getElementById('settings-page-color');
 
-  // 在设置面板内切换页面：'main' 主设置页、'bg' 背景设置、'layout' 布局设置
-  // 切换带 0.2s 过渡：新内容淡入 + 面板高度平滑变化
   const SETTINGS_PAGE_ANIM_MS = 200;
   let settingsPageAnimTimer = null;
-  // 面板内容高度变化（按钮行显示/隐藏等）的进行中动画与兜底定时器
   let settingsHeightAnim = null;
   let settingsHeightAnimTimer = null;
+  let lastSettingsPanelHeight = 0;
+  let wasSettingsPanelActive = false;
+  let suppressSettingsHeightObserver = 0;
 
-  // 面板内容自身高度变化时，按页面切换同样的方式过渡：
-  // 先量旧高度，执行内容变更，再从旧高度过渡到新高度
-  function animateSettingsPanelHeight(mutate) {
-    const panel = popoverSettings;
-    // 面板未显示、页面切换动画进行中、或系统要求减少动态效果时直接应用
-    if (!panel || !panel.offsetHeight || settingsPageAnimTimer ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      mutate();
-      return;
-    }
-    // 结束上一次高度动画，避免互相叠加
+  function cancelSettingsHeightAnim() {
     if (settingsHeightAnim) {
       try { settingsHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
       settingsHeightAnim = null;
@@ -1904,28 +1909,16 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(settingsHeightAnimTimer);
       settingsHeightAnimTimer = null;
     }
+    if (popoverSettings) popoverSettings.style.overflowY = '';
+  }
 
-    const startHeight = panel.offsetHeight;
-    mutate();
-    // auto 状态下量得的高度已受 max-height 约束
-    const endHeight = panel.getBoundingClientRect().height;
-    if (Math.abs(endHeight - startHeight) < 1) {
-      updateSettingsScrollbar();
-      return;
-    }
-
-    // 显式动画：不依赖样式重算触发的隐式过渡，也不会被其它样式写入打断
+  /* 面板内容高度变化时的通用过渡动画 */
+  function animateSettingsPanelHeightFromTo(startHeight, endHeight) {
+    const panel = popoverSettings;
+    if (!panel) return;
     panel.style.overflowY = 'hidden';
     const finish = () => {
-      if (settingsHeightAnimTimer) {
-        clearTimeout(settingsHeightAnimTimer);
-        settingsHeightAnimTimer = null;
-      }
-      if (settingsHeightAnim) {
-        try { settingsHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
-        settingsHeightAnim = null;
-      }
-      panel.style.overflowY = '';
+      cancelSettingsHeightAnim();
       updateSettingsScrollbar();
     };
     settingsHeightAnim = panel.animate(
@@ -1934,8 +1927,60 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     settingsHeightAnim.onfinish = finish;
     settingsHeightAnim.oncancel = () => { settingsHeightAnim = null; };
-    // 兜底：动画被打断或未触发 onfinish 时也要恢复滚动
     settingsHeightAnimTimer = setTimeout(finish, SETTINGS_PAGE_ANIM_MS + 60);
+  }
+
+  /* 自动监听设置面板内各页内容尺寸变化，统一触发高度过渡 */
+  if (popoverSettings && typeof ResizeObserver === 'function') {
+    const syncPanelActiveHeight = () => {
+      const isActive = popoverSettings.classList.contains('active');
+      if (isActive && !wasSettingsPanelActive) {
+        lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
+      } else if (!isActive && wasSettingsPanelActive) {
+        cancelSettingsHeightAnim();
+        lastSettingsPanelHeight = 0;
+      }
+      wasSettingsPanelActive = isActive;
+    };
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(syncPanelActiveHeight).observe(popoverSettings, {
+        attributes: true,
+        attributeFilter: ['class']
+      });
+    }
+    const settingsHeightObserver = new ResizeObserver(() => {
+      if (!popoverSettings.classList.contains('active') || settingsPageAnimTimer) return;
+      if (suppressSettingsHeightObserver > 0) {
+        lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
+        updateSettingsScrollbar();
+        return;
+      }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prevHeight = settingsHeightAnim
+        ? popoverSettings.getBoundingClientRect().height
+        : lastSettingsPanelHeight;
+      if (settingsHeightAnim) cancelSettingsHeightAnim();
+      const endHeight = popoverSettings.getBoundingClientRect().height;
+      if (!prevHeight || reduceMotion) {
+        lastSettingsPanelHeight = endHeight;
+        updateSettingsScrollbar();
+        return;
+      }
+      lastSettingsPanelHeight = endHeight;
+      if (Math.abs(endHeight - prevHeight) < 1) {
+        updateSettingsScrollbar();
+        return;
+      }
+      animateSettingsPanelHeightFromTo(prevHeight, endHeight);
+    });
+    popoverSettings.querySelectorAll(':scope > .settings-content, :scope > .settings-page').forEach((el) => {
+      settingsHeightObserver.observe(el);
+    });
+    window.addEventListener('resize', () => {
+      if (popoverSettings.classList.contains('active') && !settingsPageAnimTimer && !settingsHeightAnim) {
+        lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
+      }
+    });
   }
 
   // 仅切换页面的显示状态（不含动画），供动画与"减少动态效果"两条路径复用
@@ -1950,19 +1995,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function showSettingsPage(name) {
     if (!popoverSettings) return;
 
-    // 上一次过渡还没结束又切换：先清掉残留的内联样式与定时器
     if (settingsPageAnimTimer) {
       clearTimeout(settingsPageAnimTimer);
       settingsPageAnimTimer = null;
     }
-    if (settingsHeightAnim) {
-      try { settingsHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
-      settingsHeightAnim = null;
-    }
-    if (settingsHeightAnimTimer) {
-      clearTimeout(settingsHeightAnimTimer);
-      settingsHeightAnimTimer = null;
-    }
+    cancelSettingsHeightAnim();
     popoverSettings.style.transition = '';
     popoverSettings.style.height = '';
     popoverSettings.style.overflowY = '';
@@ -1971,8 +2008,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 系统开启"减少动态效果"时直接切换，不做过渡
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       applySettingsPageClasses(name);
-      if (name === 'main') setupThemeOptionScroll();
+      if (name === 'color') setupThemeOptionScroll();
       popoverSettings.scrollTop = 0;
+      lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
       updateSettingsScrollbar();
       revealSettingsScrollbar();
       return;
@@ -1991,7 +2029,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     popoverSettings.classList.add('page-fading');
     applySettingsPageClasses(name);
-    if (name === 'main') setupThemeOptionScroll();
+    if (name === 'color') setupThemeOptionScroll();
     popoverSettings.scrollTop = 0;
 
     void popoverSettings.offsetHeight;
@@ -2034,6 +2072,7 @@ document.addEventListener('DOMContentLoaded', () => {
       popoverSettings.style.height = '';
       popoverSettings.style.overflowY = '';
       settingsPageAnimTimer = null;
+      lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
       // 只同步几何；显隐时机已在切换那一刻按目标页面决定
       updateSettingsScrollbar();
     }, SETTINGS_PAGE_ANIM_MS + 30);
@@ -2467,25 +2506,35 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 预设色板渲染：不直接铺种子色（饱和原色刺眼、不符合 MD 观感），
   // 而是按当前明暗主题取该色相的 tonal 结果：
   //   卡片下半 = primaryContainer，中央圆点 = onPrimaryContainer，上半固定为白
-  // 上次已渲染的色板标识，避免重复构造配色方案
   let lastSwatchKey = '';
+  let lastCustomSwatchKey = '';
   function renderMdSwatches() {
-    // MCU_API 已提前声明（见文件上方），这里可直接使用
     const api = MCU_API;
     if (!api) return;
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    // 同一主题下色板的取色结果不变，重复渲染会反复构造配色方案
+    if (mdSwatchCustom && mdSwatchCustom.classList.contains('active')) {
+      const customSeed = getMdSeed();
+      const customKey = (dark ? 'dark' : 'light') + '|' + customSeed;
+      if (customKey !== lastCustomSwatchKey) {
+        lastCustomSwatchKey = customKey;
+        try {
+          const scheme = mdScheme(api.argbFromHex(customSeed), dark);
+          mdSwatchCustom.style.setProperty('--swatch-c1', api.hexFromArgb(scheme.primary));
+          mdSwatchCustom.style.setProperty('--swatch-c2', api.hexFromArgb(scheme.primaryContainer));
+          mdSwatchCustom.style.setProperty('--swatch-c3', api.hexFromArgb(scheme.secondaryContainer));
+        } catch (e) { /* 配色工具未就绪时保持原样 */ }
+      }
+    }
     const swatchKey = (dark ? 'dark' : 'light') + '|' +
       Array.prototype.map.call(mdSwatches, (sw) => sw.getAttribute('data-seed') || '').join(',');
     if (swatchKey === lastSwatchKey) return;
     lastSwatchKey = swatchKey;
     mdSwatches.forEach((sw) => {
       const seed = sw.getAttribute('data-seed');
-      if (!seed) return; // 自定义卡片无种子色
+      if (!seed) return;
       try {
         const seedArgb = api.argbFromHex(seed);
         const scheme = mdScheme(seedArgb, dark);
-        // 色块三色：顶块为强调色，下两块为 primary / secondaryContainer
         sw.style.setProperty('--swatch-c1', api.hexFromArgb(scheme.primary));
         sw.style.setProperty('--swatch-c2', api.hexFromArgb(scheme.primaryContainer));
         sw.style.setProperty('--swatch-c3', api.hexFromArgb(scheme.secondaryContainer));
@@ -2892,20 +2941,102 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     });
   }
 
-  // 末位「自定义」卡片：点击展开/收起色相滑块
+  let mdCustomPanelAnim = null;
+  let mdCustomPanelAnimTarget = null;
   function setCustomPanelOpen(open) {
     if (!mdCustomPanel || !mdSwatchCustom) return;
-    mdCustomPanel.hidden = !open;
     mdSwatchCustom.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      // 展开后才有布局尺寸，先同步手柄位置（等一帧再量宽）
+    if (mdCustomPanelAnim && mdCustomPanelAnimTarget === open) return;
+    const isVisible = !mdCustomPanel.hidden;
+    if (!mdCustomPanelAnim && isVisible === open) return;
+
+    const canAnimate = popoverSettings?.classList.contains('active') &&
+      settingsPageColor?.classList.contains('active') &&
+      !settingsPageAnimTimer &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!canAnimate) {
+      if (mdCustomPanelAnim) {
+        try { mdCustomPanelAnim.cancel(); } catch (e) { /* 已结束 */ }
+      }
+      mdCustomPanel.hidden = !open;
+      return;
     }
+
+    let fromHeight, fromMargin, fromOpacity, fromY;
+    if (mdCustomPanelAnim) {
+      const cs = getComputedStyle(mdCustomPanel);
+      fromHeight = mdCustomPanel.getBoundingClientRect().height;
+      fromMargin = parseFloat(cs.marginTop) || 0;
+      fromOpacity = parseFloat(cs.opacity);
+      if (Number.isNaN(fromOpacity)) fromOpacity = open ? 0 : 1;
+      fromY = open ? -4 * (1 - fromOpacity) : -4 * (1 - fromOpacity);
+      try { mdCustomPanelAnim.cancel(); } catch (e) { /* 已结束 */ }
+    } else if (open) {
+      fromHeight = 0;
+      fromMargin = 0;
+      fromOpacity = 0;
+      fromY = -4;
+    } else {
+      const cs = getComputedStyle(mdCustomPanel);
+      fromHeight = mdCustomPanel.getBoundingClientRect().height;
+      fromMargin = parseFloat(cs.marginTop) || 12;
+      fromOpacity = 1;
+      fromY = 0;
+    }
+
+    mdCustomPanel.hidden = false;
+    const naturalHeight = mdCustomPanel.scrollHeight || 44;
+    const toHeight = open ? naturalHeight : 0;
+    const toMargin = open ? 12 : 0;
+    const toOpacity = open ? 1 : 0;
+    const toY = open ? 0 : -4;
+
+    mdCustomPanel.style.clipPath = 'inset(0 -8px)';
+    mdCustomPanel.style.pointerEvents = open ? '' : 'none';
+    suppressSettingsHeightObserver++;
+    mdCustomPanelAnimTarget = open;
+    let cleaned = false;
+    const cleanup = (finished) => {
+      if (cleaned) return;
+      cleaned = true;
+      suppressSettingsHeightObserver = Math.max(0, suppressSettingsHeightObserver - 1);
+      mdCustomPanelAnim = null;
+      mdCustomPanelAnimTarget = null;
+      mdCustomPanel.style.clipPath = '';
+      mdCustomPanel.style.pointerEvents = '';
+      if (finished && !open) mdCustomPanel.hidden = true;
+      if (popoverSettings?.classList.contains('active')) {
+        lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
+        updateSettingsScrollbar();
+      }
+    };
+
+    mdCustomPanelAnim = mdCustomPanel.animate(
+      [
+        { height: fromHeight + 'px', marginTop: fromMargin + 'px', opacity: fromOpacity, transform: `translateY(${fromY}px)` },
+        { height: toHeight + 'px', marginTop: toMargin + 'px', opacity: toOpacity, transform: `translateY(${toY}px)` }
+      ],
+      { duration: SETTINGS_PAGE_ANIM_MS, easing: 'ease' }
+    );
+    mdCustomPanelAnim.onfinish = () => cleanup(true);
+    mdCustomPanelAnim.oncancel = () => cleanup(false);
   }
   mdSwatchCustom?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const open = mdSwatchCustom.getAttribute('aria-expanded') !== 'true';
-    if (open && mdHueSlider) mdHueSlider.value = mdSeedToHue(getMdSeed());
-    setCustomPanelOpen(open);
+    if (mdSwatchCustom.classList.contains('active')) {
+      const open = mdSwatchCustom.getAttribute('aria-expanded') !== 'true';
+      if (open && mdHueSlider) mdHueSlider.value = mdSeedToHue(getMdSeed());
+      setCustomPanelOpen(open);
+      return;
+    }
+    const hue = mdSeedToHue(getMdSeed());
+    const seed = mdHueToSeed(hue);
+    Storage.set(MD_SEED_KEY, seed);
+    Storage.set(MD_MODE_KEY, 'custom');
+    if (mdHueSlider) mdHueSlider.value = hue;
+    setCustomPanelOpen(true);
+    applyMdColor();
   });
 
   // 预设色板：点击即以该颜色为种子色；「默认」卡回到原生黑白主题
@@ -3462,33 +3593,17 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     setWallpaperSourceValue(getWallpaperSourceValue());
   }
 
-  // 本地文件显示「选择文件」，自定义在线链接显示「编辑自定义链接」；
-  // 默认与必应没有可操作的按钮
-  // 上一次按钮行的显示形态，用于识别真实变化
-  let lastWallpaperRowMode = null;
-
   function updateWallpaperFileRow() {
     if (!wallpaperFileRow) return;
     const value = selectWallpaperSource?.value || 'default';
     const showRow = (value === 'local' || value === 'online');
-    const mode = value === 'local' ? 'local' : (value === 'online' ? 'online' : 'none');
-    const applyNow = () => {
-      wallpaperFileRow.style.display = showRow ? 'flex' : 'none';
-      if (btnUploadWallpaper) {
-        btnUploadWallpaper.style.display = value === 'local' ? '' : 'none';
-      }
-      if (btnEditOnlineWallpaper) {
-        btnEditOnlineWallpaper.style.display = value === 'online' ? '' : 'none';
-      }
-    };
-    // 形态没变（含连续调用的第二次）只同步样式，不重启动画
-    if (mode === lastWallpaperRowMode) {
-      applyNow();
-      return;
+    wallpaperFileRow.style.display = showRow ? 'flex' : 'none';
+    if (btnUploadWallpaper) {
+      btnUploadWallpaper.style.display = value === 'local' ? '' : 'none';
     }
-    lastWallpaperRowMode = mode;
-    // 按钮行的显隐会改变面板高度，按页面切换的方式过渡
-    animateSettingsPanelHeight(applyNow);
+    if (btnEditOnlineWallpaper) {
+      btnEditOnlineWallpaper.style.display = value === 'online' ? '' : 'none';
+    }
   }
 
   // 当前已经渲染到页面上的壁纸标识（类型 + 地址）。
