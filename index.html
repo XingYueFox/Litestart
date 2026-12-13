@@ -65,6 +65,7 @@
       --accent-foreground-invert: #f0f0f0;  /* 反色强调色 */
       --about-icon-bg: #f0efed;             /* 关于弹窗图标底色 */
       --about-icon-fg: #524f4b;             /* 关于弹窗图标前景色 */
+      --about-badge-bg: rgba(0, 0, 0, 0.04); /* 关于弹窗版本标签底色 */
 
       /* ===== 按钮与交互填充 ===== */
       --btn-primary-bg: #262320;
@@ -148,6 +149,7 @@
         --accent-foreground-invert: #000000;     /* 反色强调色 */
         --about-icon-bg: #333333;                /* 关于弹窗图标底色 */
         --about-icon-fg: #c8c8c8;                /* 关于弹窗图标前景色 */
+        --about-badge-bg: rgba(255, 255, 255, 0.06); /* 关于弹窗版本标签底色 */
         --btn-primary-bg: #ffffff;
         --btn-primary-text: #000000;
         --btn-primary-hover: #E0E0E0;
@@ -1723,7 +1725,7 @@
       margin: 8px 0 0;
       padding: 3px 10px;
       border-radius: 4px;
-      background-color: var(--neutral-fill-rest);
+      background-color: var(--about-badge-bg);
       font-size: 12px;
       line-height: 1.5;
       font-variant-numeric: tabular-nums;

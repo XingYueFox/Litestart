@@ -2682,6 +2682,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--accent-foreground-invert': c('onPrimary'),
       '--about-icon-bg': c('secondaryContainer'),
       '--about-icon-fg': c('primary'),
+      '--about-badge-bg': c('primary') + (dark ? '12' : '14'),
       /* 按钮与控件 */
       '--btn-secondary-bg': c('secondaryContainer'),
       '--btn-secondary-hover': layer('secondaryContainer', 'onSecondaryContainer', 0.08),
