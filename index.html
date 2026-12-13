@@ -3423,28 +3423,24 @@
       display: block;
     }
 
-    /* 进入二级页时隐藏主设置页的三个区块 */
-    #popover-settings.in-subpage > .settings-header,
+    /* 进入二级页时隐藏主设置页区块 */
     #popover-settings.in-subpage > .settings-content,
     #popover-settings.in-subpage > .settings-footer {
       display: none;
     }
 
-    /* 标题栏：返回按钮（若有）与标题依次靠左（仅作用于设置面板）
-       min-height 与返回按钮同高，让主页与二级页的标题落在同一水平线上 */
+    #popover-settings > .settings-content {
+      padding-top: 12px;
+    }
+
+    /* 二级页标题栏：返回按钮与标题依次靠左 */
     #popover-settings .settings-header {
       display: flex;
       align-items: center;
       justify-content: flex-start;
       gap: 8px;
-      /* 与二级页一致：容纳 32px 返回按钮，一级页标题同高居中 */
       min-height: 60px;
       box-sizing: border-box;
-    }
-
-    /* 一级页头部只有标题：水平居中 */
-    #popover-settings > .settings-header {
-      justify-content: center;
     }
 
     #popover-settings .settings-title {
@@ -3453,14 +3449,12 @@
 
 
     /* 页面切换时的内容淡入（0.2s，与面板高度过渡同时进行） */
-    #popover-settings > .settings-header,
     #popover-settings > .settings-content,
     #popover-settings > .settings-footer,
     #popover-settings > .settings-page {
       transition: opacity 0.2s ease;
     }
 
-    #popover-settings.page-fading > .settings-header,
     #popover-settings.page-fading > .settings-content,
     #popover-settings.page-fading > .settings-footer,
     #popover-settings.page-fading > .settings-page {
@@ -3691,9 +3685,6 @@
           <div id="popover-settings" class="popover-panel">
             <!-- 悬浮滚动条：不占内容宽度，位置与长度由脚本同步 -->
             <div id="settings-scrollbar" aria-hidden="true"><div id="settings-scrollbar-thumb"></div></div>
-            <div class="settings-header">
-              <h2 class="settings-title" data-i18n="settingsTitle">页面设置</h2>
-            </div>
 
             <div class="settings-content">
               <!-- 页面布局入口 -->
@@ -3833,7 +3824,7 @@
                 <!-- 背景总开关：关闭时下方所有背景设置置灰且不可交互 -->
                 <div class="settings-card">
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="background">背景</div>
+                    <div class="setting-label-group" data-i18n="enableBackground">启用背景</div>
                     <div class="switch-container">
                       <label class="switch">
                         <input type="checkbox" id="toggle-bg-master">
@@ -3850,7 +3841,7 @@
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
                   <div class="setting-row" style="margin-top: 6px;">
-                    <div class="setting-label-group" data-i18n="wallpaper">壁纸</div>
+                    <div class="setting-label-group" data-i18n="wallpaper">背景样式</div>
                     <div class="custom-select-wrapper">
                       <select id="select-wallpaper-source" class="select-box" tabindex="-1" aria-label="壁纸来源">
                         <option value="default" data-i18n="defaultWallpaper">默认</option>
