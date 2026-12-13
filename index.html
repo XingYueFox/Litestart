@@ -63,6 +63,8 @@
       --accent-foreground-rest: #262320;    /* 强调色 */
       --accent-foreground-hover: #3a3733;   /* 第二强调色 */
       --accent-foreground-invert: #f0f0f0;  /* 反色强调色 */
+      --about-icon-bg: #f0efed;             /* 关于弹窗图标底色 */
+      --about-icon-fg: #524f4b;             /* 关于弹窗图标前景色 */
 
       /* ===== 按钮与交互填充 ===== */
       --btn-primary-bg: #262320;
@@ -147,6 +149,8 @@
         --accent-foreground-rest: #ffffff;       /* 强调色 */
         --accent-foreground-hover: #E0E0E0;      /* 第二强调色 */
         --accent-foreground-invert: #000000;     /* 反色强调色 */
+        --about-icon-bg: #333333;                /* 关于弹窗图标底色 */
+        --about-icon-fg: #c8c8c8;                /* 关于弹窗图标前景色 */
         --btn-primary-bg: #ffffff;
         --btn-primary-text: #000000;
         --btn-primary-hover: #E0E0E0;
@@ -1687,8 +1691,14 @@
       height: 80px;
       display: block;
       margin-bottom: 16px;
-      border-radius: 20px;
-      -webkit-user-drag: none;
+    }
+
+    .about-icon-bg {
+      fill: var(--about-icon-bg);
+    }
+
+    .about-icon-fg {
+      fill: var(--about-icon-fg);
     }
 
     .about-name {
@@ -1817,7 +1827,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 38px;
+      margin-top: 48px;
     }
 
     .btn.about-github-link {
@@ -1840,7 +1850,7 @@
       }
 
       .about-footer {
-        margin-top: 28px;
+        margin-top: 36px;
       }
     }
 
@@ -4309,7 +4319,14 @@
     <div id="modal-about" class="modal-overlay">
       <div class="modal-dialog about-dialog" role="dialog" aria-modal="true" aria-label="关于 Litestart" data-i18n-aria="aboutTitle">
         <div class="about-hero">
-          <img class="about-icon" src="img/icon.svg" alt="Litestart" width="80" height="80" draggable="false">
+          <svg class="about-icon" width="80" height="80" viewBox="0 0 600 600" fill="none" role="img" aria-label="Litestart" xmlns="http://www.w3.org/2000/svg">
+            <path class="about-icon-bg" d="M0 160C0 103.995 0 75.9921 10.8993 54.6009C20.4867 35.7847 35.7847 20.4867 54.6009 10.8993C75.9921 0 103.995 0 160 0H440C496.005 0 524.008 0 545.399 10.8993C564.215 20.4867 579.513 35.7847 589.101 54.6009C600 75.9921 600 103.995 600 160V440C600 496.005 600 524.008 589.101 545.399C579.513 564.215 564.215 579.513 545.399 589.101C524.008 600 496.005 600 440 600H160C103.995 600 75.9921 600 54.6009 589.101C35.7847 579.513 20.4867 564.215 10.8993 545.399C0 524.008 0 496.005 0 440V160Z"/>
+            <g class="about-icon-fg">
+              <rect x="75" y="135" width="450" height="125" rx="62.5"/>
+              <rect x="75" y="346" width="270" height="125" rx="62.5"/>
+              <rect x="400" y="346" width="125" height="125" rx="62.5"/>
+            </g>
+          </svg>
           <h2 class="about-name">Litestart</h2>
           <p class="about-desc" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
           <p class="about-version"><span data-i18n="litever">版本：27.0.249</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-12</span></p>
