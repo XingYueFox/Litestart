@@ -54,6 +54,7 @@ const i18nData = {
     inspirational: '展望',
     focused: '聚焦',
     appreciate: '窗台',
+    customStyle: '已自定义样式',
     background: '背景',
     enableBackground: '启用背景',
     language: '显示语言',
@@ -240,6 +241,7 @@ const i18nData = {
     inspirational: '展望',
     focused: '聚焦',
     appreciate: '窗台',
+    customStyle: '已自訂樣式',
     background: '背景',
     enableBackground: '啟用背景',
     language: '顯示語言',
@@ -412,6 +414,7 @@ const i18nData = {
     inspirational: 'Inspirational',
     focused: 'Focused',
     appreciate: 'Windowsill',
+    customStyle: 'Customized style',
     background: 'Background',
     enableBackground: 'Enable background',
     language: 'Display language',
@@ -584,6 +587,7 @@ const i18nData = {
     inspirational: 'シンプル',
     focused: 'フォーカス',
     appreciate: '窓辺',
+    customStyle: 'カスタム済み',
     background: '背景',
     enableBackground: '背景を有効にする',
     language: '表示言語',
@@ -756,6 +760,7 @@ const i18nData = {
     inspirational: 'Вдохновение',
     focused: 'Фокус',
     appreciate: 'Подоконник',
+    customStyle: 'Настроенный стиль',
     background: 'Фон',
     enableBackground: 'Включить фон',
     language: 'Язык отображения',
@@ -3982,7 +3987,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   const CONFIG_KEYS = [
     'ntp_engine',
     'ntp_layout',
-    'ntp_layout_preset_custom',
     'ntp_quicklinks',
     'ntp_quicklinks_rows_v2',
     'ntp_quicklink_position',
@@ -4692,21 +4696,10 @@ inputOnlineUrl?.addEventListener('input', () => {
     }
   };
 
-  let layoutPresetCustom = Boolean(Storage.get('ntp_layout_preset_custom', false));
-
   // 应用预设
   function applyLayoutPreset(name) {
-    if (name === 'custom') {
-      layoutPresetCustom = true;
-      Storage.set('ntp_layout_preset_custom', true);
-      renderLayoutPresetSelection('custom');
-      return;
-    }
     const preset = LAYOUT_PRESETS[name];
     if (!preset) return;
-
-    layoutPresetCustom = false;
-    Storage.set('ntp_layout_preset_custom', false);
 
     // 搜索框位置（内部会写 data-layout 与 ntp_layout）；为 null 时保持不动
     if (preset.layout) applyLayout(preset.layout);
@@ -4756,38 +4749,28 @@ inputOnlineUrl?.addEventListener('input', () => {
     return null;
   }
 
-  // 渲染预设卡片与滑块的选中态
-  function renderLayoutPresetSelection(selected) {
+  // 刷新预设卡片选中态：与某个预设完全一致才选中，否则隐藏滑块并显示自定义覆盖层
+  function syncLayoutPresetSelection() {
+    const matched = matchLayoutPreset();
     document.querySelectorAll('.preset-card').forEach(card => {
-      card.classList.toggle('active', card.dataset.layoutVal === selected);
+      card.classList.toggle('active', card.dataset.layoutVal === matched);
     });
 
-    // 滑块位置：由 --seg-idx 驱动 .segmented-control::before 平滑位移
+    // 滑块位置：由 --seg-idx 驱动 .segmented-control::before 平滑位移；无匹配时隐藏滑块
     const presetsEl = document.querySelector('.layout-presets');
     if (presetsEl) {
-      const idx = ['inspirational', 'focused', 'appreciate', 'custom'].indexOf(selected);
-      presetsEl.style.setProperty('--seg-idx', String(idx < 0 ? 3 : idx));
+      const idx = ['inspirational', 'focused', 'appreciate'].indexOf(matched);
+      presetsEl.classList.toggle('no-thumb', idx < 0);
+      if (idx >= 0) {
+        presetsEl.style.setProperty('--seg-idx', String(idx));
+      }
     }
     // 选中项会加粗，文字宽度随之变化，重新测量溢出距离
     syncOverflowScroll(presetsEl);
   }
 
-  // 刷新预设卡片选中态：与三个预设一致时选中对应预设，否则选中「自定义」
-  function syncLayoutPresetSelection(preserveCustom) {
-    if (preserveCustom && layoutPresetCustom) {
-      renderLayoutPresetSelection('custom');
-      return;
-    }
-    if (layoutPresetCustom) {
-      layoutPresetCustom = false;
-      Storage.set('ntp_layout_preset_custom', false);
-    }
-    const matched = matchLayoutPreset() || 'custom';
-    renderLayoutPresetSelection(matched);
-  }
-
-  // 初始化：按当前配置与已保存的自定义状态决定选中态
-  syncLayoutPresetSelection(true);
+  // 初始化：按当前配置决定选中态
+  syncLayoutPresetSelection();
 
   // 布局卡片点击监听
   document.querySelectorAll('.preset-card').forEach(card => {
