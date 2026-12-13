@@ -1542,12 +1542,15 @@
       transform: translate(-50%, -50%) scale(0.75);
     }
 
+    /* 面板可折叠项目 */
+    .panel-collapsible[hidden] {
+      display: none !important;
+    }
+
     /* 展开的自定义面板 */
     .md-custom-panel {
       margin-top: 12px;
     }
-
-    .md-custom-panel[hidden] { display: none; }
 
     /* 壁纸模式下色板依然可直接点击选色（选中即自动切到「手动」），不置灰 */
 
@@ -2882,6 +2885,7 @@
     }
 
     .settings-card > .btn-card {
+      display: flex;
       width: calc(100% - 24px);
       margin: 6px 12px;
     }
@@ -3496,11 +3500,11 @@
                   </div>
                 </div>
               </div>
-              <button id="btn-edit-engine" class="btn btn-card" style="display:none;" type="button">
+              <button id="btn-edit-engine" class="btn btn-card panel-collapsible" hidden type="button">
                 <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
                 <span data-i18n="editCustomEngine">编辑自定义搜索引擎</span>
               </button>
-              <div id="force-bing-cn-row" class="setting-row" style="display:none;">
+              <div id="force-bing-cn-row" class="setting-row panel-collapsible" hidden>
                 <div class="setting-label-group">
                   <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M796-148 568-376q-12-13-25.5-26.5T516-428q38-24 61-64t23-88q0-75-52.5-127.5T420-760q-75 0-127.5 52.5T240-580q0 6 .5 11.5T242-557q-18 2-39.5 8T164-535q-2-11-3-22t-1-23q0-109 75.5-184.5T420-840q109 0 184.5 75.5T680-580q0 43-13.5 81.5T629-428l223 224q11 11 11.5 27.5T852-148q-11 11-28 11t-28-11Zm-516-52q33 0 56.5-23.5T360-280q0-33-23.5-56.5T280-360q-33 0-56.5 23.5T200-280q0 33 23.5 56.5T280-200Zm-96 36-29 9q-13 4-25.5-1T110-172l-8-14q-7-12-5-26t13-23l22-19q-2-13-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T228-420l6-29q3-14 13.5-22.5T272-480h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 10.5T376-396l29-9q13-4 25.5 1t19.5 16l8 14q7 12 5 26t-13 23l-22 19q2 13 2 26t-2 26l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T332-140l-6 29q-3 14-13.5 22.5T288-80h-16q-14 0-24.5-9T234-112l-6-28q-12-5-22.5-10.5T184-164Z"/></svg>
                   <span data-i18n="forceBingCN">使用必应中国版</span>
@@ -3699,7 +3703,7 @@
                   </div>
                   <input type="file" id="input-wallpaper-file" class="file-input-hidden" accept="image/*,video/*">
                   <!-- 「本地文件」显示选择文件；「自定义在线链接」显示编辑链接；恢复默认由下拉选「默认」完成 -->
-                  <div id="wallpaper-file-row" style="display: flex; gap: 8px; margin: 6px 0 12px; padding: 0 12px;">
+                  <div id="wallpaper-file-row" class="panel-collapsible" hidden style="display: flex; gap: 8px; margin: 6px 0 12px; padding: 0 12px;">
                     <button type="button" class="btn btn-card" id="btn-upload-wallpaper" style="flex: 1;" data-i18n="uploadFile">选择文件</button>
                     <button type="button" class="btn btn-card" id="btn-edit-online-wallpaper" style="flex: 1; display: none;" data-i18n="editCustomLink">编辑自定义链接</button>
                   </div>
@@ -3934,7 +3938,7 @@
                     </div>
 
                     <!-- 自定义面板：默认折叠，点末位卡片展开 -->
-                    <div class="md-custom-panel" id="md-custom-panel" hidden>
+                    <div class="md-custom-panel panel-collapsible" id="md-custom-panel" hidden>
                       <div class="md-hue-wrap">
                         <input type="range" id="md-hue-slider" class="md-hue-slider" min="0" max="360" step="1" value="220" aria-label="色相">
                       </div>

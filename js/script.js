@@ -2000,22 +2000,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const SETTINGS_PAGE_ANIM_MS = 200;
   let settingsPageAnimTimer = null;
-  let suppressSettingsHeightObserver = 0;
 
   /* 通用弹出面板高度过渡监听：内容尺寸变化时平滑过渡高度 */
   function observePopoverHeight(panel, targetSelector, {
     shouldSkip,
-    isSuppressed,
     hideOverflowY = false,
     onUpdate
   } = {}) {
     if (!panel || typeof ResizeObserver !== 'function') {
-      return { cancel: () => {}, syncHeight: () => {} };
+      return { cancel: () => {}, syncHeight: () => {}, suppress: () => {}, unsuppress: () => {} };
     }
     let heightAnim = null;
     let heightAnimTimer = null;
     let lastHeight = 0;
     let wasActive = false;
+    let suppressCount = 0;
 
     const cancel = () => {
       if (heightAnim) {
@@ -2035,6 +2034,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
+    const suppress = () => { suppressCount++; };
+    const unsuppress = () => { suppressCount = Math.max(0, suppressCount - 1); };
+
     if (typeof MutationObserver === 'function') {
       new MutationObserver(() => {
         const isActive = panel.classList.contains('active');
@@ -2051,7 +2053,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new ResizeObserver(() => {
       if (!panel.classList.contains('active')) return;
       if (shouldSkip && shouldSkip()) return;
-      if (isSuppressed && isSuppressed()) {
+      if (suppressCount > 0) {
         lastHeight = panel.getBoundingClientRect().height;
         if (onUpdate) onUpdate();
         return;
@@ -2091,7 +2093,140 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    return { cancel, syncHeight };
+    const ctrl = { cancel, syncHeight, suppress, unsuppress };
+    panel._heightCtrl = ctrl;
+    return ctrl;
+  }
+
+  /* 通用面板项目出现/消失动画：按自然盒模型尺寸平滑展开与收起 */
+  const panelItemAnimMap = new WeakMap();
+
+  function setPanelItemVisible(el, open, { clipPath = 'inset(0)' } = {}) {
+    if (!el) return;
+    const prev = panelItemAnimMap.get(el);
+    if (prev && prev.target === open) return;
+    if (!prev && !el.hidden === open) return;
+
+    const panel = el.closest('.popover-panel');
+    const subpage = el.closest('.settings-page');
+    const inMainOfSettings = panel === popoverSettings && !subpage;
+    const isPageVisible = subpage
+      ? subpage.classList.contains('active')
+      : (inMainOfSettings ? !panel.classList.contains('in-subpage') : true);
+    const isPanelAnimating = panel === popoverSettings && Boolean(settingsPageAnimTimer);
+    const canAnimate = Boolean(
+      panel?.classList.contains('active') &&
+      isPageVisible &&
+      !isPanelAnimating &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+
+    const readBox = () => {
+      const cs = getComputedStyle(el);
+      const isBorderBox = cs.boxSizing === 'border-box';
+      const rectH = el.getBoundingClientRect().height;
+      const paddingTop = parseFloat(cs.paddingTop) || 0;
+      const paddingBottom = parseFloat(cs.paddingBottom) || 0;
+      const borderTopWidth = parseFloat(cs.borderTopWidth) || 0;
+      const borderBottomWidth = parseFloat(cs.borderBottomWidth) || 0;
+      const opacity = parseFloat(cs.opacity);
+      return {
+        height: isBorderBox ? rectH : Math.max(0, rectH - paddingTop - paddingBottom - borderTopWidth - borderBottomWidth),
+        marginTop: parseFloat(cs.marginTop) || 0,
+        marginBottom: parseFloat(cs.marginBottom) || 0,
+        paddingTop,
+        paddingBottom,
+        borderTopWidth,
+        borderBottomWidth,
+        opacity: Number.isNaN(opacity) ? (open ? 0 : 1) : opacity
+      };
+    };
+
+    const zeroBox = {
+      height: 0,
+      marginTop: 0,
+      marginBottom: 0,
+      paddingTop: 0,
+      paddingBottom: 0,
+      borderTopWidth: 0,
+      borderBottomWidth: 0,
+      opacity: 0
+    };
+
+    if (!canAnimate) {
+      if (prev) prev.abort();
+      el.hidden = !open;
+      return;
+    }
+
+    let from;
+    if (prev) {
+      from = readBox();
+      prev.abort();
+    } else if (open) {
+      from = { ...zeroBox };
+    } else {
+      from = readBox();
+      from.opacity = 1;
+    }
+
+    el.hidden = false;
+    const to = open ? { ...readBox(), opacity: 1 } : { ...zeroBox };
+    const fromY = -4 * (1 - from.opacity);
+    const toY = open ? 0 : -4;
+
+    const toKeyframe = (box, y) => ({
+      height: box.height + 'px',
+      marginTop: box.marginTop + 'px',
+      marginBottom: box.marginBottom + 'px',
+      paddingTop: box.paddingTop + 'px',
+      paddingBottom: box.paddingBottom + 'px',
+      borderTopWidth: box.borderTopWidth + 'px',
+      borderBottomWidth: box.borderBottomWidth + 'px',
+      opacity: box.opacity,
+      transform: `translateY(${y}px)`
+    });
+
+    const heightCtrl = panel?._heightCtrl;
+    el.style.minHeight = '0px';
+    el.style.clipPath = clipPath;
+    el.style.pointerEvents = open ? '' : 'none';
+    heightCtrl?.suppress();
+
+    let cleaned = false;
+    const cleanup = (finished) => {
+      if (cleaned) return;
+      cleaned = true;
+      if (panelItemAnimMap.get(el) === state) {
+        panelItemAnimMap.delete(el);
+      }
+      el.style.minHeight = '';
+      el.style.clipPath = '';
+      el.style.pointerEvents = '';
+      if (finished && !open) el.hidden = true;
+      if (panel?.classList.contains('active')) {
+        heightCtrl?.syncHeight();
+        if (panel === popoverSettings) updateSettingsScrollbar();
+      }
+      heightCtrl?.unsuppress();
+      if (finished && open) syncOverflowScroll(el);
+    };
+
+    const anim = el.animate(
+      [toKeyframe(from, fromY), toKeyframe(to, toY)],
+      { duration: SETTINGS_PAGE_ANIM_MS, easing: 'ease' }
+    );
+    const state = {
+      target: open,
+      anim,
+      abort: () => {
+        try { anim.cancel(); } catch (e) { /* 已结束 */ }
+        cleanup(false);
+      }
+    };
+    panelItemAnimMap.set(el, state);
+    anim.onfinish = () => cleanup(true);
+    anim.oncancel = () => cleanup(false);
   }
 
   const settingsHeightCtrl = observePopoverHeight(
@@ -2099,7 +2234,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ':scope > .settings-content, :scope > .settings-page',
     {
       shouldSkip: () => Boolean(settingsPageAnimTimer),
-      isSuppressed: () => suppressSettingsHeightObserver > 0,
       hideOverflowY: true,
       onUpdate: () => updateSettingsScrollbar()
     }
@@ -3064,86 +3198,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     });
   }
 
-  let mdCustomPanelAnim = null;
-  let mdCustomPanelAnimTarget = null;
   function setCustomPanelOpen(open) {
     if (!mdCustomPanel || !mdSwatchCustom) return;
     mdSwatchCustom.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (mdCustomPanelAnim && mdCustomPanelAnimTarget === open) return;
-    const isVisible = !mdCustomPanel.hidden;
-    if (!mdCustomPanelAnim && isVisible === open) return;
-
-    const canAnimate = popoverSettings?.classList.contains('active') &&
-      settingsPageColor?.classList.contains('active') &&
-      !settingsPageAnimTimer &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!canAnimate) {
-      if (mdCustomPanelAnim) {
-        try { mdCustomPanelAnim.cancel(); } catch (e) { /* 已结束 */ }
-      }
-      mdCustomPanel.hidden = !open;
-      return;
-    }
-
-    let fromHeight, fromMargin, fromOpacity, fromY;
-    if (mdCustomPanelAnim) {
-      const cs = getComputedStyle(mdCustomPanel);
-      fromHeight = mdCustomPanel.getBoundingClientRect().height;
-      fromMargin = parseFloat(cs.marginTop) || 0;
-      fromOpacity = parseFloat(cs.opacity);
-      if (Number.isNaN(fromOpacity)) fromOpacity = open ? 0 : 1;
-      fromY = open ? -4 * (1 - fromOpacity) : -4 * (1 - fromOpacity);
-      try { mdCustomPanelAnim.cancel(); } catch (e) { /* 已结束 */ }
-    } else if (open) {
-      fromHeight = 0;
-      fromMargin = 0;
-      fromOpacity = 0;
-      fromY = -4;
-    } else {
-      const cs = getComputedStyle(mdCustomPanel);
-      fromHeight = mdCustomPanel.getBoundingClientRect().height;
-      fromMargin = parseFloat(cs.marginTop) || 12;
-      fromOpacity = 1;
-      fromY = 0;
-    }
-
-    mdCustomPanel.hidden = false;
-    const naturalHeight = mdCustomPanel.scrollHeight || 44;
-    const toHeight = open ? naturalHeight : 0;
-    const toMargin = open ? 12 : 0;
-    const toOpacity = open ? 1 : 0;
-    const toY = open ? 0 : -4;
-
-    mdCustomPanel.style.clipPath = 'inset(0 -8px)';
-    mdCustomPanel.style.pointerEvents = open ? '' : 'none';
-    suppressSettingsHeightObserver++;
-    mdCustomPanelAnimTarget = open;
-    let cleaned = false;
-    const cleanup = (finished) => {
-      if (cleaned) return;
-      cleaned = true;
-      suppressSettingsHeightObserver = Math.max(0, suppressSettingsHeightObserver - 1);
-      mdCustomPanelAnim = null;
-      mdCustomPanelAnimTarget = null;
-      mdCustomPanel.style.clipPath = '';
-      mdCustomPanel.style.pointerEvents = '';
-      if (finished && !open) mdCustomPanel.hidden = true;
-      if (popoverSettings?.classList.contains('active')) {
-        settingsHeightCtrl.syncHeight();
-        updateSettingsScrollbar();
-      }
-    };
-
-    mdCustomPanelAnim = mdCustomPanel.animate(
-      [
-        { height: fromHeight + 'px', marginTop: fromMargin + 'px', opacity: fromOpacity, transform: `translateY(${fromY}px)` },
-        { height: toHeight + 'px', marginTop: toMargin + 'px', opacity: toOpacity, transform: `translateY(${toY}px)` }
-      ],
-      { duration: SETTINGS_PAGE_ANIM_MS, easing: 'ease' }
-    );
-    mdCustomPanelAnim.onfinish = () => cleanup(true);
-    mdCustomPanelAnim.oncancel = () => cleanup(false);
+    setPanelItemVisible(mdCustomPanel, open, { clipPath: 'inset(0 -8px)' });
   }
   mdSwatchCustom?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -3382,16 +3440,12 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 动态管理自定义搜索引擎编辑按钮显隐
   function updateEngineEditButton(engine) {
-    if (btnEditEngine) {
-      btnEditEngine.style.display = engine === 'custom' ? 'inline-flex' : 'none';
-    }
+    setPanelItemVisible(btnEditEngine, engine === 'custom');
   }
 
-  // 根据当前引擎决定是否显示"强制必应中国版"选项行
+  // 根据当前引擎决定是否显示"使用必应中国版"选项行
   function updateForceBingCNRow(engine) {
-    if (forceBingCNRow) {
-      forceBingCNRow.style.display = engine === 'bing' ? 'flex' : 'none';
-    }
+    setPanelItemVisible(forceBingCNRow, engine === 'bing');
   }
 
     // 时间开关相关函数
@@ -3703,13 +3757,15 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (!wallpaperFileRow) return;
     const value = selectWallpaperSource?.value || 'default';
     const showRow = (value === 'local' || value === 'online');
-    wallpaperFileRow.style.display = showRow ? 'flex' : 'none';
-    if (btnUploadWallpaper) {
-      btnUploadWallpaper.style.display = value === 'local' ? '' : 'none';
+    if (showRow) {
+      if (btnUploadWallpaper) {
+        btnUploadWallpaper.style.display = value === 'local' ? '' : 'none';
+      }
+      if (btnEditOnlineWallpaper) {
+        btnEditOnlineWallpaper.style.display = value === 'online' ? '' : 'none';
+      }
     }
-    if (btnEditOnlineWallpaper) {
-      btnEditOnlineWallpaper.style.display = value === 'online' ? '' : 'none';
-    }
+    setPanelItemVisible(wallpaperFileRow, showRow);
   }
 
   // 当前已经渲染到页面上的壁纸标识（类型 + 地址）。
