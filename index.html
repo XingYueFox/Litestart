@@ -323,18 +323,18 @@
       transition: background-color 0.08s ease, transform 0.12s ease;
     }
 
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle {
+    body.bg-enabled[data-enhanced-visibility="true"] #menu {
       transition: background-color 0.08s ease, border-radius 0.12s ease, transform 0.12s ease;
     }
 
-    /* 九点菜单与时间显示相邻：相接一侧内角收小 */
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active) {
+    /* 功能菜单与时间显示相邻：相接一侧内角收小 */
+    body.bg-enabled[data-enhanced-visibility="true"] #menu:has(+ #time-display.active) {
       border-radius: 8px 3px 3px 8px;
     }
 
     /* 悬停或菜单展开时恢复完整圆角 */
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active):hover,
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active).active {
+    body.bg-enabled[data-enhanced-visibility="true"] #menu:has(+ #time-display.active):hover,
+    body.bg-enabled[data-enhanced-visibility="true"] #menu:has(+ #time-display.active).active {
       border-radius: 8px;
     }
 
@@ -433,6 +433,8 @@
       inset-inline-end: 0;
       z-index: 20;
       fill: var(--neutral-foreground-rest);
+      opacity: 0;
+      transition: opacity 0.15s ease;
     }
 
     #header > div {
@@ -660,7 +662,7 @@
       /* 纯平风格：用透明描边保留 1px 几何 */
       border: 1px solid transparent;
       background-color: var(--btn-secondary-bg);
-      color: var(--btn-secondary-text);
+      color: var(--settings-text-primary);
       padding: 0 12px 0 10px;
       font-size: 13px;
       cursor: pointer;
@@ -712,7 +714,6 @@
       /* 不加框：透明底，视觉上只是「当前值 + 箭头」 */
       background-color: transparent;
       border-color: transparent;
-      color: var(--settings-text-primary);
       /* 文字居右、紧贴箭头，不留中间空档 */
       justify-content: flex-end;
       gap: 4px;
@@ -805,15 +806,28 @@
       transition: opacity 0.08s ease-out, transform 0.08s ease-out;
     }
 
-    /* 选项样式 */
+    /* 选项样式：左侧预留选中圆点位，使全部选项文字左缘对齐 */
     .custom-select-option {
-      padding: 8px 12px;
+      position: relative;
+      padding: 8px 12px 8px 24px;
       cursor: pointer;
       font-size: 13px;
       color: var(--settings-text-primary);
       white-space: nowrap;
       overflow: hidden;
       transition: background-color 0.08s ease, color 0.08s ease;
+    }
+
+    .custom-select-option.selected::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent-foreground-rest);
+      transform: translateY(-50%);
     }
 
     .custom-select-option:hover,
@@ -1838,6 +1852,14 @@
       transition: opacity 0.15s ease;
     }
 
+    /* 首屏就绪前禁用所有过渡，避免初始配色与布局同步触发从默认态到目标态的过渡动画 */
+    html:not([data-ready]) *,
+    html:not([data-ready]) *::before,
+    html:not([data-ready]) *::after {
+      transition: none !important;
+    }
+
+    html[data-ready] #header,
     html[data-ready] #inner {
       opacity: 1;
     }
@@ -2871,7 +2893,7 @@
       font-weight: 400;
       border: 1px solid transparent;
       background-color: var(--btn-secondary-bg);
-      color: var(--btn-secondary-text);
+      color: var(--settings-text-primary);
     }
 
     .btn-card:hover {
@@ -3042,7 +3064,7 @@
 
 
     /* 功能菜单配置 */
-    #popover-waffle {
+    #popover-menu {
       left: 0;
       width: 340px;
       padding: 12px;
@@ -3056,12 +3078,12 @@
       border-radius: 12px;
     }
 
-    #popover-waffle > * {
+    #popover-menu > * {
       flex-shrink: 0;
     }
 
     /* 功能菜单内无图标设置行：左侧预留图标与间距宽度，与带图标项文字对齐 */
-    #popover-waffle .setting-label-group:not(:has(> svg)) {
+    #popover-menu .setting-label-group:not(:has(> svg)) {
       padding-left: 26px;
     }
 
@@ -3454,8 +3476,8 @@
       <!-- 顶部导航栏 -->
       <div id="header">
         <div>
-          <button id="waffle" class="header-button" type="button" aria-label="Litestart~" data-tooltip="Litestart~" data-tooltip-placement="bottom">
-            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h13M4 18h10"/></svg>
+          <button id="menu" class="header-button" type="button" aria-label="Litestart~" data-tooltip="Litestart~" data-tooltip-placement="bottom">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="M160-680q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h640q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H160Zm0 480q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h640q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H160Zm0-240q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Z"/></svg>
           </button>
 
           <!-- 时间显示：与菜单按钮同一行 -->
@@ -3464,7 +3486,7 @@
             <span class="time-date"></span>
           </div>
           <!-- 左侧菜单 -->
-          <div id="popover-waffle" class="popover-panel">
+          <div id="popover-menu" class="popover-panel">
             <!-- 搜索设置 -->
             <div class="settings-card">
               <!-- 标题与下拉合并为同一行：左标签、右当前值 -->

@@ -2010,9 +2010,9 @@ async function checkForUpdate({ force = false } = {}) {
 
 document.addEventListener('DOMContentLoaded', () => {
   // DOM元素引用
-  const btnWaffle = document.getElementById('waffle');
+  const btnMenu = document.getElementById('menu');
   const btnSettings = document.getElementById('settings');
-  const popoverWaffle = document.getElementById('popover-waffle');
+  const popoverMenu = document.getElementById('popover-menu');
   const popoverSettings = document.getElementById('popover-settings');
 
   // 面板展开期间，让对应的触发按钮保持"悬停"高亮，直到面板关闭。
@@ -2020,11 +2020,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // 点面板外、点菜单项）都会自动取消高亮，不必逐处补代码。
   function syncHeaderButtonActive() {
     btnSettings?.classList.toggle('active', !!popoverSettings?.classList.contains('active'));
-    btnWaffle?.classList.toggle('active', !!popoverWaffle?.classList.contains('active'));
+    btnMenu?.classList.toggle('active', !!popoverMenu?.classList.contains('active'));
   }
   if (typeof MutationObserver === 'function') {
     const headerButtonObserver = new MutationObserver(syncHeaderButtonActive);
-    [popoverSettings, popoverWaffle].forEach((el) => {
+    [popoverSettings, popoverMenu].forEach((el) => {
       if (el) headerButtonObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
     });
   }
@@ -2295,7 +2295,7 @@ document.addEventListener('DOMContentLoaded', () => {
       onUpdate: () => updateSettingsScrollbar()
     }
   );
-  observePopoverHeight(popoverWaffle, ':scope > *');
+  observePopoverHeight(popoverMenu, ':scope > *');
 
   // 仅切换页面的显示状态（不含动画），供动画与"减少动态效果"两条路径复用
   function applySettingsPageClasses(name) {
@@ -2750,7 +2750,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener(HIDE_UPDATE_LAYERS_EVT, closeUpdateSkipMenu);
 
   function openAboutModal() {
-    popoverWaffle?.classList.remove('active');
+    popoverMenu?.classList.remove('active');
     popoverSettings?.classList.remove('active');
     document.getElementById('modal-about')?.classList.add('active');
     refreshUpdateNotice();   // 不 await，避免阻塞弹窗打开动画
@@ -3426,21 +3426,21 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     popoverToToggle.classList.toggle('active');
   }
 
-  btnWaffle?.addEventListener('click', (e) => {
+  btnMenu?.addEventListener('click', (e) => {
     e.stopPropagation();
     // 顶栏按钮的点击会阻断 document 上的关闭逻辑，这里显式收起搜索建议，
     // 否则建议面板会与弹出面板同时显示
     closeSuggestions();
-    togglePopover(popoverWaffle, popoverSettings);
-    if (popoverWaffle?.classList.contains('active')) {
-      syncOverflowScroll(popoverWaffle);
+    togglePopover(popoverMenu, popoverSettings);
+    if (popoverMenu?.classList.contains('active')) {
+      syncOverflowScroll(popoverMenu);
     }
   });
 
   btnSettings?.addEventListener('click', (e) => {
     e.stopPropagation();
     closeSuggestions();
-    togglePopover(popoverSettings, popoverWaffle);
+    togglePopover(popoverSettings, popoverMenu);
     // 打开时保留上次所在的页面（点外部收起不会重置页面状态，刷新页面才会回到主设置页），
     // 这里只同步一下滚动条，避免高度变化后滑块位置不对
     if (popoverSettings?.classList.contains('active')) {
@@ -3457,8 +3457,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     // 若按"面板外"处理，点一下弹窗就会把设置面板一起收起，很反直觉，所以直接跳过
     if (e.target.closest && e.target.closest('.modal-overlay')) return;
 
-    if (!popoverWaffle?.contains(e.target) && !btnWaffle?.contains(e.target)) {
-      popoverWaffle?.classList.remove('active');
+    if (!popoverMenu?.contains(e.target) && !btnMenu?.contains(e.target)) {
+      popoverMenu?.classList.remove('active');
     }
     if (!popoverSettings?.contains(e.target) && !btnSettings?.contains(e.target)) {
       popoverSettings?.classList.remove('active');
@@ -3680,6 +3680,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   setLayoutAttr(savedLayout === 'hidden' ? 'focused' : savedLayout);
   // 应用快速链接位置（"底部"模式会强制一行并锁定数量下拉）
   applyQuicklinkPosition();
+  // 首屏前同步写入仅依赖 localStorage 的背景相关类与属性，避免等 IndexedDB 期间布局与底色跳变
+  document.body.classList.toggle('bg-enabled', !!bgEnabled);
+  applyEnhancedVisibility();
+  applyBgVignette();
 
   // 背景显隐及渲染逻辑
   function applyBackgroundState() {
@@ -4266,7 +4270,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 打开管理配置文件弹窗（默认选中“导出配置”）
   btnManageProfiles?.addEventListener('click', () => {
-    popoverWaffle?.classList.remove('active'); // 关闭菜单
+    popoverMenu?.classList.remove('active'); // 关闭菜单
     setManageSelectedAction(DEFAULT_MANAGE_ACTION);
     modalManageProfiles?.classList.add('active');
   });
@@ -5882,7 +5886,7 @@ function onDrop(e) {
   // 注意：不排除 ntp-quicklinks 容器本身——展望布局下它被拉伸铺满搜索框
   // 以下的整片区域，排除容器会导致该片空白右键无响应；空白处应弹出页面菜单
   const contextMenuExclude = [
-    '#header', '#popover-settings', '#popover-waffle',
+    '#header', '#popover-settings', '#popover-menu',
     '#search-container', '.quicklink-item',
     '.modal-overlay', '.modal-dialog', '.context-menu'
   ].join(',');
@@ -5896,9 +5900,9 @@ function onDrop(e) {
     // 其余位置一律屏蔽浏览器菜单
     e.preventDefault();
     // 右键外部时收起已展开的面板，与左键点击一致
-    if (!target.closest('#popover-settings, #popover-waffle, #settings, #waffle')) {
+    if (!target.closest('#popover-settings, #popover-menu, #settings, #menu')) {
       popoverSettings?.classList.remove('active');
-      popoverWaffle?.classList.remove('active');
+      popoverMenu?.classList.remove('active');
     }
     // 交互区域不弹出页面菜单，只有背景与空白处才弹
     if (target.closest(contextMenuExclude)) return;

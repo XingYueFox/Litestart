@@ -16,6 +16,8 @@
   // 放行首屏：幂等，正常路径与兜底路径都可能调用
   function markReady() {
     if (document.documentElement.getAttribute('data-ready') === '1') return;
+    // 在放行并恢复过渡前强制提交一次样式计算，使首屏前写入的配色与布局直接生效
+    void document.documentElement.offsetHeight;
     document.documentElement.setAttribute('data-ready', '1');
   }
 
