@@ -641,6 +641,7 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
+      overflow: hidden;
     }
 
     .custom-select-preset-icon {
@@ -708,6 +709,7 @@
     .setting-row .custom-select-wrapper {
       width: auto;
       max-width: 60%;
+      min-width: 0;
     }
 
     .setting-row .custom-select-display {
@@ -732,7 +734,6 @@
     .setting-row .custom-select-text {
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* 含下拉的整行：整行可点击，悬停背景与内容同宽 */
@@ -816,6 +817,8 @@
       cursor: pointer;
       font-size: 13px;
       color: var(--settings-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
       transition: background-color 0.08s ease, color 0.08s ease;
     }
 
@@ -1073,34 +1076,98 @@
       font-weight: 600;
     }
 
-    /* 长文案（俄语等）不被截断：JS 量出溢出距离后，内层文字来回平移。
-       裁切窗口只框住文字本身（不含图标），所以滚动时可见范围始终是这块固定区域 */
-    .theme-option-label {
-      min-width: 0;
+    /* 超宽单行文本来回滚动：由脚本测量溢出距离后挂上 .is-overflowing / .overflowing */
+    @property --fade-l {
+      syntax: '<length>';
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @property --fade-r {
+      syntax: '<length>';
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    .marquee-clip {
+      display: block;
+      width: 100%;
       overflow: hidden;
     }
 
-    .theme-option-label-inner {
+    .is-overflowing {
+      --fade-l: 0px;
+      --fade-r: 8px;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--fade-l),
+        #000 calc(100% - var(--fade-r)),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--fade-l),
+        #000 calc(100% - var(--fade-r)),
+        transparent 100%
+      );
+      animation: text-overflow-fade var(--marquee-dur, 5.71s) linear infinite;
+    }
+
+    .marquee-inner {
       display: inline-block;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .theme-option-label-inner.overflowing {
-      animation: theme-label-scroll 5.71s linear infinite;   /* 35% ≈ 2s 停顿 */
+    .marquee-inner.overflowing {
+      animation: text-overflow-scroll var(--marquee-dur, 5.71s) linear infinite;
     }
 
-    /* 匀速移动，两端停顿等长（各 35%）。
-       起点停跨越循环接缝，拆成首尾各 17.5%（合计 35%），与终点停一致 */
-    @keyframes theme-label-scroll {
-      0%, 17.5%    { transform: translateX(var(--label-scroll-x, 0)); }
-      32.5%, 67.5% { transform: translateX(calc(-1 * var(--label-scroll-x, 0))); }
-      82.5%, 100%  { transform: translateX(var(--label-scroll-x, 0)); }
+    /* 匀速移动，两端停顿等长（各 35%；起点拆为首尾各 17.5%） */
+    @keyframes text-overflow-scroll {
+      0%, 17.5%    { transform: translateX(0); }
+      32.5%, 67.5% { transform: translateX(calc(-1 * var(--marquee-x, 0px))); }
+      82.5%, 100%  { transform: translateX(0); }
+    }
+
+    /* 边缘柔化与滚动同步：停在首/尾端时去掉该侧柔化，滚动经过中段时两侧同时柔化 */
+    @keyframes text-overflow-fade {
+      0%, 17.5%    { --fade-l: 0px; --fade-r: 8px; }
+      19.5%, 30.5% { --fade-l: 8px; --fade-r: 8px; }
+      32.5%, 67.5% { --fade-l: 8px; --fade-r: 0px; }
+      69.5%, 80.5% { --fade-l: 8px; --fade-r: 8px; }
+      82.5%, 100%  { --fade-l: 0px; --fade-r: 8px; }
+    }
+
+    /* 隐藏态弹层与快捷链接不播放滚动动画（快捷链接仅保留右侧柔化裁切） */
+    .popover-panel:not(.active) .is-overflowing,
+    .popover-panel:not(.active) .marquee-inner.overflowing,
+    .custom-select-dropdown:not(.active) .is-overflowing,
+    .custom-select-dropdown:not(.active) .marquee-inner.overflowing,
+    .modal-overlay:not(.active) .is-overflowing,
+    .modal-overlay:not(.active) .marquee-inner.overflowing,
+    #search-container:not(.suggestions-open) #suggestions-box .is-overflowing,
+    #search-container:not(.suggestions-open) #suggestions-box .marquee-inner.overflowing,
+    .quicklink-item .is-overflowing,
+    .quicklink-item .marquee-inner.overflowing,
+    #fakebox.has-value #placeholder.is-overflowing,
+    #fakebox.has-value #placeholder .marquee-inner.overflowing {
+      animation: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .theme-option-label-inner.overflowing {
+      .is-overflowing,
+      .marquee-inner.overflowing {
         animation: none;
       }
+    }
+
+    /* 主题模式文字裁切窗口（不含图标） */
+    .theme-option-label {
+      min-width: 0;
+      overflow: hidden;
     }
 
     .theme-option svg {
@@ -1221,13 +1288,12 @@
     }
 
     .preset-card-label {
+      display: block;
+      width: 100%;
       font-size: 11px;
       color: var(--settings-text-primary);
       text-align: center;
-      max-width: 100%;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     /* 图标按钮 */
@@ -2052,7 +2118,6 @@
       font-weight: 400;
       line-height: 24px;
       margin: 0;
-      text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
     }
@@ -2192,9 +2257,9 @@
 
     .suggestion-text {
       flex: 1;
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* 词条右侧「填入搜索框」按钮：平时隐形但保留占位，悬停/键盘选中时淡入。
@@ -2424,7 +2489,6 @@
       
       font-size: 13px;          /* 比 .quicklink-item 继承来的 12px 大一号 */
       overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
       text-align: center;
       /* 名称只是展示，不允许被选中或拖动 */
@@ -3880,7 +3944,7 @@
                           <circle cx="12" cy="15.5" r="2"/><circle cx="18.4" cy="15.5" r="2"/><circle cx="24.8" cy="15.5" r="2"/><circle cx="31.2" cy="15.5" r="2"/><circle cx="37.6" cy="15.5" r="2"/><circle cx="44" cy="15.5" r="2"/>
                         </svg>
                       </div>
-                      <span class="preset-card-label" data-i18n="inspirational">展望</span>
+                      <span class="preset-card-label"><span class="marquee-inner" data-i18n="inspirational">展望</span></span>
                     </div>
                     <div class="preset-card" data-layout-val="focused">
                       <div class="preset-thumb">
@@ -3889,7 +3953,7 @@
                           <circle cx="12" cy="22" r="2"/><circle cx="18.4" cy="22" r="2"/><circle cx="24.8" cy="22" r="2"/><circle cx="31.2" cy="22" r="2"/><circle cx="37.6" cy="22" r="2"/><circle cx="44" cy="22" r="2"/>
                         </svg>
                       </div>
-                      <span class="preset-card-label" data-i18n="focused">聚焦</span>
+                      <span class="preset-card-label"><span class="marquee-inner" data-i18n="focused">聚焦</span></span>
                     </div>
                     <div class="preset-card" data-layout-val="appreciate">
                       <div class="preset-thumb">
@@ -3897,13 +3961,13 @@
                           <circle cx="12" cy="30.5" r="2"/><circle cx="18.4" cy="30.5" r="2"/><circle cx="24.8" cy="30.5" r="2"/><circle cx="31.2" cy="30.5" r="2"/><circle cx="37.6" cy="30.5" r="2"/><circle cx="44" cy="30.5" r="2"/>
                         </svg>
                       </div>
-                      <span class="preset-card-label" data-i18n="appreciate">窗台</span>
+                      <span class="preset-card-label"><span class="marquee-inner" data-i18n="appreciate">窗台</span></span>
                     </div>
                     <div class="preset-card" data-layout-val="custom">
                       <div class="preset-thumb">
                         <svg class="preset-thumb-icon" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-17 0-28.5-11.5T440-160v-160q0-17 11.5-28.5T480-360q17 0 28.5 11.5T520-320v40h280q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H520v40q0 17-11.5 28.5T480-120Zm-320-80q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h160q17 0 28.5 11.5T360-240q0 17-11.5 28.5T320-200H160Zm160-160q-17 0-28.5-11.5T280-400v-40H160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h120v-40q0-17 11.5-28.5T320-600q17 0 28.5 11.5T360-560v160q0 17-11.5 28.5T320-360Zm160-80q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520h320q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H480Zm160-160q-17 0-28.5-11.5T600-640v-160q0-17 11.5-28.5T640-840q17 0 28.5 11.5T680-800v40h120q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H680v40q0 17-11.5 28.5T640-600Zm-480-80q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h320q17 0 28.5 11.5T520-720q0 17-11.5 28.5T480-680H160Z"/></svg>
                       </div>
-                      <span class="preset-card-label" data-i18n="custom">自定义</span>
+                      <span class="preset-card-label"><span class="marquee-inner" data-i18n="custom">自定义</span></span>
                     </div>
                   </div>
                 </div>
@@ -4069,15 +4133,15 @@
                   <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="主题模式">
                     <button type="button" class="theme-option" data-theme-val="auto" role="radio" aria-checked="true">
                       <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M408-412h146l25 73q3 8 10.5 13.5T606-320q15 0 23.5-12.5T633-359L519-661q-3-9-11-14t-17-5h-22q-9 0-17 5t-11 14L327-360q-5 14 3.5 27t24.5 13q10 0 17.5-5.5T383-340l25-72Zm18-52 52-150h4l52 150H426Zm-80 304H240q-33 0-56.5-23.5T160-240v-106l-77-78q-11-12-17-26.5T60-480q0-15 6-29.5T83-536l77-78v-106q0-33 23.5-56.5T240-800h106l78-77q12-11 26.5-17t29.5-6q15 0 29.5 6t26.5 17l78 77h106q33 0 56.5 23.5T800-720v106l77 78q11 12 17 26.5t6 29.5q0 15-6 29.5T877-424l-77 78v106q0 33-23.5 56.5T720-160H614l-78 77q-12 11-26.5 17T480-60q-15 0-29.5-6T424-83l-78-77Zm34-80 100 100 100-100h140v-140l100-100-100-100v-140H580L480-820 380-720H240v140L140-480l100 100v140h140Zm100-240Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeAuto">系统</span></span>
+                      <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeAuto">系统</span></span>
                     </button>
                     <button type="button" class="theme-option" data-theme-val="light" role="radio" aria-checked="false">
                       <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM80-440q-17 0-28.5-11.5T40-480q0-17 11.5-28.5T80-520h80q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440H80Zm720 0q-17 0-28.5-11.5T760-480q0-17 11.5-28.5T800-520h80q17 0 28.5 11.5T920-480q0 17-11.5 28.5T880-440h-80ZM451.5-771.5Q440-783 440-800v-80q0-17 11.5-28.5T480-920q17 0 28.5 11.5T520-880v80q0 17-11.5 28.5T480-760q-17 0-28.5-11.5Zm0 720Q440-63 440-80v-80q0-17 11.5-28.5T480-200q17 0 28.5 11.5T520-160v80q0 17-11.5 28.5T480-40q-17 0-28.5-11.5ZM226-678l-43-42q-12-11-11.5-28t11.5-29q12-12 29-12t28 12l42 43q11 12 11 28t-11 28q-11 12-27.5 11.5T226-678Zm494 495-42-43q-11-12-11-28.5t11-27.5q11-12 27.5-11.5T734-282l43 42q12 11 11.5 28T777-183q-12 12-29 12t-28-12Zm-42-495q-12-11-11.5-27.5T678-734l42-43q11-12 28-11.5t29 11.5q12 12 12 29t-12 28l-43 42q-12 11-28 11t-28-11ZM183-183q-12-12-12-29t12-28l43-42q12-11 28.5-11t27.5 11q12 11 11.5 27.5T282-226l-42 43q-11 12-28 11.5T183-183Zm297-297Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeLight">浅色</span></span>
+                      <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeLight">浅色</span></span>
                     </button>
                     <button type="button" class="theme-option" data-theme-val="dark" role="radio" aria-checked="false">
                       <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeDark">深色</span></span>
+                      <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeDark">深色</span></span>
                     </button>
                   </div>
                 </div>

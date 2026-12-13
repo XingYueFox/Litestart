@@ -991,7 +991,7 @@ function applyLanguage(langConfig) {
   try {
     applySearchPlaceholder();
     updateCustomEngineOption();
-    setupThemeOptionScroll();   // 文案长度随语言变化，需重新量一次
+    syncOverflowScroll();   // 文案长度随语言变化，重新测量溢出滚动
     updateIconPresetOption();   // 「预置（图标名）」里的名称也随语言变
   } catch (err) {
     console.warn('搜索框提示同步失败:', err);
@@ -1547,6 +1547,7 @@ function decodeInput(str) {
         const selectedOption = nativeSelect.options[nativeSelect.selectedIndex];
         if (selectedOption) {
           textEl.textContent = selectedOption.textContent.trim();
+          syncOverflowScroll(display);
         }
       }
 
@@ -1569,6 +1570,7 @@ function decodeInput(str) {
         display.classList.add('active');
         dropdown.classList.add('active');
         dropdown.style.transform = '';
+        syncOverflowScroll(dropdown);
       }
 
       // 构建下拉面板 DOM —— 从原生 select 的 options 生成自定义选项
@@ -1752,6 +1754,7 @@ function refreshCustomSelects() {
         });
       });
   });
+  syncOverflowScroll();
 }
 
 //  检查更新实现
@@ -2067,7 +2070,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 系统开启"减少动态效果"时直接切换，不做过渡
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       applySettingsPageClasses(name);
-      if (name === 'color') setupThemeOptionScroll();
+      syncOverflowScroll(popoverSettings);
       popoverSettings.scrollTop = 0;
       lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
       updateSettingsScrollbar();
@@ -2088,7 +2091,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     popoverSettings.classList.add('page-fading');
     applySettingsPageClasses(name);
-    if (name === 'color') setupThemeOptionScroll();
+    syncOverflowScroll(popoverSettings);
     popoverSettings.scrollTop = 0;
 
     void popoverSettings.offsetHeight;
@@ -3195,7 +3198,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
 
     // 选中项会加粗，文字宽度随之变化，重新量一次
-    setupThemeOptionScroll();
+    syncOverflowScroll(popoverSettings);
 
     // 明暗切换后色板的 tonal 底色要跟着换一套（renderMdSwatches 定义在下方，
     // 用 typeof 兜住首次调用的时序）
@@ -3258,6 +3261,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     // 否则建议面板会与弹出面板同时显示
     closeSuggestions();
     togglePopover(popoverWaffle, popoverSettings);
+    if (popoverWaffle?.classList.contains('active')) {
+      syncOverflowScroll(popoverWaffle);
+    }
   });
 
   btnSettings?.addEventListener('click', (e) => {
@@ -3267,6 +3273,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     // 打开时保留上次所在的页面（点外部收起不会重置页面状态，刷新页面才会回到主设置页），
     // 这里只同步一下滚动条，避免高度变化后滑块位置不对
     if (popoverSettings?.classList.contains('active')) {
+      syncOverflowScroll(popoverSettings);
       updateSettingsScrollbar();
       revealSettingsScrollbar();
     }
@@ -4707,6 +4714,8 @@ inputOnlineUrl?.addEventListener('input', () => {
       presetsEl.classList.remove('idx-0', 'idx-1', 'idx-2', 'idx-3');
       presetsEl.classList.add('idx-' + (idx < 0 ? 3 : idx));
     }
+    // 选中项会加粗，文字宽度随之变化，重新测量溢出距离
+    syncOverflowScroll(presetsEl);
   }
 
   // 刷新预设卡片选中态：与三个预设一致时选中对应预设，否则选中「自定义」
@@ -5262,6 +5271,7 @@ inputOnlineUrl?.addEventListener('input', () => {
       || i18nData[getResolvedLanguageCode(localStorage.getItem(LANG_KEY) || 'auto')]
       || i18nData['zh-CN'];
     if (dict && dict.addlink !== undefined) label.textContent = dict.addlink;
+    syncOverflowScroll(quicklinksElem);
   }
 
   // 渲染快速链接列表
@@ -5378,6 +5388,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     }
 
     syncQuicklinksLanguage();
+    syncOverflowScroll(quicklinksElem);
 
 
     // 布局尚未就绪时分组可能偏空，下一帧校验一次并在溢出时重测
@@ -5388,6 +5399,7 @@ inputOnlineUrl?.addEventListener('input', () => {
   // 字体加载完成后重新分组：首次渲染时字体可能尚未就绪，量出的项宽偏小
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
+      syncOverflowScroll();
       if (!quicklinksElem || quicklinksElem.getAttribute('rows') !== '2') return;
       if (document.body.getAttribute('data-quicklink-position') !== 'bottom') return;
       renderQuicklinks(true);
@@ -5401,6 +5413,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     quicklinksResizeQueued = true;
     requestAnimationFrame(() => {
       quicklinksResizeQueued = false;
+      syncOverflowScroll();
       if (!quicklinksElem) return;
       const rows = quicklinksElem.getAttribute('rows');
       if (rows === '0') return;
@@ -6305,6 +6318,7 @@ function onDrop(e) {
     }
 
     searchContainer?.classList.add('suggestions-open');
+    syncOverflowScroll(suggestionList);
   }
 
   // JSONP 工具：动态插入 <script> 跨域获取数据
@@ -6913,20 +6927,55 @@ function updateIconPresetOption() {
   textEl.appendChild(svg);
 }
 
-// 主题模式按钮的文案在俄语等语言下会比格子宽；量出溢出距离交给 CSS 来回滚动。
-// 与 applyLanguage / refreshCustomSelects 同级：applyLanguage 内部要调用它。
-function setupThemeOptionScroll() {
-  document.querySelectorAll('.theme-option-label').forEach(label => {
-    const inner = label.querySelector('.theme-option-label-inner');
-    if (!inner || label.clientWidth === 0) return;
-    const overflow = label.scrollWidth - label.clientWidth;
+// 通用单行文本超宽滚动：自动包裹 .marquee-inner，测量溢出后应用来回滚动动画
+const OVERFLOW_SCROLL_SELECTOR = [
+  '.theme-option-label',
+  '.preset-card-label',
+  '.custom-select-text',
+  '.custom-select-option',
+  '.quicklink-title',
+  '.suggestion-text',
+  '#fakebox #placeholder'
+].join(', ');
+
+function syncOverflowScroll(root) {
+  const scope = root && root.querySelectorAll ? root : document;
+  scope.querySelectorAll(OVERFLOW_SCROLL_SELECTOR).forEach(el => {
+    if (el.clientWidth === 0) return;
+    // 下拉选项自身带背景色与内边距，单独包一层 .marquee-clip 以免遮罩裁切悬停底色
+    const needsClip = el.classList.contains('custom-select-option');
+    let clip = needsClip ? el.querySelector(':scope > .marquee-clip') : el;
+    let inner = clip ? clip.querySelector(':scope > .marquee-inner') : null;
+    if (!inner) {
+      if (el.children.length > 0) return;
+      const text = el.textContent;
+      if (!text) return;
+      inner = document.createElement('span');
+      inner.className = 'marquee-inner';
+      inner.textContent = text;
+      el.textContent = '';
+      if (needsClip) {
+        clip = document.createElement('span');
+        clip.className = 'marquee-clip';
+        clip.appendChild(inner);
+        el.appendChild(clip);
+      } else {
+        el.appendChild(inner);
+      }
+    }
+    const availWidth = clip.clientWidth;
+    const overflow = inner.scrollWidth - availWidth;
     if (overflow > 1) {
-      // 居中导致两端各溢出 half，来回各走 half（+2px 余量，确保能看到首尾字符）
-      inner.style.setProperty('--label-scroll-x', (overflow / 2 + 2) + 'px');
+      const dur = Math.max(4.5, 4 + overflow / 18).toFixed(2) + 's';
+      clip.style.setProperty('--marquee-dur', dur);
+      inner.style.setProperty('--marquee-x', (overflow + 1) + 'px');
+      clip.classList.add('is-overflowing');
       inner.classList.add('overflowing');
     } else {
+      clip.classList.remove('is-overflowing');
+      clip.style.removeProperty('--marquee-dur');
       inner.classList.remove('overflowing');
-      inner.style.removeProperty('--label-scroll-x');
+      inner.style.removeProperty('--marquee-x');
     }
   });
 }
@@ -6962,7 +7011,10 @@ function applySearchPlaceholder() {
   const text = String(tpl).replace('{name}', getEngineDisplayName());
   el.textContent = text;
   const fakebox = document.getElementById('fakebox');
-  if (fakebox) fakebox.setAttribute('aria-label', text);
+  if (fakebox) {
+    fakebox.setAttribute('aria-label', text);
+    syncOverflowScroll(fakebox);
+  }
 }
 
 // 设置里的「自定义」选项：配过自定义引擎就显示成「自定义（名称）」
