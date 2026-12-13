@@ -901,7 +901,7 @@
       /* 17px 使垂直留白为整数 3px */
       height: 17px;                /* 轨道与控件同高 */
       cursor: pointer;
-      transition: --p 0.2s ease;
+      transition: --p 0.2s ease, opacity 0.1s ease;
       /* 兜底：不越出控件范围 */
       overflow: hidden;
     }
@@ -979,6 +979,12 @@
     /* 打开态悬停：把 0.85 放回满尺寸，系数 = 1 / 0.85 */
     .switch:has(input:checked):hover .slider::before {
       --hover-factor: 1.1765;
+    }
+
+    /* 按下及拖动时的整体透明度反馈 */
+    .switch:not(:has(input:disabled)):active,
+    .switch.dragging {
+      opacity: 0.72;
     }
 
     /* 拖动时关闭过渡并切换光标 */

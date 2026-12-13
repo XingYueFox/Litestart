@@ -7051,7 +7051,7 @@ function initSwitchDrag() {
 
   document.addEventListener('pointerup', e => {
     if (!ctx) return;
-    const { input, dragging } = ctx;
+    const { sw, input, dragging } = ctx;
 
     if (dragging) {
       // 按最终位置提交
@@ -7060,23 +7060,22 @@ function initSwitchDrag() {
       const next = p >= 0.5;
       if (next !== input.checked) {
         input.checked = next;
-        // 程序改 checked 不会派发 change，这里补上，设置项的保存逻辑才收得到
+        // 程序改 checked 不会派发 change，此处补发以触发设置项保存
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
     } else {
-      // 按下后位移没超过阈值：当作点击，取反当前状态
+      // 按下后位移未超过阈值：按点击切换
       clearCtx();
       input.checked = !input.checked;
       input.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    // 标记这次指针交互已处理状态，供后面拦掉 label 补发的 click
+    // 标记本次指针交互已处理状态，拦截紧随其后的 label 默认 click；若未触发 click 则下一宏任务清理
     root.dataset.switchDragHandled = '1';
+    setTimeout(() => { delete root.dataset.switchDragHandled; }, 0);
   });
 
-  document.addEventListener('pointercancel', () => {
-    // checkbox 没被改过，清掉内联值即回到 CSS 的 0 / 1
-    clearCtx();
-  });
+  document.addEventListener('pointercancel', clearCtx);
+  window.addEventListener('blur', clearCtx);
 
   // 指针交互后浏览器还会补一个 click，而 .slider 在 <label> 内，
   // label 的默认行为会再切换一次（等于把刚设好的状态切回去），这里拦下。
