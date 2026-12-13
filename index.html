@@ -1442,19 +1442,17 @@
       --swatch-c3: #f5f3f0;
     }
 
-    /* ===== 四张预设卡的静态兜底色（浅色模式） =====
-       由 M3 角色色预计算写入，保证取色库未就绪时色卡也能显示；
-       JS 渲染后会以同值内联变量覆盖。*/
-    .md-swatch[data-seed="#5f6368"] { --swatch-c1: #2b638b; --swatch-c2: #cce5ff; --swatch-c3: #d4e4f6; }
-    .md-swatch[data-seed="#6750a4"] { --swatch-c1: #65558f; --swatch-c2: #e9ddff; --swatch-c3: #e8def8; }
-    .md-swatch[data-seed="#006c4c"] { --swatch-c1: #1f6a4e; --swatch-c2: #a8f2ce; --swatch-c3: #cfe9d9; }
-    .md-swatch[data-seed="#b3261e"] { --swatch-c1: #904a42; --swatch-c2: #ffdad5; --swatch-c3: #ffdad5; }
+    /* 浅色模式色板兜底色（MD3E 2025 TonalSpot） */
+    .md-swatch[data-seed="#5f6368"] { --swatch-c1: #366385; --swatch-c2: #9ac6ed; --swatch-c3: #d4e4f6; }
+    .md-swatch[data-seed="#6750a4"] { --swatch-c1: #655789; --swatch-c2: #d4c3fd; --swatch-c3: #e8def8; }
+    .md-swatch[data-seed="#006c4c"] { --swatch-c1: #2d6a51; --swatch-c2: #b1f0d0; --swatch-c3: #cfe9d9; }
+    .md-swatch[data-seed="#b3261e"] { --swatch-c1: #8c4e46; --swatch-c2: #faaa9f; --swatch-c3: #ffdad5; }
 
-    /* 深色模式兜底色 */
-    :root[data-theme="dark"] .md-swatch[data-seed="#5f6368"] { --swatch-c1: #98ccf9; --swatch-c2: #044b71; --swatch-c3: #394856; }
-    :root[data-theme="dark"] .md-swatch[data-seed="#6750a4"] { --swatch-c1: #cfbdfe; --swatch-c2: #4d3d75; --swatch-c3: #4a4458; }
-    :root[data-theme="dark"] .md-swatch[data-seed="#006c4c"] { --swatch-c1: #8dd5b3; --swatch-c2: #005138; --swatch-c3: #354b40; }
-    :root[data-theme="dark"] .md-swatch[data-seed="#b3261e"] { --swatch-c1: #ffb4aa; --swatch-c2: #73342c; --swatch-c3: #5d3f3b; }
+    /* 深色模式色板兜底色（MD3E 2025 TonalSpot） */
+    :root[data-theme="dark"] .md-swatch[data-seed="#5f6368"] { --swatch-c1: #aacae9; --swatch-c2: #36556f; --swatch-c3: #2e3d4b; }
+    :root[data-theme="dark"] .md-swatch[data-seed="#6750a4"] { --swatch-c1: #cdc0ec; --swatch-c2: #574d72; --swatch-c3: #3e384c; }
+    :root[data-theme="dark"] .md-swatch[data-seed="#006c4c"] { --swatch-c1: #a2d1b8; --swatch-c2: #2f5b47; --swatch-c3: #2a4035; }
+    :root[data-theme="dark"] .md-swatch[data-seed="#b3261e"] { --swatch-c1: #f9b6ad; --swatch-c2: #76453f; --swatch-c3: #513430; }
 
     /* ===== 末位「自定义」卡片：虚线描边 + 加号，点击展开滑块 ===== */
     .md-swatch-custom {
@@ -1514,7 +1512,7 @@
       height: 44px;              /* = 手柄高度 */
     }
 
-    /* 轨道：M3 标准 16dp 高、8dp 圆角；保留色相彩虹渐变作为可选的色相映射 */
+    /* 轨道：HCT 空间等明度（C=48, T=60）色相渐变，与滑块 HCT 取色一一对应 */
     .md-hue-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -1531,8 +1529,10 @@
       margin: 0;
       background:
         linear-gradient(to right,
-          #ff0000 0%, #ff9900 12%, #ffff00 24%, #33cc33 38%,
-          #00bcd4 52%, #2196f3 66%, #673ab7 82%, #ff0000 100%)
+          #d57193 0%, #db735e 8.3%, #cf7d2c 16.7%, #b28c0e 25%,
+          #889931 33.3%, #53a15f 41.7%, #00a38c 50%, #009fb1 58.3%,
+          #3399d1 66.7%, #6e8edf 75%, #9c82da 83.3%, #bf77c0 91.7%,
+          #d57193 100%)
         center / 100% 24px no-repeat;
     }
 

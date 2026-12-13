@@ -2493,43 +2493,24 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     });
   }
 
-  // 用 DynamicScheme（TonalSpot）生成完整 M3-2023 角色表。
-  // 注：不要用 themeFromSourceColor——它返回的是旧的 Material You 方案，
-  // 不含 surfaceContainer* 系列角色，取值为 undefined 会让变量全变成 #000000。
-  // 配色方案构造较慢，按「种子色 + 明暗」缓存，避免重复计算。
+  /* MD3E (specVersion 2025) TonalSpot 配色方案，按种子色与明暗缓存 */
+  const MD_SPEC_VERSION = '2025';
   const MD_SCHEME_CACHE = new Map();
   function mdScheme(seedArgb, dark) {
     const key = seedArgb + (dark ? '|d' : '|l');
     let scheme = MD_SCHEME_CACHE.get(key);
     if (!scheme) {
-      scheme = new MCU_API.SchemeTonalSpot(MCU_API.Hct.fromInt(seedArgb), dark, 0.0);
+      scheme = new MCU_API.SchemeTonalSpot(MCU_API.Hct.fromInt(seedArgb), dark, 0.0, MD_SPEC_VERSION);
       if (MD_SCHEME_CACHE.size > 32) MD_SCHEME_CACHE.clear();
       MD_SCHEME_CACHE.set(key, scheme);
     }
     return scheme;
   }
 
-  // MD3 角色 → 现有 CSS 变量的映射。
-  // 按「层级由低到高」取值：页面底色 < 卡片 < 输入框，保证浅/深两套都有层次、不糊成一片
-  // 深色模式遵循 M3 海拔规范（海拔越高越亮）：面板比卡片暗一档；浅色模式保持卡片比面板更浅
+  /* MD3E 颜色角色到全局 CSS 变量的映射 */
   function mdBuildVarText(scheme, dark) {
     const c = (role) => MCU_API.hexFromArgb(scheme[role]);
-    // 深色取色的表面层：以种子色相生成低饱和底色，各档 tone 高于规范 surface，
-    // 避免深色页面近黑无色感；层级关系保持「页面 < 弹层 < 卡片 < 输入框」
-    const darkT = (tone) => {
-      const h = MCU_API.Hct.fromInt(scheme.primary).hue;
-      return MCU_API.hexFromArgb(MCU_API.Hct.from(h, 8, tone).toInt());
-    };
-    // 浅色取色的表面层：M3 TonalSpot 中性色板 chroma 只有 6，浅色下色调几乎不可见，
-    // 观感就是「灰白一片」；对齐 Chrome 动态配色的观感，把表面层 chroma 抬到 minChroma
-    // （hue/tone 保持不变，HCT 会自动收敛到该 tone 的色度上限）。深色模式不走此路径
-    const tintC = (role, minChroma) => {
-      const hct = MCU_API.Hct.fromInt(scheme[role]);
-      const chroma = dark ? hct.chroma : Math.max(hct.chroma, minChroma);
-      return MCU_API.hexFromArgb(MCU_API.Hct.from(hct.hue, chroma, hct.tone).toInt());
-    };
-    // M3 状态层：把 on-color 以指定不透明度叠在基色上，而不是换成另一个颜色角色。
-    // hover 8%、focus 10%、pressed 12%（Material 3 state layer 规范值）。
+    /* MD3 状态层叠加：将 on-role 以指定不透明度混合在基色角色之上（hover 8%） */
     const layer = (baseRole, onRole, alpha) => {
       const b = scheme[baseRole], o = scheme[onRole];
       if (b == null || o == null) return c(baseRole);
@@ -2539,134 +2520,89 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       return MCU_API.hexFromArgb(argb >>> 0);
     };
     const vars = {
-      // ===== 表面层 =====
-      '--fill-color': dark ? darkT(12) : tintC('surface', 10),
-      '--fill-popup-color': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      '--neutral-layer-floating': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      '--neutral-layer-floating-hover': dark ? darkT(20) : tintC('surfaceContainerHigh', 10),
-      '--plain-quicklink-bg': dark ? darkT(16) : tintC('surfaceContainer', 13),
-      '--plain-quicklink-hover-bg': dark ? darkT(20) : tintC('surfaceContainerHighest', 13),
-      // 取色后光晕用主色：浅色下是深色饱和色，深色下是浅色饱和色
+      /* 表面层：遵循 MD3E 五级容器海拔 */
+      '--fill-color': c('surface'),
+      '--fill-popup-color': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--neutral-layer-floating': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--neutral-layer-floating-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
+      '--plain-quicklink-bg': c('surfaceContainerHigh'),
+      '--plain-quicklink-hover-bg': dark ? c('surfaceContainerHighest') : layer('surfaceContainerHigh', 'onSurface', 0.08),
       '--search-box-glow': c('primary') + (dark ? '24' : '38'),
-      // 悬停底色取同色相的容器层级，避免彩色模式下跳到中性色
-      '--search-box-hover-bg': dark ? darkT(20) : tintC('surfaceContainer', 10),
+      '--search-box-hover-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
       '--quicklink-glow': c('primary') + (dark ? '24' : '38'),
-      '--modal-bg': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      '--settings-card-bg': dark ? darkT(21) : tintC('surfaceContainerLow', 8),
-      '--settings-card-hover': dark ? darkT(24) : tintC('surfaceContainerHigh', 8),
-      // 开关手柄：深色取色时固定用暗档，不随卡片提亮，保持与轨道的明暗差
-      '--switch-knob-bg': dark ? darkT(13) : c('surfaceContainerLow'),
-      // 按钮/选项的悬停填充：onSurface 带透明度叠在任意底色上，色相跟随当前配色
-      '--neutral-fill-hover': c('onSurface') + '1C',
-      '--neutral-fill-hover-active': c('onSurface') + '12',
-      '--neutral-fill-rest': c('onSurface') + '0D',
-      '--neutral-fill-rest-active': c('onSurface') + '07',
-      // 面板底色：与卡片反向取值，保证「卡片浮于面板之上」——
-      // 深色下面板比卡片暗一档（符合 M3 海拔越高越亮的规范），浅色下保持卡片更浅的现有观感
-      '--settings-panel-bg': dark ? darkT(16) : tintC('surfaceContainerHigh', 10),
-      '--suggestion-bg': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      // 浅色用 onPrimaryContainer（更深），深色用 primaryFixed（更亮）
+      '--modal-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--settings-panel-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerHigh'),
+      '--settings-card-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--settings-card-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
+      '--switch-knob-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerLowest'),
+      /* 状态层填充：onSurface 4% / 8% / 12% 阶梯 */
+      '--neutral-fill-rest': c('onSurface') + '14',
+      '--neutral-fill-rest-active': c('onSurface') + '0A',
+      '--neutral-fill-hover': c('onSurface') + '1F',
+      '--neutral-fill-hover-active': c('onSurface') + '14',
+      '--suggestion-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--suggestion-text-color': c(dark ? 'primaryFixed' : 'onPrimaryContainer'),
-      '--suggestion-hover': c('surfaceContainerHighest'),
-      // 深色下抬到卡片之上两档：分段控件（主题/布局滑块）以 --settings-card-bg 作滑块，
-      // 凹槽必须明显高于滑块才能看出选中位置
-      '--input-bg': dark ? darkT(26) : tintC('surfaceContainerHighest', 10),
-      // 搜索框悬停底色：surfaceContainer 比常态的 surfaceContainerLow 深一档（深色模式则浅一档）
-      // 增强可见性衬底：surfaceContainerLowest 为浅色模式最亮、深色模式最暗的一档
-      // 浅色模式下透明度更高，让衬底更接近纯白
-      '--enhanced-visibility-bg': c('surfaceContainerLowest') + (dark ? '73' : '99'),
-      '--enhanced-visibility-bg-hover': c('surfaceContainerLowest') + (dark ? 'A6' : 'C7'),
-      '--enhanced-visibility-logo-bg': c('surfaceContainerLowest') + (dark ? '99' : 'B8'),
-      // 输入框（仅 MD 开启时生效）：
-      //   常规态与弹窗底同层（surfaceContainerLow，随浅色提色），hover/聚焦抬到最高档，
-      //   聚焦用 primary 描边。深色下与弹层同档（darkT(16)）、hover/聚焦抬到 darkT(26)，
-      //   不再落到旧的 #282828 纯灰。
-      '--input-rest-bg': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      '--input-hover-bg': dark ? darkT(26) : tintC('surfaceContainerHighest', 10),
-      '--input-focus-bg': dark ? darkT(26) : tintC('surfaceContainerHighest', 10),
+      '--suggestion-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
+      '--input-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerHighest'),
+      '--enhanced-visibility-bg': c('surface') + (dark ? '73' : '99'),
+      '--enhanced-visibility-bg-hover': c('surface') + (dark ? 'A6' : 'C7'),
+      '--enhanced-visibility-logo-bg': c('surface') + (dark ? '99' : 'B8'),
+      '--input-rest-bg': c('surfaceContainer'),
+      '--input-hover-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
+      '--input-focus-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
       '--input-focus-border': c('primary'),
       '--settings-thumb-bg': c('surfaceContainer'),
-      // ===== 描边 =====
+      /* 描边 */
       '--modal-border': c('outlineVariant'),
       '--settings-card-border': c('outlineVariant'),
       '--settings-thumb-border': c('outlineVariant'),
       '--input-border': c('outlineVariant'),
       '--input-border-focus': c('outline'),
-      // ===== 文字 =====
+      /* 文字 */
       '--neutral-foreground-rest': c('onSurface'),
       '--neutral-foreground-secondary': c('onSurfaceVariant'),
       '--settings-text-primary': c('onSurface'),
       '--settings-text-secondary': c('onSurfaceVariant'),
       '--placeholder-color': c('outline'),
       '--logo-color': c('onSurfaceVariant'),
-      // ===== 强调 =====
+      /* 强调色 */
       '--accent-foreground-rest': c('primary'),
-      // 强调色 hover：M3 下用 8% onPrimary 状态层，色相保持不变
       '--accent-foreground-hover': layer('primary', 'onPrimary', 0.08),
       '--accent-foreground-invert': c('onPrimary'),
-      // ===== 按钮 =====
-      // 次级按钮（tonal button）：secondaryContainer 底 + onSecondaryContainer 字，
-      // hover 同样叠 8% onSecondaryContainer，保持色相一致
+      /* 按钮与控件 */
       '--btn-secondary-bg': c('secondaryContainer'),
       '--btn-secondary-hover': layer('secondaryContainer', 'onSecondaryContainer', 0.08),
       '--btn-secondary-text': c('onSecondaryContainer'),
-      // 主按钮：primary 底 + onPrimary 字。
-      // hover 按 M3 state layer 规范叠 8% onPrimary，而不是换到 primaryDim/tertiary 这类别的角色色
-      // M3 slider handle 用 primary（标准做法，浅深模式都清晰，无需描边/阴影）
       '--md-hue-thumb': c('primary'),
       '--btn-primary-bg': c('primary'),
       '--btn-primary-text': c('onPrimary'),
       '--btn-primary-hover': layer('primary', 'onPrimary', 0.08),
-      // ===== 语义色 =====
+      /* 语义色 */
       '--btn-danger-color': c('error'),
-      '--btn-danger-hover': c('errorContainer'),
+      '--btn-danger-hover': c('error') + '14',
       '--suggestion-footer-color': c('tertiary')
     };
     return ':root[data-theme="' + (dark ? 'dark' : 'light') + '"]{' +
       Object.entries(vars).map(([k, v]) => k + ':' + v).join(';') + '}';
   }
 
-  // 由色相生成种子色（固定饱和度/亮度，保证生成结果稳定可用）
+  /* HCT 空间色相与种子色互转（C=48 对应 MCU Score 目标彩度，T=50） */
+  const MD_HUE_CHROMA = 48;
+  const MD_HUE_TONE = 50;
   function mdHueToSeed(h) {
-    const s = 0.72, l = 0.42;
-    const f = n => {
-      const k = (n + h / 30) % 12;
-      const a = s * Math.min(l, 1 - l);
-      const v = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-      return Math.round(255 * v).toString(16).padStart(2, '0');
-    };
-    return '#' + f(0) + f(8) + f(4);
+    const hue = ((Number(h) % 360) + 360) % 360;
+    if (!MCU_API) return MD_DEFAULT_SEED;
+    return MCU_API.hexFromArgb(MCU_API.Hct.from(hue, MD_HUE_CHROMA, MD_HUE_TONE).toInt());
   }
 
-  // 种子色 -> 滑块色相。
-  // 必须与 mdHueToSeed 互逆（HSL 空间），否则回显时滑块位置会与用户选择不一致。
-  // 仅当色相无法从色值可靠还原时（如灰阶/预设原色）才退回 HCT 色相。
   function mdSeedToHue(hex) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
-    if (m) {
-      const n = parseInt(m[1], 16);
-      const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-      if (d > 0.02) { // 有彩度：按 HSL 反算色相
-        let h;
-        if (max === r) h = ((g - b) / d) % 6;
-        else if (max === g) h = (b - r) / d + 2;
-        else h = (r - g) / d + 4;
-        h = h * 60;
-        if (h < 0) h += 360;
-        return Math.round(h);
-      }
-      return 0; // 灰阶无意义色相
-    }
-    return mdSeedToHueHct(hex);
-  }
-
-  // 旧实现（HCT 色相）：仅作兜底
-  function mdSeedToHueHct(hex) {
+    if (!MCU_API) return 220;
     try {
       const hct = MCU_API.Hct.fromInt(MCU_API.argbFromHex(hex));
-      return Math.round(hct.hue);
-    } catch (e) { return 220; }
+      return hct.chroma < 2 ? 0 : Math.round(hct.hue) % 360;
+    } catch (e) {
+      return 220;
+    }
   }
 
   let mdWallpaperAvailable = true;
@@ -2718,7 +2654,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   const MD_SEED_CACHE = new Map();
   // 取色算法变更时递增此值，使旧结果失效
-  const MD_SEED_CACHE_VERSION = 2;
+  const MD_SEED_CACHE_VERSION = 3;
   const mdSeedCacheKey = (url) => MD_SEED_CACHE_VERSION + '|' + url;
 
   // 壁纸取色的持久缓存：壁纸标识 → 种子色，跨会话复用，命中即无需采样
@@ -2751,79 +2687,42 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   let lastMdAppliedKey = '';
   // 背景进入动画计时器：控制搜索框阴影的出现时机
 
-  // 取色：先把图片缩到小画布再量化，避免对全尺寸位图生成百万级像素数组
+  /* 壁纸取色：按原宽高比缩放到最大边 128px，使用 MCU QuantizerCelebi(128) + Score 评选种子色 */
   function sampleImageColor(img) {
     const api = MCU_API;
     if (!api || !img) return null;
-    const SIZE = 112;
+    const MAX_DIM = 128;
+    const nw = img.naturalWidth || img.width || MAX_DIM;
+    const nh = img.naturalHeight || img.height || MAX_DIM;
+    const scale = Math.min(1, MAX_DIM / Math.max(nw, nh));
+    const w = Math.max(1, Math.round(nw * scale));
+    const h = Math.max(1, Math.round(nh * scale));
     let canvas, ctx;
     try {
       canvas = document.createElement('canvas');
-      canvas.width = SIZE;
-      canvas.height = SIZE;
+      canvas.width = w;
+      canvas.height = h;
       ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (!ctx) return null;
-      ctx.drawImage(img, 0, 0, SIZE, SIZE);
+      ctx.drawImage(img, 0, 0, w, h);
     } catch (e) {
       return null;
     }
-    const data = ctx.getImageData(0, 0, SIZE, SIZE).data;
-    const pixels = new Array(data.length / 4);
-    for (let i = 0, j = 0; i < data.length; i += 4, j++) {
-      pixels[j] = ((255 << 24) | (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]) >>> 0;
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const pixels = [];
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 255) continue;
+      pixels.push(((255 << 24) | (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]) >>> 0);
     }
+    if (!pixels.length) return null;
     try {
-      const quantized = api.QuantizerCelebi.quantize(pixels, 64);
-      // 取画面中占比最大的色相族：色相按 10 度分桶累加面积，选出面积最大的桶，
-      // 再在该桶内按面积加权求平均色相、饱和度、明度并合成种子色
-      const BUCKET = 10;
-      const bucketSum = new Array(360 / BUCKET).fill(0);
-      const hctOf = (argb) => {
-        const r = (argb >> 16) & 0xff, g = (argb >> 8) & 0xff, b = argb & 0xff;
-        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-        if (d < 12) return null;
-        let h;
-        if (max === r) h = ((g - b) / d) % 6;
-        else if (max === g) h = (b - r) / d + 2;
-        else h = (r - g) / d + 4;
-        h *= 60;
-        if (h < 0) h += 360;
-        return { hue: h, sat: d / max, light: (max + min) / 510 };
-      };
-      quantized.forEach((count, argb) => {
-        const c = hctOf(argb);
-        if (!c) return;
-        bucketSum[Math.floor(c.hue / BUCKET) % bucketSum.length] += count;
+      const quantized = api.QuantizerCelebi.quantize(pixels, 128);
+      const ranked = api.Score.score(quantized, {
+        desired: 1,
+        fallbackColorARGB: api.argbFromHex(MD_DEFAULT_SEED),
+        filter: true
       });
-      let bestBucket = -1, bestBucketSum = 0;
-      for (let i = 0; i < bucketSum.length; i++) {
-        if (bucketSum[i] > bestBucketSum) { bestBucketSum = bucketSum[i]; bestBucket = i; }
-      }
-      if (bestBucket < 0) return null;
-      // 该桶内的加权平均（色相用向量求和，避免 0/360 跨界）
-      let sumX = 0, sumY = 0, sumSat = 0, sumLight = 0, total = 0;
-      quantized.forEach((count, argb) => {
-        const c = hctOf(argb);
-        if (!c) return;
-        if (Math.floor(c.hue / BUCKET) % bucketSum.length !== bestBucket) return;
-        const rad = (c.hue * Math.PI) / 180;
-        sumX += Math.cos(rad) * count;
-        sumY += Math.sin(rad) * count;
-        sumSat += c.sat * count;
-        sumLight += c.light * count;
-        total += count;
-      });
-      if (!total) return null;
-      let hue = (Math.atan2(sumY, sumX) * 180) / Math.PI;
-      if (hue < 0) hue += 360;
-      const sat = Math.max(sumSat / total, 0.36);
-      const light = Math.min(0.74, Math.max(0.38, sumLight / total));
-      // HSL -> ARGB
-      const k = (n) => (n + hue / 30) % 12;
-      const a = sat * Math.min(light, 1 - light);
-      const f = (n) => light - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
-      const to255 = (v) => Math.round(255 * Math.max(0, Math.min(1, v)));
-      return ((255 << 24) | (to255(f(0)) << 16) | (to255(f(8)) << 8) | to255(f(4))) >>> 0;
+      return ranked && ranked.length ? ranked[0] : null;
     } catch (e) {
       return null;
     }
@@ -2989,10 +2888,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       });
     });
     mdHueSlider.addEventListener('change', () => {
-      // 注意：这里不要再把滑块回显「校准」到 HCT 色相。
-      // mdHueToSeed 用 HSL 生成颜色，而 mdSeedToHue 读的是 HCT 色相，
-      // 两者在黄绿/青色区可差 40°+，松手后滑块会突然跳走（用户感知为「回弹」）。
-      // 滑块值本身就是用户的真实选择，保持不动。
       applyMdColor();
     });
   }
