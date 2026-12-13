@@ -660,7 +660,7 @@
       /* 纯平风格：用透明描边保留 1px 几何 */
       border: 1px solid transparent;
       background-color: var(--btn-secondary-bg);
-      color: var(--settings-text-primary);
+      color: var(--btn-secondary-text);
       padding: 0 12px 0 10px;
       font-size: 13px;
       cursor: pointer;
@@ -676,13 +676,9 @@
       transform: scale(0.97);
     }
 
-    .custom-select-display:hover {
-      background-color: var(--modal-border);
-    }
-
-    /* 没有描边可用了，展开状态改用底色加深来表示 */
+    .custom-select-display:hover,
     .custom-select-display.active {
-      background-color: var(--modal-border);
+      background-color: var(--btn-secondary-hover);
     }
 
     /* 自定义下拉里不可选的项（例如"底部"模式下的"多行"）
@@ -716,6 +712,7 @@
       /* 不加框：透明底，视觉上只是「当前值 + 箭头」 */
       background-color: transparent;
       border-color: transparent;
+      color: var(--settings-text-primary);
       /* 文字居右、紧贴箭头，不留中间空档 */
       justify-content: flex-end;
       gap: 4px;
@@ -819,7 +816,8 @@
       transition: background-color 0.08s ease, color 0.08s ease;
     }
 
-    .custom-select-option:hover {
+    .custom-select-option:hover,
+    .custom-select-option.submenu-open {
       background-color: var(--neutral-fill-hover);
     }
 
@@ -2697,22 +2695,16 @@
       border-radius: 6px;
     }
 
-    /* ===== 「预置」图标：二级宫格面板（5 列 × 7 行 = 35 个） ===== */
+    /* ===== 「预置」图标二级宫格下拉：复用 .custom-select-dropdown 外观与纵向进出场动效 ===== */
     .icon-preset-panel {
-      position: fixed;                 /* 由脚本定位到下拉项右侧，不受弹窗 overflow 裁剪 */
-      z-index: 2100;                   /* 盖过自定义下拉浮层（2000） */
-      display: none;
-      gap: 12px;                       /* 左侧实心组 / 右侧描边组之间的间距 */
-      padding: 8px;
-      /* 与自定义下拉浮层同款：去掉描边，靠 box-shadow 区分层次 */
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background-color: var(--fill-popup-color);      /* 与自定义下拉浮层同底色 */
-      box-shadow: var(--dropdown-shadow);
-    }
-
-    .icon-preset-panel.active {
       display: flex;
+      gap: 12px;
+      padding: 8px;
+      z-index: 2100;
+      min-width: 0;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
     }
 
     /* 每组 5 列 × 7 行：左为实心（filled），右为描边（regular） */
@@ -2737,17 +2729,22 @@
       transition: background-color 0.08s ease, transform 0.08s ease;
     }
 
+    .icon-preset-item:hover {
+      background-color: var(--neutral-fill-hover);
+    }
+
     .icon-preset-item:active {
+      background-color: var(--neutral-fill-hover-active);
       transform: scale(0.92);
     }
 
-    .icon-preset-item:hover {
-      background-color: var(--neutral-fill-rest);      /* 悬停：浅 */
+    .icon-preset-item.selected {
+      background-color: var(--neutral-fill-rest);
+      color: var(--accent-foreground-rest);
     }
 
-    .icon-preset-item.selected {
-      background-color: var(--neutral-fill-hover);     /* 已选中：更深一档 */
-      color: var(--accent-foreground-rest);
+    .icon-preset-item.selected:hover {
+      background-color: var(--neutral-fill-hover);
     }
 
     .icon-preset-item svg {
@@ -4379,7 +4376,7 @@
     <!-- 「预置」图标的二级宫格面板：5 列 × 7 行，内容由脚本填充。
          必须挂在 body 下：它是 position:fixed 的浮层，若留在 .modal-overlay 里，
          会被该 overlay 的层叠上下文限制，压不过挂在 body 上的自定义下拉浮层。 -->
-    <div class="icon-preset-panel" id="icon-preset-panel" role="listbox" aria-label="预置图标"></div>
+    <div class="custom-select-dropdown icon-preset-panel" id="icon-preset-panel" role="listbox" aria-label="预置图标"></div>
 
 <script src="js/script.js"></script>
 </body>

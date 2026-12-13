@@ -1591,10 +1591,49 @@ function decodeInput(str) {
       dd.classList.remove('active');
       clearDropdownInlineStyles(dd);
       dd._display?.classList.remove('active');
+      if (dd._anchor) {
+        dd._anchor.classList.remove('submenu-open');
+        dd._anchor = null;
+      }
     });
-    if (!exceptDisplay) {
-      document.getElementById('icon-preset-panel')?.classList.remove('active');
+  }
+
+  // 收起指定容器内触发器对应的下拉浮层及其二级子菜单
+  function closeDropdownsIn(container) {
+    if (!container) return;
+    document.querySelectorAll('.custom-select-dropdown.active').forEach(dd => {
+      if (dd._display && container.contains(dd._display)) {
+        dd.classList.remove('active');
+        clearDropdownInlineStyles(dd);
+        dd._display.classList.remove('active');
+        if (dd.getAttribute('data-for-select') === 'select-icon-mode') {
+          const presetPanel = document.getElementById('icon-preset-panel');
+          if (presetPanel) {
+            presetPanel.classList.remove('active');
+            clearDropdownInlineStyles(presetPanel);
+            presetPanel._anchor?.classList.remove('submenu-open');
+            presetPanel._anchor = null;
+          }
+        }
+      }
+    });
+  }
+
+  // 定位「预置」图标二级下拉面板：贴合锚点右侧，空间不足则改放左侧
+  function placeIconPresetPanel(anchor, panel) {
+    const anchorRect = anchor.getBoundingClientRect();
+    const panelW = panel.offsetWidth;
+    const panelH = panel.offsetHeight;
+    let left = anchorRect.right + 4;
+    if (left + panelW > window.innerWidth - 8) {
+      left = Math.max(8, anchorRect.left - panelW - 4);
     }
+    let top = anchorRect.top;
+    if (top + panelH > window.innerHeight - 8) {
+      top = Math.max(8, window.innerHeight - panelH - 8);
+    }
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
   }
 
   // 按可用空间摆放下拉面板：宽度贴合内容、与触发器右边缘对齐、必要时向上展开。
@@ -1711,7 +1750,7 @@ function decodeInput(str) {
             optionEl.addEventListener('click', (e) => {
               e.stopPropagation();
               window.dispatchEvent(new CustomEvent('liteStart:openIconPreset', {
-                detail: { rect: optionEl.getBoundingClientRect() }
+                detail: { optionEl }
               }));
             });
             return;
@@ -1801,7 +1840,12 @@ function decodeInput(str) {
     function repositionOrClose() {
       const activeDropdowns = document.querySelectorAll('.custom-select-dropdown.active');
       if (!activeDropdowns.length) return;
+      let presetPanel = null;
       activeDropdowns.forEach(dd => {
+        if (dd.id === 'icon-preset-panel') {
+          presetPanel = dd;
+          return;
+        }
         const display = dd._display;
         if (!display || !document.body.contains(display)) {
           dd.classList.remove('active');
@@ -1818,7 +1862,19 @@ function decodeInput(str) {
         }
         placeDropdown(display, dd);
       });
-  }
+      if (presetPanel) {
+        const anchor = presetPanel._anchor;
+        const parentDd = anchor?.closest('.custom-select-dropdown');
+        if (!anchor || !parentDd?.classList.contains('active')) {
+          presetPanel.classList.remove('active');
+          clearDropdownInlineStyles(presetPanel);
+          anchor?.classList.remove('submenu-open');
+          presetPanel._anchor = null;
+        } else {
+          placeIconPresetPanel(anchor, presetPanel);
+        }
+      }
+    }
 
   const settingsPanel = document.getElementById('popover-settings');
   if (settingsPanel) {
@@ -2045,6 +2101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (!isActive && wasActive) {
           cancel();
           lastHeight = 0;
+          closeDropdownsIn(panel);
         }
         wasActive = isActive;
       }).observe(panel, { attributes: true, attributeFilter: ['class'] });
@@ -2251,6 +2308,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showSettingsPage(name) {
     if (!popoverSettings) return;
+    closeDropdownsIn(popoverSettings);
 
     if (settingsPageAnimTimer) {
       clearTimeout(settingsPageAnimTimer);
@@ -3363,6 +3421,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 切换弹出层动画
   function togglePopover(popoverToToggle, otherPopover) {
+    closeAllDropdowns();
     otherPopover.classList.remove('active');
     popoverToToggle.classList.toggle('active');
   }
@@ -6158,27 +6217,32 @@ function onDrop(e) {
 
   function hideIconPresetPanel() {
     clearTimeout(iconPresetHideTimer);
-    iconPresetPanel?.classList.remove('active');
+    if (!iconPresetPanel) return;
+    iconPresetPanel.classList.remove('active');
+    clearDropdownInlineStyles(iconPresetPanel);
+    iconPresetPanel._anchor?.classList.remove('submenu-open');
+    iconPresetPanel._anchor = null;
   }
 
-  // 面板贴在「预置」那一项的右侧；右侧放不下就改放左侧
-  function showIconPresetPanel(anchorRect) {
-    if (!iconPresetPanel) return;
+  // 面板贴在「预置」选项右侧（放不下则改放左侧），与自定义下拉使用同一套展开动效
+  function showIconPresetPanel(anchor) {
+    if (!iconPresetPanel || !anchor) return;
     clearTimeout(iconPresetHideTimer);
     markSelectedIconPreset();
-    iconPresetPanel.classList.add('active');
+    if (iconPresetPanel._anchor && iconPresetPanel._anchor !== anchor) {
+      iconPresetPanel._anchor.classList.remove('submenu-open');
+    }
+    iconPresetPanel._anchor = anchor;
+    anchor.classList.add('submenu-open');
 
-    const rect = iconPresetPanel.getBoundingClientRect();
-    let left = anchorRect.right + 4;
-    if (left + rect.width > window.innerWidth - 8) {
-      left = Math.max(8, anchorRect.left - rect.width - 4);
-    }
-    let top = anchorRect.top;
-    if (top + rect.height > window.innerHeight - 8) {
-      top = Math.max(8, window.innerHeight - rect.height - 8);
-    }
-    iconPresetPanel.style.left = left + 'px';
-    iconPresetPanel.style.top = top + 'px';
+    placeIconPresetPanel(anchor, iconPresetPanel);
+    if (iconPresetPanel.classList.contains('active')) return;
+
+    iconPresetPanel.style.transform = 'translateY(-4px)';
+    iconPresetPanel.style.visibility = 'visible';
+    void iconPresetPanel.offsetHeight;
+    iconPresetPanel.classList.add('active');
+    iconPresetPanel.style.transform = '';
   }
 
   // 悬停或点击「预置」选项时展开二级面板
@@ -6186,23 +6250,28 @@ function onDrop(e) {
     const opt = e.target instanceof Element ? e.target.closest('.custom-select-option') : null;
     if (!opt) return;
     if (opt.dataset.value === 'preset') {
-      showIconPresetPanel(opt.getBoundingClientRect());
+      showIconPresetPanel(opt);
     } else {
       hideIconPresetPanel();
     }
   });
   window.addEventListener('liteStart:openIconPreset', (e) => {
-    if (e.detail?.rect) showIconPresetPanel(e.detail.rect);
+    if (e.detail?.optionEl) showIconPresetPanel(e.detail.optionEl);
   });
 
-  // 鼠标在选项与面板之间移动时不要立刻收起，给一点缓冲
+  // 鼠标在选项与面板之间移动时保留短暂缓冲，移回触发项时不收起
   iconPresetPanel?.addEventListener('mouseenter', () => clearTimeout(iconPresetHideTimer));
-  iconPresetPanel?.addEventListener('mouseleave', () => {
+  iconPresetPanel?.addEventListener('mouseleave', (e) => {
+    if (e.relatedTarget instanceof Element &&
+        e.relatedTarget.closest('.custom-select-option[data-value="preset"]')) {
+      return;
+    }
     iconPresetHideTimer = setTimeout(hideIconPresetPanel, 150);
   });
 
-  // 选中一个预置图标
+  // 选中一个预置图标；浮层内部点击不外传，避免点空白处误关下拉
   iconPresetPanel?.addEventListener('click', (e) => {
+    e.stopPropagation();
     const btn = e.target instanceof Element ? e.target.closest('.icon-preset-item') : null;
     if (!btn) return;
     iconPresetId = btn.dataset.iconId || '';
@@ -6253,10 +6322,11 @@ function onDrop(e) {
 
   // 关闭快速链接编辑弹窗，清空编辑状态
   function closeModal() {
+    closeDropdownsIn(modalOverlay);
     modalOverlay?.classList.remove('active');
     currentEditingId = null;
     clearErrors();
-    hideIconPresetPanel();           // 面板挂在弹窗内，关弹窗时必须一并收起
+    hideIconPresetPanel();
   }
 
   // 从下拉里改选图标模式后，触发器文本会被 updateDisplayText 整体重写，
