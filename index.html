@@ -741,14 +741,6 @@
       transition: background-color 0.08s ease;
     }
 
-    .setting-row:has(> .custom-select-wrapper) > * {
-      transition: transform 0.08s ease;
-    }
-
-    .setting-row:has(> .custom-select-wrapper):active > * {
-      transform: scale(0.98);
-    }
-
     /* 悬停：整行铺底，与跳转行一致 */
     .setting-row:has(> .custom-select-wrapper):hover {
       background-color: var(--neutral-fill-rest);
@@ -1332,14 +1324,6 @@
       background-color: var(--neutral-fill-rest-active);
     }
 
-    .settings-nav-row > span {
-      transition: transform 0.08s ease;
-    }
-
-    .settings-nav-row:active > span {
-      transform: scale(0.97);
-    }
-
     .settings-nav-chevron {
       width: 12px;
       height: 12px;
@@ -1351,11 +1335,7 @@
       color: var(--settings-text-secondary);
       /* 与下拉「预置」项同一 chevron，旋转 90° 指向右侧子级 */
       transform: rotate(-90deg);
-      transition: color 0.08s ease, background-color 0.08s ease, transform 0.08s ease;
-    }
-
-    .settings-nav-row:active .settings-nav-chevron {
-      transform: rotate(-90deg) scale(0.92);
+      transition: color 0.08s ease, background-color 0.08s ease;
     }
 
     /* ===== MD3 预设色板 =====
@@ -2541,7 +2521,6 @@
     /* 文字右侧保留与左右内边距相同的距离，避免长文字顶到菜单右边缘 */
     .context-menu-item > span {
       padding-right: var(--ql-menu-item-pad-x);
-      transition: transform 0.08s ease;
     }
 
     .context-menu-item svg {
@@ -2549,21 +2528,12 @@
       height: 18px;                  /* 定宽，保证各项文字左边缘对齐 */
       flex-shrink: 0;
       display: block;
-      transition: color 0.08s ease, transform 0.08s ease;
+      transition: color 0.08s ease;
     }
 
     /* 铅笔图标占位更满，尺寸略收敛以平衡视觉重量 */
     .context-menu-item[data-action="edit"] svg {
       transform: scale(0.9);
-    }
-
-    .context-menu-item:active > span,
-    .context-menu-item:active svg {
-      transform: scale(0.96);
-    }
-
-    .context-menu-item[data-action="edit"]:active svg {
-      transform: scale(0.86);
     }
 
     /* 悬停：与选项菜单（下拉项 / 管理操作列表）一致，浅一档 */
@@ -3097,16 +3067,23 @@
     }
 
 
-    /* 个人资料菜单配置 */
+    /* 功能菜单配置 */
     #popover-waffle {
       left: 0;
       width: 340px;
       padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       overflow: hidden;
       background-color: var(--settings-panel-bg);
       /* 纯平风格：去掉描边，层次由 .popover-panel 的 box-shadow 承担 */
       border: 1px solid transparent;
       border-radius: 12px;
+    }
+
+    #popover-waffle > * {
+      flex-shrink: 0;
     }
 
     /* 菜单项分组：与设置面板的卡片同款底色与圆角 */
@@ -3145,14 +3122,6 @@
       background-color: var(--neutral-fill-hover-active);
     }
 
-    .waffle-menu-item > * {
-      transition: transform 0.08s ease;
-    }
-
-    .waffle-menu-item:active > * {
-      transform: scale(0.97);
-    }
-
     .waffle-menu-item svg {
     flex-shrink: 0;
     color: var(--settings-text-primary);
@@ -3187,7 +3156,7 @@
       cursor: pointer;
       user-select: none;
       outline: none;
-      transition: background-color 0.08s ease, border-color 0.08s ease, transform 0.08s ease;
+      transition: background-color 0.08s ease, border-color 0.08s ease;
     }
 
     /* 悬停用较淡的一档 */
@@ -3197,7 +3166,6 @@
 
     .manage-option:active {
       background-color: var(--neutral-fill-rest-active);
-      transform: scale(0.98);
     }
 
     /* 选中态：用更明显的一档，保证"当前选择"比临时划过更突出（深浅主题都成立）；
@@ -3400,7 +3368,7 @@
       white-space: nowrap;
       cursor: pointer;
       outline: none;
-      transition: background-color 0.08s ease, transform 0.08s ease;
+      transition: background-color 0.08s ease;
     }
 
     .update-skip-item:hover,
@@ -3410,7 +3378,6 @@
 
     .update-skip-item:active {
       background-color: var(--neutral-fill-rest-active);
-      transform: scale(0.97);
     }
     /* ===== 设置面板内的二级页面（背景 / 布局） ===== */
 
@@ -3566,18 +3533,10 @@
     .md-swatch,
     .icon-preset-item,
     .suggestion-fill,
-    .manage-option,
     .update-split-btn,
-    .update-skip-item,
     .about-credit-link,
     .about-link,
-    .form-row .custom-select-display,
-    .settings-nav-row > span,
-    .settings-nav-chevron,
-    .waffle-menu-item > *,
-    .setting-row:has(> .custom-select-wrapper) > *,
-    .context-menu-item > span,
-    .context-menu-item svg {
+    .form-row .custom-select-display {
       will-change: transform;
       backface-visibility: hidden;
     }
@@ -3591,18 +3550,10 @@
       .md-swatch,
       .icon-preset-item,
       .suggestion-fill,
-      .manage-option,
       .update-split-btn,
-      .update-skip-item,
       .about-credit-link,
       .about-link,
-      .form-row .custom-select-display,
-      .settings-nav-row > span,
-      .settings-nav-chevron,
-      .waffle-menu-item > *,
-      .setting-row:has(> .custom-select-wrapper) > *,
-      .context-menu-item > span,
-      .context-menu-item svg {
+      .form-row .custom-select-display {
         will-change: auto;
       }
       .btn:active,
@@ -3613,25 +3564,12 @@
       .md-swatch:active,
       .icon-preset-item:active,
       .suggestion-fill:active,
-      .manage-option:active,
       .update-split-btn:has(> :active),
-      .update-skip-item:active,
       .about-credit-link:active,
       .about-link:active,
       .form-row .custom-select-display:active,
-      .quicklink-item:active,
-      .settings-nav-row:active > span,
-      .waffle-menu-item:active > *,
-      .setting-row:has(> .custom-select-wrapper):active > *,
-      .context-menu-item:active > span,
-      .context-menu-item:active svg {
+      .quicklink-item:active {
         transform: none;
-      }
-      .settings-nav-row:active .settings-nav-chevron {
-        transform: rotate(-90deg);
-      }
-      .context-menu-item[data-action="edit"]:active svg {
-        transform: scale(0.9);
       }
     }
 
@@ -3663,6 +3601,57 @@
           </div>
           <!-- 左侧菜单 -->
           <div id="popover-waffle" class="popover-panel">
+            <!-- 搜索设置 -->
+            <div class="settings-card">
+              <!-- 标题与下拉合并为同一行：左标签、右当前值 -->
+              <div class="setting-row">
+                <div class="setting-label-group" data-i18n="searchEngine">搜索引擎</div>
+                <div class="custom-select-wrapper">
+                  <select id="select-engine" class="select-box" tabindex="-1" aria-label="搜索引擎">
+                    <option value="bing" data-i18n="bing">Bing</option>
+                    <option value="baidu" data-i18n="baidu">Baidu</option>
+                    <option value="google">Google</option>
+                    <option value="custom" data-i18n="custom">自定义</option>
+                  </select>
+                  <div class="custom-select-display" data-for="select-engine">
+                    <span class="custom-select-text"></span>
+                    <svg class="custom-select-arrow" viewBox="0 0 12 12" fill="none">
+                      <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <button id="btn-edit-engine" class="icon-btn-text" style="display:none;" type="button">
+                <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+                <span data-i18n="editCustomEngine">编辑自定义搜索引擎</span>
+              </button>
+              <div id="force-bing-cn-row" class="setting-row" style="display:none;">
+                <div class="setting-label-group">
+                  <span data-i18n="forceBingCN">强制使用必应中国版</span>
+                  <span class="tooltip-icon" tabindex="0">
+                    <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 3px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+                    <span class="tooltip-content" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。</span>
+                  </span>
+                </div>
+                <div class="switch-container">
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-force-bing-cn">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+              <!-- 搜索历史记录开关 -->
+              <div class="setting-row">
+                <div class="setting-label-group" data-i18n="saveHistory">保存搜索历史记录</div>
+                <div class="switch-container">
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-history-switch" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
             <!-- 菜单项 -->
             <div class="waffle-menu-group">
              <!-- 管理配置文件 -->
@@ -3696,61 +3685,11 @@
               <!-- 页面布局入口 -->
               <div class="settings-card">
                 <button id="btn-open-layout-modal" class="settings-nav-row" type="button">
-                  <span data-i18n="editLayout">编辑页面布局</span>
+                  <span data-i18n="editLayout">页面布局</span>
                   <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                   </svg>
                 </button>
-              </div>
-
-              <div class="settings-card">
-                <!-- 标题与下拉合并为同一行：左标签、右当前值 -->
-                <div class="setting-row">
-                  <div class="setting-label-group" data-i18n="searchEngine">搜索引擎</div>
-                  <div class="custom-select-wrapper">
-                    <select id="select-engine" class="select-box" tabindex="-1" aria-label="搜索引擎">
-                      <option value="bing" data-i18n="bing">Bing</option>
-                      <option value="baidu" data-i18n="baidu">Baidu</option>
-                      <option value="google">Google</option>
-                      <option value="custom" data-i18n="custom">自定义</option>
-                    </select>
-                    <div class="custom-select-display" data-for="select-engine">
-                      <span class="custom-select-text"></span>
-                      <svg class="custom-select-arrow" viewBox="0 0 12 12" fill="none">
-                        <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <button id="btn-edit-engine" class="icon-btn-text" style="display:none;" type="button">
-                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
-                  <span data-i18n="editCustomEngine">编辑自定义搜索引擎</span>
-                </button>
-                <div id="force-bing-cn-row" class="setting-row" style="display:none;">
-                  <div class="setting-label-group">
-                    <span data-i18n="forceBingCN">强制使用必应中国版</span>
-                    <span class="tooltip-icon" tabindex="0">
-                      <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 3px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
-                      <span class="tooltip-content" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。</span>
-                    </span>
-                  </div>
-                  <div class="switch-container">
-                    <label class="switch">
-                      <input type="checkbox" id="toggle-force-bing-cn">
-                      <span class="slider"></span>
-                    </label>
-                  </div>
-                </div>
-                <!-- 搜索历史记录开关 -->
-                <div class="setting-row">
-                  <div class="setting-label-group" data-i18n="saveHistory">保存搜索历史记录</div>
-                  <div class="switch-container">
-                    <label class="switch">
-                      <input type="checkbox" id="toggle-history-switch" checked>
-                      <span class="slider"></span>
-                    </label>
-                  </div>
-                </div>
               </div>
 
               <!-- 背景设置卡片：标题跳转 + 开关合并为一行 -->
@@ -3926,7 +3865,7 @@
                 <button class="settings-back-btn" id="btn-close-layout-modal" type="button" title="返回" data-i18n-title="back">
                   <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
                 </button>
-                <h2 class="settings-title" data-i18n="editLayout">编辑页面布局</h2>
+                <h2 class="settings-title" data-i18n="editLayout">页面布局</h2>
               </div>
               <div class="settings-content">
                 <div class="settings-card">
@@ -4479,7 +4418,7 @@
       <div class="modal-dialog">
         <div class="modal-header" data-i18n="addButtonHiddenTitle">添加按钮已隐藏</div>
         <div class="modal-text">
-          <p style="margin: 0;" data-i18n-html="addButtonHiddenDesc">添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 编辑页面布局 中重新开启此按钮。</p>
+          <p style="margin: 0;" data-i18n-html="addButtonHiddenDesc">添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 页面布局 中重新开启此按钮。</p>
         </div>
         <div class="modal-footer">
           <div class="modal-footer-right">

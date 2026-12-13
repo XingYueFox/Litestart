@@ -201,8 +201,8 @@ const i18nData = {
     restoreDoneTitle: '配置恢复完成',
     restoreDoneDesc: '配置已恢复，页面即将刷新以应用所有设置。',
 
-    // 编辑页面布局弹窗
-    editLayout: '编辑页面布局',
+    // 页面布局
+    editLayout: '页面布局',
     layoutSectionSearch: '搜索框',
     layoutSectionQuicklinks: '快速链接',
     layoutSectionOther: '其他',
@@ -218,7 +218,7 @@ const i18nData = {
     showAddButton: '显示添加按钮',
     hideAddButton: '隐藏此按钮',
     addButtonHiddenTitle: '添加按钮已隐藏',
-    addButtonHiddenDesc: '添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 编辑页面布局 中重新开启此按钮。',
+    addButtonHiddenDesc: '添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 页面布局 中重新开启此按钮。',
 
     // 自定义搜索引擎图片部分
     selectImageFile: '选择图片',
@@ -378,7 +378,7 @@ const i18nData = {
     refreshNow: '立即重新整理',
     restoreDoneTitle: '設定還原完成',
     restoreDoneDesc: '設定已還原，頁面即將重新整理以套用所有設定。',
-    editLayout: '編輯頁面佈局',
+    editLayout: '頁面佈局',
     layoutSectionSearch: '搜尋框',
     layoutSectionQuicklinks: '快速連結',
     layoutSectionOther: '其他',
@@ -394,7 +394,7 @@ const i18nData = {
     showAddButton: '顯示新增按鈕',
     hideAddButton: '隱藏此按鈕',
     addButtonHiddenTitle: '新增按鈕已隱藏',
-    addButtonHiddenDesc: '新增按鈕已隱藏，可右鍵空白處新增快速連結。<br>也可在 設定 - 編輯頁面佈局 中重新開啟此按鈕。',
+    addButtonHiddenDesc: '新增按鈕已隱藏，可右鍵空白處新增快速連結。<br>也可在 設定 - 頁面佈局 中重新開啟此按鈕。',
     selectImageFile: '選擇圖片',
     changeImage: '修改圖片',
     removeImage: '刪除圖片',
@@ -552,7 +552,7 @@ const i18nData = {
     refreshNow: 'Refresh Now',
     restoreDoneTitle: 'Restore Complete',
     restoreDoneDesc: 'Configuration restored. The page will refresh to apply all settings.',
-    editLayout: 'Edit Layout',
+    editLayout: 'Page Layout',
     layoutSectionSearch: 'Search box',
     layoutSectionQuicklinks: 'Quick links',
     layoutSectionOther: 'Other',
@@ -568,7 +568,7 @@ const i18nData = {
     showAddButton: 'Show add button',
     hideAddButton: 'Hide this button',
     addButtonHiddenTitle: 'Add button hidden',
-    addButtonHiddenDesc: 'The add button is hidden. Right-click the background to create a quicklink.<br>You can also re-enable it in Settings - Edit Layout.',
+    addButtonHiddenDesc: 'The add button is hidden. Right-click the background to create a quicklink.<br>You can also re-enable it in Settings - Page Layout.',
     selectImageFile: 'Select Image',
     changeImage: 'Change Image',
     removeImage: 'Remove Image',
@@ -726,7 +726,7 @@ const i18nData = {
     refreshNow: '今すぐ更新',
     restoreDoneTitle: '設定の復元が完了しました',
     restoreDoneDesc: '設定を復元しました。すべての設定を反映するためページを更新します。',
-    editLayout: 'レイアウトを編集',
+    editLayout: 'ページレイアウト',
     layoutSectionSearch: '検索ボックス',
     layoutSectionQuicklinks: 'クイックリンク',
     layoutSectionOther: 'その他',
@@ -742,7 +742,7 @@ const i18nData = {
     showAddButton: '追加ボタンを表示',
     hideAddButton: 'このボタンを非表示',
     addButtonHiddenTitle: '追加ボタンを非表示にしました',
-    addButtonHiddenDesc: '追加ボタンは非表示です。背景を右クリックしてクイックリンクを作成できます。<br>「設定 - レイアウトを編集」で再度有効にできます。',
+    addButtonHiddenDesc: '追加ボタンは非表示です。背景を右クリックしてクイックリンクを作成できます。<br>「設定 - ページレイアウト」で再度有効にできます。',
     selectImageFile: '画像を選択',
     changeImage: '画像を変更',
     removeImage: '画像を削除',
@@ -899,7 +899,7 @@ const i18nData = {
     refreshNow: 'Обновить сейчас',
     restoreDoneTitle: 'Восстановление завершено',
     restoreDoneDesc: 'Настройки восстановлены. Страница будет обновлена для применения всех параметров.',
-    editLayout: 'Изменить макет',
+    editLayout: 'Макет страницы',
     layoutSectionSearch: 'Поисковая строка',
     layoutSectionQuicklinks: 'Быстрые ссылки',
     layoutSectionOther: 'Другое',
@@ -915,7 +915,7 @@ const i18nData = {
     showAddButton: 'Показать кнопку добавления',
     hideAddButton: 'Скрыть кнопку',
     addButtonHiddenTitle: 'Кнопка добавления скрыта',
-    addButtonHiddenDesc: 'Кнопка добавления скрыта. Создайте быструю ссылку правым щелчком по фону.<br>Её можно снова включить в разделе «Настройки — Изменить макет».',
+    addButtonHiddenDesc: 'Кнопка добавления скрыта. Создайте быструю ссылку правым щелчком по фону.<br>Её можно снова включить в разделе «Настройки — Макет страницы».',
     bing: 'Bing',
     selectImageFile: 'Выбрать изображение',
     changeImage: 'Изменить изображение',
@@ -1985,6 +1985,70 @@ document.addEventListener('DOMContentLoaded', () => {
       if (popoverSettings.classList.contains('active') && !settingsPageAnimTimer && !settingsHeightAnim) {
         lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
       }
+    });
+  }
+
+  /* 监听功能菜单内容尺寸变化，触发高度过渡 */
+  if (popoverWaffle && typeof ResizeObserver === 'function') {
+    let waffleHeightAnim = null;
+    let waffleHeightAnimTimer = null;
+    let lastWaffleHeight = 0;
+    let wasWaffleActive = false;
+
+    const cancelWaffleHeightAnim = () => {
+      if (waffleHeightAnim) {
+        try { waffleHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
+        waffleHeightAnim = null;
+      }
+      if (waffleHeightAnimTimer) {
+        clearTimeout(waffleHeightAnimTimer);
+        waffleHeightAnimTimer = null;
+      }
+    };
+
+    const syncWaffleActiveHeight = () => {
+      const isActive = popoverWaffle.classList.contains('active');
+      if (isActive && !wasWaffleActive) {
+        lastWaffleHeight = popoverWaffle.getBoundingClientRect().height;
+      } else if (!isActive && wasWaffleActive) {
+        cancelWaffleHeightAnim();
+        lastWaffleHeight = 0;
+      }
+      wasWaffleActive = isActive;
+    };
+
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(syncWaffleActiveHeight).observe(popoverWaffle, {
+        attributes: true,
+        attributeFilter: ['class']
+      });
+    }
+
+    const waffleHeightObserver = new ResizeObserver(() => {
+      if (!popoverWaffle.classList.contains('active')) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prevHeight = waffleHeightAnim
+        ? popoverWaffle.getBoundingClientRect().height
+        : lastWaffleHeight;
+      if (waffleHeightAnim) cancelWaffleHeightAnim();
+      const endHeight = popoverWaffle.getBoundingClientRect().height;
+      if (!prevHeight || reduceMotion) {
+        lastWaffleHeight = endHeight;
+        return;
+      }
+      lastWaffleHeight = endHeight;
+      if (Math.abs(endHeight - prevHeight) < 1) return;
+      waffleHeightAnim = popoverWaffle.animate(
+        [{ height: prevHeight + 'px' }, { height: endHeight + 'px' }],
+        { duration: SETTINGS_PAGE_ANIM_MS, easing: 'ease' }
+      );
+      waffleHeightAnim.onfinish = cancelWaffleHeightAnim;
+      waffleHeightAnim.oncancel = () => { waffleHeightAnim = null; };
+      waffleHeightAnimTimer = setTimeout(cancelWaffleHeightAnim, SETTINGS_PAGE_ANIM_MS + 60);
+    });
+
+    popoverWaffle.querySelectorAll(':scope > *').forEach((el) => {
+      waffleHeightObserver.observe(el);
     });
   }
 
