@@ -1636,16 +1636,15 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 36px 12px 0;
+      padding: 32px 12px 0;
     }
 
     .about-icon {
       width: 80px;
       height: 80px;
       display: block;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-radius: 20px;
-      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.14));
       -webkit-user-drag: none;
     }
 
@@ -1653,27 +1652,42 @@
       margin: 0;
       font-size: 28px;
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
       color: var(--neutral-foreground-rest);
     }
 
     .about-desc {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       font-size: 14px;
       line-height: 1.5;
-      color: var(--neutral-foreground-rest);
+      color: var(--settings-text-primary);
     }
 
     .about-version {
-      margin: 6px 0 0;
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 0;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background-color: var(--neutral-fill-rest);
+      font-size: 12px;
       line-height: 1.5;
+      font-variant-numeric: tabular-nums;
       color: var(--settings-text-secondary);
     }
 
+    .about-version-sep {
+      width: 1px;
+      height: 11px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      opacity: 0.3;
+    }
+
     .about-dialog .update-notice {
-      margin: 24px 12px 0;
+      margin: 20px 12px 0;
     }
 
     .about-meta {
@@ -1681,40 +1695,47 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      gap: 4px;
       padding: 0 12px;
       margin-top: 36px;
     }
 
     .about-credits {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px 3px;
       margin: 0;
       font-size: 13px;
-      line-height: 1.6;
-      color: var(--neutral-foreground-rest);
+      line-height: 1.4;
+      color: var(--settings-text-secondary);
     }
 
     .about-credit-link {
       display: inline-block;
-      color: inherit;
+      color: var(--accent-foreground-rest);
       font-weight: 500;
-      padding: 2px 4px;
-      margin: -2px -2px;
-      border-radius: 4px;
+      padding: 2px 6px;
+      margin: 0;
+      border-radius: 5px;
       transition: background-color 0.08s ease, transform 0.08s ease;
     }
 
     .about-credit-link:hover {
-      background-color: var(--neutral-fill-rest);
+      background-color: var(--neutral-fill-hover);
     }
 
     .about-credit-link:active {
-      background-color: var(--neutral-fill-rest-active);
+      background-color: var(--neutral-fill-hover-active);
       transform: scale(0.96);
     }
 
     .about-license-note {
-      margin: 6px 0 0;
-      font-size: 12.5px;
-      line-height: 1.5;
+      margin: 0;
+      padding: 2px 0;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--settings-text-secondary);
     }
 
@@ -1723,26 +1744,28 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 4px 18px;
-      margin-top: 18px;
+      gap: 4px 10px;
+      margin: 0;
     }
 
     .about-link {
-      display: inline-block;
-      padding: 3px 6px;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
       margin: 0;
-      border-radius: 4px;
+      border-radius: 6px;
       font-size: 13px;
-      color: var(--settings-text-primary);
+      line-height: 1.4;
+      color: var(--accent-foreground-rest);
       transition: background-color 0.08s ease, transform 0.08s ease;
     }
 
     .about-link:hover {
-      background-color: var(--neutral-fill-rest);
+      background-color: var(--neutral-fill-hover);
     }
 
     .about-link:active {
-      background-color: var(--neutral-fill-rest-active);
+      background-color: var(--neutral-fill-hover-active);
       transform: scale(0.96);
     }
 
@@ -1751,10 +1774,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 52px;
+      margin-top: 38px;
     }
 
     .btn.about-github-link {
+      box-sizing: border-box;
       margin: 0;
       padding: 0 14px;
       gap: 8px;
@@ -1765,6 +1789,16 @@
       width: 18px;
       height: 18px;
       flex-shrink: 0;
+    }
+
+    @media (max-width: 420px) {
+      .about-hero {
+        padding: 24px 4px 0;
+      }
+
+      .about-footer {
+        margin-top: 28px;
+      }
     }
 
     #inner {
@@ -3004,7 +3038,7 @@
     #popover-waffle {
       left: 0;
       width: 340px;
-      padding: 0;
+      padding: 12px;
       overflow: hidden;
       background-color: var(--settings-panel-bg);
       /* 纯平风格：去掉描边，层次由 .popover-panel 的 box-shadow 承担 */
@@ -3569,12 +3603,7 @@
           </div>
           <!-- 左侧菜单 -->
           <div id="popover-waffle" class="popover-panel">
-            <div class="settings-header">
-              <h2 class="settings-title">Litestart</h2>
-            </div>
-            <div style="padding: 12px;">
-
-            <!-- 下方菜单项 -->
+            <!-- 菜单项 -->
             <div class="waffle-menu-group">
              <!-- 管理配置文件 -->
             <div class="waffle-menu-item" id="btn-manage-profiles">
@@ -3585,7 +3614,6 @@
             <div class="waffle-menu-item" id="btn-about">
               <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="128" height="128"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
               <span data-i18n="aboutTitle">关于 Litestart</span>
-            </div>
             </div>
             </div>
           </div>
@@ -4275,10 +4303,10 @@
     <div id="modal-about" class="modal-overlay">
       <div class="modal-dialog about-dialog" role="dialog" aria-modal="true" aria-label="关于 Litestart" data-i18n-aria="aboutTitle">
         <div class="about-hero">
-          <img class="about-icon" src="img/icon.svg" alt="Litestart" width="76" height="76" draggable="false">
+          <img class="about-icon" src="img/icon.svg" alt="Litestart" width="80" height="80" draggable="false">
           <h2 class="about-name">Litestart</h2>
           <p class="about-desc" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
-          <p class="about-version" data-i18n="litever">版本 27.0.249 | 更新时间：2026-12-12</p>
+          <p class="about-version"><span data-i18n="litever">版本：27.0.249</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-12</span></p>
         </div>
 
         <!-- 可用更新提示框 -->
@@ -4309,7 +4337,7 @@
         </div>
 
         <div class="about-meta">
-          <p class="about-credits"><span data-i18n="developersLabel">开发者：</span><a class="about-credit-link" href="https://xingyuefox.pages.dev" target="_blank" rel="noopener" data-i18n="xingyuefox">星月_Fox</a> &amp; <a class="about-credit-link" href="https://raku404.com/" target="_blank" rel="noopener" data-i18n="AomiRaku">羽梦千景</a></p>
+          <p class="about-credits"><a class="about-credit-link" href="https://xingyuefox.pages.dev" target="_blank" rel="noopener" data-i18n="xingyuefox">星月_Fox</a><span aria-hidden="true">&amp;</span><a class="about-credit-link" href="https://raku404.com/" target="_blank" rel="noopener" data-i18n="AomiRaku">羽梦千景</a></p>
           <p class="about-license-note" data-i18n="aboutLicenseNotice">本开源项目采用 Apache License 2.0 协议</p>
           <div class="about-links">
             <a class="about-link" href="https://github.com/XingYueFox/Litestart/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="license">开源协议</a>

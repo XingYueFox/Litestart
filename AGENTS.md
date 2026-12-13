@@ -108,9 +108,9 @@
 | 位置 | 说明 |
 | --- | --- |
 | `js/script.js` 的 `APP_VERSION` | 一处 |
-| `js/script.js` 五语种 `litever` | 含更新日期，日期取发布当天 |
+| `js/script.js` 五语种 `litever` / `liteverDate` | 版本与更新日期分两项，日期取发布当天 |
 | `index.html` 页脚 `Litestart x.y.z` | 一处 |
-| `index.html` 关于弹窗版本行 | 与 `litever` 同格式 |
+| `index.html` 关于弹窗版本行 | 与 `litever` / `liteverDate` 同格式 |
 
 替换时注意：
 
