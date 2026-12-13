@@ -3099,23 +3099,26 @@
     }
 
     .waffle-menu-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    /* 负外边距抵消分组内边距：底色左右通到分组边缘，内容位置不变 */
-    margin: 0 -4px;
-    padding: 8px 12px;
-    border-radius: 0;
-    color: var(--settings-text-primary);
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.08s;
-    user-select: none;
-    background-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+      min-height: 38px;
+      /* 负外边距抵消分组内边距：底色左右通到分组边缘，内容位置不变 */
+      margin: 0 -4px;
+      padding: 8px 12px;
+      border-radius: 0;
+      color: var(--settings-text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.08s;
+      user-select: none;
+      background-color: transparent;
     }
 
     .waffle-menu-item:hover {
-    background-color: var(--neutral-fill-hover);
+      background-color: var(--neutral-fill-hover);
     }
 
     .waffle-menu-item:active {
@@ -3123,10 +3126,10 @@
     }
 
     .waffle-menu-item svg {
-    flex-shrink: 0;
-    color: var(--settings-text-primary);
-    width: 22px;
-    height: 22px;
+      flex-shrink: 0;
+      color: var(--settings-text-primary);
+      width: 18px;
+      height: 18px;
     }
 
     /* ===== 管理配置文件：操作选择列表 ===== */
