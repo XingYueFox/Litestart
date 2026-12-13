@@ -233,32 +233,33 @@
       left: 0;
       width: 100%;
       height: 100%;
+      z-index: 0;
       object-fit: cover;
       display: none;
     }
 
-    /* 进入动画：整体渐显 + 轻微放大 */
-    /* 媒体就绪前不显示：避免加载过程中就露出半张图 */
+    /* 媒体就绪前隐藏 */
     #bg-video.pending, #bg-image.pending {
       opacity: 0;
     }
 
-    /* 暂停在动画起点：用于图片绘制完成前保持不可见 */
-    #bg-video.paused, #bg-image.paused {
-      animation-play-state: paused;
+    /* 预热绘制态：非零透明度触发合成层光栅化与纹理上传 */
+    #bg-video.priming, #bg-image.priming {
+      opacity: 0.001;
+      transform: scale(1.04);
     }
 
     #bg-video.revealing, #bg-image.revealing {
-      animation: bg-fade-in 0.6s ease-out both, bg-zoom-out 0.6s ease-out both;
+      animation: bg-fade-in 0.8s ease-out both, bg-zoom-out 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* 渐显：整体不透明度提升 */
+    /* 渐显 */
     @keyframes bg-fade-in {
-      from { opacity: 0; }
+      from { opacity: 0.001; }
       to   { opacity: 1; }
     }
 
-    /* 缩小：从略大尺寸回到实际尺寸 */
+    /* 缩放回落 */
     @keyframes bg-zoom-out {
       from { transform: scale(1.04); }
       to   { transform: scale(1); }
@@ -266,8 +267,15 @@
 
     /* 开启"减少动态效果"时直接显示 */
     @media (prefers-reduced-motion: reduce) {
+      #bg-video.priming, #bg-image.priming {
+        opacity: 1;
+        transform: none;
+      }
       #bg-video.revealing, #bg-image.revealing {
         animation: none;
+      }
+      #bg-overlay {
+        transition: none;
       }
     }
 
@@ -278,10 +286,11 @@
       left: 0;
       width: 100%;
       height: 100%;
+      z-index: 1;
       background: rgba(255, 255, 255, 0.1);
       display: none;
       opacity: 0;
-      transition: opacity 0.2s ease-in;
+      transition: opacity 0.8s ease-out;
     }
 
     #bg-overlay.loaded {

@@ -3586,9 +3586,11 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       document.body.classList.remove('bg-enabled');
       // 无背景时不播放进入动画，立即结束阴影延迟期
       if (bgVideo) {
+        cancelReveal(bgVideo);
         bgVideo.style.display = 'none';
       }
       if (bgImage) {
+        cancelReveal(bgImage);
         bgImage.style.display = 'none';
       }
       if (bgOverlay) {
@@ -3797,53 +3799,160 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
   }
 
-  // 进入动画：媒体就绪后整体渐显，遮罩状态由 .revealing 驱动
-  function playReveal(el) {
+  // 取消媒体元素的挂起显现任务并清理过渡状态
+  function cancelReveal(el) {
     if (!el) return;
-    el.classList.remove('revealing', 'paused');
-    // 先挂遮罩并暂停在起点：此时元素被完全遮住，不会出现无遮罩的中间态
-    el.classList.add('revealing', 'paused');
-    el.classList.remove('pending');
-    void el.offsetWidth;
-    // 等两帧让图片完成绘制，再解除暂停，动画从起点开始
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        el.classList.remove('paused');
-      });
-    });
+    el._revealSeq = (el._revealSeq || 0) + 1;
+    if (typeof el._revealCleanup === 'function') {
+      el._revealCleanup();
+      el._revealCleanup = null;
+    }
+    el.classList.remove('pending', 'priming', 'revealing');
   }
 
-  // 媒体就绪后立即播放动画；failDelay 仅用于防止永久挂起
+  // 进入动画：待页面可见且纹理绘制提交稳定后，从起点播放渐显与缩放
+  function playReveal(el, seq) {
+    if (!el || el._revealSeq !== seq) return;
+
+    const start = () => {
+      if (el._revealSeq !== seq) return;
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.classList.remove('pending', 'priming', 'revealing');
+        bgOverlay?.classList.add('loaded');
+        return;
+      }
+
+      // 进入预热绘制态，驱动合成层完成光栅化与纹理上传
+      el.classList.remove('pending', 'revealing');
+      el.classList.add('priming');
+      void el.offsetWidth;
+
+      requestAnimationFrame(() => {
+        if (el._revealSeq !== seq) return;
+        let prevTime = performance.now();
+        let extraWaits = 0;
+        const waitSettled = (now) => {
+          if (el._revealSeq !== seq) return;
+          const delta = now - prevTime;
+          prevTime = now;
+          // 上一帧存在纹理上传或主线程长耗时时，等待至帧间隔稳定后再启动动画
+          if (delta > 50 && extraWaits < 6) {
+            extraWaits++;
+            requestAnimationFrame(waitSettled);
+            return;
+          }
+          el.classList.remove('priming');
+          el.classList.add('revealing');
+          bgOverlay?.classList.add('loaded');
+        };
+        requestAnimationFrame(waitSettled);
+      });
+    };
+
+    if (document.visibilityState === 'visible') {
+      start();
+      return;
+    }
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', onVisible);
+      start();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    const prevCleanup = el._revealCleanup;
+    el._revealCleanup = () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      if (prevCleanup) prevCleanup();
+    };
+  }
+
+  // 媒体加载并解码完成后播放进入动画；failDelay 防止异常挂起
   function revealWhenReady(el, failDelay) {
     if (!el) return;
-    el.classList.add('pending');   // 就绪前不显示
+    cancelReveal(el);
+    const seq = el._revealSeq;
+    el.classList.add('pending');
+
     let done = false;
-    let onEnough = null;
-    const run = () => {
-      if (done) return;
-      done = true;
-      if (onEnough) el.removeEventListener('progress', onEnough);
-      playReveal(el);
+    let timer = null;
+    const cleanups = [];
+    const cleanup = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      while (cleanups.length) cleanups.pop()();
+      if (el._revealCleanup === cleanup) el._revealCleanup = null;
     };
+    el._revealCleanup = cleanup;
+
+    const finish = () => {
+      if (done || el._revealSeq !== seq) return;
+      done = true;
+      cleanup();
+      playReveal(el, seq);
+    };
+
+    const onError = () => {
+      if (done || el._revealSeq !== seq) return;
+      done = true;
+      cleanup();
+      if (el.tagName !== 'IMG') {
+        el.classList.remove('pending', 'priming', 'revealing');
+      }
+    };
+
+    timer = setTimeout(() => {
+      if (done || el._revealSeq !== seq) return;
+      if (el.tagName === 'IMG' && !el.naturalWidth) {
+        onError();
+      } else {
+        finish();
+      }
+    }, failDelay);
+
     if (el.tagName === 'VIDEO') {
-      // HAVE_ENOUGH_DATA：足以流畅播放到底，而不是仅仅能播第一帧
-      onEnough = () => {
-        if (el.readyState >= 4) run();
+      const onEnough = () => {
+        if (el.readyState >= 3) finish();
       };
-      el.addEventListener('canplaythrough', onEnough, { once: true });
+      if (el.readyState >= 3) {
+        finish();
+        return;
+      }
+      el.addEventListener('canplaythrough', onEnough);
+      el.addEventListener('canplay', onEnough);
       el.addEventListener('progress', onEnough);
-    } else if (typeof el.decode === 'function') {
-      el.decode().then(run).catch(run);
+      el.addEventListener('error', onError);
+      cleanups.push(() => {
+        el.removeEventListener('canplaythrough', onEnough);
+        el.removeEventListener('canplay', onEnough);
+        el.removeEventListener('progress', onEnough);
+        el.removeEventListener('error', onError);
+      });
     } else {
-      el.addEventListener('load', run, { once: true });
+      const onLoaded = () => {
+        if (done || el._revealSeq !== seq) return;
+        if (typeof el.decode === 'function') {
+          el.decode().then(finish, finish);
+        } else {
+          finish();
+        }
+      };
+      if (el.complete && el.naturalWidth > 0) {
+        onLoaded();
+        return;
+      }
+      el.addEventListener('load', onLoaded);
+      el.addEventListener('error', onError);
+      cleanups.push(() => {
+        el.removeEventListener('load', onLoaded);
+        el.removeEventListener('error', onError);
+      });
     }
-    // 加载失败时也要显示，避免一直空白
-    el.addEventListener('error', run, { once: true });
-    setTimeout(run, failDelay);
   }
 
   // 根据自定义壁纸数据，渲染视频/图片背景到页面和预览容器
-  // 图片与视频都直接显示，进入时播放中心扩展动画
   function renderWallpaper() {
     // 每次进入背景设置页都会调用本函数。若壁纸没变，重设 src 会让浏览器重新加载，
     // 所以要能识别出"还是同一张"并跳过重设。
@@ -3861,12 +3970,14 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (!customWallpaperData) {
       if (!alreadyRendered) {
         if (bgVideo) {
+          cancelReveal(bgVideo);
           bgVideo.style.display = 'none';
         }
         if (bgImage) {
+          cancelReveal(bgImage);
+          bgImage.classList.add('pending');
           bgImage.style.display = 'block';
           bgImage.src = 'img/background.webp';
-          bgOverlay?.classList.add('loaded');
           revealWhenReady(bgImage, 15000);
         }
       }
@@ -3879,12 +3990,14 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (customWallpaperData.type === 'video') {
       if (!alreadyRendered) {
         if (bgImage) {
+          cancelReveal(bgImage);
           bgImage.style.display = 'none';
         }
         if (bgVideo) {
+          cancelReveal(bgVideo);
+          bgVideo.classList.add('pending');
           bgVideo.style.display = 'block';
           bgVideo.src = customWallpaperData.url;
-          bgOverlay?.classList.add('loaded');
           bgVideo.play().catch(() => {});
           revealWhenReady(bgVideo, 15000);
         }
@@ -3892,16 +4005,17 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     } else {
       if (!alreadyRendered) {
         if (bgVideo) {
+          cancelReveal(bgVideo);
           bgVideo.style.display = 'none';
         }
         if (bgImage) {
+          cancelReveal(bgImage);
+          bgImage.classList.add('pending');
           bgImage.style.display = 'block';
           bgImage.src = customWallpaperData.url;
-          bgOverlay?.classList.add('loaded');
           revealWhenReady(bgImage, 15000);
         }
       }
-
     }
   }
 
