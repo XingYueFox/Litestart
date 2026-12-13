@@ -33,7 +33,7 @@
       --modal-bg: #ffffff;   /* ※ 深色下比卡片更暗一档，与上面几个不同值 */
       --settings-panel-bg: #EEEEEE;   /* ※ 与 --btn-secondary-bg 同值（浅色 #EEEEEE / 深色不同） */
       --settings-card-bg: #ffffff;   /* ※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
-      --settings-card-hover: #f0f0f0;
+      --settings-card-hover: #e5e5e5;
       --suggestion-bg: #ffffff;   /* ※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
       --suggestion-text-color: var(--neutral-foreground-rest);   /* 建议项文字色 */
       --suggestion-hover: #ebebeb;   /* ※ 与 --accent-foreground-invert 同值（仅浅色） */
@@ -1125,13 +1125,13 @@
       position: absolute;
       top: 3px;
       left: 3px;
-      width: calc((100% - 10px) / 3);
+      width: calc((100% - 12px) / 4);
       height: calc(100% - 6px);
       border-radius: 3px;
       /* 纯平风格 */
       background-color: var(--settings-card-bg);
       transform: translateX(0);
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      transition: transform 0.1s ease;
       pointer-events: none;
     }
 
@@ -1143,9 +1143,8 @@
       transform: translateX(calc(200% + 4px));
     }
 
-    /* 当前配置和三个预设都不一致时不显示滑块 */
-    .layout-presets.no-thumb::before {
-      opacity: 0;
+    .layout-presets.idx-3::before {
+      transform: translateX(calc(300% + 6px));
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1162,7 +1161,7 @@
       border: none;
       background-color: transparent;
       border-radius: 3px;     /* 外层 6px − padding 3px */
-      padding: 6px;              /* 上/左/右等宽：图案到边框的留白一致且稍大 */
+      padding: 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1196,49 +1195,39 @@
 
     .preset-thumb {
       width: 100%;
-      height: 48px;
+      height: 38px;
+      box-sizing: border-box;
       border-radius: 4px;
       background-color: var(--settings-thumb-bg);
       border: 1px solid var(--settings-thumb-border);
       position: relative;
       overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    .preset-thumb-box {
-      position: absolute;
-      bottom: 6px;
-      width: 60%;
-      height: 4px;
-      background: rgba(128, 128, 128, 0.55);
-      border-radius: 2px;
-      z-index: 1;
+    .preset-thumb-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      fill: rgba(128, 128, 128, 0.55);
     }
 
-    /* 预设缩略图里的一排圆点：整体宽度与上面的条条一致 */
-    .preset-thumb-dots {
-      position: absolute;
-      width: 60%;
-      height: 10px;              /* 与原粗条等高，方便用同样的位置摆放 */
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .preset-thumb-dots span {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(128, 128, 128, 0.55);
+    .preset-thumb-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--settings-text-secondary);
     }
 
     .preset-card-label {
       font-size: 11px;
       color: var(--settings-text-primary);
       text-align: center;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* 图标按钮 */
@@ -3768,7 +3757,7 @@
             <!-- 底部版权/链接区域 -->
             <div class="settings-footer">
               <div class="settings-footer-links settings-footer-center">
-                <a href="#" id="btn-footer-about">· Litestart 27.0.249 ·</a>
+                <a href="#" id="btn-footer-about">Litestart 27.0.249</a>
               </div>
             </div>
             <!-- ===== 二级页：背景设置（内联在设置面板内） ===== -->
@@ -3886,29 +3875,35 @@
                   <div class="layout-presets">
                     <div class="preset-card" data-layout-val="inspirational">
                       <div class="preset-thumb">
-                        <div class="preset-thumb-box" style="bottom: 34px"></div>
-                        <div class="preset-thumb-dots" style="top: 16px">
-                          <span></span><span></span><span></span><span></span><span></span><span></span>
-                        </div>
+                        <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                          <rect x="10" y="7" width="36" height="3.5" rx="1.75"/>
+                          <circle cx="12" cy="15.5" r="2"/><circle cx="18.4" cy="15.5" r="2"/><circle cx="24.8" cy="15.5" r="2"/><circle cx="31.2" cy="15.5" r="2"/><circle cx="37.6" cy="15.5" r="2"/><circle cx="44" cy="15.5" r="2"/>
+                        </svg>
                       </div>
                       <span class="preset-card-label" data-i18n="inspirational">展望</span>
                     </div>
                     <div class="preset-card" data-layout-val="focused">
                       <div class="preset-thumb">
-                        <div class="preset-thumb-box" style="bottom: 25px"></div>
-                        <div class="preset-thumb-dots" style="top: 25px">
-                          <span></span><span></span><span></span><span></span><span></span><span></span>
-                        </div>
+                        <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                          <rect x="10" y="13.5" width="36" height="3.5" rx="1.75"/>
+                          <circle cx="12" cy="22" r="2"/><circle cx="18.4" cy="22" r="2"/><circle cx="24.8" cy="22" r="2"/><circle cx="31.2" cy="22" r="2"/><circle cx="37.6" cy="22" r="2"/><circle cx="44" cy="22" r="2"/>
+                        </svg>
                       </div>
                       <span class="preset-card-label" data-i18n="focused">聚焦</span>
                     </div>
                     <div class="preset-card" data-layout-val="appreciate">
                       <div class="preset-thumb">
-                        <div class="preset-thumb-dots" style="bottom: 6px">
-                          <span></span><span></span><span></span><span></span><span></span><span></span>
-                        </div>
+                        <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                          <circle cx="12" cy="30.5" r="2"/><circle cx="18.4" cy="30.5" r="2"/><circle cx="24.8" cy="30.5" r="2"/><circle cx="31.2" cy="30.5" r="2"/><circle cx="37.6" cy="30.5" r="2"/><circle cx="44" cy="30.5" r="2"/>
+                        </svg>
                       </div>
                       <span class="preset-card-label" data-i18n="appreciate">窗台</span>
+                    </div>
+                    <div class="preset-card" data-layout-val="custom">
+                      <div class="preset-thumb">
+                        <svg class="preset-thumb-icon" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-17 0-28.5-11.5T440-160v-160q0-17 11.5-28.5T480-360q17 0 28.5 11.5T520-320v40h280q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H520v40q0 17-11.5 28.5T480-120Zm-320-80q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h160q17 0 28.5 11.5T360-240q0 17-11.5 28.5T320-200H160Zm160-160q-17 0-28.5-11.5T280-400v-40H160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h120v-40q0-17 11.5-28.5T320-600q17 0 28.5 11.5T360-560v160q0 17-11.5 28.5T320-360Zm160-80q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520h320q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H480Zm160-160q-17 0-28.5-11.5T600-640v-160q0-17 11.5-28.5T640-840q17 0 28.5 11.5T680-800v40h120q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H680v40q0 17-11.5 28.5T640-600Zm-480-80q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h320q17 0 28.5 11.5T520-720q0 17-11.5 28.5T480-680H160Z"/></svg>
+                      </div>
+                      <span class="preset-card-label" data-i18n="custom">自定义</span>
                     </div>
                   </div>
                 </div>

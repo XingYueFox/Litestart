@@ -3920,6 +3920,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   const CONFIG_KEYS = [
     'ntp_engine',
     'ntp_layout',
+    'ntp_layout_preset_custom',
     'ntp_quicklinks',
     'ntp_quicklinks_rows_v2',
     'ntp_quicklink_position',
@@ -4629,10 +4630,21 @@ inputOnlineUrl?.addEventListener('input', () => {
     }
   };
 
+  let layoutPresetCustom = Boolean(Storage.get('ntp_layout_preset_custom', false));
+
   // 应用预设
   function applyLayoutPreset(name) {
+    if (name === 'custom') {
+      layoutPresetCustom = true;
+      Storage.set('ntp_layout_preset_custom', true);
+      renderLayoutPresetSelection('custom');
+      return;
+    }
     const preset = LAYOUT_PRESETS[name];
     if (!preset) return;
+
+    layoutPresetCustom = false;
+    Storage.set('ntp_layout_preset_custom', false);
 
     // 搜索框位置（内部会写 data-layout 与 ntp_layout）；为 null 时保持不动
     if (preset.layout) applyLayout(preset.layout);
@@ -4682,24 +4694,37 @@ inputOnlineUrl?.addEventListener('input', () => {
     return null;
   }
 
-  // 刷新预设卡片选中态：与某个预设完全一致才选中它，都不一致则三个都不选
-  function syncLayoutPresetSelection() {
-    const matched = matchLayoutPreset();
+  // 渲染预设卡片与滑块的选中态
+  function renderLayoutPresetSelection(selected) {
     document.querySelectorAll('.preset-card').forEach(card => {
-      card.classList.toggle('active', card.dataset.layoutVal === matched);
+      card.classList.toggle('active', card.dataset.layoutVal === selected);
     });
 
-    // 滑块位置：交给 .layout-presets::before 做位移动画；三个都不匹配时隐藏滑块
+    // 滑块位置：交给 .layout-presets::before 做位移动画
     const presetsEl = document.querySelector('.layout-presets');
     if (presetsEl) {
-      const idx = ['inspirational', 'focused', 'appreciate'].indexOf(matched);
-      presetsEl.classList.remove('idx-0', 'idx-1', 'idx-2', 'no-thumb');
-      presetsEl.classList.add(idx < 0 ? 'no-thumb' : 'idx-' + idx);
+      const idx = ['inspirational', 'focused', 'appreciate', 'custom'].indexOf(selected);
+      presetsEl.classList.remove('idx-0', 'idx-1', 'idx-2', 'idx-3');
+      presetsEl.classList.add('idx-' + (idx < 0 ? 3 : idx));
     }
   }
 
-  // 初始化：按当前配置决定选中态（可能一个都不选）
-  syncLayoutPresetSelection();
+  // 刷新预设卡片选中态：与三个预设一致时选中对应预设，否则选中「自定义」
+  function syncLayoutPresetSelection(preserveCustom) {
+    if (preserveCustom && layoutPresetCustom) {
+      renderLayoutPresetSelection('custom');
+      return;
+    }
+    if (layoutPresetCustom) {
+      layoutPresetCustom = false;
+      Storage.set('ntp_layout_preset_custom', false);
+    }
+    const matched = matchLayoutPreset() || 'custom';
+    renderLayoutPresetSelection(matched);
+  }
+
+  // 初始化：按当前配置与已保存的自定义状态决定选中态
+  syncLayoutPresetSelection(true);
 
   // 布局卡片点击监听
   document.querySelectorAll('.preset-card').forEach(card => {
