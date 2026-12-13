@@ -2627,7 +2627,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     };
     const vars = {
       /* 表面层：遵循 MD3E 五级容器海拔 */
-      '--fill-color': c('surface'),
+      '--fill-color': c(dark ? 'surfaceContainer' : 'surface'),
       '--fill-popup-color': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--neutral-layer-floating': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--neutral-layer-floating-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
