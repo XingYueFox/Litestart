@@ -960,7 +960,8 @@ function applyLanguage(langConfig) {
   document.querySelectorAll('[data-i18n-title]').forEach(el => {
     const key = el.getAttribute('data-i18n-title');
     if (dict[key] !== undefined) {
-      el.setAttribute('title', dict[key]);
+      el.setAttribute('data-tooltip', dict[key]);
+      el.setAttribute('aria-label', dict[key]);
     }
   });
 
@@ -1002,90 +1003,192 @@ function applyLanguage(langConfig) {
   if (!window._tooltipInitialized) {
     window._tooltipInitialized = true;
 
-    // 存储当前显示中的 tooltip 位置更新函数，用于滚动/缩放时重新定位
-    const activeTooltipIcons = new Set();
+    // 问号说明图标：复用公用事件委托工具提示，支持富文本与点击立即展开
+    bindDelegatedTooltip(document, {
+      itemSelector: '.tooltip-icon',
+      compact: false,
+      allowHtml: true,
+      triggerOnClick: true,
+      getContent: (icon) => {
+        const src = icon.querySelector('.tooltip-content');
+        return src ? src.innerHTML : '';
+      }
+    });
 
-    const tooltipReposition = () => {
-      activeTooltipIcons.forEach(fn => fn());
-    };
-    window.addEventListener('scroll', tooltipReposition, true);
-    window.addEventListener('resize', tooltipReposition);
-
-    document.querySelectorAll('.tooltip-icon').forEach(icon => {
-      const tooltip = icon.querySelector('.tooltip-content');
-      if (!tooltip) return;
-
-      // 关键：初始化时就将 tooltip 移到 body，而不是在 show 时
-      document.body.appendChild(tooltip);
-
-      let tipWidth = 0;
-      let tipHeight = 0;
-
-      // 测量 tooltip 尺寸（首次显示前调用，确保内容已渲染）
-      const measureTooltip = () => {
-        const tipRect = tooltip.getBoundingClientRect();
-        tipWidth = tipRect.width;
-        tipHeight = tipRect.height;
-      };
-
-      // 根据图标位置计算 tooltip 显示坐标
-      const position = () => {
-        if (tipWidth === 0 || tipHeight === 0) {
-          measureTooltip();
-        }
-        const rect = icon.getBoundingClientRect();
-
-        // 默认在图标上方显示
-        let left = rect.left + rect.width / 2 - tipWidth / 2;
-        let top = rect.top - tipHeight - 10;
-
-        // 如果上方空间不足（<8px），且下方空间充足，则改为下方显示
-        if (top < 8 && rect.bottom + tipHeight + 10 < window.innerHeight) {
-          top = rect.bottom + 10;
-        }
-
-        // 水平方向边界约束，防止超出视口
-        left = Math.max(8, Math.min(left, window.innerWidth - tipWidth - 8));
-
-        tooltip.style.left = left + 'px';
-        tooltip.style.top = top + 'px';
-      };
-
-      // 指针停留 200ms 后才显示，快速划过时不弹出
-      let showTimer = 0;
-
-      const showNow = () => {
-        measureTooltip();
-        position();
-        tooltip.style.visibility = 'visible';
-        tooltip.style.opacity = '1';
-        activeTooltipIcons.add(position);
-      };
-
-      const show = () => {
-        clearTimeout(showTimer);
-        showTimer = setTimeout(showNow, 200);
-      };
-
-      const showImmediately = () => {
-        clearTimeout(showTimer);
-        showNow();
-      };
-
-      const hide = () => {
-        clearTimeout(showTimer);
-        tooltip.style.visibility = 'hidden';
-        tooltip.style.opacity = '0';
-        activeTooltipIcons.delete(position);
-      };
-
-      icon.addEventListener('mouseenter', show);
-      icon.addEventListener('focus', showImmediately);
-      icon.addEventListener('click', showImmediately);
-      icon.addEventListener('mouseleave', hide);
-      icon.addEventListener('blur', hide);
+    // 全站 data-tooltip 元素统一使用公用工具提示样式
+    bindDelegatedTooltip(document, {
+      itemSelector: '[data-tooltip]',
+      getContent: (item) => {
+        if (item.classList.contains('header-button') && item.classList.contains('active')) return '';
+        return (item.getAttribute('data-tooltip') || '').trim();
+      },
+      getPlacement: (item) => item.getAttribute('data-tooltip-placement') || 'top'
     });
   }
+}
+
+// 通用工具提示定位：支持控件上方(top)、下方(bottom)与跟随指针(cursor)，自动处理视口边界
+function positionFloatingTooltip(anchor, tooltip, { placement = 'top', pointer = null } = {}) {
+  const tipRect = tooltip.getBoundingClientRect();
+  let left;
+  let top;
+  if (placement === 'cursor' && pointer) {
+    left = pointer.x + 12;
+    top = pointer.y + 16;
+    if (top + tipRect.height + 8 > window.innerHeight) {
+      top = pointer.y - tipRect.height - 10;
+    }
+    if (left + tipRect.width + 8 > window.innerWidth) {
+      left = pointer.x - tipRect.width - 12;
+    }
+  } else {
+    const rect = anchor.getBoundingClientRect();
+    left = rect.left + rect.width / 2 - tipRect.width / 2;
+    if (placement === 'bottom') {
+      top = rect.bottom + 10;
+      if (top + tipRect.height + 8 > window.innerHeight && rect.top - tipRect.height - 10 >= 8) {
+        top = rect.top - tipRect.height - 10;
+      }
+    } else {
+      top = rect.top - tipRect.height - 10;
+      if (top < 8 && rect.bottom + tipRect.height + 10 < window.innerHeight) {
+        top = rect.bottom + 10;
+      }
+    }
+  }
+  left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+  top = Math.max(8, Math.min(top, window.innerHeight - tipRect.height - 8));
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+
+// 通用事件委托工具提示：容器内动态元素共用一个 .tooltip-content 提示层
+function bindDelegatedTooltip(container, {
+  itemSelector,
+  getContent,
+  getPlacement,
+  compact = true,
+  allowHtml = false,
+  triggerOnClick = false,
+  delay = 200
+}) {
+  if (!container) return { hide: () => {} };
+  const tooltip = document.createElement('div');
+  tooltip.className = compact ? 'tooltip-content tooltip-compact' : 'tooltip-content';
+  tooltip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tooltip);
+
+  let activeTarget = null;
+  let activePlacement = 'top';
+  let lastPointer = null;
+  let showTimer = 0;
+
+  const resolvePlacement = (item) => (typeof getPlacement === 'function' ? (getPlacement(item) || 'top') : 'top');
+
+  const hide = () => {
+    clearTimeout(showTimer);
+    showTimer = 0;
+    activeTarget = null;
+    lastPointer = null;
+    tooltip.style.visibility = 'hidden';
+    tooltip.style.opacity = '0';
+  };
+
+  const reposition = () => {
+    if (!activeTarget || !activeTarget.isConnected) {
+      hide();
+      return;
+    }
+    positionFloatingTooltip(activeTarget, tooltip, { placement: activePlacement, pointer: lastPointer });
+  };
+
+  const showNow = (item, content, placement) => {
+    activeTarget = item;
+    activePlacement = placement;
+    if (allowHtml) tooltip.innerHTML = content;
+    else tooltip.textContent = content;
+    positionFloatingTooltip(item, tooltip, { placement, pointer: lastPointer });
+    tooltip.style.visibility = 'visible';
+    tooltip.style.opacity = '1';
+  };
+
+  container.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+    if (!item || item === activeTarget) return;
+    const content = getContent(item);
+    if (!content) {
+      hide();
+      return;
+    }
+    clearTimeout(showTimer);
+    activeTarget = item;
+    activePlacement = resolvePlacement(item);
+    lastPointer = { x: e.clientX, y: e.clientY };
+    showTimer = setTimeout(() => {
+      if (activeTarget !== item) return;
+      const fresh = getContent(item);
+      if (fresh) showNow(item, fresh, resolvePlacement(item));
+    }, delay);
+  });
+
+  container.addEventListener('pointermove', (e) => {
+    if (!activeTarget || activePlacement !== 'cursor') return;
+    lastPointer = { x: e.clientX, y: e.clientY };
+    if (tooltip.style.visibility === 'visible') {
+      positionFloatingTooltip(activeTarget, tooltip, { placement: 'cursor', pointer: lastPointer });
+    }
+  });
+
+  container.addEventListener('pointerout', (e) => {
+    const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+    if (!item || item !== activeTarget) return;
+    if (e.relatedTarget instanceof Node && item.contains(e.relatedTarget)) return;
+    hide();
+  });
+
+  container.addEventListener('focusin', (e) => {
+    const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+    if (!item) return;
+    if (!triggerOnClick && !item.matches(':focus-visible')) return;
+    const content = getContent(item);
+    if (content) {
+      clearTimeout(showTimer);
+      const placement = resolvePlacement(item);
+      showNow(item, content, placement === 'cursor' ? 'top' : placement);
+    }
+  });
+
+  container.addEventListener('focusout', (e) => {
+    const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+    if (!item || item !== activeTarget) return;
+    hide();
+  });
+
+  if (triggerOnClick) {
+    container.addEventListener('click', (e) => {
+      const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+      if (!item) {
+        if (activeTarget) hide();
+        return;
+      }
+      const content = getContent(item);
+      if (content) {
+        clearTimeout(showTimer);
+        const placement = resolvePlacement(item);
+        showNow(item, content, placement === 'cursor' ? 'top' : placement);
+      }
+    });
+  } else {
+    container.addEventListener('pointerdown', hide);
+  }
+
+  container.addEventListener('dragstart', hide);
+  container.addEventListener('contextmenu', hide);
+  window.addEventListener('scroll', () => { if (activeTarget) reposition(); }, true);
+  window.addEventListener('resize', () => { if (activeTarget) reposition(); });
+
+  return { hide };
 }
 
 // LocalStorage 读写封装（带 JSON 序列化与异常保护）
@@ -1892,158 +1995,111 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const SETTINGS_PAGE_ANIM_MS = 200;
   let settingsPageAnimTimer = null;
-  let settingsHeightAnim = null;
-  let settingsHeightAnimTimer = null;
-  let lastSettingsPanelHeight = 0;
-  let wasSettingsPanelActive = false;
   let suppressSettingsHeightObserver = 0;
 
-  function cancelSettingsHeightAnim() {
-    if (settingsHeightAnim) {
-      try { settingsHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
-      settingsHeightAnim = null;
+  /* 通用弹出面板高度过渡监听：内容尺寸变化时平滑过渡高度 */
+  function observePopoverHeight(panel, targetSelector, {
+    shouldSkip,
+    isSuppressed,
+    hideOverflowY = false,
+    onUpdate
+  } = {}) {
+    if (!panel || typeof ResizeObserver !== 'function') {
+      return { cancel: () => {}, syncHeight: () => {} };
     }
-    if (settingsHeightAnimTimer) {
-      clearTimeout(settingsHeightAnimTimer);
-      settingsHeightAnimTimer = null;
-    }
-    if (popoverSettings) popoverSettings.style.overflowY = '';
-  }
+    let heightAnim = null;
+    let heightAnimTimer = null;
+    let lastHeight = 0;
+    let wasActive = false;
 
-  /* 面板内容高度变化时的通用过渡动画 */
-  function animateSettingsPanelHeightFromTo(startHeight, endHeight) {
-    const panel = popoverSettings;
-    if (!panel) return;
-    panel.style.overflowY = 'hidden';
-    const finish = () => {
-      cancelSettingsHeightAnim();
-      updateSettingsScrollbar();
-    };
-    settingsHeightAnim = panel.animate(
-      [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
-      { duration: SETTINGS_PAGE_ANIM_MS, easing: 'ease' }
-    );
-    settingsHeightAnim.onfinish = finish;
-    settingsHeightAnim.oncancel = () => { settingsHeightAnim = null; };
-    settingsHeightAnimTimer = setTimeout(finish, SETTINGS_PAGE_ANIM_MS + 60);
-  }
-
-  /* 自动监听设置面板内各页内容尺寸变化，统一触发高度过渡 */
-  if (popoverSettings && typeof ResizeObserver === 'function') {
-    const syncPanelActiveHeight = () => {
-      const isActive = popoverSettings.classList.contains('active');
-      if (isActive && !wasSettingsPanelActive) {
-        lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
-      } else if (!isActive && wasSettingsPanelActive) {
-        cancelSettingsHeightAnim();
-        lastSettingsPanelHeight = 0;
+    const cancel = () => {
+      if (heightAnim) {
+        try { heightAnim.cancel(); } catch (e) { /* 已结束 */ }
+        heightAnim = null;
       }
-      wasSettingsPanelActive = isActive;
+      if (heightAnimTimer) {
+        clearTimeout(heightAnimTimer);
+        heightAnimTimer = null;
+      }
+      if (hideOverflowY) panel.style.overflowY = '';
     };
+
+    const syncHeight = () => {
+      if (panel.classList.contains('active')) {
+        lastHeight = panel.getBoundingClientRect().height;
+      }
+    };
+
     if (typeof MutationObserver === 'function') {
-      new MutationObserver(syncPanelActiveHeight).observe(popoverSettings, {
-        attributes: true,
-        attributeFilter: ['class']
-      });
+      new MutationObserver(() => {
+        const isActive = panel.classList.contains('active');
+        if (isActive && !wasActive) {
+          lastHeight = panel.getBoundingClientRect().height;
+        } else if (!isActive && wasActive) {
+          cancel();
+          lastHeight = 0;
+        }
+        wasActive = isActive;
+      }).observe(panel, { attributes: true, attributeFilter: ['class'] });
     }
-    const settingsHeightObserver = new ResizeObserver(() => {
-      if (!popoverSettings.classList.contains('active') || settingsPageAnimTimer) return;
-      if (suppressSettingsHeightObserver > 0) {
-        lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
-        updateSettingsScrollbar();
+
+    const observer = new ResizeObserver(() => {
+      if (!panel.classList.contains('active')) return;
+      if (shouldSkip && shouldSkip()) return;
+      if (isSuppressed && isSuppressed()) {
+        lastHeight = panel.getBoundingClientRect().height;
+        if (onUpdate) onUpdate();
         return;
       }
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const prevHeight = settingsHeightAnim
-        ? popoverSettings.getBoundingClientRect().height
-        : lastSettingsPanelHeight;
-      if (settingsHeightAnim) cancelSettingsHeightAnim();
-      const endHeight = popoverSettings.getBoundingClientRect().height;
+      const prevHeight = heightAnim ? panel.getBoundingClientRect().height : lastHeight;
+      if (heightAnim) cancel();
+      const endHeight = panel.getBoundingClientRect().height;
       if (!prevHeight || reduceMotion) {
-        lastSettingsPanelHeight = endHeight;
-        updateSettingsScrollbar();
+        lastHeight = endHeight;
+        if (onUpdate) onUpdate();
         return;
       }
-      lastSettingsPanelHeight = endHeight;
+      lastHeight = endHeight;
       if (Math.abs(endHeight - prevHeight) < 1) {
-        updateSettingsScrollbar();
+        if (onUpdate) onUpdate();
         return;
       }
-      animateSettingsPanelHeightFromTo(prevHeight, endHeight);
-    });
-    popoverSettings.querySelectorAll(':scope > .settings-content, :scope > .settings-page').forEach((el) => {
-      settingsHeightObserver.observe(el);
-    });
-    window.addEventListener('resize', () => {
-      if (popoverSettings.classList.contains('active') && !settingsPageAnimTimer && !settingsHeightAnim) {
-        lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
-      }
-    });
-  }
-
-  /* 监听功能菜单内容尺寸变化，触发高度过渡 */
-  if (popoverWaffle && typeof ResizeObserver === 'function') {
-    let waffleHeightAnim = null;
-    let waffleHeightAnimTimer = null;
-    let lastWaffleHeight = 0;
-    let wasWaffleActive = false;
-
-    const cancelWaffleHeightAnim = () => {
-      if (waffleHeightAnim) {
-        try { waffleHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
-        waffleHeightAnim = null;
-      }
-      if (waffleHeightAnimTimer) {
-        clearTimeout(waffleHeightAnimTimer);
-        waffleHeightAnimTimer = null;
-      }
-    };
-
-    const syncWaffleActiveHeight = () => {
-      const isActive = popoverWaffle.classList.contains('active');
-      if (isActive && !wasWaffleActive) {
-        lastWaffleHeight = popoverWaffle.getBoundingClientRect().height;
-      } else if (!isActive && wasWaffleActive) {
-        cancelWaffleHeightAnim();
-        lastWaffleHeight = 0;
-      }
-      wasWaffleActive = isActive;
-    };
-
-    if (typeof MutationObserver === 'function') {
-      new MutationObserver(syncWaffleActiveHeight).observe(popoverWaffle, {
-        attributes: true,
-        attributeFilter: ['class']
-      });
-    }
-
-    const waffleHeightObserver = new ResizeObserver(() => {
-      if (!popoverWaffle.classList.contains('active')) return;
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const prevHeight = waffleHeightAnim
-        ? popoverWaffle.getBoundingClientRect().height
-        : lastWaffleHeight;
-      if (waffleHeightAnim) cancelWaffleHeightAnim();
-      const endHeight = popoverWaffle.getBoundingClientRect().height;
-      if (!prevHeight || reduceMotion) {
-        lastWaffleHeight = endHeight;
-        return;
-      }
-      lastWaffleHeight = endHeight;
-      if (Math.abs(endHeight - prevHeight) < 1) return;
-      waffleHeightAnim = popoverWaffle.animate(
+      if (hideOverflowY) panel.style.overflowY = 'hidden';
+      const finish = () => {
+        cancel();
+        if (onUpdate) onUpdate();
+      };
+      heightAnim = panel.animate(
         [{ height: prevHeight + 'px' }, { height: endHeight + 'px' }],
         { duration: SETTINGS_PAGE_ANIM_MS, easing: 'ease' }
       );
-      waffleHeightAnim.onfinish = cancelWaffleHeightAnim;
-      waffleHeightAnim.oncancel = () => { waffleHeightAnim = null; };
-      waffleHeightAnimTimer = setTimeout(cancelWaffleHeightAnim, SETTINGS_PAGE_ANIM_MS + 60);
+      heightAnim.onfinish = finish;
+      heightAnim.oncancel = () => { heightAnim = null; };
+      heightAnimTimer = setTimeout(finish, SETTINGS_PAGE_ANIM_MS + 60);
     });
 
-    popoverWaffle.querySelectorAll(':scope > *').forEach((el) => {
-      waffleHeightObserver.observe(el);
+    panel.querySelectorAll(targetSelector).forEach((el) => observer.observe(el));
+    window.addEventListener('resize', () => {
+      if (panel.classList.contains('active') && !(shouldSkip && shouldSkip()) && !heightAnim) {
+        lastHeight = panel.getBoundingClientRect().height;
+      }
     });
+
+    return { cancel, syncHeight };
   }
+
+  const settingsHeightCtrl = observePopoverHeight(
+    popoverSettings,
+    ':scope > .settings-content, :scope > .settings-page',
+    {
+      shouldSkip: () => Boolean(settingsPageAnimTimer),
+      isSuppressed: () => suppressSettingsHeightObserver > 0,
+      hideOverflowY: true,
+      onUpdate: () => updateSettingsScrollbar()
+    }
+  );
+  observePopoverHeight(popoverWaffle, ':scope > *');
 
   // 仅切换页面的显示状态（不含动画），供动画与"减少动态效果"两条路径复用
   function applySettingsPageClasses(name) {
@@ -2061,7 +2117,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(settingsPageAnimTimer);
       settingsPageAnimTimer = null;
     }
-    cancelSettingsHeightAnim();
+    settingsHeightCtrl.cancel();
     popoverSettings.style.transition = '';
     popoverSettings.style.height = '';
     popoverSettings.style.overflowY = '';
@@ -2072,7 +2128,7 @@ document.addEventListener('DOMContentLoaded', () => {
       applySettingsPageClasses(name);
       syncOverflowScroll(popoverSettings);
       popoverSettings.scrollTop = 0;
-      lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
+      settingsHeightCtrl.syncHeight();
       updateSettingsScrollbar();
       revealSettingsScrollbar();
       return;
@@ -2134,7 +2190,7 @@ document.addEventListener('DOMContentLoaded', () => {
       popoverSettings.style.height = '';
       popoverSettings.style.overflowY = '';
       settingsPageAnimTimer = null;
-      lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
+      settingsHeightCtrl.syncHeight();
       // 只同步几何；显隐时机已在切换那一刻按目标页面决定
       updateSettingsScrollbar();
     }, SETTINGS_PAGE_ANIM_MS + 30);
@@ -3069,7 +3125,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       mdCustomPanel.style.pointerEvents = '';
       if (finished && !open) mdCustomPanel.hidden = true;
       if (popoverSettings?.classList.contains('active')) {
-        lastSettingsPanelHeight = popoverSettings.getBoundingClientRect().height;
+        settingsHeightCtrl.syncHeight();
         updateSettingsScrollbar();
       }
     };
@@ -3188,12 +3244,11 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       el.setAttribute('aria-checked', on ? 'true' : 'false');
     });
 
-    // 滑块位置：交给 .theme-switch::before 做位移动画
+    // 滑块位置：由 --seg-idx 驱动 .segmented-control::before 平滑位移
     const themeSwitchEl = document.getElementById('theme-switch');
     if (themeSwitchEl) {
       const idx = ({ auto: 0, light: 1, dark: 2 })[pref] ?? 0;
-      themeSwitchEl.classList.remove('idx-0', 'idx-1', 'idx-2');
-      themeSwitchEl.classList.add('idx-' + idx);
+      themeSwitchEl.style.setProperty('--seg-idx', String(idx));
     }
 
 
@@ -4707,12 +4762,11 @@ inputOnlineUrl?.addEventListener('input', () => {
       card.classList.toggle('active', card.dataset.layoutVal === selected);
     });
 
-    // 滑块位置：交给 .layout-presets::before 做位移动画
+    // 滑块位置：由 --seg-idx 驱动 .segmented-control::before 平滑位移
     const presetsEl = document.querySelector('.layout-presets');
     if (presetsEl) {
       const idx = ['inspirational', 'focused', 'appreciate', 'custom'].indexOf(selected);
-      presetsEl.classList.remove('idx-0', 'idx-1', 'idx-2', 'idx-3');
-      presetsEl.classList.add('idx-' + (idx < 0 ? 3 : idx));
+      presetsEl.style.setProperty('--seg-idx', String(idx < 0 ? 3 : idx));
     }
     // 选中项会加粗，文字宽度随之变化，重新测量溢出距离
     syncOverflowScroll(presetsEl);
@@ -6196,7 +6250,7 @@ function onDrop(e) {
   }
 
   const historySvgIcon = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg>`;
-  const searchSvgIcon = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z"/></svg>`;
+  const searchSvgIcon = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>`;
 
   // 关闭搜索联想下拉面板，重置选中索引
   function closeSuggestions() {
@@ -6253,7 +6307,7 @@ function onDrop(e) {
       fillBtn.type = 'button';
       fillBtn.className = 'suggestion-fill';
       const fillLabel = (window._i18nDict && window._i18nDict.fillSuggestion) || '填入搜索框';
-      fillBtn.title = fillLabel;
+      fillBtn.setAttribute('data-tooltip', fillLabel);
       fillBtn.setAttribute('aria-label', fillLabel);
       fillBtn.innerHTML = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M280-624v224q0 17-11.5 28.5T240-360q-17 0-28.5-11.5T200-400v-320q0-17 11.5-28.5T240-760h320q17 0 28.5 11.5T600-720q0 17-11.5 28.5T560-680H336l436 436q11 11 11 28t-11 28q-11 11-28 11t-28-11L280-624Z"/></svg>`;
       // mousedown 阻止默认行为：避免按钮抢走输入框焦点（保持光标在框内）
@@ -6280,7 +6334,7 @@ function onDrop(e) {
         delBtn.type = 'button';
         delBtn.className = 'suggestion-fill suggestion-delete';
         const delLabel = (window._i18nDict && window._i18nDict.delete) || '删除';
-        delBtn.title = delLabel;
+        delBtn.setAttribute('data-tooltip', delLabel);
         delBtn.setAttribute('aria-label', delLabel);
         delBtn.innerHTML = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>`;
         delBtn.addEventListener('mousedown', (e) => {
@@ -6579,6 +6633,18 @@ function onDrop(e) {
     clearTimeout(quicklinkGlowCooldownTimer);
     item.classList.remove('glow-cooldown');
   });
+
+  // 超长被裁切名称的快速链接工具提示：复用通用事件委托工具提示
+  if (quicklinksElem) {
+    bindDelegatedTooltip(quicklinksElem, {
+      itemSelector: '.quicklink-item',
+      getContent: (item) => {
+        if (item.classList.contains('menu-open') || item.classList.contains('dragging')) return '';
+        const titleEl = item.querySelector('.quicklink-title.is-overflowing');
+        return titleEl ? titleEl.textContent.trim() : '';
+      }
+    });
+  }
 
   fakebox?.addEventListener('click', () => {
     searchInput?.focus();
