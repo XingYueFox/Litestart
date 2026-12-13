@@ -4465,7 +4465,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     focused: {
       layout: 'focused',
       searchVisible: true,
-      showLogo: true,
+      showLogo: false,
       quicklinkPosition: 'auto',
       showQuicklinks: true
     },
