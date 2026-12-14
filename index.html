@@ -418,8 +418,15 @@
       background-color: var(--neutral-fill-rest);
     }
 
-    button:focus-visible {
-      outline: -webkit-focus-ring-color auto 1px;
+    :is(button, a, [tabindex="0"], .md-hue-slider):focus-visible,
+    .switch:has(input:focus-visible) {
+      outline: 2px solid var(--accent-foreground-rest);
+      outline-offset: -2px;
+    }
+
+    .btn-primary:focus-visible {
+      outline-color: var(--btn-primary-text);
+      outline-offset: -3px;
     }
 
     #header {
@@ -912,6 +919,7 @@
       width: 30px;
       /* 17px 使垂直留白为整数 3px */
       height: 17px;                /* 轨道与控件同高 */
+      border-radius: 999px;
       cursor: pointer;
       transition: --p 0.2s ease, opacity 0.1s ease;
       /* 兜底：不越出控件范围 */
@@ -1364,14 +1372,16 @@
 
     .md-preset-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 4px;
+      align-items: center;
+      justify-items: center;
     }
 
     .md-swatch {
       position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
+      width: 42px;
+      height: 42px;
       padding: 4px;
       box-sizing: border-box;
       border-radius: 8px;
@@ -1386,8 +1396,9 @@
 
     .md-swatch-circle {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
       border-radius: 50%;
       overflow: hidden;
       display: grid;
@@ -1574,26 +1585,40 @@
 
     /* 轨道：HCT 空间等明度（C=48, T=60）色相渐变，与滑块 HCT 取色一一对应 */
     .md-hue-slider {
+      --md-hue-gradient: linear-gradient(to right,
+        #d57193 0%, #db735e 8.3%, #cf7d2c 16.7%, #b28c0e 25%,
+        #889931 33.3%, #53a15f 41.7%, #00a38c 50%, #009fb1 58.3%,
+        #3399d1 66.7%, #6e8edf 75%, #9c82da 83.3%, #bf77c0 91.7%,
+        #d57193 100%);
       -webkit-appearance: none;
       appearance: none;
       position: absolute;
       left: 0;
-      top: 10px;                 /* (44-24)/2：轨道垂直居中 */
+      top: 6px;                  /* (44-32)/2：与 32px 手柄垂直居中 */
       width: 100%;
-      height: 24px;
+      height: 32px;
       border-radius: 6px;
       outline: none;
       cursor: pointer;
       border: none;
       padding: 0;
       margin: 0;
-      background:
-        linear-gradient(to right,
-          #d57193 0%, #db735e 8.3%, #cf7d2c 16.7%, #b28c0e 25%,
-          #889931 33.3%, #53a15f 41.7%, #00a38c 50%, #009fb1 58.3%,
-          #3399d1 66.7%, #6e8edf 75%, #9c82da 83.3%, #bf77c0 91.7%,
-          #d57193 100%)
-        center / 100% 24px no-repeat;
+      background: transparent;
+    }
+
+    .md-hue-slider::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--md-hue-gradient);
+    }
+
+    .md-hue-slider::-moz-range-track {
+      width: 100%;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: var(--md-hue-gradient);
     }
 
     /* 手柄由原生 thumb 绘制，位置与轨道天然对齐 */
@@ -1602,6 +1627,7 @@
       appearance: none;
       width: 8px;
       height: 32px;
+      margin-top: -4px;          /* (24-32)/2：相对 24px 轨道垂直居中 */
       border-radius: 4px;
       border: none;
       background-color: var(--md-hue-thumb, var(--accent-foreground-rest));
@@ -1616,7 +1642,10 @@
       border-radius: 4px;
       border: none;
       background-color: var(--md-hue-thumb, var(--accent-foreground-rest));
+      cursor: grab;
     }
+
+    .md-hue-slider:active::-moz-range-thumb { cursor: grabbing; }
 
 
     /* 悬停时箭头只做颜色加深，底色反馈由整行承担 */
@@ -1976,6 +2005,7 @@
       padding: 0 10px 0 15px;
       /* 内部光晕需要裁到圆角内 */
       overflow: hidden;
+      isolation: isolate;
       transition: border-radius 0.15s ease, box-shadow 0.5s ease, background-color 0.42s ease, border-color 0.15s ease, outline 0.15s ease;
     }
 
@@ -2290,6 +2320,7 @@
       position: relative;
       /* 内部光晕需要裁在胶囊圆角内 */
       overflow: hidden;
+      isolation: isolate;
       display: flex;
       flex-direction: row;
       align-items: center;
