@@ -39,6 +39,7 @@ function getSavedLang() {
 const i18nData = {
   'zh-CN': {
     pageTitle: '新标签页',
+    menuTitle: '功能菜单',
     settingsTitle: '设置',
     close: '关闭',
     back: '返回',
@@ -226,6 +227,7 @@ const i18nData = {
   },
   'zh-TW': {
     pageTitle: '新分頁',
+    menuTitle: '功能選單',
     settingsTitle: '設定',
     close: '關閉',
     back: '返回',
@@ -399,6 +401,7 @@ const i18nData = {
  },
   'en': {
     pageTitle: 'New Tab',
+    menuTitle: 'Menu',
     settingsTitle: 'Settings',
     close: 'Close',
     back: 'Back',
@@ -572,6 +575,7 @@ const i18nData = {
   },
   'ja': {
     pageTitle: '新しいタブ',
+    menuTitle: 'メニュー',
     settingsTitle: '設定',
     close: '閉じる',
     back: '戻る',
@@ -745,6 +749,7 @@ const i18nData = {
   },
   'ru': {
     pageTitle: 'Новая вкладка',
+    menuTitle: 'Меню',
     settingsTitle: 'Настройки',
     close: 'Закрыть',
     back: 'Назад',
@@ -1037,7 +1042,7 @@ function positionFloatingTooltip(anchor, tooltip, { placement = 'top', pointer =
   const tipRect = tooltip.getBoundingClientRect();
   let left;
   let top;
-  if (placement === 'cursor' && pointer) {
+  if ((placement === 'cursor' || placement === 'cursor-once') && pointer) {
     left = pointer.x + 12;
     top = pointer.y + 16;
     if (top + tipRect.height + 8 > window.innerHeight) {
@@ -1138,10 +1143,11 @@ function bindDelegatedTooltip(container, {
   });
 
   container.addEventListener('pointermove', (e) => {
-    if (!activeTarget || activePlacement !== 'cursor') return;
+    if (!activeTarget || (activePlacement !== 'cursor' && activePlacement !== 'cursor-once')) return;
+    if (activePlacement === 'cursor-once' && tooltip.style.visibility === 'visible') return;
     lastPointer = { x: e.clientX, y: e.clientY };
     if (tooltip.style.visibility === 'visible') {
-      positionFloatingTooltip(activeTarget, tooltip, { placement: 'cursor', pointer: lastPointer });
+      positionFloatingTooltip(activeTarget, tooltip, { placement: activePlacement, pointer: lastPointer });
     }
   });
 
@@ -1160,7 +1166,7 @@ function bindDelegatedTooltip(container, {
     if (content) {
       clearTimeout(showTimer);
       const placement = resolvePlacement(item);
-      showNow(item, content, placement === 'cursor' ? 'top' : placement);
+      showNow(item, content, (placement === 'cursor' || placement === 'cursor-once') ? 'top' : placement);
     }
   });
 
@@ -1181,7 +1187,7 @@ function bindDelegatedTooltip(container, {
       if (content) {
         clearTimeout(showTimer);
         const placement = resolvePlacement(item);
-        showNow(item, content, placement === 'cursor' ? 'top' : placement);
+        showNow(item, content, (placement === 'cursor' || placement === 'cursor-once') ? 'top' : placement);
       }
     });
   } else {
