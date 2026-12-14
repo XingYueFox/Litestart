@@ -94,6 +94,12 @@
 
 除上述之外，任何界面颜色都不应内联 `rgba()` 或十六进制。
 
+## 图标
+
+界面内联图标统一使用 **Material Symbols Rounded**（描边风格：`FILL 0`、`wght 400`、`GRAD 0`、`opsz 24`，`viewBox="0 -960 960 960"`），以 `fill="currentColor"` 跟随文本颜色。
+
+新增图标时优先复用项目已有路径；面板与菜单行内常规尺寸为 `18×18`，顶栏按钮为 `24×24`。
+
 ## 版本号
 
 `manifest.version` 只接受 1–4 段纯数字，带后缀会被商店拒绝，因此拆成两个字段：
@@ -108,9 +114,9 @@
 | 位置 | 说明 |
 | --- | --- |
 | `js/script.js` 的 `APP_VERSION` | 一处 |
-| `js/script.js` 五语种 `litever` | 含更新日期，日期取发布当天 |
+| `js/script.js` 五语种 `litever` / `liteverDate` | 版本与更新日期分两项，日期取发布当天 |
 | `index.html` 页脚 `Litestart x.y.z` | 一处 |
-| `index.html` 关于弹窗版本行 | 与 `litever` 同格式 |
+| `index.html` 关于弹窗版本行 | 与 `litever` / `liteverDate` 同格式 |
 
 替换时注意：
 

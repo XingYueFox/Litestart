@@ -1,4 +1,4 @@
-const APP_VERSION = '27.0.249';      // 发行版本
+const APP_VERSION = '27.0.275';      // 发行版本
 const GITHUB_REPO = 'XingYueFox/Litestart';
 
 const logos = {
@@ -39,15 +39,14 @@ function getSavedLang() {
 const i18nData = {
   'zh-CN': {
     pageTitle: '新标签页',
-    settingsTitle: '页面设置',
+    settingsTitle: '设置',
     close: '关闭',
     back: '返回',
-    quicklinkStyle: '快速链接样式',
+    quicklinkStyle: '样式',
     showQuicklinks: '显示快速链接',
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '显示时间',
-    showMenuButton: '显示菜单按钮',
     searchEngine: '搜索引擎',
     custom: '自定义',
     editCustomEngine: '编辑自定义搜索引擎',
@@ -55,9 +54,11 @@ const i18nData = {
     inspirational: '展望',
     focused: '聚焦',
     appreciate: '窗台',
+    customStyle: '已自定义样式',
     background: '背景',
-    language: '页面语言',
-    langAuto: '默认（跟随设备）',
+    enableBackground: '启用背景',
+    language: '显示语言',
+    langAuto: '默认（跟随系统）',
     cookieNotice: '隐私政策',
     license: '开源协议',
     repoAddress: '在 GitHub 中查看',
@@ -69,9 +70,9 @@ const i18nData = {
     skipThisUpdate: '暂时忽略',
     updateAvailable: '可用更新',
     aboutDesc: '一个简洁、快速的浏览器起始页。',
-    developersLabel: '开发者：',
     aboutLicenseNotice: '本开源项目采用 Apache License 2.0 协议',
-    litever: '版本 27.0.249 | 更新时间：2026-12-12',
+    litever: '版本：27.0.275',
+    liteverDate: '更新时间：2026-12-14',
     searchPlaceholder: '今天想用 {name} 搜索什么？',
     searchPlaceholderNight: '今晚想用 {name} 搜索什么？',
     searchPlaceholderAprilFool: '哼！今天你什么都别想搜！',
@@ -81,15 +82,14 @@ const i18nData = {
     themeDark: '深色',
     searchInput: '搜索输入框',
     fillSuggestion: '填入搜索框',
-    clearSearchHistory: '清除搜索历史记录',
     defaultWallpaper: '默认',
     localFile: '本地文件',
     onlineWallpaper: '自定义在线链接',
-    wallpaper: '壁纸',
+    wallpaper: '背景样式',
     color: '颜色',
+    themeMode: '主题模式',
     mdColor: '自适应颜色',
     mdColorCustom: '手动',
-    mdPresets: '预设配色',
     mdPresetDefault: '默认',
     mdPresetBlue: '淡蓝',
     mdPresetPurple: '丁香紫',
@@ -163,7 +163,7 @@ const i18nData = {
     imageOrVideoUrl: '图片或视频URL',
     enterUrl: '输入图片或视频URL',
     bing: 'Bing',
-    forceBingCN: '强制使用必应中国版',
+    forceBingCN: '使用必应中国版',
     forceBingCNDesc: '<b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。',
     enhancedVisibility: '增强元素可见性',
     enhancedBlur: '衬底启用模糊',
@@ -200,11 +200,14 @@ const i18nData = {
     restoreDoneTitle: '配置恢复完成',
     restoreDoneDesc: '配置已恢复，页面即将刷新以应用所有设置。',
 
-    // 编辑页面布局弹窗
-    editLayout: '编辑页面布局',
-    searchBoxPosition: '搜索框位置',
+    // 页面布局
+    editLayout: '页面布局',
+    layoutSectionSearch: '搜索框',
+    layoutSectionQuicklinks: '快速链接',
+    layoutSectionOther: '其他',
+    searchBoxPosition: '位置',
     showSearchBox: '显示搜索框',
-    quicklinkPosition: '快速链接位置',
+    quicklinkPosition: '位置',
     qlPositionDefault: '跟随搜索框',
     qlPositionBottom: '底部',
     qlPositionMiddle: '居中',
@@ -214,7 +217,7 @@ const i18nData = {
     showAddButton: '显示添加按钮',
     hideAddButton: '隐藏此按钮',
     addButtonHiddenTitle: '添加按钮已隐藏',
-    addButtonHiddenDesc: '添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 编辑页面布局 中重新开启此按钮。',
+    addButtonHiddenDesc: '添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 页面布局 中重新开启此按钮。',
 
     // 自定义搜索引擎图片部分
     selectImageFile: '选择图片',
@@ -223,15 +226,14 @@ const i18nData = {
   },
   'zh-TW': {
     pageTitle: '新分頁',
-    settingsTitle: '頁面設定',
+    settingsTitle: '設定',
     close: '關閉',
     back: '返回',
-    quicklinkStyle: '快速連結樣式',
+    quicklinkStyle: '樣式',
     showQuicklinks: '顯示快速連結',
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '顯示時間',
-    showMenuButton: '顯示菜單按鈕',
     searchEngine: '搜尋引擎',
     custom: '自訂',
     editCustomEngine: '編輯自訂搜尋引擎',
@@ -239,9 +241,11 @@ const i18nData = {
     inspirational: '展望',
     focused: '聚焦',
     appreciate: '窗台',
+    customStyle: '已自訂樣式',
     background: '背景',
-    language: '頁面語言',
-    langAuto: '預設（隨設備設定）',
+    enableBackground: '啟用背景',
+    language: '顯示語言',
+    langAuto: '預設（跟隨系統）',
     cookieNotice: '隱私政策',
     license: '開源協議',
     repoAddress: '在 GitHub 中檢視',
@@ -253,9 +257,9 @@ const i18nData = {
     skipThisUpdate: '暫時忽略',
     updateAvailable: '可用更新',
     aboutDesc: '一個簡潔、快速的瀏覽器起始頁。',
-    developersLabel: '開發者：',
     aboutLicenseNotice: '本開源專案採用 Apache License 2.0 授權',
-    litever: '版本 27.0.249 | 更新時間：2026-12-12',
+    litever: '版本：27.0.275',
+    liteverDate: '更新時間：2026-12-14',
     searchPlaceholder: '今天想用 {name} 搜尋什麼？',
     searchPlaceholderNight: '今晚想用 {name} 搜尋什麼？',
     searchPlaceholderAprilFool: '哼！今天你什麼都別想搜！',
@@ -265,15 +269,14 @@ const i18nData = {
     themeDark: '深色',
     searchInput: '搜尋輸入框',
     fillSuggestion: '填入搜尋框',
-    clearSearchHistory: '清除搜尋紀錄',
     defaultWallpaper: '預設',
     localFile: '本機檔案',
     onlineWallpaper: '自訂線上連結',
-    wallpaper: '桌布',
+    wallpaper: '背景樣式',
     color: '顏色',
+    themeMode: '主題模式',
     mdColor: '自適應顏色',
     mdColorCustom: '手動',
-    mdPresets: '預設配色',
     mdPresetDefault: '預設',
     mdPresetBlue: '淡藍',
     mdPresetPurple: '丁香紫',
@@ -347,7 +350,7 @@ const i18nData = {
     customOnlineWallpaper: '自訂線上桌布',
     imageOrVideoUrl: '圖片或影片網址',
     enterUrl: '輸入圖片或影片網址',
-    forceBingCN: '強制使用必應中國版',
+    forceBingCN: '使用必應中國版',
     forceBingCNDesc: '<b>開啟</b>：強制使用必應中國版<br><b>關閉</b>：根據網路環境自動選擇。<br>此選項可以避免代理設定導致 www.bing.com 無法自動跳轉到 cn.bing.com。',
     enhancedVisibility: '增強元素可見性',
     enhancedBlur: '襯底啟用模糊',
@@ -373,10 +376,13 @@ const i18nData = {
     refreshNow: '立即重新整理',
     restoreDoneTitle: '設定還原完成',
     restoreDoneDesc: '設定已還原，頁面即將重新整理以套用所有設定。',
-    editLayout: '編輯頁面佈局',
-    searchBoxPosition: '搜尋框位置',
+    editLayout: '頁面佈局',
+    layoutSectionSearch: '搜尋框',
+    layoutSectionQuicklinks: '快速連結',
+    layoutSectionOther: '其他',
+    searchBoxPosition: '位置',
     showSearchBox: '顯示搜尋框',
-    quicklinkPosition: '快速連結位置',
+    quicklinkPosition: '位置',
     qlPositionDefault: '跟隨搜尋框',
     qlPositionBottom: '底部',
     qlPositionMiddle: '居中',
@@ -386,22 +392,21 @@ const i18nData = {
     showAddButton: '顯示新增按鈕',
     hideAddButton: '隱藏此按鈕',
     addButtonHiddenTitle: '新增按鈕已隱藏',
-    addButtonHiddenDesc: '新增按鈕已隱藏，可右鍵空白處新增快速連結。<br>也可在 設定 - 編輯頁面佈局 中重新開啟此按鈕。',
+    addButtonHiddenDesc: '新增按鈕已隱藏，可右鍵空白處新增快速連結。<br>也可在 設定 - 頁面佈局 中重新開啟此按鈕。',
     selectImageFile: '選擇圖片',
     changeImage: '修改圖片',
     removeImage: '刪除圖片',
  },
   'en': {
     pageTitle: 'New Tab',
-    settingsTitle: 'Page Settings',
+    settingsTitle: 'Settings',
     close: 'Close',
     back: 'Back',
-    quicklinkStyle: 'Quicklink style',
+    quicklinkStyle: 'Style',
     showQuicklinks: 'Show quicklinks',
     rows1: 'One row',
     rows2: 'Multiple rows',
     showTimeCapsule: 'Show Time',
-    showMenuButton: 'Show Menu Button',
     searchEngine: 'Search Engine',
     custom: 'Custom',
     editCustomEngine: 'Edit custom search engine',
@@ -409,8 +414,10 @@ const i18nData = {
     inspirational: 'Inspirational',
     focused: 'Focused',
     appreciate: 'Windowsill',
+    customStyle: 'Customized style',
     background: 'Background',
-    language: 'Language',
+    enableBackground: 'Enable background',
+    language: 'Display language',
     langAuto: 'Default (System)',
     cookieNotice: 'Privacy Policy',
     license: 'License',
@@ -423,9 +430,9 @@ const i18nData = {
     skipThisUpdate: 'Pause for today',
     updateAvailable: 'Update available',
     aboutDesc: 'A simple and fast browser start page.',
-    developersLabel: 'Developers: ',
     aboutLicenseNotice: 'Licensed under the Apache License 2.0',
-    litever: 'Version 27.0.249 | Updated: 2026-12-12',
+    litever: 'Version: 27.0.275',
+    liteverDate: 'Updated: 2026-12-14',
     searchPlaceholder: 'What do you want to search with {name} today?',
     searchPlaceholderNight: 'What do you want to search with {name} tonight?',
     searchPlaceholderAprilFool: "Hmph! You're not searching anything today!",
@@ -435,15 +442,14 @@ const i18nData = {
     themeDark: 'Dark',
     searchInput: 'Search input',
     fillSuggestion: 'Fill into search box',
-    clearSearchHistory: 'Clear search history',
     defaultWallpaper: 'Default',
     localFile: 'Local file',
     onlineWallpaper: 'Custom online link',
-    wallpaper: 'Wallpaper',
+    wallpaper: 'Background style',
     color: 'Color',
+    themeMode: 'Theme mode',
     mdColor: 'Adaptive color',
     mdColorCustom: 'Manual',
-    mdPresets: 'Presets',
     mdPresetDefault: 'Default',
     mdPresetBlue: 'Pastel blue',
     mdPresetPurple: 'Lilac',
@@ -517,7 +523,7 @@ const i18nData = {
     customOnlineWallpaper: 'Custom online wallpaper',
     imageOrVideoUrl: 'Image or video URL',
     enterUrl: 'Enter image or video URL',
-    forceBingCN: 'Force Bing China',
+    forceBingCN: 'Use Bing China',
     forceBingCNDesc: '<b>On</b>: Forces cn.bing.com<br><b>Off</b>: Automatically selects based on network conditions.<br>This option prevents proxy settings from interfering with automatic redirection of www.bing.com to cn.bing.com.',
     enhancedVisibility: 'Enhance Element Visibility',
     enhancedBlur: 'Enable backdrop blur',
@@ -543,10 +549,13 @@ const i18nData = {
     refreshNow: 'Refresh Now',
     restoreDoneTitle: 'Restore Complete',
     restoreDoneDesc: 'Configuration restored. The page will refresh to apply all settings.',
-    editLayout: 'Edit Layout',
-    searchBoxPosition: 'Search Box Position',
+    editLayout: 'Page Layout',
+    layoutSectionSearch: 'Search box',
+    layoutSectionQuicklinks: 'Quick links',
+    layoutSectionOther: 'Other',
+    searchBoxPosition: 'Position',
     showSearchBox: 'Show search box',
-    quicklinkPosition: 'Quicklink position',
+    quicklinkPosition: 'Position',
     qlPositionDefault: 'Follow search box',
     qlPositionBottom: 'Bottom',
     qlPositionMiddle: 'Center',
@@ -556,7 +565,7 @@ const i18nData = {
     showAddButton: 'Show add button',
     hideAddButton: 'Hide this button',
     addButtonHiddenTitle: 'Add button hidden',
-    addButtonHiddenDesc: 'The add button is hidden. Right-click the background to create a quicklink.<br>You can also re-enable it in Settings - Edit Layout.',
+    addButtonHiddenDesc: 'The add button is hidden. Right-click the background to create a quicklink.<br>You can also re-enable it in Settings - Page Layout.',
     selectImageFile: 'Select Image',
     changeImage: 'Change Image',
     removeImage: 'Remove Image',
@@ -566,12 +575,11 @@ const i18nData = {
     settingsTitle: '設定',
     close: '閉じる',
     back: '戻る',
-    quicklinkStyle: 'クイックリンクの表示',
+    quicklinkStyle: 'スタイル',
     showQuicklinks: 'クイックリンクを表示',
     rows1: '1 行',
     rows2: '複数行',
     showTimeCapsule: '時間を表示',
-    showMenuButton: 'メニューボタンを表示',
     searchEngine: '検索エンジン',
     custom: 'カスタム',
     editCustomEngine: 'カスタム検索エンジンを編集',
@@ -579,8 +587,10 @@ const i18nData = {
     inspirational: 'シンプル',
     focused: 'フォーカス',
     appreciate: '窓辺',
+    customStyle: 'カスタム済み',
     background: '背景',
-    language: '言語',
+    enableBackground: '背景を有効にする',
+    language: '表示言語',
     langAuto: 'デフォルト（システムに従う）',
     cookieNotice: 'プライバシーポリシー',
     license: 'License',
@@ -593,9 +603,9 @@ const i18nData = {
     skipThisUpdate: '今日は表示しない',
     updateAvailable: 'アップデートがあります',
     aboutDesc: 'シンプルで高速なブラウザスタートページです。',
-    developersLabel: '開発者：',
     aboutLicenseNotice: 'Apache License 2.0 のもとで公開されています',
-    litever: 'バージョン 27.0.249 | 更新日: 2026-12-12',
+    litever: 'バージョン: 27.0.275',
+    liteverDate: '更新日: 2026-12-14',
     searchPlaceholder: '今日は {name} で何を検索しますか？',
     searchPlaceholderNight: '今夜は {name} で何を検索しますか？',
     searchPlaceholderAprilFool: 'ふん！今日は何も検索させてあげない！',
@@ -605,15 +615,14 @@ const i18nData = {
     themeDark: 'ダーク',
     searchInput: '検索入力ボックス',
     fillSuggestion: '検索ボックスに入力',
-    clearSearchHistory: '検索履歴を消去',
     defaultWallpaper: 'デフォルト',
     localFile: 'ローカルファイル',
     onlineWallpaper: 'カスタムオンラインリンク',
-    wallpaper: '壁紙',
+    wallpaper: '背景スタイル',
     color: '色',
+    themeMode: 'テーマモード',
     mdColor: 'アダプティブカラー',
     mdColorCustom: '手動',
-    mdPresets: 'プリセット',
     mdPresetDefault: '既定',
     mdPresetBlue: 'ペールブルー',
     mdPresetPurple: 'ライラック',
@@ -687,7 +696,7 @@ const i18nData = {
     customOnlineWallpaper: 'カスタムオンライン壁紙',
     imageOrVideoUrl: '画像または動画のURL',
     enterUrl: '画像または動画のURLを入力',
-    forceBingCN: 'Bing中国版を強制使用',
+    forceBingCN: 'Bing中国版を使用',
     forceBingCNDesc: '<b>ON</b>：cn.bing.com を強制使用<br><b>OFF</b>：ネットワーク環境に応じて自動的に選択<br>このオプションにより、プロキシ設定による www.bing.com から cn.bing.com への自動リダイレクトの妨げを防ぎます。',
     enhancedVisibility: '要素の視認性を向上',
     enhancedBlur: '下地のぼかしを有効化',
@@ -713,10 +722,13 @@ const i18nData = {
     refreshNow: '今すぐ更新',
     restoreDoneTitle: '設定の復元が完了しました',
     restoreDoneDesc: '設定を復元しました。すべての設定を反映するためページを更新します。',
-    editLayout: 'レイアウトを編集',
-    searchBoxPosition: '検索ボックスの位置',
+    editLayout: 'ページレイアウト',
+    layoutSectionSearch: '検索ボックス',
+    layoutSectionQuicklinks: 'クイックリンク',
+    layoutSectionOther: 'その他',
+    searchBoxPosition: '位置',
     showSearchBox: '検索ボックスを表示',
-    quicklinkPosition: 'クイックリンクの位置',
+    quicklinkPosition: '位置',
     qlPositionDefault: '検索ボックスに合わせる',
     qlPositionBottom: '下部',
     qlPositionMiddle: '中央',
@@ -726,22 +738,21 @@ const i18nData = {
     showAddButton: '追加ボタンを表示',
     hideAddButton: 'このボタンを非表示',
     addButtonHiddenTitle: '追加ボタンを非表示にしました',
-    addButtonHiddenDesc: '追加ボタンは非表示です。背景を右クリックしてクイックリンクを作成できます。<br>「設定 - レイアウトを編集」で再度有効にできます。',
+    addButtonHiddenDesc: '追加ボタンは非表示です。背景を右クリックしてクイックリンクを作成できます。<br>「設定 - ページレイアウト」で再度有効にできます。',
     selectImageFile: '画像を選択',
     changeImage: '画像を変更',
     removeImage: '画像を削除',
   },
   'ru': {
     pageTitle: 'Новая вкладка',
-    settingsTitle: 'Настройки страницы',
+    settingsTitle: 'Настройки',
     close: 'Закрыть',
     back: 'Назад',
-    quicklinkStyle: 'Вид быстрых ссылок',
+    quicklinkStyle: 'Стиль',
     showQuicklinks: 'Показывать быстрые ссылки',
     rows1: 'Одна строка',
     rows2: 'Несколько строк',
     showTimeCapsule: 'Показать время',
-    showMenuButton: 'Показать кнопку меню',
     searchEngine: 'Поисковая система',
     custom: 'Пользовательская',
     editCustomEngine: 'Изменить поисковую систему',
@@ -749,8 +760,10 @@ const i18nData = {
     inspirational: 'Вдохновение',
     focused: 'Фокус',
     appreciate: 'Подоконник',
+    customStyle: 'Настроенный стиль',
     background: 'Фон',
-    language: 'Язык',
+    enableBackground: 'Включить фон',
+    language: 'Язык отображения',
     langAuto: 'По умолчанию (системный)',
     cookieNotice: 'Политика конфиденциальности',
     license: 'Лицензия',
@@ -763,9 +776,9 @@ const i18nData = {
     skipThisUpdate: 'Отложить до завтра',
     updateAvailable: 'Доступно обновление',
     aboutDesc: 'Простая и быстрая страница запуска браузера.',
-    developersLabel: 'Разработчики: ',
     aboutLicenseNotice: 'Распространяется по лицензии Apache License 2.0',
-    litever: 'Версия 27.0.249 | Обновлено: 2026-12-12',
+    litever: 'Версия: 27.0.275',
+    liteverDate: 'Обновлено: 2026-12-14',
     searchPlaceholder: 'Что поищем сегодня через {name}?',
     searchPlaceholderNight: 'Что поищем вечером через {name}?',
     searchPlaceholderAprilFool: 'Хм! Сегодня ты ничего не найдёшь!',
@@ -775,15 +788,14 @@ const i18nData = {
     themeDark: 'Тёмная',
     searchInput: 'Поле поиска',
     fillSuggestion: 'Вставить в поле поиска',
-    clearSearchHistory: 'Очистить историю поиска',
     defaultWallpaper: 'По умолчанию',
     localFile: 'Локальный файл',
     onlineWallpaper: 'Своя онлайн-ссылка',
-    wallpaper: 'Обои',
+    wallpaper: 'Стиль фона',
     color: 'Цвет',
+    themeMode: 'Режим темы',
     mdColor: 'Адаптивный цвет',
     mdColorCustom: 'Вручную',
-    mdPresets: 'Пресеты',
     mdPresetDefault: 'По умолчанию',
     mdPresetBlue: 'Бледно-синий',
     mdPresetPurple: 'Сиреневый',
@@ -856,7 +868,7 @@ const i18nData = {
     customOnlineWallpaper: 'Пользовательские онлайн-обои',
     imageOrVideoUrl: 'URL изображения или видео',
     enterUrl: 'Введите URL изображения или видео',
-    forceBingCN: 'Принудительно использовать Bing China',
+    forceBingCN: 'Использовать Bing China',
     forceBingCNDesc: '<b>Вкл.</b>: Принудительно использует cn.bing.com<br><b>Выкл.</b>: Автоматический выбор в зависимости от сетевых условий<br>Этот параметр предотвращает проблемы с прокси, мешающие автоматическому редиректу www.bing.com на cn.bing.com.',
     enhancedVisibility: 'Повысить видимость элементов',
     enhancedBlur: 'Размытие подложки',
@@ -882,10 +894,13 @@ const i18nData = {
     refreshNow: 'Обновить сейчас',
     restoreDoneTitle: 'Восстановление завершено',
     restoreDoneDesc: 'Настройки восстановлены. Страница будет обновлена для применения всех параметров.',
-    editLayout: 'Изменить макет',
-    searchBoxPosition: 'Положение поисковой строки',
+    editLayout: 'Макет страницы',
+    layoutSectionSearch: 'Поисковая строка',
+    layoutSectionQuicklinks: 'Быстрые ссылки',
+    layoutSectionOther: 'Другое',
+    searchBoxPosition: 'Положение',
     showSearchBox: 'Показывать поисковую строку',
-    quicklinkPosition: 'Положение быстрых ссылок',
+    quicklinkPosition: 'Положение',
     qlPositionDefault: 'Следовать за полем поиска',
     qlPositionBottom: 'Внизу',
     qlPositionMiddle: 'По центру',
@@ -895,7 +910,7 @@ const i18nData = {
     showAddButton: 'Показать кнопку добавления',
     hideAddButton: 'Скрыть кнопку',
     addButtonHiddenTitle: 'Кнопка добавления скрыта',
-    addButtonHiddenDesc: 'Кнопка добавления скрыта. Создайте быструю ссылку правым щелчком по фону.<br>Её можно снова включить в разделе «Настройки — Изменить макет».',
+    addButtonHiddenDesc: 'Кнопка добавления скрыта. Создайте быструю ссылку правым щелчком по фону.<br>Её можно снова включить в разделе «Настройки — Макет страницы».',
     bing: 'Bing',
     selectImageFile: 'Выбрать изображение',
     changeImage: 'Изменить изображение',
@@ -950,7 +965,8 @@ function applyLanguage(langConfig) {
   document.querySelectorAll('[data-i18n-title]').forEach(el => {
     const key = el.getAttribute('data-i18n-title');
     if (dict[key] !== undefined) {
-      el.setAttribute('title', dict[key]);
+      el.setAttribute('data-tooltip', dict[key]);
+      el.setAttribute('aria-label', dict[key]);
     }
   });
 
@@ -981,7 +997,7 @@ function applyLanguage(langConfig) {
   try {
     applySearchPlaceholder();
     updateCustomEngineOption();
-    setupThemeOptionScroll();   // 文案长度随语言变化，需重新量一次
+    syncOverflowScroll();   // 文案长度随语言变化，重新测量溢出滚动
     updateIconPresetOption();   // 「预置（图标名）」里的名称也随语言变
   } catch (err) {
     console.warn('搜索框提示同步失败:', err);
@@ -992,90 +1008,192 @@ function applyLanguage(langConfig) {
   if (!window._tooltipInitialized) {
     window._tooltipInitialized = true;
 
-    // 存储当前显示中的 tooltip 位置更新函数，用于滚动/缩放时重新定位
-    const activeTooltipIcons = new Set();
+    // 问号说明图标：复用公用事件委托工具提示，支持富文本与点击立即展开
+    bindDelegatedTooltip(document, {
+      itemSelector: '.tooltip-icon',
+      compact: false,
+      allowHtml: true,
+      triggerOnClick: true,
+      getContent: (icon) => {
+        const src = icon.querySelector('.tooltip-content');
+        return src ? src.innerHTML : '';
+      }
+    });
 
-    const tooltipReposition = () => {
-      activeTooltipIcons.forEach(fn => fn());
-    };
-    window.addEventListener('scroll', tooltipReposition, true);
-    window.addEventListener('resize', tooltipReposition);
-
-    document.querySelectorAll('.tooltip-icon').forEach(icon => {
-      const tooltip = icon.querySelector('.tooltip-content');
-      if (!tooltip) return;
-
-      // 关键：初始化时就将 tooltip 移到 body，而不是在 show 时
-      document.body.appendChild(tooltip);
-
-      let tipWidth = 0;
-      let tipHeight = 0;
-
-      // 测量 tooltip 尺寸（首次显示前调用，确保内容已渲染）
-      const measureTooltip = () => {
-        const tipRect = tooltip.getBoundingClientRect();
-        tipWidth = tipRect.width;
-        tipHeight = tipRect.height;
-      };
-
-      // 根据图标位置计算 tooltip 显示坐标
-      const position = () => {
-        if (tipWidth === 0 || tipHeight === 0) {
-          measureTooltip();
-        }
-        const rect = icon.getBoundingClientRect();
-
-        // 默认在图标上方显示
-        let left = rect.left + rect.width / 2 - tipWidth / 2;
-        let top = rect.top - tipHeight - 10;
-
-        // 如果上方空间不足（<8px），且下方空间充足，则改为下方显示
-        if (top < 8 && rect.bottom + tipHeight + 10 < window.innerHeight) {
-          top = rect.bottom + 10;
-        }
-
-        // 水平方向边界约束，防止超出视口
-        left = Math.max(8, Math.min(left, window.innerWidth - tipWidth - 8));
-
-        tooltip.style.left = left + 'px';
-        tooltip.style.top = top + 'px';
-      };
-
-      // 指针停留 200ms 后才显示，快速划过时不弹出
-      let showTimer = 0;
-
-      const showNow = () => {
-        measureTooltip();
-        position();
-        tooltip.style.visibility = 'visible';
-        tooltip.style.opacity = '1';
-        activeTooltipIcons.add(position);
-      };
-
-      const show = () => {
-        clearTimeout(showTimer);
-        showTimer = setTimeout(showNow, 200);
-      };
-
-      const showImmediately = () => {
-        clearTimeout(showTimer);
-        showNow();
-      };
-
-      const hide = () => {
-        clearTimeout(showTimer);
-        tooltip.style.visibility = 'hidden';
-        tooltip.style.opacity = '0';
-        activeTooltipIcons.delete(position);
-      };
-
-      icon.addEventListener('mouseenter', show);
-      icon.addEventListener('focus', showImmediately);
-      icon.addEventListener('click', showImmediately);
-      icon.addEventListener('mouseleave', hide);
-      icon.addEventListener('blur', hide);
+    // 全站 data-tooltip 元素统一使用公用工具提示样式
+    bindDelegatedTooltip(document, {
+      itemSelector: '[data-tooltip]',
+      getContent: (item) => {
+        if (item.classList.contains('header-button') && item.classList.contains('active')) return '';
+        return (item.getAttribute('data-tooltip') || '').trim();
+      },
+      getPlacement: (item) => item.getAttribute('data-tooltip-placement') || 'top'
     });
   }
+}
+
+// 通用工具提示定位：支持控件上方(top)、下方(bottom)与跟随指针(cursor)，自动处理视口边界
+function positionFloatingTooltip(anchor, tooltip, { placement = 'top', pointer = null } = {}) {
+  const tipRect = tooltip.getBoundingClientRect();
+  let left;
+  let top;
+  if (placement === 'cursor' && pointer) {
+    left = pointer.x + 12;
+    top = pointer.y + 16;
+    if (top + tipRect.height + 8 > window.innerHeight) {
+      top = pointer.y - tipRect.height - 10;
+    }
+    if (left + tipRect.width + 8 > window.innerWidth) {
+      left = pointer.x - tipRect.width - 12;
+    }
+  } else {
+    const rect = anchor.getBoundingClientRect();
+    left = rect.left + rect.width / 2 - tipRect.width / 2;
+    if (placement === 'bottom') {
+      top = rect.bottom + 10;
+      if (top + tipRect.height + 8 > window.innerHeight && rect.top - tipRect.height - 10 >= 8) {
+        top = rect.top - tipRect.height - 10;
+      }
+    } else {
+      top = rect.top - tipRect.height - 10;
+      if (top < 8 && rect.bottom + tipRect.height + 10 < window.innerHeight) {
+        top = rect.bottom + 10;
+      }
+    }
+  }
+  left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+  top = Math.max(8, Math.min(top, window.innerHeight - tipRect.height - 8));
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+
+// 通用事件委托工具提示：容器内动态元素共用一个 .tooltip-content 提示层
+function bindDelegatedTooltip(container, {
+  itemSelector,
+  getContent,
+  getPlacement,
+  compact = true,
+  allowHtml = false,
+  triggerOnClick = false,
+  delay = 200
+}) {
+  if (!container) return { hide: () => {} };
+  const tooltip = document.createElement('div');
+  tooltip.className = compact ? 'tooltip-content tooltip-compact' : 'tooltip-content';
+  tooltip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tooltip);
+
+  let activeTarget = null;
+  let activePlacement = 'top';
+  let lastPointer = null;
+  let showTimer = 0;
+
+  const resolvePlacement = (item) => (typeof getPlacement === 'function' ? (getPlacement(item) || 'top') : 'top');
+
+  const hide = () => {
+    clearTimeout(showTimer);
+    showTimer = 0;
+    activeTarget = null;
+    lastPointer = null;
+    tooltip.style.visibility = 'hidden';
+    tooltip.style.opacity = '0';
+  };
+
+  const reposition = () => {
+    if (!activeTarget || !activeTarget.isConnected) {
+      hide();
+      return;
+    }
+    positionFloatingTooltip(activeTarget, tooltip, { placement: activePlacement, pointer: lastPointer });
+  };
+
+  const showNow = (item, content, placement) => {
+    activeTarget = item;
+    activePlacement = placement;
+    if (allowHtml) tooltip.innerHTML = content;
+    else tooltip.textContent = content;
+    positionFloatingTooltip(item, tooltip, { placement, pointer: lastPointer });
+    tooltip.style.visibility = 'visible';
+    tooltip.style.opacity = '1';
+  };
+
+  container.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+    if (!item || item === activeTarget) return;
+    const content = getContent(item);
+    if (!content) {
+      hide();
+      return;
+    }
+    clearTimeout(showTimer);
+    activeTarget = item;
+    activePlacement = resolvePlacement(item);
+    lastPointer = { x: e.clientX, y: e.clientY };
+    showTimer = setTimeout(() => {
+      if (activeTarget !== item) return;
+      const fresh = getContent(item);
+      if (fresh) showNow(item, fresh, resolvePlacement(item));
+    }, delay);
+  });
+
+  container.addEventListener('pointermove', (e) => {
+    if (!activeTarget || activePlacement !== 'cursor') return;
+    lastPointer = { x: e.clientX, y: e.clientY };
+    if (tooltip.style.visibility === 'visible') {
+      positionFloatingTooltip(activeTarget, tooltip, { placement: 'cursor', pointer: lastPointer });
+    }
+  });
+
+  container.addEventListener('pointerout', (e) => {
+    const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+    if (!item || item !== activeTarget) return;
+    if (e.relatedTarget instanceof Node && item.contains(e.relatedTarget)) return;
+    hide();
+  });
+
+  container.addEventListener('focusin', (e) => {
+    const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+    if (!item) return;
+    if (!triggerOnClick && !item.matches(':focus-visible')) return;
+    const content = getContent(item);
+    if (content) {
+      clearTimeout(showTimer);
+      const placement = resolvePlacement(item);
+      showNow(item, content, placement === 'cursor' ? 'top' : placement);
+    }
+  });
+
+  container.addEventListener('focusout', (e) => {
+    const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+    if (!item || item !== activeTarget) return;
+    hide();
+  });
+
+  if (triggerOnClick) {
+    container.addEventListener('click', (e) => {
+      const item = e.target instanceof Element ? e.target.closest(itemSelector) : null;
+      if (!item) {
+        if (activeTarget) hide();
+        return;
+      }
+      const content = getContent(item);
+      if (content) {
+        clearTimeout(showTimer);
+        const placement = resolvePlacement(item);
+        showNow(item, content, placement === 'cursor' ? 'top' : placement);
+      }
+    });
+  } else {
+    container.addEventListener('pointerdown', hide);
+  }
+
+  container.addEventListener('dragstart', hide);
+  container.addEventListener('contextmenu', hide);
+  window.addEventListener('scroll', () => { if (activeTarget) reposition(); }, true);
+  window.addEventListener('resize', () => { if (activeTarget) reposition(); });
+
+  return { hide };
 }
 
 // LocalStorage 读写封装（带 JSON 序列化与异常保护）
@@ -1473,10 +1591,49 @@ function decodeInput(str) {
       dd.classList.remove('active');
       clearDropdownInlineStyles(dd);
       dd._display?.classList.remove('active');
+      if (dd._anchor) {
+        dd._anchor.classList.remove('submenu-open');
+        dd._anchor = null;
+      }
     });
-    if (!exceptDisplay) {
-      document.getElementById('icon-preset-panel')?.classList.remove('active');
+  }
+
+  // 收起指定容器内触发器对应的下拉浮层及其二级子菜单
+  function closeDropdownsIn(container) {
+    if (!container) return;
+    document.querySelectorAll('.custom-select-dropdown.active').forEach(dd => {
+      if (dd._display && container.contains(dd._display)) {
+        dd.classList.remove('active');
+        clearDropdownInlineStyles(dd);
+        dd._display.classList.remove('active');
+        if (dd.getAttribute('data-for-select') === 'select-icon-mode') {
+          const presetPanel = document.getElementById('icon-preset-panel');
+          if (presetPanel) {
+            presetPanel.classList.remove('active');
+            clearDropdownInlineStyles(presetPanel);
+            presetPanel._anchor?.classList.remove('submenu-open');
+            presetPanel._anchor = null;
+          }
+        }
+      }
+    });
+  }
+
+  // 定位「预置」图标二级下拉面板：贴合锚点右侧，空间不足则改放左侧
+  function placeIconPresetPanel(anchor, panel) {
+    const anchorRect = anchor.getBoundingClientRect();
+    const panelW = panel.offsetWidth;
+    const panelH = panel.offsetHeight;
+    let left = anchorRect.right + 4;
+    if (left + panelW > window.innerWidth - 8) {
+      left = Math.max(8, anchorRect.left - panelW - 4);
     }
+    let top = anchorRect.top;
+    if (top + panelH > window.innerHeight - 8) {
+      top = Math.max(8, window.innerHeight - panelH - 8);
+    }
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
   }
 
   // 按可用空间摆放下拉面板：宽度贴合内容、与触发器右边缘对齐、必要时向上展开。
@@ -1537,6 +1694,7 @@ function decodeInput(str) {
         const selectedOption = nativeSelect.options[nativeSelect.selectedIndex];
         if (selectedOption) {
           textEl.textContent = selectedOption.textContent.trim();
+          syncOverflowScroll(display);
         }
       }
 
@@ -1559,6 +1717,7 @@ function decodeInput(str) {
         display.classList.add('active');
         dropdown.classList.add('active');
         dropdown.style.transform = '';
+        syncOverflowScroll(dropdown);
       }
 
       // 构建下拉面板 DOM —— 从原生 select 的 options 生成自定义选项
@@ -1591,7 +1750,7 @@ function decodeInput(str) {
             optionEl.addEventListener('click', (e) => {
               e.stopPropagation();
               window.dispatchEvent(new CustomEvent('liteStart:openIconPreset', {
-                detail: { rect: optionEl.getBoundingClientRect() }
+                detail: { optionEl }
               }));
             });
             return;
@@ -1681,7 +1840,12 @@ function decodeInput(str) {
     function repositionOrClose() {
       const activeDropdowns = document.querySelectorAll('.custom-select-dropdown.active');
       if (!activeDropdowns.length) return;
+      let presetPanel = null;
       activeDropdowns.forEach(dd => {
+        if (dd.id === 'icon-preset-panel') {
+          presetPanel = dd;
+          return;
+        }
         const display = dd._display;
         if (!display || !document.body.contains(display)) {
           dd.classList.remove('active');
@@ -1698,7 +1862,19 @@ function decodeInput(str) {
         }
         placeDropdown(display, dd);
       });
-  }
+      if (presetPanel) {
+        const anchor = presetPanel._anchor;
+        const parentDd = anchor?.closest('.custom-select-dropdown');
+        if (!anchor || !parentDd?.classList.contains('active')) {
+          presetPanel.classList.remove('active');
+          clearDropdownInlineStyles(presetPanel);
+          anchor?.classList.remove('submenu-open');
+          presetPanel._anchor = null;
+        } else {
+          placeIconPresetPanel(anchor, presetPanel);
+        }
+      }
+    }
 
   const settingsPanel = document.getElementById('popover-settings');
   if (settingsPanel) {
@@ -1742,6 +1918,7 @@ function refreshCustomSelects() {
         });
       });
   });
+  syncOverflowScroll();
 }
 
 //  检查更新实现
@@ -1833,9 +2010,9 @@ async function checkForUpdate({ force = false } = {}) {
 
 document.addEventListener('DOMContentLoaded', () => {
   // DOM元素引用
-  const btnWaffle = document.getElementById('waffle');
+  const btnMenu = document.getElementById('menu');
   const btnSettings = document.getElementById('settings');
-  const popoverWaffle = document.getElementById('popover-waffle');
+  const popoverMenu = document.getElementById('popover-menu');
   const popoverSettings = document.getElementById('popover-settings');
 
   // 面板展开期间，让对应的触发按钮保持"悬停"高亮，直到面板关闭。
@@ -1843,11 +2020,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // 点面板外、点菜单项）都会自动取消高亮，不必逐处补代码。
   function syncHeaderButtonActive() {
     btnSettings?.classList.toggle('active', !!popoverSettings?.classList.contains('active'));
-    btnWaffle?.classList.toggle('active', !!popoverWaffle?.classList.contains('active'));
+    btnMenu?.classList.toggle('active', !!popoverMenu?.classList.contains('active'));
   }
   if (typeof MutationObserver === 'function') {
     const headerButtonObserver = new MutationObserver(syncHeaderButtonActive);
-    [popoverSettings, popoverWaffle].forEach((el) => {
+    [popoverSettings, popoverMenu].forEach((el) => {
       if (el) headerButtonObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
     });
   }
@@ -1877,66 +2054,248 @@ document.addEventListener('DOMContentLoaded', () => {
   const settingsPageLayout = document.getElementById('settings-page-layout');
   const settingsPageColor = document.getElementById('settings-page-color');
 
-  // 在设置面板内切换页面：'main' 主设置页、'bg' 背景设置、'layout' 布局设置
-  // 切换带 0.2s 过渡：新内容淡入 + 面板高度平滑变化
   const SETTINGS_PAGE_ANIM_MS = 200;
   let settingsPageAnimTimer = null;
-  // 面板内容高度变化（按钮行显示/隐藏等）的进行中动画与兜底定时器
-  let settingsHeightAnim = null;
-  let settingsHeightAnimTimer = null;
 
-  // 面板内容自身高度变化时，按页面切换同样的方式过渡：
-  // 先量旧高度，执行内容变更，再从旧高度过渡到新高度
-  function animateSettingsPanelHeight(mutate) {
-    const panel = popoverSettings;
-    // 面板未显示、页面切换动画进行中、或系统要求减少动态效果时直接应用
-    if (!panel || !panel.offsetHeight || settingsPageAnimTimer ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      mutate();
-      return;
+  /* 通用弹出面板高度过渡监听：内容尺寸变化时平滑过渡高度 */
+  function observePopoverHeight(panel, targetSelector, {
+    shouldSkip,
+    hideOverflowY = false,
+    onUpdate
+  } = {}) {
+    if (!panel || typeof ResizeObserver !== 'function') {
+      return { cancel: () => {}, syncHeight: () => {}, suppress: () => {}, unsuppress: () => {} };
     }
-    // 结束上一次高度动画，避免互相叠加
-    if (settingsHeightAnim) {
-      try { settingsHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
-      settingsHeightAnim = null;
-    }
-    if (settingsHeightAnimTimer) {
-      clearTimeout(settingsHeightAnimTimer);
-      settingsHeightAnimTimer = null;
-    }
+    let heightAnim = null;
+    let heightAnimTimer = null;
+    let lastHeight = 0;
+    let wasActive = false;
+    let suppressCount = 0;
 
-    const startHeight = panel.offsetHeight;
-    mutate();
-    // auto 状态下量得的高度已受 max-height 约束
-    const endHeight = panel.getBoundingClientRect().height;
-    if (Math.abs(endHeight - startHeight) < 1) {
-      updateSettingsScrollbar();
-      return;
-    }
-
-    // 显式动画：不依赖样式重算触发的隐式过渡，也不会被其它样式写入打断
-    panel.style.overflowY = 'hidden';
-    const finish = () => {
-      if (settingsHeightAnimTimer) {
-        clearTimeout(settingsHeightAnimTimer);
-        settingsHeightAnimTimer = null;
+    const cancel = () => {
+      if (heightAnim) {
+        try { heightAnim.cancel(); } catch (e) { /* 已结束 */ }
+        heightAnim = null;
       }
-      if (settingsHeightAnim) {
-        try { settingsHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
-        settingsHeightAnim = null;
+      if (heightAnimTimer) {
+        clearTimeout(heightAnimTimer);
+        heightAnimTimer = null;
       }
-      panel.style.overflowY = '';
-      updateSettingsScrollbar();
+      if (hideOverflowY) panel.style.overflowY = '';
     };
-    settingsHeightAnim = panel.animate(
-      [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
+
+    const syncHeight = () => {
+      if (panel.classList.contains('active')) {
+        lastHeight = panel.getBoundingClientRect().height;
+      }
+    };
+
+    const suppress = () => { suppressCount++; };
+    const unsuppress = () => { suppressCount = Math.max(0, suppressCount - 1); };
+
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(() => {
+        const isActive = panel.classList.contains('active');
+        if (isActive && !wasActive) {
+          lastHeight = panel.getBoundingClientRect().height;
+        } else if (!isActive && wasActive) {
+          cancel();
+          lastHeight = 0;
+          closeDropdownsIn(panel);
+        }
+        wasActive = isActive;
+      }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    const observer = new ResizeObserver(() => {
+      if (!panel.classList.contains('active')) return;
+      if (shouldSkip && shouldSkip()) return;
+      if (suppressCount > 0) {
+        lastHeight = panel.getBoundingClientRect().height;
+        if (onUpdate) onUpdate();
+        return;
+      }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prevHeight = heightAnim ? panel.getBoundingClientRect().height : lastHeight;
+      if (heightAnim) cancel();
+      const endHeight = panel.getBoundingClientRect().height;
+      if (!prevHeight || reduceMotion) {
+        lastHeight = endHeight;
+        if (onUpdate) onUpdate();
+        return;
+      }
+      lastHeight = endHeight;
+      if (Math.abs(endHeight - prevHeight) < 1) {
+        if (onUpdate) onUpdate();
+        return;
+      }
+      if (hideOverflowY) panel.style.overflowY = 'hidden';
+      const finish = () => {
+        cancel();
+        if (onUpdate) onUpdate();
+      };
+      heightAnim = panel.animate(
+        [{ height: prevHeight + 'px' }, { height: endHeight + 'px' }],
+        { duration: SETTINGS_PAGE_ANIM_MS, easing: 'ease' }
+      );
+      heightAnim.onfinish = finish;
+      heightAnim.oncancel = () => { heightAnim = null; };
+      heightAnimTimer = setTimeout(finish, SETTINGS_PAGE_ANIM_MS + 60);
+    });
+
+    panel.querySelectorAll(targetSelector).forEach((el) => observer.observe(el));
+    window.addEventListener('resize', () => {
+      if (panel.classList.contains('active') && !(shouldSkip && shouldSkip()) && !heightAnim) {
+        lastHeight = panel.getBoundingClientRect().height;
+      }
+    });
+
+    const ctrl = { cancel, syncHeight, suppress, unsuppress };
+    panel._heightCtrl = ctrl;
+    return ctrl;
+  }
+
+  /* 通用面板项目出现/消失动画：按自然盒模型尺寸平滑展开与收起 */
+  const panelItemAnimMap = new WeakMap();
+
+  function setPanelItemVisible(el, open, { clipPath = 'inset(0)' } = {}) {
+    if (!el) return;
+    const prev = panelItemAnimMap.get(el);
+    if (prev && prev.target === open) return;
+    if (!prev && !el.hidden === open) return;
+
+    const panel = el.closest('.popover-panel');
+    const subpage = el.closest('.settings-page');
+    const inMainOfSettings = panel === popoverSettings && !subpage;
+    const isPageVisible = subpage
+      ? subpage.classList.contains('active')
+      : (inMainOfSettings ? !panel.classList.contains('in-subpage') : true);
+    const isPanelAnimating = panel === popoverSettings && Boolean(settingsPageAnimTimer);
+    const canAnimate = Boolean(
+      panel?.classList.contains('active') &&
+      isPageVisible &&
+      !isPanelAnimating &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+
+    const readBox = () => {
+      const cs = getComputedStyle(el);
+      const isBorderBox = cs.boxSizing === 'border-box';
+      const rectH = el.getBoundingClientRect().height;
+      const paddingTop = parseFloat(cs.paddingTop) || 0;
+      const paddingBottom = parseFloat(cs.paddingBottom) || 0;
+      const borderTopWidth = parseFloat(cs.borderTopWidth) || 0;
+      const borderBottomWidth = parseFloat(cs.borderBottomWidth) || 0;
+      const opacity = parseFloat(cs.opacity);
+      return {
+        height: isBorderBox ? rectH : Math.max(0, rectH - paddingTop - paddingBottom - borderTopWidth - borderBottomWidth),
+        marginTop: parseFloat(cs.marginTop) || 0,
+        marginBottom: parseFloat(cs.marginBottom) || 0,
+        paddingTop,
+        paddingBottom,
+        borderTopWidth,
+        borderBottomWidth,
+        opacity: Number.isNaN(opacity) ? (open ? 0 : 1) : opacity
+      };
+    };
+
+    const zeroBox = {
+      height: 0,
+      marginTop: 0,
+      marginBottom: 0,
+      paddingTop: 0,
+      paddingBottom: 0,
+      borderTopWidth: 0,
+      borderBottomWidth: 0,
+      opacity: 0
+    };
+
+    if (!canAnimate) {
+      if (prev) prev.abort();
+      el.hidden = !open;
+      return;
+    }
+
+    let from;
+    if (prev) {
+      from = readBox();
+      prev.abort();
+    } else if (open) {
+      from = { ...zeroBox };
+    } else {
+      from = readBox();
+      from.opacity = 1;
+    }
+
+    el.hidden = false;
+    const to = open ? { ...readBox(), opacity: 1 } : { ...zeroBox };
+    const fromY = -4 * (1 - from.opacity);
+    const toY = open ? 0 : -4;
+
+    const toKeyframe = (box, y) => ({
+      height: box.height + 'px',
+      marginTop: box.marginTop + 'px',
+      marginBottom: box.marginBottom + 'px',
+      paddingTop: box.paddingTop + 'px',
+      paddingBottom: box.paddingBottom + 'px',
+      borderTopWidth: box.borderTopWidth + 'px',
+      borderBottomWidth: box.borderBottomWidth + 'px',
+      opacity: box.opacity,
+      transform: `translateY(${y}px)`
+    });
+
+    const heightCtrl = panel?._heightCtrl;
+    el.style.minHeight = '0px';
+    el.style.clipPath = clipPath;
+    el.style.pointerEvents = open ? '' : 'none';
+    heightCtrl?.suppress();
+
+    let cleaned = false;
+    const cleanup = (finished) => {
+      if (cleaned) return;
+      cleaned = true;
+      if (panelItemAnimMap.get(el) === state) {
+        panelItemAnimMap.delete(el);
+      }
+      el.style.minHeight = '';
+      el.style.clipPath = '';
+      el.style.pointerEvents = '';
+      if (finished && !open) el.hidden = true;
+      if (panel?.classList.contains('active')) {
+        heightCtrl?.syncHeight();
+        if (panel === popoverSettings) updateSettingsScrollbar();
+      }
+      heightCtrl?.unsuppress();
+      if (finished && open) syncOverflowScroll(el);
+    };
+
+    const anim = el.animate(
+      [toKeyframe(from, fromY), toKeyframe(to, toY)],
       { duration: SETTINGS_PAGE_ANIM_MS, easing: 'ease' }
     );
-    settingsHeightAnim.onfinish = finish;
-    settingsHeightAnim.oncancel = () => { settingsHeightAnim = null; };
-    // 兜底：动画被打断或未触发 onfinish 时也要恢复滚动
-    settingsHeightAnimTimer = setTimeout(finish, SETTINGS_PAGE_ANIM_MS + 60);
+    const state = {
+      target: open,
+      anim,
+      abort: () => {
+        try { anim.cancel(); } catch (e) { /* 已结束 */ }
+        cleanup(false);
+      }
+    };
+    panelItemAnimMap.set(el, state);
+    anim.onfinish = () => cleanup(true);
+    anim.oncancel = () => cleanup(false);
   }
+
+  const settingsHeightCtrl = observePopoverHeight(
+    popoverSettings,
+    ':scope > .settings-content, :scope > .settings-page',
+    {
+      shouldSkip: () => Boolean(settingsPageAnimTimer),
+      hideOverflowY: true,
+      onUpdate: () => updateSettingsScrollbar()
+    }
+  );
+  observePopoverHeight(popoverMenu, ':scope > *');
 
   // 仅切换页面的显示状态（不含动画），供动画与"减少动态效果"两条路径复用
   function applySettingsPageClasses(name) {
@@ -1949,20 +2308,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showSettingsPage(name) {
     if (!popoverSettings) return;
+    closeDropdownsIn(popoverSettings);
 
-    // 上一次过渡还没结束又切换：先清掉残留的内联样式与定时器
     if (settingsPageAnimTimer) {
       clearTimeout(settingsPageAnimTimer);
       settingsPageAnimTimer = null;
     }
-    if (settingsHeightAnim) {
-      try { settingsHeightAnim.cancel(); } catch (e) { /* 已结束 */ }
-      settingsHeightAnim = null;
-    }
-    if (settingsHeightAnimTimer) {
-      clearTimeout(settingsHeightAnimTimer);
-      settingsHeightAnimTimer = null;
-    }
+    settingsHeightCtrl.cancel();
     popoverSettings.style.transition = '';
     popoverSettings.style.height = '';
     popoverSettings.style.overflowY = '';
@@ -1971,8 +2323,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 系统开启"减少动态效果"时直接切换，不做过渡
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       applySettingsPageClasses(name);
-      if (name === 'main') setupThemeOptionScroll();
+      syncOverflowScroll(popoverSettings);
       popoverSettings.scrollTop = 0;
+      settingsHeightCtrl.syncHeight();
       updateSettingsScrollbar();
       revealSettingsScrollbar();
       return;
@@ -1991,7 +2344,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     popoverSettings.classList.add('page-fading');
     applySettingsPageClasses(name);
-    if (name === 'main') setupThemeOptionScroll();
+    syncOverflowScroll(popoverSettings);
     popoverSettings.scrollTop = 0;
 
     void popoverSettings.offsetHeight;
@@ -2034,6 +2387,7 @@ document.addEventListener('DOMContentLoaded', () => {
       popoverSettings.style.height = '';
       popoverSettings.style.overflowY = '';
       settingsPageAnimTimer = null;
+      settingsHeightCtrl.syncHeight();
       // 只同步几何；显隐时机已在切换那一刻按目标页面决定
       updateSettingsScrollbar();
     }, SETTINGS_PAGE_ANIM_MS + 30);
@@ -2216,8 +2570,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const fakebox = document.getElementById('fakebox');
   const searchInput = document.getElementById('search-input');
   const suggestionList = document.getElementById('suggestion-list');
-  const suggestionsFooter = document.getElementById('suggestions-footer');
-  const clearHistoryBtn = document.getElementById('clear-history-btn');
 
   // Modal相关DOM元素(快速链接
   const modalOverlay = document.getElementById('modal');
@@ -2398,7 +2750,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener(HIDE_UPDATE_LAYERS_EVT, closeUpdateSkipMenu);
 
   function openAboutModal() {
-    popoverWaffle?.classList.remove('active');
+    popoverMenu?.classList.remove('active');
     popoverSettings?.classList.remove('active');
     document.getElementById('modal-about')?.classList.add('active');
     refreshUpdateNotice();   // 不 await，避免阻塞弹窗打开动画
@@ -2456,7 +2808,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   const MD_PREV_MODE_KEY = 'ntp_md_prev_mode'; // 进入壁纸取色前的模式，用于关闭开关时还原
   const MD_SEED_KEY = 'ntp_md_seed';         // 自定义种子色（hex，如 #6750a4）
   const toggleMdDynamic = document.getElementById('toggle-md-dynamic');
-  const mdCustomSettings = document.getElementById('md-custom-settings');
   const mdHueSlider = document.getElementById('md-hue-slider');
   const mdCustomPanel = document.getElementById('md-custom-panel');
   const mdSwatches = document.querySelectorAll('.md-swatch');
@@ -2467,25 +2818,35 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 预设色板渲染：不直接铺种子色（饱和原色刺眼、不符合 MD 观感），
   // 而是按当前明暗主题取该色相的 tonal 结果：
   //   卡片下半 = primaryContainer，中央圆点 = onPrimaryContainer，上半固定为白
-  // 上次已渲染的色板标识，避免重复构造配色方案
   let lastSwatchKey = '';
+  let lastCustomSwatchKey = '';
   function renderMdSwatches() {
-    // MCU_API 已提前声明（见文件上方），这里可直接使用
     const api = MCU_API;
     if (!api) return;
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    // 同一主题下色板的取色结果不变，重复渲染会反复构造配色方案
+    if (mdSwatchCustom && mdSwatchCustom.classList.contains('active')) {
+      const customSeed = getMdSeed();
+      const customKey = (dark ? 'dark' : 'light') + '|' + customSeed;
+      if (customKey !== lastCustomSwatchKey) {
+        lastCustomSwatchKey = customKey;
+        try {
+          const scheme = mdScheme(api.argbFromHex(customSeed), dark);
+          mdSwatchCustom.style.setProperty('--swatch-c1', api.hexFromArgb(scheme.primary));
+          mdSwatchCustom.style.setProperty('--swatch-c2', api.hexFromArgb(scheme.primaryContainer));
+          mdSwatchCustom.style.setProperty('--swatch-c3', api.hexFromArgb(scheme.secondaryContainer));
+        } catch (e) { /* 配色工具未就绪时保持原样 */ }
+      }
+    }
     const swatchKey = (dark ? 'dark' : 'light') + '|' +
       Array.prototype.map.call(mdSwatches, (sw) => sw.getAttribute('data-seed') || '').join(',');
     if (swatchKey === lastSwatchKey) return;
     lastSwatchKey = swatchKey;
     mdSwatches.forEach((sw) => {
       const seed = sw.getAttribute('data-seed');
-      if (!seed) return; // 自定义卡片无种子色
+      if (!seed) return;
       try {
         const seedArgb = api.argbFromHex(seed);
         const scheme = mdScheme(seedArgb, dark);
-        // 色块三色：顶块为强调色，下两块为 primary / secondaryContainer
         sw.style.setProperty('--swatch-c1', api.hexFromArgb(scheme.primary));
         sw.style.setProperty('--swatch-c2', api.hexFromArgb(scheme.primaryContainer));
         sw.style.setProperty('--swatch-c3', api.hexFromArgb(scheme.secondaryContainer));
@@ -2493,43 +2854,24 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     });
   }
 
-  // 用 DynamicScheme（TonalSpot）生成完整 M3-2023 角色表。
-  // 注：不要用 themeFromSourceColor——它返回的是旧的 Material You 方案，
-  // 不含 surfaceContainer* 系列角色，取值为 undefined 会让变量全变成 #000000。
-  // 配色方案构造较慢，按「种子色 + 明暗」缓存，避免重复计算。
+  /* MD3E (specVersion 2025) TonalSpot 配色方案，按种子色与明暗缓存 */
+  const MD_SPEC_VERSION = '2025';
   const MD_SCHEME_CACHE = new Map();
   function mdScheme(seedArgb, dark) {
     const key = seedArgb + (dark ? '|d' : '|l');
     let scheme = MD_SCHEME_CACHE.get(key);
     if (!scheme) {
-      scheme = new MCU_API.SchemeTonalSpot(MCU_API.Hct.fromInt(seedArgb), dark, 0.0);
+      scheme = new MCU_API.SchemeTonalSpot(MCU_API.Hct.fromInt(seedArgb), dark, 0.0, MD_SPEC_VERSION);
       if (MD_SCHEME_CACHE.size > 32) MD_SCHEME_CACHE.clear();
       MD_SCHEME_CACHE.set(key, scheme);
     }
     return scheme;
   }
 
-  // MD3 角色 → 现有 CSS 变量的映射。
-  // 按「层级由低到高」取值：页面底色 < 卡片 < 输入框，保证浅/深两套都有层次、不糊成一片
-  // 深色模式遵循 M3 海拔规范（海拔越高越亮）：面板比卡片暗一档；浅色模式保持卡片比面板更浅
+  /* MD3E 颜色角色到全局 CSS 变量的映射 */
   function mdBuildVarText(scheme, dark) {
     const c = (role) => MCU_API.hexFromArgb(scheme[role]);
-    // 深色取色的表面层：以种子色相生成低饱和底色，各档 tone 高于规范 surface，
-    // 避免深色页面近黑无色感；层级关系保持「页面 < 弹层 < 卡片 < 输入框」
-    const darkT = (tone) => {
-      const h = MCU_API.Hct.fromInt(scheme.primary).hue;
-      return MCU_API.hexFromArgb(MCU_API.Hct.from(h, 8, tone).toInt());
-    };
-    // 浅色取色的表面层：M3 TonalSpot 中性色板 chroma 只有 6，浅色下色调几乎不可见，
-    // 观感就是「灰白一片」；对齐 Chrome 动态配色的观感，把表面层 chroma 抬到 minChroma
-    // （hue/tone 保持不变，HCT 会自动收敛到该 tone 的色度上限）。深色模式不走此路径
-    const tintC = (role, minChroma) => {
-      const hct = MCU_API.Hct.fromInt(scheme[role]);
-      const chroma = dark ? hct.chroma : Math.max(hct.chroma, minChroma);
-      return MCU_API.hexFromArgb(MCU_API.Hct.from(hct.hue, chroma, hct.tone).toInt());
-    };
-    // M3 状态层：把 on-color 以指定不透明度叠在基色上，而不是换成另一个颜色角色。
-    // hover 8%、focus 10%、pressed 12%（Material 3 state layer 规范值）。
+    /* MD3 状态层叠加：将 on-role 以指定不透明度混合在基色角色之上（hover 8%） */
     const layer = (baseRole, onRole, alpha) => {
       const b = scheme[baseRole], o = scheme[onRole];
       if (b == null || o == null) return c(baseRole);
@@ -2539,134 +2881,91 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       return MCU_API.hexFromArgb(argb >>> 0);
     };
     const vars = {
-      // ===== 表面层 =====
-      '--fill-color': dark ? darkT(12) : tintC('surface', 10),
-      '--fill-popup-color': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      '--neutral-layer-floating': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      '--neutral-layer-floating-hover': dark ? darkT(20) : tintC('surfaceContainerHigh', 10),
-      '--plain-quicklink-bg': dark ? darkT(16) : tintC('surfaceContainer', 13),
-      '--plain-quicklink-hover-bg': dark ? darkT(20) : tintC('surfaceContainerHighest', 13),
-      // 取色后光晕用主色：浅色下是深色饱和色，深色下是浅色饱和色
+      /* 表面层：遵循 MD3E 五级容器海拔 */
+      '--fill-color': c(dark ? 'surfaceContainer' : 'surface'),
+      '--fill-popup-color': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--neutral-layer-floating': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--neutral-layer-floating-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
+      '--plain-quicklink-bg': c('surfaceContainerHigh'),
+      '--plain-quicklink-hover-bg': dark ? c('surfaceContainerHighest') : layer('surfaceContainerHigh', 'onSurface', 0.08),
       '--search-box-glow': c('primary') + (dark ? '24' : '38'),
-      // 悬停底色取同色相的容器层级，避免彩色模式下跳到中性色
-      '--search-box-hover-bg': dark ? darkT(20) : tintC('surfaceContainer', 10),
+      '--search-box-hover-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
       '--quicklink-glow': c('primary') + (dark ? '24' : '38'),
-      '--modal-bg': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      '--settings-card-bg': dark ? darkT(21) : tintC('surfaceContainerLow', 8),
-      '--settings-card-hover': dark ? darkT(24) : tintC('surfaceContainerHigh', 8),
-      // 开关手柄：深色取色时固定用暗档，不随卡片提亮，保持与轨道的明暗差
-      '--switch-knob-bg': dark ? darkT(13) : c('surfaceContainerLow'),
-      // 按钮/选项的悬停填充：onSurface 带透明度叠在任意底色上，色相跟随当前配色
-      '--neutral-fill-hover': c('onSurface') + '1C',
-      '--neutral-fill-hover-active': c('onSurface') + '12',
-      '--neutral-fill-rest': c('onSurface') + '0D',
-      '--neutral-fill-rest-active': c('onSurface') + '07',
-      // 面板底色：与卡片反向取值，保证「卡片浮于面板之上」——
-      // 深色下面板比卡片暗一档（符合 M3 海拔越高越亮的规范），浅色下保持卡片更浅的现有观感
-      '--settings-panel-bg': dark ? darkT(16) : tintC('surfaceContainerHigh', 10),
-      '--suggestion-bg': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      // 浅色用 onPrimaryContainer（更深），深色用 primaryFixed（更亮）
+      '--modal-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--settings-panel-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerHigh'),
+      '--settings-card-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--settings-card-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
+      '--switch-knob-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerLowest'),
+      /* 状态层填充：基于 primary 的透明叠加（浅色档位避开面板底色） */
+      '--neutral-fill-rest': c('primary') + (dark ? '1A' : '2E'),
+      '--neutral-fill-rest-active': c('primary') + (dark ? '0F' : '1F'),
+      '--neutral-fill-hover': c('primary') + (dark ? '29' : '3D'),
+      '--neutral-fill-hover-active': c('primary') + (dark ? '1A' : '2E'),
+      '--suggestion-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--suggestion-text-color': c(dark ? 'primaryFixed' : 'onPrimaryContainer'),
-      '--suggestion-hover': c('surfaceContainerHighest'),
-      // 深色下抬到卡片之上两档：分段控件（主题/布局滑块）以 --settings-card-bg 作滑块，
-      // 凹槽必须明显高于滑块才能看出选中位置
-      '--input-bg': dark ? darkT(26) : tintC('surfaceContainerHighest', 10),
-      // 搜索框悬停底色：surfaceContainer 比常态的 surfaceContainerLow 深一档（深色模式则浅一档）
-      // 增强可见性衬底：surfaceContainerLowest 为浅色模式最亮、深色模式最暗的一档
-      // 浅色模式下透明度更高，让衬底更接近纯白
-      '--enhanced-visibility-bg': c('surfaceContainerLowest') + (dark ? '73' : '99'),
-      '--enhanced-visibility-bg-hover': c('surfaceContainerLowest') + (dark ? 'A6' : 'C7'),
-      '--enhanced-visibility-logo-bg': c('surfaceContainerLowest') + (dark ? '99' : 'B8'),
-      // 输入框（仅 MD 开启时生效）：
-      //   常规态与弹窗底同层（surfaceContainerLow，随浅色提色），hover/聚焦抬到最高档，
-      //   聚焦用 primary 描边。深色下与弹层同档（darkT(16)）、hover/聚焦抬到 darkT(26)，
-      //   不再落到旧的 #282828 纯灰。
-      '--input-rest-bg': dark ? darkT(16) : tintC('surfaceContainerLow', 10),
-      '--input-hover-bg': dark ? darkT(26) : tintC('surfaceContainerHighest', 10),
-      '--input-focus-bg': dark ? darkT(26) : tintC('surfaceContainerHighest', 10),
+      '--suggestion-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
+      '--input-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerHighest'),
+      '--enhanced-visibility-bg': c('surface') + (dark ? '73' : '99'),
+      '--enhanced-visibility-bg-hover': c('surface') + (dark ? 'A6' : 'C7'),
+      '--enhanced-visibility-logo-bg': c('surface') + (dark ? '99' : 'B8'),
+      '--input-rest-bg': c('surfaceContainer'),
+      '--input-hover-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
+      '--input-focus-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
       '--input-focus-border': c('primary'),
       '--settings-thumb-bg': c('surfaceContainer'),
-      // ===== 描边 =====
+      /* 描边 */
       '--modal-border': c('outlineVariant'),
       '--settings-card-border': c('outlineVariant'),
       '--settings-thumb-border': c('outlineVariant'),
       '--input-border': c('outlineVariant'),
       '--input-border-focus': c('outline'),
-      // ===== 文字 =====
+      /* 文字 */
       '--neutral-foreground-rest': c('onSurface'),
       '--neutral-foreground-secondary': c('onSurfaceVariant'),
       '--settings-text-primary': c('onSurface'),
       '--settings-text-secondary': c('onSurfaceVariant'),
       '--placeholder-color': c('outline'),
       '--logo-color': c('onSurfaceVariant'),
-      // ===== 强调 =====
+      /* 强调色 */
       '--accent-foreground-rest': c('primary'),
-      // 强调色 hover：M3 下用 8% onPrimary 状态层，色相保持不变
       '--accent-foreground-hover': layer('primary', 'onPrimary', 0.08),
       '--accent-foreground-invert': c('onPrimary'),
-      // ===== 按钮 =====
-      // 次级按钮（tonal button）：secondaryContainer 底 + onSecondaryContainer 字，
-      // hover 同样叠 8% onSecondaryContainer，保持色相一致
+      '--about-icon-bg': c('secondaryContainer'),
+      '--about-icon-fg': c('primary'),
+      '--about-badge-bg': c('primary') + (dark ? '12' : '14'),
+      /* 按钮与控件 */
       '--btn-secondary-bg': c('secondaryContainer'),
       '--btn-secondary-hover': layer('secondaryContainer', 'onSecondaryContainer', 0.08),
       '--btn-secondary-text': c('onSecondaryContainer'),
-      // 主按钮：primary 底 + onPrimary 字。
-      // hover 按 M3 state layer 规范叠 8% onPrimary，而不是换到 primaryDim/tertiary 这类别的角色色
-      // M3 slider handle 用 primary（标准做法，浅深模式都清晰，无需描边/阴影）
       '--md-hue-thumb': c('primary'),
       '--btn-primary-bg': c('primary'),
       '--btn-primary-text': c('onPrimary'),
       '--btn-primary-hover': layer('primary', 'onPrimary', 0.08),
-      // ===== 语义色 =====
+      /* 语义色 */
       '--btn-danger-color': c('error'),
-      '--btn-danger-hover': c('errorContainer'),
-      '--suggestion-footer-color': c('tertiary')
+      '--btn-danger-hover': c('error') + '14'
     };
     return ':root[data-theme="' + (dark ? 'dark' : 'light') + '"]{' +
       Object.entries(vars).map(([k, v]) => k + ':' + v).join(';') + '}';
   }
 
-  // 由色相生成种子色（固定饱和度/亮度，保证生成结果稳定可用）
+  /* HCT 空间色相与种子色互转（C=48 对应 MCU Score 目标彩度，T=50） */
+  const MD_HUE_CHROMA = 48;
+  const MD_HUE_TONE = 50;
   function mdHueToSeed(h) {
-    const s = 0.72, l = 0.42;
-    const f = n => {
-      const k = (n + h / 30) % 12;
-      const a = s * Math.min(l, 1 - l);
-      const v = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-      return Math.round(255 * v).toString(16).padStart(2, '0');
-    };
-    return '#' + f(0) + f(8) + f(4);
+    const hue = ((Number(h) % 360) + 360) % 360;
+    if (!MCU_API) return MD_DEFAULT_SEED;
+    return MCU_API.hexFromArgb(MCU_API.Hct.from(hue, MD_HUE_CHROMA, MD_HUE_TONE).toInt());
   }
 
-  // 种子色 -> 滑块色相。
-  // 必须与 mdHueToSeed 互逆（HSL 空间），否则回显时滑块位置会与用户选择不一致。
-  // 仅当色相无法从色值可靠还原时（如灰阶/预设原色）才退回 HCT 色相。
   function mdSeedToHue(hex) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
-    if (m) {
-      const n = parseInt(m[1], 16);
-      const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-      if (d > 0.02) { // 有彩度：按 HSL 反算色相
-        let h;
-        if (max === r) h = ((g - b) / d) % 6;
-        else if (max === g) h = (b - r) / d + 2;
-        else h = (r - g) / d + 4;
-        h = h * 60;
-        if (h < 0) h += 360;
-        return Math.round(h);
-      }
-      return 0; // 灰阶无意义色相
-    }
-    return mdSeedToHueHct(hex);
-  }
-
-  // 旧实现（HCT 色相）：仅作兜底
-  function mdSeedToHueHct(hex) {
+    if (!MCU_API) return 220;
     try {
       const hct = MCU_API.Hct.fromInt(MCU_API.argbFromHex(hex));
-      return Math.round(hct.hue);
-    } catch (e) { return 220; }
+      return hct.chroma < 2 ? 0 : Math.round(hct.hue) % 360;
+    } catch (e) {
+      return 220;
+    }
   }
 
   let mdWallpaperAvailable = true;
@@ -2718,7 +3017,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   const MD_SEED_CACHE = new Map();
   // 取色算法变更时递增此值，使旧结果失效
-  const MD_SEED_CACHE_VERSION = 2;
+  const MD_SEED_CACHE_VERSION = 3;
   const mdSeedCacheKey = (url) => MD_SEED_CACHE_VERSION + '|' + url;
 
   // 壁纸取色的持久缓存：壁纸标识 → 种子色，跨会话复用，命中即无需采样
@@ -2751,79 +3050,42 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   let lastMdAppliedKey = '';
   // 背景进入动画计时器：控制搜索框阴影的出现时机
 
-  // 取色：先把图片缩到小画布再量化，避免对全尺寸位图生成百万级像素数组
+  /* 壁纸取色：按原宽高比缩放到最大边 128px，使用 MCU QuantizerCelebi(128) + Score 评选种子色 */
   function sampleImageColor(img) {
     const api = MCU_API;
     if (!api || !img) return null;
-    const SIZE = 112;
+    const MAX_DIM = 128;
+    const nw = img.naturalWidth || img.width || MAX_DIM;
+    const nh = img.naturalHeight || img.height || MAX_DIM;
+    const scale = Math.min(1, MAX_DIM / Math.max(nw, nh));
+    const w = Math.max(1, Math.round(nw * scale));
+    const h = Math.max(1, Math.round(nh * scale));
     let canvas, ctx;
     try {
       canvas = document.createElement('canvas');
-      canvas.width = SIZE;
-      canvas.height = SIZE;
+      canvas.width = w;
+      canvas.height = h;
       ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (!ctx) return null;
-      ctx.drawImage(img, 0, 0, SIZE, SIZE);
+      ctx.drawImage(img, 0, 0, w, h);
     } catch (e) {
       return null;
     }
-    const data = ctx.getImageData(0, 0, SIZE, SIZE).data;
-    const pixels = new Array(data.length / 4);
-    for (let i = 0, j = 0; i < data.length; i += 4, j++) {
-      pixels[j] = ((255 << 24) | (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]) >>> 0;
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const pixels = [];
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 255) continue;
+      pixels.push(((255 << 24) | (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]) >>> 0);
     }
+    if (!pixels.length) return null;
     try {
-      const quantized = api.QuantizerCelebi.quantize(pixels, 64);
-      // 取画面中占比最大的色相族：色相按 10 度分桶累加面积，选出面积最大的桶，
-      // 再在该桶内按面积加权求平均色相、饱和度、明度并合成种子色
-      const BUCKET = 10;
-      const bucketSum = new Array(360 / BUCKET).fill(0);
-      const hctOf = (argb) => {
-        const r = (argb >> 16) & 0xff, g = (argb >> 8) & 0xff, b = argb & 0xff;
-        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-        if (d < 12) return null;
-        let h;
-        if (max === r) h = ((g - b) / d) % 6;
-        else if (max === g) h = (b - r) / d + 2;
-        else h = (r - g) / d + 4;
-        h *= 60;
-        if (h < 0) h += 360;
-        return { hue: h, sat: d / max, light: (max + min) / 510 };
-      };
-      quantized.forEach((count, argb) => {
-        const c = hctOf(argb);
-        if (!c) return;
-        bucketSum[Math.floor(c.hue / BUCKET) % bucketSum.length] += count;
+      const quantized = api.QuantizerCelebi.quantize(pixels, 128);
+      const ranked = api.Score.score(quantized, {
+        desired: 1,
+        fallbackColorARGB: api.argbFromHex(MD_DEFAULT_SEED),
+        filter: true
       });
-      let bestBucket = -1, bestBucketSum = 0;
-      for (let i = 0; i < bucketSum.length; i++) {
-        if (bucketSum[i] > bestBucketSum) { bestBucketSum = bucketSum[i]; bestBucket = i; }
-      }
-      if (bestBucket < 0) return null;
-      // 该桶内的加权平均（色相用向量求和，避免 0/360 跨界）
-      let sumX = 0, sumY = 0, sumSat = 0, sumLight = 0, total = 0;
-      quantized.forEach((count, argb) => {
-        const c = hctOf(argb);
-        if (!c) return;
-        if (Math.floor(c.hue / BUCKET) % bucketSum.length !== bestBucket) return;
-        const rad = (c.hue * Math.PI) / 180;
-        sumX += Math.cos(rad) * count;
-        sumY += Math.sin(rad) * count;
-        sumSat += c.sat * count;
-        sumLight += c.light * count;
-        total += count;
-      });
-      if (!total) return null;
-      let hue = (Math.atan2(sumY, sumX) * 180) / Math.PI;
-      if (hue < 0) hue += 360;
-      const sat = Math.max(sumSat / total, 0.36);
-      const light = Math.min(0.74, Math.max(0.38, sumLight / total));
-      // HSL -> ARGB
-      const k = (n) => (n + hue / 30) % 12;
-      const a = sat * Math.min(light, 1 - light);
-      const f = (n) => light - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
-      const to255 = (v) => Math.round(255 * Math.max(0, Math.min(1, v)));
-      return ((255 << 24) | (to255(f(0)) << 16) | (to255(f(8)) << 8) | to255(f(4))) >>> 0;
+      return ranked && ranked.length ? ranked[0] : null;
     } catch (e) {
       return null;
     }
@@ -2853,11 +3115,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
     syncMdWallpaperOption(wallpaperAvailable);
     if (toggleMdDynamic) toggleMdDynamic.checked = (mode === 'wallpaper');
-    if (mdCustomSettings) {
-      mdCustomSettings.classList.toggle('disabled', mode === 'wallpaper');
-      if (mode === 'wallpaper') mdCustomSettings.setAttribute('inert', '');
-      else mdCustomSettings.removeAttribute('inert');
-    }
     let styleEl = document.getElementById('md-color-style');
     if (mode === 'off' || !MCU_API) {
       // 默认模式：不接管配色，回到页面原生黑白主题
@@ -2950,9 +3207,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       build(MCU_API.argbFromHex(getMdSeed()));
     }
 
-    // 遵循壁纸取色时不参与色板选中判断：此时配色来自壁纸，
-    // 用旧的手动种子色去比对会把选中态错误地指向某个预设
+    // 遵循壁纸取色时取消全部色板选中态并收起自定义滑块，保持色板可直接点选
     if (mode === 'wallpaper') {
+      mdSwatches.forEach((sw) => sw.classList.remove('active'));
       setCustomPanelOpen(false);
       renderMdSwatches();
       return;
@@ -2989,28 +3246,30 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       });
     });
     mdHueSlider.addEventListener('change', () => {
-      // 注意：这里不要再把滑块回显「校准」到 HCT 色相。
-      // mdHueToSeed 用 HSL 生成颜色，而 mdSeedToHue 读的是 HCT 色相，
-      // 两者在黄绿/青色区可差 40°+，松手后滑块会突然跳走（用户感知为「回弹」）。
-      // 滑块值本身就是用户的真实选择，保持不动。
       applyMdColor();
     });
   }
 
-  // 末位「自定义」卡片：点击展开/收起色相滑块
   function setCustomPanelOpen(open) {
     if (!mdCustomPanel || !mdSwatchCustom) return;
-    mdCustomPanel.hidden = !open;
     mdSwatchCustom.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      // 展开后才有布局尺寸，先同步手柄位置（等一帧再量宽）
-    }
+    setPanelItemVisible(mdCustomPanel, open, { clipPath: 'inset(0 -8px)' });
   }
   mdSwatchCustom?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const open = mdSwatchCustom.getAttribute('aria-expanded') !== 'true';
-    if (open && mdHueSlider) mdHueSlider.value = mdSeedToHue(getMdSeed());
-    setCustomPanelOpen(open);
+    if (mdSwatchCustom.classList.contains('active')) {
+      const open = mdSwatchCustom.getAttribute('aria-expanded') !== 'true';
+      if (open && mdHueSlider) mdHueSlider.value = mdSeedToHue(getMdSeed());
+      setCustomPanelOpen(open);
+      return;
+    }
+    const hue = mdSeedToHue(getMdSeed());
+    const seed = mdHueToSeed(hue);
+    Storage.set(MD_SEED_KEY, seed);
+    Storage.set(MD_MODE_KEY, 'custom');
+    if (mdHueSlider) mdHueSlider.value = hue;
+    setCustomPanelOpen(true);
+    applyMdColor();
   });
 
   // 预设色板：点击即以该颜色为种子色；「默认」卡回到原生黑白主题
@@ -3081,16 +3340,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     console.warn('MD 配色初始化失败:', err);
   }
 
-  // 边角晕影只在深色模式渲染，浅色模式下对应开关置灰
-  function syncBgVignetteRow() {
-    const row = toggleBgVignette ? toggleBgVignette.closest('.setting-row') : null;
-    if (!row) return;
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    row.classList.toggle('disabled', !isDark);
-    if (isDark) row.removeAttribute('inert');
-    else row.setAttribute('inert', '');
-  }
-
   // 应用主题：写 <html data-theme>、同步按钮选中态、同步标签页图标
   function applyTheme() {
     const pref = Storage.get(THEME_KEY, 'auto');
@@ -3110,25 +3359,22 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       el.setAttribute('aria-checked', on ? 'true' : 'false');
     });
 
-    // 滑块位置：交给 .theme-switch::before 做位移动画
+    // 滑块位置：由 --seg-idx 驱动 .segmented-control::before 平滑位移
     const themeSwitchEl = document.getElementById('theme-switch');
     if (themeSwitchEl) {
       const idx = ({ auto: 0, light: 1, dark: 2 })[pref] ?? 0;
-      themeSwitchEl.classList.remove('idx-0', 'idx-1', 'idx-2');
-      themeSwitchEl.classList.add('idx-' + idx);
+      themeSwitchEl.style.setProperty('--seg-idx', String(idx));
     }
 
 
     // 选中项会加粗，文字宽度随之变化，重新量一次
-    setupThemeOptionScroll();
+    syncOverflowScroll(popoverSettings);
 
     // 明暗切换后色板的 tonal 底色要跟着换一套（renderMdSwatches 定义在下方，
     // 用 typeof 兜住首次调用的时序）
     if (typeof renderMdSwatches === 'function') renderMdSwatches();
     // 配色变量按当前主题生成，切主题后需要按新主题重建一次
     if (typeof applyMdColor === 'function') applyMdColor();
-    // 边角晕影只在深色模式渲染，浅色下对应开关置灰
-    syncBgVignetteRow();
   }
 
   themeOptionEls.forEach(el => {
@@ -3175,25 +3421,30 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 切换弹出层动画
   function togglePopover(popoverToToggle, otherPopover) {
+    closeAllDropdowns();
     otherPopover.classList.remove('active');
     popoverToToggle.classList.toggle('active');
   }
 
-  btnWaffle?.addEventListener('click', (e) => {
+  btnMenu?.addEventListener('click', (e) => {
     e.stopPropagation();
     // 顶栏按钮的点击会阻断 document 上的关闭逻辑，这里显式收起搜索建议，
     // 否则建议面板会与弹出面板同时显示
     closeSuggestions();
-    togglePopover(popoverWaffle, popoverSettings);
+    togglePopover(popoverMenu, popoverSettings);
+    if (popoverMenu?.classList.contains('active')) {
+      syncOverflowScroll(popoverMenu);
+    }
   });
 
   btnSettings?.addEventListener('click', (e) => {
     e.stopPropagation();
     closeSuggestions();
-    togglePopover(popoverSettings, popoverWaffle);
+    togglePopover(popoverSettings, popoverMenu);
     // 打开时保留上次所在的页面（点外部收起不会重置页面状态，刷新页面才会回到主设置页），
     // 这里只同步一下滚动条，避免高度变化后滑块位置不对
     if (popoverSettings?.classList.contains('active')) {
+      syncOverflowScroll(popoverSettings);
       updateSettingsScrollbar();
       revealSettingsScrollbar();
     }
@@ -3206,8 +3457,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     // 若按"面板外"处理，点一下弹窗就会把设置面板一起收起，很反直觉，所以直接跳过
     if (e.target.closest && e.target.closest('.modal-overlay')) return;
 
-    if (!popoverWaffle?.contains(e.target) && !btnWaffle?.contains(e.target)) {
-      popoverWaffle?.classList.remove('active');
+    if (!popoverMenu?.contains(e.target) && !btnMenu?.contains(e.target)) {
+      popoverMenu?.classList.remove('active');
     }
     if (!popoverSettings?.contains(e.target) && !btnSettings?.contains(e.target)) {
       popoverSettings?.classList.remove('active');
@@ -3242,16 +3493,12 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 动态管理自定义搜索引擎编辑按钮显隐
   function updateEngineEditButton(engine) {
-    if (btnEditEngine) {
-      btnEditEngine.style.display = engine === 'custom' ? 'inline-flex' : 'none';
-    }
+    setPanelItemVisible(btnEditEngine, engine === 'custom');
   }
 
-  // 根据当前引擎决定是否显示"强制必应中国版"选项行
+  // 根据当前引擎决定是否显示"使用必应中国版"选项行
   function updateForceBingCNRow(engine) {
-    if (forceBingCNRow) {
-      forceBingCNRow.style.display = engine === 'bing' ? 'flex' : 'none';
-    }
+    setPanelItemVisible(forceBingCNRow, engine === 'bing');
   }
 
     // 时间开关相关函数
@@ -3288,20 +3535,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     } else {
       display.classList.remove('active');
       stopTimeCapsuleTimer();
-    }
-  }
-
-  // 根据设置控制菜单按钮（饼图标）的显示/隐藏
-  function applyMenuButtonVisibility() {
-    const btn = document.getElementById('waffle');
-    const popover = document.getElementById('popover-waffle');
-    if (!btn) return;
-    if (showMenuButton) {
-      btn.style.display = '';
-      if (popover) popover.style.display = '';
-    } else {
-      btn.style.display = 'none';
-      if (popover) popover.classList.remove('active');
     }
   }
 
@@ -3353,10 +3586,14 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 快速链接位置：'auto' 跟随布局；'bottom' 固定在页面底部
   let quicklinkPosition = Storage.get('ntp_quicklink_position', 'auto');
   let historyEnabled = Storage.get('ntp_history_enabled', true);
+  const MAX_SEARCH_HISTORY = 20;
   let searchHistory = Storage.get('ntp_search_history', []);
   if (!Array.isArray(searchHistory)) searchHistory = [];   // 备份导入/手改可能写入非数组
+  if (searchHistory.length > MAX_SEARCH_HISTORY) {
+    searchHistory = searchHistory.slice(0, MAX_SEARCH_HISTORY);
+    Storage.set('ntp_search_history', searchHistory);
+  }
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
-  let showMenuButton = Storage.get('ntp_show_menu_button', true);
   let forceBingCN = Storage.get('ntp_force_bing_cn', false);
   
   let bgEnabled = Storage.get('ntp_bg_enabled', false);
@@ -3443,6 +3680,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   setLayoutAttr(savedLayout === 'hidden' ? 'focused' : savedLayout);
   // 应用快速链接位置（"底部"模式会强制一行并锁定数量下拉）
   applyQuicklinkPosition();
+  // 首屏前同步写入仅依赖 localStorage 的背景相关类与属性，避免等 IndexedDB 期间布局与底色跳变
+  document.body.classList.toggle('bg-enabled', !!bgEnabled);
+  applyEnhancedVisibility();
+  applyBgVignette();
 
   // 背景显隐及渲染逻辑
   function applyBackgroundState() {
@@ -3456,9 +3697,11 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       document.body.classList.remove('bg-enabled');
       // 无背景时不播放进入动画，立即结束阴影延迟期
       if (bgVideo) {
+        cancelReveal(bgVideo);
         bgVideo.style.display = 'none';
       }
       if (bgImage) {
+        cancelReveal(bgImage);
         bgImage.style.display = 'none';
       }
       if (bgOverlay) {
@@ -3567,33 +3810,19 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     setWallpaperSourceValue(getWallpaperSourceValue());
   }
 
-  // 本地文件显示「选择文件」，自定义在线链接显示「编辑自定义链接」；
-  // 默认与必应没有可操作的按钮
-  // 上一次按钮行的显示形态，用于识别真实变化
-  let lastWallpaperRowMode = null;
-
   function updateWallpaperFileRow() {
     if (!wallpaperFileRow) return;
     const value = selectWallpaperSource?.value || 'default';
     const showRow = (value === 'local' || value === 'online');
-    const mode = value === 'local' ? 'local' : (value === 'online' ? 'online' : 'none');
-    const applyNow = () => {
-      wallpaperFileRow.style.display = showRow ? 'flex' : 'none';
+    if (showRow) {
       if (btnUploadWallpaper) {
         btnUploadWallpaper.style.display = value === 'local' ? '' : 'none';
       }
       if (btnEditOnlineWallpaper) {
         btnEditOnlineWallpaper.style.display = value === 'online' ? '' : 'none';
       }
-    };
-    // 形态没变（含连续调用的第二次）只同步样式，不重启动画
-    if (mode === lastWallpaperRowMode) {
-      applyNow();
-      return;
     }
-    lastWallpaperRowMode = mode;
-    // 按钮行的显隐会改变面板高度，按页面切换的方式过渡
-    animateSettingsPanelHeight(applyNow);
+    setPanelItemVisible(wallpaperFileRow, showRow);
   }
 
   // 当前已经渲染到页面上的壁纸标识（类型 + 地址）。
@@ -3683,53 +3912,160 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
   }
 
-  // 进入动画：媒体就绪后整体渐显，遮罩状态由 .revealing 驱动
-  function playReveal(el) {
+  // 取消媒体元素的挂起显现任务并清理过渡状态
+  function cancelReveal(el) {
     if (!el) return;
-    el.classList.remove('revealing', 'paused');
-    // 先挂遮罩并暂停在起点：此时元素被完全遮住，不会出现无遮罩的中间态
-    el.classList.add('revealing', 'paused');
-    el.classList.remove('pending');
-    void el.offsetWidth;
-    // 等两帧让图片完成绘制，再解除暂停，动画从起点开始
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        el.classList.remove('paused');
-      });
-    });
+    el._revealSeq = (el._revealSeq || 0) + 1;
+    if (typeof el._revealCleanup === 'function') {
+      el._revealCleanup();
+      el._revealCleanup = null;
+    }
+    el.classList.remove('pending', 'priming', 'revealing');
   }
 
-  // 媒体就绪后立即播放动画；failDelay 仅用于防止永久挂起
+  // 进入动画：待页面可见且纹理绘制提交稳定后，从起点播放渐显与缩放
+  function playReveal(el, seq) {
+    if (!el || el._revealSeq !== seq) return;
+
+    const start = () => {
+      if (el._revealSeq !== seq) return;
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.classList.remove('pending', 'priming', 'revealing');
+        bgOverlay?.classList.add('loaded');
+        return;
+      }
+
+      // 进入预热绘制态，驱动合成层完成光栅化与纹理上传
+      el.classList.remove('pending', 'revealing');
+      el.classList.add('priming');
+      void el.offsetWidth;
+
+      requestAnimationFrame(() => {
+        if (el._revealSeq !== seq) return;
+        let prevTime = performance.now();
+        let extraWaits = 0;
+        const waitSettled = (now) => {
+          if (el._revealSeq !== seq) return;
+          const delta = now - prevTime;
+          prevTime = now;
+          // 上一帧存在纹理上传或主线程长耗时时，等待至帧间隔稳定后再启动动画
+          if (delta > 50 && extraWaits < 6) {
+            extraWaits++;
+            requestAnimationFrame(waitSettled);
+            return;
+          }
+          el.classList.remove('priming');
+          el.classList.add('revealing');
+          bgOverlay?.classList.add('loaded');
+        };
+        requestAnimationFrame(waitSettled);
+      });
+    };
+
+    if (document.visibilityState === 'visible') {
+      start();
+      return;
+    }
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', onVisible);
+      start();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    const prevCleanup = el._revealCleanup;
+    el._revealCleanup = () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      if (prevCleanup) prevCleanup();
+    };
+  }
+
+  // 媒体加载并解码完成后播放进入动画；failDelay 防止异常挂起
   function revealWhenReady(el, failDelay) {
     if (!el) return;
-    el.classList.add('pending');   // 就绪前不显示
+    cancelReveal(el);
+    const seq = el._revealSeq;
+    el.classList.add('pending');
+
     let done = false;
-    let onEnough = null;
-    const run = () => {
-      if (done) return;
-      done = true;
-      if (onEnough) el.removeEventListener('progress', onEnough);
-      playReveal(el);
+    let timer = null;
+    const cleanups = [];
+    const cleanup = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      while (cleanups.length) cleanups.pop()();
+      if (el._revealCleanup === cleanup) el._revealCleanup = null;
     };
+    el._revealCleanup = cleanup;
+
+    const finish = () => {
+      if (done || el._revealSeq !== seq) return;
+      done = true;
+      cleanup();
+      playReveal(el, seq);
+    };
+
+    const onError = () => {
+      if (done || el._revealSeq !== seq) return;
+      done = true;
+      cleanup();
+      if (el.tagName !== 'IMG') {
+        el.classList.remove('pending', 'priming', 'revealing');
+      }
+    };
+
+    timer = setTimeout(() => {
+      if (done || el._revealSeq !== seq) return;
+      if (el.tagName === 'IMG' && !el.naturalWidth) {
+        onError();
+      } else {
+        finish();
+      }
+    }, failDelay);
+
     if (el.tagName === 'VIDEO') {
-      // HAVE_ENOUGH_DATA：足以流畅播放到底，而不是仅仅能播第一帧
-      onEnough = () => {
-        if (el.readyState >= 4) run();
+      const onEnough = () => {
+        if (el.readyState >= 3) finish();
       };
-      el.addEventListener('canplaythrough', onEnough, { once: true });
+      if (el.readyState >= 3) {
+        finish();
+        return;
+      }
+      el.addEventListener('canplaythrough', onEnough);
+      el.addEventListener('canplay', onEnough);
       el.addEventListener('progress', onEnough);
-    } else if (typeof el.decode === 'function') {
-      el.decode().then(run).catch(run);
+      el.addEventListener('error', onError);
+      cleanups.push(() => {
+        el.removeEventListener('canplaythrough', onEnough);
+        el.removeEventListener('canplay', onEnough);
+        el.removeEventListener('progress', onEnough);
+        el.removeEventListener('error', onError);
+      });
     } else {
-      el.addEventListener('load', run, { once: true });
+      const onLoaded = () => {
+        if (done || el._revealSeq !== seq) return;
+        if (typeof el.decode === 'function') {
+          el.decode().then(finish, finish);
+        } else {
+          finish();
+        }
+      };
+      if (el.complete && el.naturalWidth > 0) {
+        onLoaded();
+        return;
+      }
+      el.addEventListener('load', onLoaded);
+      el.addEventListener('error', onError);
+      cleanups.push(() => {
+        el.removeEventListener('load', onLoaded);
+        el.removeEventListener('error', onError);
+      });
     }
-    // 加载失败时也要显示，避免一直空白
-    el.addEventListener('error', run, { once: true });
-    setTimeout(run, failDelay);
   }
 
   // 根据自定义壁纸数据，渲染视频/图片背景到页面和预览容器
-  // 图片与视频都直接显示，进入时播放中心扩展动画
   function renderWallpaper() {
     // 每次进入背景设置页都会调用本函数。若壁纸没变，重设 src 会让浏览器重新加载，
     // 所以要能识别出"还是同一张"并跳过重设。
@@ -3747,12 +4083,14 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (!customWallpaperData) {
       if (!alreadyRendered) {
         if (bgVideo) {
+          cancelReveal(bgVideo);
           bgVideo.style.display = 'none';
         }
         if (bgImage) {
+          cancelReveal(bgImage);
+          bgImage.classList.add('pending');
           bgImage.style.display = 'block';
           bgImage.src = 'img/background.webp';
-          bgOverlay?.classList.add('loaded');
           revealWhenReady(bgImage, 15000);
         }
       }
@@ -3765,12 +4103,14 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (customWallpaperData.type === 'video') {
       if (!alreadyRendered) {
         if (bgImage) {
+          cancelReveal(bgImage);
           bgImage.style.display = 'none';
         }
         if (bgVideo) {
+          cancelReveal(bgVideo);
+          bgVideo.classList.add('pending');
           bgVideo.style.display = 'block';
           bgVideo.src = customWallpaperData.url;
-          bgOverlay?.classList.add('loaded');
           bgVideo.play().catch(() => {});
           revealWhenReady(bgVideo, 15000);
         }
@@ -3778,16 +4118,17 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     } else {
       if (!alreadyRendered) {
         if (bgVideo) {
+          cancelReveal(bgVideo);
           bgVideo.style.display = 'none';
         }
         if (bgImage) {
+          cancelReveal(bgImage);
+          bgImage.classList.add('pending');
           bgImage.style.display = 'block';
           bgImage.src = customWallpaperData.url;
-          bgOverlay?.classList.add('loaded');
           revealWhenReady(bgImage, 15000);
         }
       }
-
     }
   }
 
@@ -3881,7 +4222,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_history_enabled',
     'ntp_search_history',
     'ntp_show_time_capsule',
-    'ntp_show_menu_button',
     'ntp_show_logo',
     'ntp_show_add_button',
     'ntp_add_button_notice_muted',
@@ -3930,7 +4270,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 打开管理配置文件弹窗（默认选中“导出配置”）
   btnManageProfiles?.addEventListener('click', () => {
-    popoverWaffle?.classList.remove('active'); // 关闭菜单
+    popoverMenu?.classList.remove('active'); // 关闭菜单
     setManageSelectedAction(DEFAULT_MANAGE_ACTION);
     modalManageProfiles?.classList.add('active');
   });
@@ -4570,7 +4910,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     focused: {
       layout: 'focused',
       searchVisible: true,
-      showLogo: true,
+      showLogo: false,
       quicklinkPosition: 'auto',
       showQuicklinks: true
     },
@@ -4636,23 +4976,27 @@ inputOnlineUrl?.addEventListener('input', () => {
     return null;
   }
 
-  // 刷新预设卡片选中态：与某个预设完全一致才选中它，都不一致则三个都不选
+  // 刷新预设卡片选中态：与某个预设完全一致才选中，否则隐藏滑块并显示自定义覆盖层
   function syncLayoutPresetSelection() {
     const matched = matchLayoutPreset();
     document.querySelectorAll('.preset-card').forEach(card => {
       card.classList.toggle('active', card.dataset.layoutVal === matched);
     });
 
-    // 滑块位置：交给 .layout-presets::before 做位移动画；三个都不匹配时隐藏滑块
+    // 滑块位置：由 --seg-idx 驱动 .segmented-control::before 平滑位移；无匹配时隐藏滑块
     const presetsEl = document.querySelector('.layout-presets');
     if (presetsEl) {
       const idx = ['inspirational', 'focused', 'appreciate'].indexOf(matched);
-      presetsEl.classList.remove('idx-0', 'idx-1', 'idx-2', 'no-thumb');
-      presetsEl.classList.add(idx < 0 ? 'no-thumb' : 'idx-' + idx);
+      presetsEl.classList.toggle('no-thumb', idx < 0);
+      if (idx >= 0) {
+        presetsEl.style.setProperty('--seg-idx', String(idx));
+      }
     }
+    // 选中项会加粗，文字宽度随之变化，重新测量溢出距离
+    syncOverflowScroll(presetsEl);
   }
 
-  // 初始化：按当前配置决定选中态（可能一个都不选）
+  // 初始化：按当前配置决定选中态
   syncLayoutPresetSelection();
 
   // 布局卡片点击监听
@@ -4756,19 +5100,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     });
   }
 
-  // 菜单按钮开关事件
-  const toggleMenuButtonSwitch = document.getElementById('toggle-menu-button-switch');
-
-  if (toggleMenuButtonSwitch) {
-    toggleMenuButtonSwitch.checked = showMenuButton;
-
-    toggleMenuButtonSwitch.addEventListener('change', (e) => {
-      showMenuButton = e.target.checked;
-      Storage.set('ntp_show_menu_button', showMenuButton);
-      applyMenuButtonVisibility();
-    });
-  }
-
     // "显示搜索框"开关：控制搜索栏显隐（原"关闭"选项改由它承担）
   if (toggleSearchSwitch) {
     toggleSearchSwitch.checked = searchVisible;
@@ -4822,8 +5153,6 @@ inputOnlineUrl?.addEventListener('input', () => {
   if (showTimeCapsule) {
     applyTimeCapsuleVisibility();
   }
-  // 应用菜单按钮初始可见性
-  applyMenuButtonVisibility();
   
   // 自定义搜索引擎对话框逻辑
   // 刷新弹窗内标题图片预览区
@@ -5206,6 +5535,7 @@ inputOnlineUrl?.addEventListener('input', () => {
       || i18nData[getResolvedLanguageCode(localStorage.getItem(LANG_KEY) || 'auto')]
       || i18nData['zh-CN'];
     if (dict && dict.addlink !== undefined) label.textContent = dict.addlink;
+    syncOverflowScroll(quicklinksElem);
   }
 
   // 渲染快速链接列表
@@ -5322,6 +5652,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     }
 
     syncQuicklinksLanguage();
+    syncOverflowScroll(quicklinksElem);
 
 
     // 布局尚未就绪时分组可能偏空，下一帧校验一次并在溢出时重测
@@ -5332,6 +5663,7 @@ inputOnlineUrl?.addEventListener('input', () => {
   // 字体加载完成后重新分组：首次渲染时字体可能尚未就绪，量出的项宽偏小
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
+      syncOverflowScroll();
       if (!quicklinksElem || quicklinksElem.getAttribute('rows') !== '2') return;
       if (document.body.getAttribute('data-quicklink-position') !== 'bottom') return;
       renderQuicklinks(true);
@@ -5345,6 +5677,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     quicklinksResizeQueued = true;
     requestAnimationFrame(() => {
       quicklinksResizeQueued = false;
+      syncOverflowScroll();
       if (!quicklinksElem) return;
       const rows = quicklinksElem.getAttribute('rows');
       if (rows === '0') return;
@@ -5553,7 +5886,7 @@ function onDrop(e) {
   // 注意：不排除 ntp-quicklinks 容器本身——展望布局下它被拉伸铺满搜索框
   // 以下的整片区域，排除容器会导致该片空白右键无响应；空白处应弹出页面菜单
   const contextMenuExclude = [
-    '#header', '#popover-settings', '#popover-waffle',
+    '#header', '#popover-settings', '#popover-menu',
     '#search-container', '.quicklink-item',
     '.modal-overlay', '.modal-dialog', '.context-menu'
   ].join(',');
@@ -5567,9 +5900,9 @@ function onDrop(e) {
     // 其余位置一律屏蔽浏览器菜单
     e.preventDefault();
     // 右键外部时收起已展开的面板，与左键点击一致
-    if (!target.closest('#popover-settings, #popover-waffle, #settings, #waffle')) {
+    if (!target.closest('#popover-settings, #popover-menu, #settings, #menu')) {
       popoverSettings?.classList.remove('active');
-      popoverWaffle?.classList.remove('active');
+      popoverMenu?.classList.remove('active');
     }
     // 交互区域不弹出页面菜单，只有背景与空白处才弹
     if (target.closest(contextMenuExclude)) return;
@@ -5888,27 +6221,32 @@ function onDrop(e) {
 
   function hideIconPresetPanel() {
     clearTimeout(iconPresetHideTimer);
-    iconPresetPanel?.classList.remove('active');
+    if (!iconPresetPanel) return;
+    iconPresetPanel.classList.remove('active');
+    clearDropdownInlineStyles(iconPresetPanel);
+    iconPresetPanel._anchor?.classList.remove('submenu-open');
+    iconPresetPanel._anchor = null;
   }
 
-  // 面板贴在「预置」那一项的右侧；右侧放不下就改放左侧
-  function showIconPresetPanel(anchorRect) {
-    if (!iconPresetPanel) return;
+  // 面板贴在「预置」选项右侧（放不下则改放左侧），与自定义下拉使用同一套展开动效
+  function showIconPresetPanel(anchor) {
+    if (!iconPresetPanel || !anchor) return;
     clearTimeout(iconPresetHideTimer);
     markSelectedIconPreset();
-    iconPresetPanel.classList.add('active');
+    if (iconPresetPanel._anchor && iconPresetPanel._anchor !== anchor) {
+      iconPresetPanel._anchor.classList.remove('submenu-open');
+    }
+    iconPresetPanel._anchor = anchor;
+    anchor.classList.add('submenu-open');
 
-    const rect = iconPresetPanel.getBoundingClientRect();
-    let left = anchorRect.right + 4;
-    if (left + rect.width > window.innerWidth - 8) {
-      left = Math.max(8, anchorRect.left - rect.width - 4);
-    }
-    let top = anchorRect.top;
-    if (top + rect.height > window.innerHeight - 8) {
-      top = Math.max(8, window.innerHeight - rect.height - 8);
-    }
-    iconPresetPanel.style.left = left + 'px';
-    iconPresetPanel.style.top = top + 'px';
+    placeIconPresetPanel(anchor, iconPresetPanel);
+    if (iconPresetPanel.classList.contains('active')) return;
+
+    iconPresetPanel.style.transform = 'translateY(-4px)';
+    iconPresetPanel.style.visibility = 'visible';
+    void iconPresetPanel.offsetHeight;
+    iconPresetPanel.classList.add('active');
+    iconPresetPanel.style.transform = '';
   }
 
   // 悬停或点击「预置」选项时展开二级面板
@@ -5916,23 +6254,28 @@ function onDrop(e) {
     const opt = e.target instanceof Element ? e.target.closest('.custom-select-option') : null;
     if (!opt) return;
     if (opt.dataset.value === 'preset') {
-      showIconPresetPanel(opt.getBoundingClientRect());
+      showIconPresetPanel(opt);
     } else {
       hideIconPresetPanel();
     }
   });
   window.addEventListener('liteStart:openIconPreset', (e) => {
-    if (e.detail?.rect) showIconPresetPanel(e.detail.rect);
+    if (e.detail?.optionEl) showIconPresetPanel(e.detail.optionEl);
   });
 
-  // 鼠标在选项与面板之间移动时不要立刻收起，给一点缓冲
+  // 鼠标在选项与面板之间移动时保留短暂缓冲，移回触发项时不收起
   iconPresetPanel?.addEventListener('mouseenter', () => clearTimeout(iconPresetHideTimer));
-  iconPresetPanel?.addEventListener('mouseleave', () => {
+  iconPresetPanel?.addEventListener('mouseleave', (e) => {
+    if (e.relatedTarget instanceof Element &&
+        e.relatedTarget.closest('.custom-select-option[data-value="preset"]')) {
+      return;
+    }
     iconPresetHideTimer = setTimeout(hideIconPresetPanel, 150);
   });
 
-  // 选中一个预置图标
+  // 选中一个预置图标；浮层内部点击不外传，避免点空白处误关下拉
   iconPresetPanel?.addEventListener('click', (e) => {
+    e.stopPropagation();
     const btn = e.target instanceof Element ? e.target.closest('.icon-preset-item') : null;
     if (!btn) return;
     iconPresetId = btn.dataset.iconId || '';
@@ -5983,10 +6326,11 @@ function onDrop(e) {
 
   // 关闭快速链接编辑弹窗，清空编辑状态
   function closeModal() {
+    closeDropdownsIn(modalOverlay);
     modalOverlay?.classList.remove('active');
     currentEditingId = null;
     clearErrors();
-    hideIconPresetPanel();           // 面板挂在弹窗内，关弹窗时必须一并收起
+    hideIconPresetPanel();
   }
 
   // 从下拉里改选图标模式后，触发器文本会被 updateDisplayText 整体重写，
@@ -6114,27 +6458,20 @@ function onDrop(e) {
   renderQuicklinks();
 
   // B4.搜索框历史记录与搜索建议词条
-  clearHistoryBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    searchHistory = [];
-    Storage.set('ntp_search_history', []);
-    fetchAndShowSuggestions();
-  });
-
-  // 将搜索关键词存入历史记录（去重、限长50条）
+  // 将搜索关键词存入历史记录（去重、限长20条）
   function saveSearchHistory(query) {
     if (!historyEnabled || !query) return;
     const safeQuery = sanitizeInput(query);
     searchHistory = searchHistory.filter(item => item.toLowerCase() !== safeQuery.toLowerCase());
     searchHistory.unshift(safeQuery);
-    if (searchHistory.length > 50) {
-      searchHistory.pop();
+    if (searchHistory.length > MAX_SEARCH_HISTORY) {
+      searchHistory = searchHistory.slice(0, MAX_SEARCH_HISTORY);
     }
     Storage.set('ntp_search_history', searchHistory);
   }
 
   const historySvgIcon = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg>`;
-  const searchSvgIcon = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z"/></svg>`;
+  const searchSvgIcon = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>`;
 
   // 关闭搜索联想下拉面板，重置选中索引
   function closeSuggestions() {
@@ -6191,7 +6528,7 @@ function onDrop(e) {
       fillBtn.type = 'button';
       fillBtn.className = 'suggestion-fill';
       const fillLabel = (window._i18nDict && window._i18nDict.fillSuggestion) || '填入搜索框';
-      fillBtn.title = fillLabel;
+      fillBtn.setAttribute('data-tooltip', fillLabel);
       fillBtn.setAttribute('aria-label', fillLabel);
       fillBtn.innerHTML = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M280-624v224q0 17-11.5 28.5T240-360q-17 0-28.5-11.5T200-400v-320q0-17 11.5-28.5T240-760h320q17 0 28.5 11.5T600-720q0 17-11.5 28.5T560-680H336l436 436q11 11 11 28t-11 28q-11 11-28 11t-28-11L280-624Z"/></svg>`;
       // mousedown 阻止默认行为：避免按钮抢走输入框焦点（保持光标在框内）
@@ -6218,7 +6555,7 @@ function onDrop(e) {
         delBtn.type = 'button';
         delBtn.className = 'suggestion-fill suggestion-delete';
         const delLabel = (window._i18nDict && window._i18nDict.delete) || '删除';
-        delBtn.title = delLabel;
+        delBtn.setAttribute('data-tooltip', delLabel);
         delBtn.setAttribute('aria-label', delLabel);
         delBtn.innerHTML = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>`;
         delBtn.addEventListener('mousedown', (e) => {
@@ -6240,10 +6577,6 @@ function onDrop(e) {
       suggestionList.appendChild(li);
     });
 
-    if (suggestionsFooter) {
-      suggestionsFooter.style.display = historyItems.length > 0 ? 'block' : 'none';
-    }
-
     // 面板高度不超过视口：按实际渲染高度从末尾裁掉多余条目，不出现滚动条
     const box = document.getElementById('suggestions-box');
     if (box) {
@@ -6260,6 +6593,7 @@ function onDrop(e) {
     }
 
     searchContainer?.classList.add('suggestions-open');
+    syncOverflowScroll(suggestionList);
   }
 
   // JSONP 工具：动态插入 <script> 跨域获取数据
@@ -6521,6 +6855,18 @@ function onDrop(e) {
     item.classList.remove('glow-cooldown');
   });
 
+  // 超长被裁切名称的快速链接工具提示：复用通用事件委托工具提示
+  if (quicklinksElem) {
+    bindDelegatedTooltip(quicklinksElem, {
+      itemSelector: '.quicklink-item',
+      getContent: (item) => {
+        if (item.classList.contains('menu-open') || item.classList.contains('dragging')) return '';
+        const titleEl = item.querySelector('.quicklink-title.is-overflowing');
+        return titleEl ? titleEl.textContent.trim() : '';
+      }
+    });
+  }
+
   fakebox?.addEventListener('click', () => {
     searchInput?.focus();
   });
@@ -6773,7 +7119,7 @@ function initSwitchDrag() {
 
   document.addEventListener('pointerup', e => {
     if (!ctx) return;
-    const { input, dragging } = ctx;
+    const { sw, input, dragging } = ctx;
 
     if (dragging) {
       // 按最终位置提交
@@ -6782,23 +7128,22 @@ function initSwitchDrag() {
       const next = p >= 0.5;
       if (next !== input.checked) {
         input.checked = next;
-        // 程序改 checked 不会派发 change，这里补上，设置项的保存逻辑才收得到
+        // 程序改 checked 不会派发 change，此处补发以触发设置项保存
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
     } else {
-      // 按下后位移没超过阈值：当作点击，取反当前状态
+      // 按下后位移未超过阈值：按点击切换
       clearCtx();
       input.checked = !input.checked;
       input.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    // 标记这次指针交互已处理状态，供后面拦掉 label 补发的 click
+    // 标记本次指针交互已处理状态，拦截紧随其后的 label 默认 click；若未触发 click 则下一宏任务清理
     root.dataset.switchDragHandled = '1';
+    setTimeout(() => { delete root.dataset.switchDragHandled; }, 0);
   });
 
-  document.addEventListener('pointercancel', () => {
-    // checkbox 没被改过，清掉内联值即回到 CSS 的 0 / 1
-    clearCtx();
-  });
+  document.addEventListener('pointercancel', clearCtx);
+  window.addEventListener('blur', clearCtx);
 
   // 指针交互后浏览器还会补一个 click，而 .slider 在 <label> 内，
   // label 的默认行为会再切换一次（等于把刚设好的状态切回去），这里拦下。
@@ -6868,20 +7213,55 @@ function updateIconPresetOption() {
   textEl.appendChild(svg);
 }
 
-// 主题模式按钮的文案在俄语等语言下会比格子宽；量出溢出距离交给 CSS 来回滚动。
-// 与 applyLanguage / refreshCustomSelects 同级：applyLanguage 内部要调用它。
-function setupThemeOptionScroll() {
-  document.querySelectorAll('.theme-option-label').forEach(label => {
-    const inner = label.querySelector('.theme-option-label-inner');
-    if (!inner || label.clientWidth === 0) return;
-    const overflow = label.scrollWidth - label.clientWidth;
+// 通用单行文本超宽滚动：自动包裹 .marquee-inner，测量溢出后应用来回滚动动画
+const OVERFLOW_SCROLL_SELECTOR = [
+  '.theme-option-label',
+  '.preset-card-label',
+  '.custom-select-text',
+  '.custom-select-option',
+  '.quicklink-title',
+  '.suggestion-text',
+  '#fakebox #placeholder'
+].join(', ');
+
+function syncOverflowScroll(root) {
+  const scope = root && root.querySelectorAll ? root : document;
+  scope.querySelectorAll(OVERFLOW_SCROLL_SELECTOR).forEach(el => {
+    if (el.clientWidth === 0) return;
+    // 下拉选项自身带背景色与内边距，单独包一层 .marquee-clip 以免遮罩裁切悬停底色
+    const needsClip = el.classList.contains('custom-select-option');
+    let clip = needsClip ? el.querySelector(':scope > .marquee-clip') : el;
+    let inner = clip ? clip.querySelector(':scope > .marquee-inner') : null;
+    if (!inner) {
+      if (el.children.length > 0) return;
+      const text = el.textContent;
+      if (!text) return;
+      inner = document.createElement('span');
+      inner.className = 'marquee-inner';
+      inner.textContent = text;
+      el.textContent = '';
+      if (needsClip) {
+        clip = document.createElement('span');
+        clip.className = 'marquee-clip';
+        clip.appendChild(inner);
+        el.appendChild(clip);
+      } else {
+        el.appendChild(inner);
+      }
+    }
+    const availWidth = clip.clientWidth;
+    const overflow = inner.scrollWidth - availWidth;
     if (overflow > 1) {
-      // 居中导致两端各溢出 half，来回各走 half（+2px 余量，确保能看到首尾字符）
-      inner.style.setProperty('--label-scroll-x', (overflow / 2 + 2) + 'px');
+      const dur = Math.max(4.5, 4 + overflow / 18).toFixed(2) + 's';
+      clip.style.setProperty('--marquee-dur', dur);
+      inner.style.setProperty('--marquee-x', (overflow + 1) + 'px');
+      clip.classList.add('is-overflowing');
       inner.classList.add('overflowing');
     } else {
+      clip.classList.remove('is-overflowing');
+      clip.style.removeProperty('--marquee-dur');
       inner.classList.remove('overflowing');
-      inner.style.removeProperty('--label-scroll-x');
+      inner.style.removeProperty('--marquee-x');
     }
   });
 }
@@ -6917,7 +7297,10 @@ function applySearchPlaceholder() {
   const text = String(tpl).replace('{name}', getEngineDisplayName());
   el.textContent = text;
   const fakebox = document.getElementById('fakebox');
-  if (fakebox) fakebox.setAttribute('aria-label', text);
+  if (fakebox) {
+    fakebox.setAttribute('aria-label', text);
+    syncOverflowScroll(fakebox);
+  }
 }
 
 // 设置里的「自定义」选项：配过自定义引擎就显示成「自定义（名称）」

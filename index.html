@@ -33,7 +33,7 @@
       --modal-bg: #ffffff;   /* ※ 深色下比卡片更暗一档，与上面几个不同值 */
       --settings-panel-bg: #EEEEEE;   /* ※ 与 --btn-secondary-bg 同值（浅色 #EEEEEE / 深色不同） */
       --settings-card-bg: #ffffff;   /* ※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
-      --settings-card-hover: #f0f0f0;
+      --settings-card-hover: #e5e5e5;
       --suggestion-bg: #ffffff;   /* ※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
       --suggestion-text-color: var(--neutral-foreground-rest);   /* 建议项文字色 */
       --suggestion-hover: #ebebeb;   /* ※ 与 --accent-foreground-invert 同值（仅浅色） */
@@ -63,6 +63,9 @@
       --accent-foreground-rest: #262320;    /* 强调色 */
       --accent-foreground-hover: #3a3733;   /* 第二强调色 */
       --accent-foreground-invert: #f0f0f0;  /* 反色强调色 */
+      --about-icon-bg: #f0efed;             /* 关于弹窗图标底色 */
+      --about-icon-fg: #524f4b;             /* 关于弹窗图标前景色 */
+      --about-badge-bg: rgba(0, 0, 0, 0.04); /* 关于弹窗版本标签底色 */
 
       /* ===== 按钮与交互填充 ===== */
       --btn-primary-bg: #262320;
@@ -79,9 +82,6 @@
       --neutral-fill-rest-active: rgba(0, 0, 0, 0.02);   /* 浅灰填充按下态 */
       --neutral-fill-hover: rgba(0, 0, 0, 0.11);   /* 按钮 Hover 填充 */
       --neutral-fill-hover-active: rgba(0, 0, 0, 0.07);   /* Hover 填充按下态 */
-
-      /* ===== 建议列表语义色 ===== */
-      --suggestion-footer-color: #0078d4;
 
       /* ===== 阴影与遮罩 ===== */
       --shadow16: 0 0 2px rgba(0, 0, 0, 0.12), 0 0 16px rgba(0, 0, 0, 0.14);
@@ -113,7 +113,7 @@
 
     /* 暗色主题颜色库（由 <html data-theme> 驱动，见设置里的「主题模式」） */
     :root[data-theme="dark"] {
-        --fill-color: #232323;
+        --fill-color: #1d1d1d;
         --fill-popup-color: #2b2b2b;
         --neutral-layer-floating: #2b2b2b;
         --neutral-layer-floating-hover: #333333;   /* 深色略浅 */
@@ -147,6 +147,9 @@
         --accent-foreground-rest: #ffffff;       /* 强调色 */
         --accent-foreground-hover: #E0E0E0;      /* 第二强调色 */
         --accent-foreground-invert: #000000;     /* 反色强调色 */
+        --about-icon-bg: #333333;                /* 关于弹窗图标底色 */
+        --about-icon-fg: #c8c8c8;                /* 关于弹窗图标前景色 */
+        --about-badge-bg: rgba(255, 255, 255, 0.06); /* 关于弹窗版本标签底色 */
         --btn-primary-bg: #ffffff;
         --btn-primary-text: #000000;
         --btn-primary-hover: #E0E0E0;
@@ -178,7 +181,6 @@
         --suggestion-bg: #2b2b2b;
         --suggestion-text-color: var(--neutral-foreground-rest);
         --suggestion-hover: #454545;
-        --suggestion-footer-color: #4f8cf6;
 
         --search-box-shadow: 0 0 14px rgba(0, 0, 0, 0.09);
         --search-box-glow: rgba(255, 255, 255, 0.13);
@@ -231,32 +233,33 @@
       left: 0;
       width: 100%;
       height: 100%;
+      z-index: 0;
       object-fit: cover;
       display: none;
     }
 
-    /* 进入动画：整体渐显 + 轻微放大 */
-    /* 媒体就绪前不显示：避免加载过程中就露出半张图 */
+    /* 媒体就绪前隐藏 */
     #bg-video.pending, #bg-image.pending {
       opacity: 0;
     }
 
-    /* 暂停在动画起点：用于图片绘制完成前保持不可见 */
-    #bg-video.paused, #bg-image.paused {
-      animation-play-state: paused;
+    /* 预热绘制态：非零透明度触发合成层光栅化与纹理上传 */
+    #bg-video.priming, #bg-image.priming {
+      opacity: 0.001;
+      transform: scale(1.04);
     }
 
     #bg-video.revealing, #bg-image.revealing {
-      animation: bg-fade-in 0.6s ease-out both, bg-zoom-out 0.6s ease-out both;
+      animation: bg-fade-in 0.8s ease-out both, bg-zoom-out 0.8s cubic-bezier(0.28, 0.45, 0.25, 1) both;
     }
 
-    /* 渐显：整体不透明度提升 */
+    /* 渐显 */
     @keyframes bg-fade-in {
-      from { opacity: 0; }
+      from { opacity: 0.001; }
       to   { opacity: 1; }
     }
 
-    /* 缩小：从略大尺寸回到实际尺寸 */
+    /* 缩放回落 */
     @keyframes bg-zoom-out {
       from { transform: scale(1.04); }
       to   { transform: scale(1); }
@@ -264,8 +267,15 @@
 
     /* 开启"减少动态效果"时直接显示 */
     @media (prefers-reduced-motion: reduce) {
+      #bg-video.priming, #bg-image.priming {
+        opacity: 1;
+        transform: none;
+      }
       #bg-video.revealing, #bg-image.revealing {
         animation: none;
+      }
+      #bg-overlay {
+        transition: none;
       }
     }
 
@@ -276,10 +286,11 @@
       left: 0;
       width: 100%;
       height: 100%;
+      z-index: 1;
       background: rgba(255, 255, 255, 0.1);
       display: none;
       opacity: 0;
-      transition: opacity 0.2s ease-in;
+      transition: opacity 0.8s ease-out;
     }
 
     #bg-overlay.loaded {
@@ -312,18 +323,18 @@
       transition: background-color 0.08s ease, transform 0.12s ease;
     }
 
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle {
+    body.bg-enabled[data-enhanced-visibility="true"] #menu {
       transition: background-color 0.08s ease, border-radius 0.12s ease, transform 0.12s ease;
     }
 
-    /* 九点菜单与时间显示相邻：相接一侧内角收小 */
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active) {
+    /* 功能菜单与时间显示相邻：相接一侧内角收小 */
+    body.bg-enabled[data-enhanced-visibility="true"] #menu:has(+ #time-display.active) {
       border-radius: 8px 3px 3px 8px;
     }
 
     /* 悬停或菜单展开时恢复完整圆角 */
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active):hover,
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active).active {
+    body.bg-enabled[data-enhanced-visibility="true"] #menu:has(+ #time-display.active):hover,
+    body.bg-enabled[data-enhanced-visibility="true"] #menu:has(+ #time-display.active).active {
       border-radius: 8px;
     }
 
@@ -422,6 +433,8 @@
       inset-inline-end: 0;
       z-index: 20;
       fill: var(--neutral-foreground-rest);
+      opacity: 0;
+      transition: opacity 0.15s ease;
     }
 
     #header > div {
@@ -549,13 +562,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      line-height: 1;
-      padding: 16px 16px 12px 12px;
+      padding: 14px 16px 14px 12px;
     }
 
     .settings-title {
       font-size: 15px;
       font-weight: 600;
+      line-height: 1.3;
+      padding-bottom: 1px;
       color: var(--settings-text-primary);
       margin: 0;
     }
@@ -573,17 +587,21 @@
       background-color: var(--settings-card-bg);
       border: none;
       border-radius: 8px;
-      /* 左右由子元素统一提供 12px，行可铺满整宽 */
-      padding: 6px 0;
+      padding: 0;
       overflow: hidden;
       box-sizing: border-box;
     }
 
-    .settings-card-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--settings-text-primary);
-      margin-bottom: 8px;
+    .settings-section-title {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--settings-text-secondary);
+      padding: 0 12px;
+      margin: 2px 0 -4px;
+    }
+
+    .settings-section-title:first-child {
+      margin-top: 0;
     }
 
     /* 下拉选择框 */
@@ -627,6 +645,7 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
+      overflow: hidden;
     }
 
     .custom-select-preset-icon {
@@ -659,13 +678,9 @@
       transform: scale(0.97);
     }
 
-    .custom-select-display:hover {
-      background-color: var(--modal-border);
-    }
-
-    /* 没有描边可用了，展开状态改用底色加深来表示 */
+    .custom-select-display:hover,
     .custom-select-display.active {
-      background-color: var(--modal-border);
+      background-color: var(--btn-secondary-hover);
     }
 
     /* 自定义下拉里不可选的项（例如"底部"模式下的"多行"）
@@ -685,15 +700,11 @@
       pointer-events: none;
     }
 
-    /* 下拉变灰时，紧挨在它上面的标题一起变灰 */
-    .settings-card-title:has(+ .custom-select-wrapper .custom-select-display.disabled) {
-      opacity: 0.3;
-    }
-
     /* 行内下拉：与设置行合并，标签在左、当前值+箭头在右 */
     .setting-row .custom-select-wrapper {
       width: auto;
       max-width: 60%;
+      min-width: 0;
     }
 
     .setting-row .custom-select-display {
@@ -718,7 +729,6 @@
     .setting-row .custom-select-text {
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* 含下拉的整行：整行可点击，悬停背景与内容同宽 */
@@ -726,14 +736,6 @@
     .setting-row:has(> .custom-select-wrapper) {
       cursor: pointer;
       transition: background-color 0.08s ease;
-    }
-
-    .setting-row:has(> .custom-select-wrapper) > * {
-      transition: transform 0.08s ease;
-    }
-
-    .setting-row:has(> .custom-select-wrapper):active > * {
-      transform: scale(0.98);
     }
 
     /* 悬停：整行铺底，与跳转行一致 */
@@ -804,16 +806,32 @@
       transition: opacity 0.08s ease-out, transform 0.08s ease-out;
     }
 
-    /* 选项样式 */
+    /* 选项样式：左侧预留选中圆点位，使全部选项文字左缘对齐 */
     .custom-select-option {
-      padding: 8px 12px;
+      position: relative;
+      padding: 8px 12px 8px 24px;
       cursor: pointer;
       font-size: 13px;
       color: var(--settings-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
       transition: background-color 0.08s ease, color 0.08s ease;
     }
 
-    .custom-select-option:hover {
+    .custom-select-option.selected::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent-foreground-rest);
+      transform: translateY(-50%);
+    }
+
+    .custom-select-option:hover,
+    .custom-select-option.submenu-open {
       background-color: var(--neutral-fill-hover);
     }
 
@@ -854,7 +872,7 @@
       justify-content: space-between;
       box-sizing: border-box;
       width: 100%;
-      min-height: 38px;
+      min-height: 40px;
       margin: 0;
       padding: 0 12px;
       border-radius: 0;
@@ -867,6 +885,10 @@
       font-size: 13px;
       color: var(--settings-text-primary);
       font-weight: 500;
+    }
+
+    .setting-label-group > svg {
+      flex-shrink: 0;
     }
 
     .switch-container {
@@ -891,7 +913,7 @@
       /* 17px 使垂直留白为整数 3px */
       height: 17px;                /* 轨道与控件同高 */
       cursor: pointer;
-      transition: --p 0.2s ease;
+      transition: --p 0.2s ease, opacity 0.1s ease;
       /* 兜底：不越出控件范围 */
       overflow: hidden;
     }
@@ -952,15 +974,6 @@
       pointer-events: none;
     }
 
-    /* 悬停时的轨道底色 */
-    .switch:hover .slider {
-      background-color: var(--settings-card-border);
-    }
-
-    .switch:has(input:checked):hover .slider {
-      background-color: var(--accent-foreground-hover);
-    }
-
     /* 悬停时手柄缩放微调 */
     .switch:hover .slider::before {
       --hover-factor: 1.25;
@@ -969,6 +982,12 @@
     /* 打开态悬停：把 0.85 放回满尺寸，系数 = 1 / 0.85 */
     .switch:has(input:checked):hover .slider::before {
       --hover-factor: 1.1765;
+    }
+
+    /* 按下及拖动时的整体透明度反馈 */
+    .switch:not(:has(input:disabled)):active,
+    .switch.dragging {
+      opacity: 0.72;
     }
 
     /* 拖动时关闭过渡并切换光标 */
@@ -987,203 +1006,188 @@
       background-color: var(--accent-foreground-rest);
     }
 
-    /* 卡片视图选择器 */
-    /* 主题模式：连体滑块（跟随系统 / 浅色 / 深色） */
-    .theme-switch {
+    /* 通用分段滑块控件（主题模式 / 布局预设共用） */
+    .segmented-control {
       position: relative;
       display: flex;
       gap: 2px;
-      padding: 3px;                              /* 选中块与凹槽之间的缝隙 */
-      /* 纯平风格：不要描边，靠凹槽底色与卡片底色区分。
-         仍用透明描边占位，保证内部尺寸（滑块定位依赖它）不变 */
+      padding: 3px;
+      /* 透明描边维持内部几何尺寸（滑块定位依赖此尺寸） */
       border: 1px solid transparent;
       border-radius: 6px;
-      background-color: var(--input-bg);        /* 凹槽底色 */
-      margin: 0 12px 6px;
+      background-color: var(--input-bg);
+      margin: 12px;
     }
 
-    .settings-card > .settings-subblock + .theme-switch {
-      margin-top: 6px;
-    }
-
-    /* 滑块：由 idx-N 类驱动位移，切换时平滑滑动
-       （宽度 = (100% − 2×3 padding − 2×2 gap) / 3） */
-    .theme-switch::before {
+    /* 滑块：由 --seg-count 与 --seg-idx 驱动宽度和位移 */
+    .segmented-control::before {
       content: '';
       position: absolute;
       top: 3px;
       left: 3px;
-      width: calc((100% - 10px) / 3);
+      width: calc((100% - 6px - (var(--seg-count, 3) - 1) * 2px) / var(--seg-count, 3));
       height: calc(100% - 6px);
-      border-radius: 3px;                        /* 容器 6px − padding 3px */
-      /* 纯平风格：滑块以浅色底与凹槽区分 */
+      border-radius: 3px;
       background-color: var(--settings-card-bg);
-      transform: translateX(0);
-      transition: transform 0.1s ease;
+      transform: translateX(calc(var(--seg-idx, 0) * (100% + 2px)));
+      transition: transform 0.1s ease, opacity 0.15s ease;
       pointer-events: none;
     }
 
-    .theme-switch.idx-1::before {
-      transform: translateX(calc(100% + 2px));
-    }
-
-    .theme-switch.idx-2::before {
-      transform: translateX(calc(200% + 4px));
+    .segmented-control.no-thumb::before {
+      opacity: 0;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .theme-switch::before {
+      .segmented-control::before {
         transition: none;
       }
     }
 
-    .theme-option {
+    .segmented-option {
       position: relative;
       z-index: 1;
       flex: 1;
-      min-width: 0;              /* 关键：不允许长文本把 flex 项撑得比 1/3 宽 */
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      height: 30px;          /* 30 + 2×2(padding) + 2×1(边框) = 36px，整控件高度 */
-      padding: 0 3px;
+      min-width: 0;
       border: none;
-      border-radius: 3px;     /* 外层 6px − padding 3px */
+      border-radius: 3px;
       background-color: transparent;
       color: var(--settings-text-primary);
       font-family: inherit;
-      font-size: 13px;
       cursor: pointer;
       transition: border-color 0.08s, background-color 0.08s, transform 0.08s ease;
     }
 
-    .theme-option:active {
+    .segmented-option:active {
       transform: scale(0.96);
     }
 
-    /* 选中态的背景由 .theme-switch::before 那块滑块承担 */
-    .theme-option.active {
+    .segmented-option:hover {
+      background-color: var(--settings-card-hover);
+    }
+
+    .segmented-option.active {
       font-weight: 600;
     }
 
-    /* 长文案（俄语等）不被截断：JS 量出溢出距离后，内层文字来回平移。
-       裁切窗口只框住文字本身（不含图标），所以滚动时可见范围始终是这块固定区域 */
-    .theme-option-label {
-      min-width: 0;
+    .segmented-option.active:hover {
+      background-color: transparent;
+    }
+
+    .theme-option {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 3px;
+      font-size: 13px;
+    }
+
+    /* 超宽单行文本来回滚动：由脚本测量溢出距离后挂上 .is-overflowing / .overflowing */
+    @property --fade-l {
+      syntax: '<length>';
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @property --fade-r {
+      syntax: '<length>';
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    .marquee-clip {
+      display: block;
+      width: 100%;
       overflow: hidden;
     }
 
-    .theme-option-label-inner {
+    .is-overflowing {
+      --fade-l: 0px;
+      --fade-r: 8px;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--fade-l),
+        #000 calc(100% - var(--fade-r)),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--fade-l),
+        #000 calc(100% - var(--fade-r)),
+        transparent 100%
+      );
+      animation: text-overflow-fade var(--marquee-dur, 5.71s) linear infinite;
+    }
+
+    .marquee-inner {
       display: inline-block;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .theme-option-label-inner.overflowing {
-      animation: theme-label-scroll 5.71s linear infinite;   /* 35% ≈ 2s 停顿 */
+    .marquee-inner.overflowing {
+      animation: text-overflow-scroll var(--marquee-dur, 5.71s) linear infinite;
     }
 
-    /* 匀速移动，两端停顿等长（各 35%）。
-       起点停跨越循环接缝，拆成首尾各 17.5%（合计 35%），与终点停一致 */
-    @keyframes theme-label-scroll {
-      0%, 17.5%    { transform: translateX(var(--label-scroll-x, 0)); }
-      32.5%, 67.5% { transform: translateX(calc(-1 * var(--label-scroll-x, 0))); }
-      82.5%, 100%  { transform: translateX(var(--label-scroll-x, 0)); }
+    /* 匀速移动，两端停顿等长（各 35%；起点拆为首尾各 17.5%） */
+    @keyframes text-overflow-scroll {
+      0%, 17.5%    { transform: translateX(0); }
+      32.5%, 67.5% { transform: translateX(calc(-1 * var(--marquee-x, 0px))); }
+      82.5%, 100%  { transform: translateX(0); }
+    }
+
+    /* 边缘柔化与滚动同步：停在首/尾端时去掉该侧柔化，滚动经过中段时两侧同时柔化 */
+    @keyframes text-overflow-fade {
+      0%, 17.5%    { --fade-l: 0px; --fade-r: 8px; }
+      19.5%, 30.5% { --fade-l: 8px; --fade-r: 8px; }
+      32.5%, 67.5% { --fade-l: 8px; --fade-r: 0px; }
+      69.5%, 80.5% { --fade-l: 8px; --fade-r: 8px; }
+      82.5%, 100%  { --fade-l: 0px; --fade-r: 8px; }
+    }
+
+    /* 隐藏态弹层与快捷链接不播放滚动动画（快捷链接仅保留右侧柔化裁切） */
+    .popover-panel:not(.active) .is-overflowing,
+    .popover-panel:not(.active) .marquee-inner.overflowing,
+    .custom-select-dropdown:not(.active) .is-overflowing,
+    .custom-select-dropdown:not(.active) .marquee-inner.overflowing,
+    .modal-overlay:not(.active) .is-overflowing,
+    .modal-overlay:not(.active) .marquee-inner.overflowing,
+    #search-container:not(.suggestions-open) #suggestions-box .is-overflowing,
+    #search-container:not(.suggestions-open) #suggestions-box .marquee-inner.overflowing,
+    .quicklink-item .is-overflowing,
+    .quicklink-item .marquee-inner.overflowing,
+    #fakebox.has-value #placeholder.is-overflowing,
+    #fakebox.has-value #placeholder .marquee-inner.overflowing {
+      animation: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .theme-option-label-inner.overflowing {
+      .is-overflowing,
+      .marquee-inner.overflowing {
         animation: none;
       }
+    }
+
+    /* 主题模式文字裁切窗口（不含图标） */
+    .theme-option-label {
+      min-width: 0;
+      overflow: hidden;
     }
 
     .theme-option svg {
       flex-shrink: 0;
     }
 
-    .layout-presets {
-      position: relative;
-      display: flex;
-      gap: 2px;
-      padding: 3px;                              /* 与主题模式一致的缝隙 */
-      /* 纯平风格：与主题模式同一套处理，透明描边只为占位 */
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background-color: var(--input-bg);
-      margin: 6px 12px 6px;
-    }
-
-    /* 预设的滑块：与主题模式同一套（容器 6px − padding 3px = 3px 圆角） */
-    .layout-presets::before {
-      content: '';
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: calc((100% - 10px) / 3);
-      height: calc(100% - 6px);
-      border-radius: 3px;
-      /* 纯平风格 */
-      background-color: var(--settings-card-bg);
-      transform: translateX(0);
-      transition: transform 0.1s ease, opacity 0.15s ease;
-      pointer-events: none;
-    }
-
-    .layout-presets.idx-1::before {
-      transform: translateX(calc(100% + 2px));
-    }
-
-    .layout-presets.idx-2::before {
-      transform: translateX(calc(200% + 4px));
-    }
-
-    /* 当前配置和三个预设都不一致时不显示滑块 */
-    .layout-presets.no-thumb::before {
-      opacity: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .layout-presets::before {
-        transition: none;
-      }
-    }
-
     .preset-card {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      min-width: 0;
-      border: none;
-      background-color: transparent;
-      border-radius: 3px;     /* 外层 6px − padding 3px */
-      padding: 6px;              /* 上/左/右等宽：图案到边框的留白一致且稍大 */
+      padding: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      cursor: pointer;
-      transition: border-color 0.08s, background-color 0.08s, transform 0.08s ease;
-    }
-
-    .preset-card:active {
-      transform: scale(0.96);
-    }
-
-    /* 悬停一律加深 */
-    .theme-option:hover,
-    .preset-card:hover {
-      background-color: var(--settings-card-hover);
-    }
-
-    /* 已选中项不参与上面的加深（背景由滑块承担） */
-    .theme-option.active:hover,
-    .preset-card.active:hover {
-      background-color: transparent;
-    }
-
-    /* 选中态的背景由 .layout-presets::before 承担 */
-    .preset-card.active {
-      font-weight: 600;
     }
 
 
@@ -1191,87 +1195,88 @@
     .preset-thumb {
       width: 100%;
       height: 48px;
+      box-sizing: border-box;
       border-radius: 4px;
       background-color: var(--settings-thumb-bg);
       border: 1px solid var(--settings-thumb-border);
       position: relative;
       overflow: hidden;
       display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preset-thumb-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      fill: rgba(128, 128, 128, 0.55);
+    }
+
+    /* 自定义状态覆盖层 */
+    .layout-presets-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--settings-text-primary);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+
+    .layout-presets-overlay-badge {
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--input-bg);
+      box-shadow: 0 0 32px 18px var(--input-bg), 0 0 16px 8px var(--input-bg);
     }
 
-    .preset-thumb-box {
-      position: absolute;
-      bottom: 6px;
-      width: 60%;
-      height: 4px;
-      background: rgba(128, 128, 128, 0.55);
-      border-radius: 2px;
-      z-index: 1;
+    .layout-presets.no-thumb .layout-presets-overlay {
+      opacity: 1;
     }
 
-    /* 预设缩略图里的小长方形（Logo 占位） */
-    .preset-thumb-logo {
-      position: absolute;
-      width: 30%;
-      height: 8px;
-      border-radius: 2px;
-      background: rgba(128, 128, 128, 0.55);
-      z-index: 1;
+    @media (hover: hover) {
+      .layout-presets.no-thumb:hover .layout-presets-overlay {
+        opacity: 0;
+      }
     }
 
-    /* 预设缩略图里的一排圆点：整体宽度与上面的条条一致 */
-    .preset-thumb-dots {
-      position: absolute;
-      width: 60%;
-      height: 10px;              /* 与原粗条等高，方便用同样的位置摆放 */
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    @media (prefers-reduced-motion: reduce) {
+      .layout-presets-overlay {
+        transition: none;
+      }
     }
 
-    .preset-thumb-dots span {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(128, 128, 128, 0.55);
+    .layout-presets-overlay-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .layout-presets-overlay-label {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .preset-card-label {
+      display: block;
+      width: 100%;
       font-size: 11px;
       color: var(--settings-text-primary);
       text-align: center;
-    }
-
-    /* 图标按钮 */
-    .icon-btn-text {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      /* 左右各缩进 12px：宽度需扣除两侧 margin，否则会溢出卡片右缘 */
-      width: calc(100% - 24px);
-      height: 36px;
-      /* 纯平风格：与"选择文件""恢复默认"等次级按钮同款灰底，无描边 */
-      border: 1px solid transparent;
-      background-color: var(--btn-secondary-bg);
-      color: var(--settings-text-primary);
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
-      /* 左右各缩进 12px，与卡内行内容的对齐一致 */
-      margin: 6px 12px;
-      transition: background-color 0.08s ease, transform 0.08s ease;
-    }
-
-    .icon-btn-text:active {
-      transform: scale(0.97);
-    }
-
-    .icon-btn-text:hover {
-      background-color: var(--modal-border);
+      overflow: hidden;
     }
 
     /* 可点击跳转的设置行：标题与二级页入口合并，右侧 chevron 指向子级。
@@ -1285,7 +1290,7 @@
     .setting-row > .settings-nav-row {
       flex: 1 1 0%;
       min-width: 0;
-      min-height: 38px;
+      min-height: 40px;
       /* 负外边距抵消行 12px 内边距与分隔线 12px 间距：
          hover 底色左顶卡片边缘、右顶分隔线，内容位置由内边距保持 */
       margin: 0 -12px;
@@ -1310,7 +1315,7 @@
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      min-height: 38px;
+      min-height: 40px;
       margin: 0;
       padding: 0 12px;
       border: none;
@@ -1333,14 +1338,6 @@
       background-color: var(--neutral-fill-rest-active);
     }
 
-    .settings-nav-row > span {
-      transition: transform 0.08s ease;
-    }
-
-    .settings-nav-row:active > span {
-      transform: scale(0.97);
-    }
-
     .settings-nav-chevron {
       width: 12px;
       height: 12px;
@@ -1352,11 +1349,7 @@
       color: var(--settings-text-secondary);
       /* 与下拉「预置」项同一 chevron，旋转 90° 指向右侧子级 */
       transform: rotate(-90deg);
-      transition: color 0.08s ease, background-color 0.08s ease, transform 0.08s ease;
-    }
-
-    .settings-nav-row:active .settings-nav-chevron {
-      transform: rotate(-90deg) scale(0.92);
+      transition: color 0.08s ease, background-color 0.08s ease;
     }
 
     /* ===== MD3 预设色板 =====
@@ -1366,40 +1359,83 @@
        圆点 = onPrimaryContainer（tone 10/90），保证明暗对比且色调柔和。*/
     /* 卡片左右留白由子元素提供，此处与 .setting-row 同宽 */
     #md-custom-settings {
-      padding: 6px 12px;
+      padding: 12px;
     }
 
     .md-preset-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin-top: 8px;
+      gap: 4px;
     }
 
     .md-swatch {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 10px;
+      padding: 4px;
+      box-sizing: border-box;
+      border-radius: 8px;
       border: none;
       cursor: pointer;
-      /* 满格填充：色块通铺到卡片边缘，圆角由 overflow 裁切 */
-      padding: 0;
-      display: grid;
-      /* 覆盖 button 的 UA 默认 align-items:center，否则空 span 高度为 0 */
-      align-items: stretch;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1.15fr 1fr;
-      gap: 0;
-      background: transparent;
-      overflow: hidden;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-      /* 三色块：上格横贯整行，下两格并排；
-         --swatch-c1/c2/c3 由 JS 按种子色生成后写入 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      transition: transform 0.08s ease, background-color 0.08s ease;
     }
 
-    .md-swatch:active {
-      transform: scale(0.94);
+    .md-swatch-circle {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      align-items: stretch;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0;
+    }
+
+    /* 选中态中心圆底 */
+    .md-swatch-circle::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      width: 58%;
+      height: 58%;
+      border-radius: 50%;
+      background-color: var(--settings-card-bg);
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+      transition: transform 0.14s ease, opacity 0.12s ease;
+      pointer-events: none;
+    }
+
+    /* 选中态中心对勾 */
+    .md-swatch-circle::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 2;
+      width: 38%;
+      height: 38%;
+      background-color: var(--accent-foreground-rest);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.4L6.4 11.6L12.8 4.8'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.4L6.4 11.6L12.8 4.8'/%3E%3C/svg%3E") center / contain no-repeat;
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+      transition: transform 0.14s ease, opacity 0.12s ease;
+      pointer-events: none;
+    }
+
+    .md-swatch.active .md-swatch-circle::before,
+    .md-swatch.active .md-swatch-circle::after {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
     }
 
     /* 顶部横贯色块：主题强调色 */
@@ -1417,14 +1453,23 @@
       background: var(--swatch-c3, transparent);
     }
 
-    /* 悬停：与选中态同构的双环，外环为半透明灰 */
+    /* 悬停衬底 */
     .md-swatch:hover {
-      box-shadow: 0 0 0 2px var(--settings-card-bg), 0 0 0 4px rgba(128, 128, 128, 0.45);
+      background-color: var(--neutral-fill-rest);
     }
 
-    /* 选中：外圈描边（用主题强调色，与 MD 选区风格一致） */
+    .md-swatch:active {
+      background-color: var(--neutral-fill-rest-active);
+      transform: scale(0.94);
+    }
+
+    /* 选中衬底 */
     .md-swatch.active {
-      box-shadow: 0 0 0 2px var(--settings-card-bg), 0 0 0 4px var(--accent-foreground-rest);
+      background-color: var(--neutral-fill-hover);
+    }
+
+    .md-swatch.active:active {
+      background-color: var(--neutral-fill-hover-active);
     }
 
     /* ===== 首位「默认」卡片 =====
@@ -1442,65 +1487,78 @@
       --swatch-c3: #f5f3f0;
     }
 
-    /* ===== 四张预设卡的静态兜底色（浅色模式） =====
-       由 M3 角色色预计算写入，保证取色库未就绪时色卡也能显示；
-       JS 渲染后会以同值内联变量覆盖。*/
-    .md-swatch[data-seed="#5f6368"] { --swatch-c1: #2b638b; --swatch-c2: #cce5ff; --swatch-c3: #d4e4f6; }
-    .md-swatch[data-seed="#6750a4"] { --swatch-c1: #65558f; --swatch-c2: #e9ddff; --swatch-c3: #e8def8; }
-    .md-swatch[data-seed="#006c4c"] { --swatch-c1: #1f6a4e; --swatch-c2: #a8f2ce; --swatch-c3: #cfe9d9; }
-    .md-swatch[data-seed="#b3261e"] { --swatch-c1: #904a42; --swatch-c2: #ffdad5; --swatch-c3: #ffdad5; }
+    /* 浅色模式色板兜底色（MD3E 2025 TonalSpot） */
+    .md-swatch[data-seed="#5f6368"] { --swatch-c1: #366385; --swatch-c2: #9ac6ed; --swatch-c3: #d4e4f6; }
+    .md-swatch[data-seed="#6750a4"] { --swatch-c1: #655789; --swatch-c2: #d4c3fd; --swatch-c3: #e8def8; }
+    .md-swatch[data-seed="#006c4c"] { --swatch-c1: #2d6a51; --swatch-c2: #b1f0d0; --swatch-c3: #cfe9d9; }
+    .md-swatch[data-seed="#b3261e"] { --swatch-c1: #8c4e46; --swatch-c2: #faaa9f; --swatch-c3: #ffdad5; }
 
-    /* 深色模式兜底色 */
-    :root[data-theme="dark"] .md-swatch[data-seed="#5f6368"] { --swatch-c1: #98ccf9; --swatch-c2: #044b71; --swatch-c3: #394856; }
-    :root[data-theme="dark"] .md-swatch[data-seed="#6750a4"] { --swatch-c1: #cfbdfe; --swatch-c2: #4d3d75; --swatch-c3: #4a4458; }
-    :root[data-theme="dark"] .md-swatch[data-seed="#006c4c"] { --swatch-c1: #8dd5b3; --swatch-c2: #005138; --swatch-c3: #354b40; }
-    :root[data-theme="dark"] .md-swatch[data-seed="#b3261e"] { --swatch-c1: #ffb4aa; --swatch-c2: #73342c; --swatch-c3: #5d3f3b; }
+    /* 深色模式色板兜底色（MD3E 2025 TonalSpot） */
+    :root[data-theme="dark"] .md-swatch[data-seed="#5f6368"] { --swatch-c1: #aacae9; --swatch-c2: #36556f; --swatch-c3: #2e3d4b; }
+    :root[data-theme="dark"] .md-swatch[data-seed="#6750a4"] { --swatch-c1: #cdc0ec; --swatch-c2: #574d72; --swatch-c3: #3e384c; }
+    :root[data-theme="dark"] .md-swatch[data-seed="#006c4c"] { --swatch-c1: #a2d1b8; --swatch-c2: #2f5b47; --swatch-c3: #2a4035; }
+    :root[data-theme="dark"] .md-swatch[data-seed="#b3261e"] { --swatch-c1: #f9b6ad; --swatch-c2: #76453f; --swatch-c3: #513430; }
 
-    /* ===== 末位「自定义」卡片：虚线描边 + 加号，点击展开滑块 ===== */
-    .md-swatch-custom {
-      /* 覆盖色卡的 grid 布局与底色，恢复居中 */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: none;
-      border: 1.5px dashed var(--settings-card-border);
+    /* 末位自定义色卡：未选中为虚线圆框，选中后呈三色圆环与中心色卡图标 */
+    .md-swatch-custom-circle {
+      outline: 1.5px dashed var(--settings-card-border);
+      outline-offset: -1.5px;
       color: var(--settings-text-secondary);
+      transition: outline-color 0.12s ease, color 0.08s ease;
+    }
+
+    .md-swatch-custom-circle > span {
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .md-swatch-custom-circle::after {
+      display: none;
     }
 
     .md-swatch-custom svg {
-      width: 18px;
-      height: 18px;
-      transition: transform 0.16s ease, color 0.1s ease;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 2;
+      width: 16px;
+      height: 16px;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.14s ease, color 0.1s ease;
     }
 
-    .md-swatch-custom:hover {
-      border-color: var(--settings-text-secondary);
+    .md-swatch-custom:hover .md-swatch-custom-circle {
+      outline-color: var(--settings-text-secondary);
       color: var(--settings-text-primary);
     }
 
-    /* 展开态：加号旋转成叉号，虚线变实线 */
-    .md-swatch-custom[aria-expanded="true"] {
-      border-style: solid;
-      border-color: var(--accent-foreground-rest);
+    .md-swatch-custom[aria-expanded="true"]:not(.active) .md-swatch-custom-circle {
+      outline-style: solid;
+      outline-color: var(--accent-foreground-rest);
       color: var(--accent-foreground-rest);
     }
 
-    .md-swatch-custom[aria-expanded="true"] svg {
-      transform: rotate(45deg);
+    .md-swatch-custom.active .md-swatch-custom-circle {
+      outline-color: transparent;
+      color: var(--accent-foreground-rest);
+    }
+
+    .md-swatch-custom.active .md-swatch-custom-circle > span {
+      opacity: 1;
+    }
+
+    .md-swatch-custom.active svg {
+      transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    /* 面板可折叠项目 */
+    .panel-collapsible[hidden] {
+      display: none !important;
     }
 
     /* 展开的自定义面板 */
     .md-custom-panel {
-      /* 不能 overflow:hidden——会把两端的手柄裁掉 */
       margin-top: 12px;
-      animation: mdPanelIn 0.16s ease-out;
-    }
-
-    .md-custom-panel[hidden] { display: none; }
-
-    @keyframes mdPanelIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     /* 壁纸模式下色板依然可直接点击选色（选中即自动切到「手动」），不置灰 */
@@ -1514,7 +1572,7 @@
       height: 44px;              /* = 手柄高度 */
     }
 
-    /* 轨道：M3 标准 16dp 高、8dp 圆角；保留色相彩虹渐变作为可选的色相映射 */
+    /* 轨道：HCT 空间等明度（C=48, T=60）色相渐变，与滑块 HCT 取色一一对应 */
     .md-hue-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -1531,8 +1589,10 @@
       margin: 0;
       background:
         linear-gradient(to right,
-          #ff0000 0%, #ff9900 12%, #ffff00 24%, #33cc33 38%,
-          #00bcd4 52%, #2196f3 66%, #673ab7 82%, #ff0000 100%)
+          #d57193 0%, #db735e 8.3%, #cf7d2c 16.7%, #b28c0e 25%,
+          #889931 33.3%, #53a15f 41.7%, #00a38c 50%, #009fb1 58.3%,
+          #3399d1 66.7%, #6e8edf 75%, #9c82da 83.3%, #bf77c0 91.7%,
+          #d57193 100%)
         center / 100% 24px no-repeat;
     }
 
@@ -1593,28 +1653,38 @@
       margin-bottom: 12px;
     }
 
-    /* 链接：默认无下划线，悬停显示小圆角衬底 */
     a {
       text-decoration: none;
-      border-radius: 4px;
-      padding: 1px 3px;
-      margin: -1px -3px;
-      transition: background-color 0.08s ease;
     }
 
-    a:hover {
+    /* 通用文字链接控件 */
+    .ui-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      margin: 0;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--accent-foreground-rest);
       text-decoration: none;
+      transition: background-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .ui-link:hover {
       background-color: var(--neutral-fill-hover);
     }
 
-    .settings-footer-links a {
+    .ui-link:active {
+      background-color: var(--neutral-fill-hover-active);
+      transform: scale(0.96);
+    }
+
+    .settings-footer-links .ui-link {
       color: var(--settings-text-secondary);
-      text-decoration: none;
-    }
-
-    .settings-footer-links a:hover {
-      text-decoration: none;
-      background-color: var(--neutral-fill-hover);
+      font-size: 12px;
+      font-weight: 400;
     }
 
     /* 页脚单行居中 */
@@ -1636,44 +1706,64 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 36px 12px 0;
+      padding: 32px 12px 0;
     }
 
     .about-icon {
       width: 80px;
       height: 80px;
       display: block;
-      margin-bottom: 18px;
-      border-radius: 20px;
-      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.14));
-      -webkit-user-drag: none;
+      margin-bottom: 16px;
+    }
+
+    .about-icon-bg {
+      fill: var(--about-icon-bg);
+    }
+
+    .about-icon-fg {
+      fill: var(--about-icon-fg);
     }
 
     .about-name {
       margin: 0;
       font-size: 28px;
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
       color: var(--neutral-foreground-rest);
     }
 
     .about-desc {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       font-size: 14px;
       line-height: 1.5;
-      color: var(--neutral-foreground-rest);
+      color: var(--settings-text-primary);
     }
 
     .about-version {
-      margin: 6px 0 0;
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 0;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background-color: var(--about-badge-bg);
+      font-size: 12px;
       line-height: 1.5;
+      font-variant-numeric: tabular-nums;
       color: var(--settings-text-secondary);
     }
 
+    .about-version-sep {
+      width: 1px;
+      height: 11px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      opacity: 0.3;
+    }
+
     .about-dialog .update-notice {
-      margin: 24px 12px 0;
+      margin: 20px 12px 0;
     }
 
     .about-meta {
@@ -1681,40 +1771,28 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      gap: 4px;
       padding: 0 12px;
       margin-top: 36px;
     }
 
     .about-credits {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px 3px;
       margin: 0;
       font-size: 13px;
-      line-height: 1.6;
-      color: var(--neutral-foreground-rest);
-    }
-
-    .about-credit-link {
-      display: inline-block;
-      color: inherit;
-      font-weight: 500;
-      padding: 2px 4px;
-      margin: -2px -2px;
-      border-radius: 4px;
-      transition: background-color 0.08s ease, transform 0.08s ease;
-    }
-
-    .about-credit-link:hover {
-      background-color: var(--neutral-fill-rest);
-    }
-
-    .about-credit-link:active {
-      background-color: var(--neutral-fill-rest-active);
-      transform: scale(0.96);
+      line-height: 1.4;
+      color: var(--settings-text-secondary);
     }
 
     .about-license-note {
-      margin: 6px 0 0;
-      font-size: 12.5px;
-      line-height: 1.5;
+      margin: 0;
+      padding: 2px 0;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--settings-text-secondary);
     }
 
@@ -1723,27 +1801,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 4px 18px;
-      margin-top: 18px;
-    }
-
-    .about-link {
-      display: inline-block;
-      padding: 3px 6px;
+      gap: 4px 10px;
       margin: 0;
-      border-radius: 4px;
-      font-size: 13px;
-      color: var(--settings-text-primary);
-      transition: background-color 0.08s ease, transform 0.08s ease;
-    }
-
-    .about-link:hover {
-      background-color: var(--neutral-fill-rest);
-    }
-
-    .about-link:active {
-      background-color: var(--neutral-fill-rest-active);
-      transform: scale(0.96);
     }
 
     .about-footer {
@@ -1751,10 +1810,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 52px;
+      margin-top: 48px;
     }
 
     .btn.about-github-link {
+      box-sizing: border-box;
       margin: 0;
       padding: 0 14px;
       gap: 8px;
@@ -1765,6 +1825,16 @@
       width: 18px;
       height: 18px;
       flex-shrink: 0;
+    }
+
+    @media (max-width: 420px) {
+      .about-hero {
+        padding: 24px 4px 0;
+      }
+
+      .about-footer {
+        margin-top: 36px;
+      }
     }
 
     #inner {
@@ -1782,6 +1852,14 @@
       transition: opacity 0.15s ease;
     }
 
+    /* 首屏就绪前禁用所有过渡，避免初始配色与布局同步触发从默认态到目标态的过渡动画 */
+    html:not([data-ready]) *,
+    html:not([data-ready]) *::before,
+    html:not([data-ready]) *::after {
+      transition: none !important;
+    }
+
+    html[data-ready] #header,
     html[data-ready] #inner {
       opacity: 1;
     }
@@ -1975,7 +2053,6 @@
       font-weight: 400;
       line-height: 24px;
       margin: 0;
-      text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
     }
@@ -2115,9 +2192,9 @@
 
     .suggestion-text {
       flex: 1;
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* 词条右侧「填入搜索框」按钮：平时隐形但保留占位，悬停/键盘选中时淡入。
@@ -2185,28 +2262,6 @@
         opacity: 0.7;
         visibility: visible;
       }
-    }
-
-    .suggestions-footer {
-      padding: 10px 16px 12px;
-      border-top: 1px solid var(--modal-border);
-      font-size: 13px;
-    }
-
-    .clear-history-btn {
-      color: var(--suggestion-footer-color);
-      cursor: pointer;
-      user-select: none;
-      font-weight: 500;
-      border-radius: 4px;
-      padding: 1px 3px;
-      margin: -1px -3px;
-      transition: background-color 0.08s ease;
-    }
-
-    .clear-history-btn:hover {
-      text-decoration: none;
-      background-color: var(--neutral-fill-hover);
     }
 
     /* 快速链接列表 */
@@ -2369,7 +2424,6 @@
       
       font-size: 13px;          /* 比 .quicklink-item 继承来的 12px 大一号 */
       overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
       text-align: center;
       /* 名称只是展示，不允许被选中或拖动 */
@@ -2444,7 +2498,6 @@
     /* 文字右侧保留与左右内边距相同的距离，避免长文字顶到菜单右边缘 */
     .context-menu-item > span {
       padding-right: var(--ql-menu-item-pad-x);
-      transition: transform 0.08s ease;
     }
 
     .context-menu-item svg {
@@ -2452,21 +2505,12 @@
       height: 18px;                  /* 定宽，保证各项文字左边缘对齐 */
       flex-shrink: 0;
       display: block;
-      transition: color 0.08s ease, transform 0.08s ease;
+      transition: color 0.08s ease;
     }
 
     /* 铅笔图标占位更满，尺寸略收敛以平衡视觉重量 */
     .context-menu-item[data-action="edit"] svg {
       transform: scale(0.9);
-    }
-
-    .context-menu-item:active > span,
-    .context-menu-item:active svg {
-      transform: scale(0.96);
-    }
-
-    .context-menu-item[data-action="edit"]:active svg {
-      transform: scale(0.86);
     }
 
     /* 悬停：与选项菜单（下拉项 / 管理操作列表）一致，浅一档 */
@@ -2664,22 +2708,16 @@
       border-radius: 6px;
     }
 
-    /* ===== 「预置」图标：二级宫格面板（5 列 × 7 行 = 35 个） ===== */
+    /* ===== 「预置」图标二级宫格下拉：复用 .custom-select-dropdown 外观与纵向进出场动效 ===== */
     .icon-preset-panel {
-      position: fixed;                 /* 由脚本定位到下拉项右侧，不受弹窗 overflow 裁剪 */
-      z-index: 2100;                   /* 盖过自定义下拉浮层（2000） */
-      display: none;
-      gap: 12px;                       /* 左侧实心组 / 右侧描边组之间的间距 */
-      padding: 8px;
-      /* 与自定义下拉浮层同款：去掉描边，靠 box-shadow 区分层次 */
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background-color: var(--fill-popup-color);      /* 与自定义下拉浮层同底色 */
-      box-shadow: var(--dropdown-shadow);
-    }
-
-    .icon-preset-panel.active {
       display: flex;
+      gap: 12px;
+      padding: 8px;
+      z-index: 2100;
+      min-width: 0;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
     }
 
     /* 每组 5 列 × 7 行：左为实心（filled），右为描边（regular） */
@@ -2704,17 +2742,22 @@
       transition: background-color 0.08s ease, transform 0.08s ease;
     }
 
+    .icon-preset-item:hover {
+      background-color: var(--neutral-fill-hover);
+    }
+
     .icon-preset-item:active {
+      background-color: var(--neutral-fill-hover-active);
       transform: scale(0.92);
     }
 
-    .icon-preset-item:hover {
-      background-color: var(--neutral-fill-rest);      /* 悬停：浅 */
+    .icon-preset-item.selected {
+      background-color: var(--neutral-fill-rest);
+      color: var(--accent-foreground-rest);
     }
 
-    .icon-preset-item.selected {
-      background-color: var(--neutral-fill-hover);     /* 已选中：更深一档 */
-      color: var(--accent-foreground-rest);
+    .icon-preset-item.selected:hover {
+      background-color: var(--neutral-fill-hover);
     }
 
     .icon-preset-item svg {
@@ -2841,17 +2884,26 @@
       background-color: var(--btn-secondary-hover);
     }
 
-    /* 背景设置的「选择文件 / 编辑自定义链接」 */
-    #wallpaper-file-row .btn {
+    /* 卡片内满宽次级按钮（编辑自定义搜索引擎 / 选择文件 / 编辑自定义链接） */
+    .btn-card {
       height: 36px;
       padding: 0 12px;
+      gap: 6px;
       font-size: 13px;
+      font-weight: 400;
+      border: 1px solid transparent;
       background-color: var(--btn-secondary-bg);
       color: var(--settings-text-primary);
     }
 
-    #wallpaper-file-row .btn:hover {
-      background-color: var(--modal-border);
+    .btn-card:hover {
+      background-color: var(--btn-secondary-hover);
+    }
+
+    .settings-card > .btn-card {
+      display: flex;
+      width: calc(100% - 24px);
+      margin: 6px 12px;
     }
 
     .btn-danger {
@@ -2978,7 +3030,7 @@
       color: var(--settings-text-primary);
     }
 
-    /* 提示面板：position:fixed，由 JS 定位到 document.body；支持上下两向 */
+    /* 通用工具提示面板：position:fixed，由脚本挂到 document.body；支持上下两向自动定位 */
     .tooltip-content {
       visibility: hidden;
       opacity: 0;
@@ -2994,17 +3046,31 @@
       max-width: 260px;
       white-space: normal;
       word-break: normal;
+      overflow-wrap: anywhere;
       z-index: 10000;
       transition: opacity 0.2s ease, visibility 0.2s ease;
       pointer-events: none;
     }
 
+    /* 内联在 .tooltip-icon 内的原始文案节点仅作数据源，实际由公用悬浮层展示 */
+    .tooltip-icon > .tooltip-content {
+      display: none;
+    }
 
-    /* 个人资料菜单配置 */
-    #popover-waffle {
+    /* 紧凑型工具提示（单行名称或简短标签） */
+    .tooltip-content.tooltip-compact {
+      padding: 6px 10px;
+    }
+
+
+    /* 功能菜单配置 */
+    #popover-menu {
       left: 0;
       width: 340px;
-      padding: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       overflow: hidden;
       background-color: var(--settings-panel-bg);
       /* 纯平风格：去掉描边，层次由 .popover-panel 的 box-shadow 承担 */
@@ -3012,55 +3078,13 @@
       border-radius: 12px;
     }
 
-    /* 菜单项分组：与设置面板的卡片同款底色与圆角 */
-    .waffle-menu-group {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 4px;
-      border-radius: 8px;
-      /* 悬停底色左右顶格，圆角由裁切保证不越出 */
-      overflow: hidden;
-      background-color: var(--settings-card-bg);
+    #popover-menu > * {
+      flex-shrink: 0;
     }
 
-    .waffle-menu-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    /* 负外边距抵消分组内边距：底色左右通到分组边缘，内容位置不变 */
-    margin: 0 -4px;
-    padding: 8px 12px;
-    border-radius: 0;
-    color: var(--settings-text-primary);
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.08s;
-    user-select: none;
-    background-color: transparent;
-    }
-
-    .waffle-menu-item:hover {
-    background-color: var(--neutral-fill-hover);
-    }
-
-    .waffle-menu-item:active {
-      background-color: var(--neutral-fill-hover-active);
-    }
-
-    .waffle-menu-item > * {
-      transition: transform 0.08s ease;
-    }
-
-    .waffle-menu-item:active > * {
-      transform: scale(0.97);
-    }
-
-    .waffle-menu-item svg {
-    flex-shrink: 0;
-    color: var(--settings-text-primary);
-    width: 22px;
-    height: 22px;
+    /* 功能菜单内无图标设置行：左侧预留图标与间距宽度，与带图标项文字对齐 */
+    #popover-menu .setting-label-group:not(:has(> svg)) {
+      padding-left: 26px;
     }
 
     /* ===== 管理配置文件：操作选择列表 ===== */
@@ -3090,7 +3114,7 @@
       cursor: pointer;
       user-select: none;
       outline: none;
-      transition: background-color 0.08s ease, border-color 0.08s ease, transform 0.08s ease;
+      transition: background-color 0.08s ease, border-color 0.08s ease;
     }
 
     /* 悬停用较淡的一档 */
@@ -3100,7 +3124,6 @@
 
     .manage-option:active {
       background-color: var(--neutral-fill-rest-active);
-      transform: scale(0.98);
     }
 
     /* 选中态：用更明显的一档，保证"当前选择"比临时划过更突出（深浅主题都成立）；
@@ -3257,64 +3280,6 @@
     .update-split-toggle[aria-expanded="true"] svg {
       transform: rotate(180deg);
     }
-
-    /* 下拉菜单：position:fixed，避开弹窗 overflow 裁剪
-       样式与主页快捷方式右键菜单（.quicklink-menu）一致：无边框，
-       容器不留内边距，项的底色铺满菜单，外角由 overflow:hidden 裁切 */
-    .update-skip-menu {
-      position: fixed;
-      z-index: 2100;                   /* 高于模态框（1000）与自定义下拉（2000） */
-      min-width: 132px;
-      padding: 6px 0;
-      box-sizing: border-box;
-      border: none;
-      border-radius: 6px;
-      background-color: var(--fill-popup-color);
-      box-shadow: var(--dropdown-shadow);
-      overflow: hidden;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-4px);
-      transition: opacity 0.08s ease-out, transform 0.08s ease-out, visibility 0s linear 0.08s;
-    }
-
-    .update-skip-menu.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0);
-      transition: opacity 0.08s ease-out, transform 0.08s ease-out;
-    }
-
-    /* 与右键菜单项同规格：四边内边距一致，项自身不设圆角 */
-    .update-skip-item {
-      display: block;
-      width: 100%;
-      padding: 10px 18px;
-      box-sizing: border-box;
-      border: none;
-      border-radius: 0;
-      background-color: transparent;
-      font-size: 13px;
-      font-family: var(--font-family);
-      color: var(--settings-text-primary);
-      text-align: left;
-      white-space: nowrap;
-      cursor: pointer;
-      outline: none;
-      transition: background-color 0.08s ease, transform 0.08s ease;
-    }
-
-    .update-skip-item:hover,
-    .update-skip-item:focus-visible {
-      background-color: var(--neutral-fill-rest);
-    }
-
-    .update-skip-item:active {
-      background-color: var(--neutral-fill-rest-active);
-      transform: scale(0.97);
-    }
     /* ===== 设置面板内的二级页面（背景 / 布局） ===== */
 
     /* 二级页默认隐藏，仅在 .active 时显示 */
@@ -3326,28 +3291,25 @@
       display: block;
     }
 
-    /* 进入二级页时隐藏主设置页的三个区块 */
+    /* 进入二级页时隐藏主设置页区块 */
     #popover-settings.in-subpage > .settings-header,
     #popover-settings.in-subpage > .settings-content,
     #popover-settings.in-subpage > .settings-footer {
       display: none;
     }
 
-    /* 标题栏：返回按钮（若有）与标题依次靠左（仅作用于设置面板）
-       min-height 与返回按钮同高，让主页与二级页的标题落在同一水平线上 */
+    /* 标题栏：主页与二级页统一靠左，min-height 与返回按钮同高 */
     #popover-settings .settings-header {
       display: flex;
       align-items: center;
       justify-content: flex-start;
       gap: 8px;
-      /* 与二级页一致：容纳 32px 返回按钮，一级页标题同高居中 */
       min-height: 60px;
       box-sizing: border-box;
     }
 
-    /* 一级页头部只有标题：水平居中 */
     #popover-settings > .settings-header {
-      justify-content: center;
+      padding-left: 18px;
     }
 
     #popover-settings .settings-title {
@@ -3412,7 +3374,7 @@
     #settings-page-bg .wallpaper-preview-box {
       width: auto;
       height: 150px;
-      margin: -6px 0 0;
+      margin: 0;
       border: none;
       border-radius: 0;
     }
@@ -3442,12 +3404,6 @@
       transition: opacity 0.2s ease;
     }
 
-    /* 动态颜色开启时预设色板置灰 */
-    #md-custom-settings.disabled {
-      opacity: 0.35;
-      pointer-events: none;
-    }
-
     /* 依赖背景开启的设置 */
     #bg-dependent-settings {
       display: flex;
@@ -3465,79 +3421,41 @@
 
     /* 提前提升为合成层：按下缩放由合成器直接缩放纹理，不重新栅格化文字 */
     .btn,
-    .icon-btn-text,
     .settings-back-btn,
-    .theme-option,
-    .preset-card,
+    .segmented-option,
     .md-swatch,
     .icon-preset-item,
     .suggestion-fill,
-    .manage-option,
     .update-split-btn,
-    .update-skip-item,
-    .about-credit-link,
-    .about-link,
-    .form-row .custom-select-display,
-    .settings-nav-row > span,
-    .settings-nav-chevron,
-    .waffle-menu-item > *,
-    .setting-row:has(> .custom-select-wrapper) > *,
-    .context-menu-item > span,
-    .context-menu-item svg {
+    .ui-link,
+    .form-row .custom-select-display {
       will-change: transform;
       backface-visibility: hidden;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .btn,
-      .icon-btn-text,
       .settings-back-btn,
-      .theme-option,
-      .preset-card,
+      .segmented-option,
       .md-swatch,
       .icon-preset-item,
       .suggestion-fill,
-      .manage-option,
       .update-split-btn,
-      .update-skip-item,
-      .about-credit-link,
-      .about-link,
-      .form-row .custom-select-display,
-      .settings-nav-row > span,
-      .settings-nav-chevron,
-      .waffle-menu-item > *,
-      .setting-row:has(> .custom-select-wrapper) > *,
-      .context-menu-item > span,
-      .context-menu-item svg {
+      .ui-link,
+      .form-row .custom-select-display {
         will-change: auto;
       }
       .btn:active,
-      .icon-btn-text:active,
       .settings-back-btn:active,
-      .theme-option:active,
-      .preset-card:active,
+      .segmented-option:active,
       .md-swatch:active,
       .icon-preset-item:active,
       .suggestion-fill:active,
-      .manage-option:active,
       .update-split-btn:has(> :active),
-      .update-skip-item:active,
-      .about-credit-link:active,
-      .about-link:active,
+      .ui-link:active,
       .form-row .custom-select-display:active,
-      .quicklink-item:active,
-      .settings-nav-row:active > span,
-      .waffle-menu-item:active > *,
-      .setting-row:has(> .custom-select-wrapper):active > *,
-      .context-menu-item:active > span,
-      .context-menu-item:active svg {
+      .quicklink-item:active {
         transform: none;
-      }
-      .settings-nav-row:active .settings-nav-chevron {
-        transform: rotate(-90deg);
-      }
-      .context-menu-item[data-action="edit"]:active svg {
-        transform: scale(0.9);
       }
     }
 
@@ -3558,8 +3476,8 @@
       <!-- 顶部导航栏 -->
       <div id="header">
         <div>
-          <button id="waffle" class="header-button" type="button" aria-label="Litestart~" title="Litestart~">
-            <svg fill="currentColor" aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg"><path d="M183.5-183.5Q160-207 160-240t23.5-56.5Q207-320 240-320t56.5 23.5Q320-273 320-240t-23.5 56.5Q273-160 240-160t-56.5-23.5Zm240 0Q400-207 400-240t23.5-56.5Q447-320 480-320t56.5 23.5Q560-273 560-240t-23.5 56.5Q513-160 480-160t-56.5-23.5Zm240 0Q640-207 640-240t23.5-56.5Q687-320 720-320t56.5 23.5Q800-273 800-240t-23.5 56.5Q753-160 720-160t-56.5-23.5Zm-480-240Q160-447 160-480t23.5-56.5Q207-560 240-560t56.5 23.5Q320-513 320-480t-23.5 56.5Q273-400 240-400t-56.5-23.5Zm240 0Q400-447 400-480t23.5-56.5Q447-560 480-560t56.5 23.5Q560-513 560-480t-23.5 56.5Q513-400 480-400t-56.5-23.5Zm240 0Q640-447 640-480t23.5-56.5Q687-560 720-560t56.5 23.5Q800-513 800-480t-23.5 56.5Q753-400 720-400t-56.5-23.5Zm-480-240Q160-687 160-720t23.5-56.5Q207-800 240-800t56.5 23.5Q320-753 320-720t-23.5 56.5Q273-640 240-640t-56.5-23.5Zm240 0Q400-687 400-720t23.5-56.5Q447-800 480-800t56.5 23.5Q560-753 560-720t-23.5 56.5Q513-640 480-640t-56.5-23.5Zm240 0Q640-687 640-720t23.5-56.5Q687-800 720-800t56.5 23.5Q800-753 800-720t-23.5 56.5Q753-640 720-640t-56.5-23.5Z"/></svg>
+          <button id="menu" class="header-button" type="button" aria-label="Litestart~" data-tooltip="Litestart~" data-tooltip-placement="bottom">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="M160-680q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h640q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H160Zm0 480q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h640q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H160Zm0-240q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Z"/></svg>
           </button>
 
           <!-- 时间显示：与菜单按钮同一行 -->
@@ -3568,31 +3486,87 @@
             <span class="time-date"></span>
           </div>
           <!-- 左侧菜单 -->
-          <div id="popover-waffle" class="popover-panel">
-            <div class="settings-header">
-              <h2 class="settings-title">Litestart</h2>
+          <div id="popover-menu" class="popover-panel">
+            <!-- 搜索设置 -->
+            <div class="settings-card">
+              <!-- 标题与下拉合并为同一行：左标签、右当前值 -->
+              <div class="setting-row">
+                <div class="setting-label-group">
+                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+                  <span data-i18n="searchEngine">搜索引擎</span>
+                </div>
+                <div class="custom-select-wrapper">
+                  <select id="select-engine" class="select-box" tabindex="-1" aria-label="搜索引擎">
+                    <option value="bing" data-i18n="bing">Bing</option>
+                    <option value="baidu" data-i18n="baidu">Baidu</option>
+                    <option value="google">Google</option>
+                    <option value="custom" data-i18n="custom">自定义</option>
+                  </select>
+                  <div class="custom-select-display" data-for="select-engine">
+                    <span class="custom-select-text"></span>
+                    <svg class="custom-select-arrow" viewBox="0 0 12 12" fill="none">
+                      <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <button id="btn-edit-engine" class="btn btn-card panel-collapsible" hidden type="button">
+                <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+                <span data-i18n="editCustomEngine">编辑自定义搜索引擎</span>
+              </button>
+              <div id="force-bing-cn-row" class="setting-row panel-collapsible" hidden>
+                <div class="setting-label-group">
+                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M796-148 568-376q-12-13-25.5-26.5T516-428q38-24 61-64t23-88q0-75-52.5-127.5T420-760q-75 0-127.5 52.5T240-580q0 6 .5 11.5T242-557q-18 2-39.5 8T164-535q-2-11-3-22t-1-23q0-109 75.5-184.5T420-840q109 0 184.5 75.5T680-580q0 43-13.5 81.5T629-428l223 224q11 11 11.5 27.5T852-148q-11 11-28 11t-28-11Zm-516-52q33 0 56.5-23.5T360-280q0-33-23.5-56.5T280-360q-33 0-56.5 23.5T200-280q0 33 23.5 56.5T280-200Zm-96 36-29 9q-13 4-25.5-1T110-172l-8-14q-7-12-5-26t13-23l22-19q-2-13-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T228-420l6-29q3-14 13.5-22.5T272-480h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 10.5T376-396l29-9q13-4 25.5 1t19.5 16l8 14q7 12 5 26t-13 23l-22 19q2 13 2 26t-2 26l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T332-140l-6 29q-3 14-13.5 22.5T288-80h-16q-14 0-24.5-9T234-112l-6-28q-12-5-22.5-10.5T184-164Z"/></svg>
+                  <span data-i18n="forceBingCN">使用必应中国版</span>
+                  <span class="tooltip-icon" tabindex="0">
+                    <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 3px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+                    <span class="tooltip-content" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。</span>
+                  </span>
+                </div>
+                <div class="switch-container">
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-force-bing-cn">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+              <!-- 搜索历史记录开关 -->
+              <div class="setting-row">
+                <div class="setting-label-group">
+                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg>
+                  <span data-i18n="saveHistory">保存搜索历史记录</span>
+                </div>
+                <div class="switch-container">
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-history-switch" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
             </div>
-            <div style="padding: 12px;">
 
-            <!-- 下方菜单项 -->
-            <div class="waffle-menu-group">
-             <!-- 管理配置文件 -->
-            <div class="waffle-menu-item" id="btn-manage-profiles">
-              <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="128" height="128"><path d="M287-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM80-240v-32q0-33 17-62t47-44q58-29 120-45.5T391-440q17 0 28.5 12t11.5 29q0 17-11.5 28.5T391-359q-56 0-108.5 14T180-306q-10 5-15 14t-5 20v32h231q17 0 28.5 11.5T431-200q0 17-11.5 28.5T391-160H160q-33 0-56.5-23.5T80-240Zm554 88-6-28q-12-5-22.5-10.5T584-204l-29 9q-13 4-25.5-1T510-212l-8-14q-7-12-5-26t13-23l22-19q-2-14-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T628-460l6-29q3-14 13.5-22.5T672-520h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 11t21.5 15l27-9q14-5 27 0t20 17l8 14q7 12 5 26t-13 23l-22 19q2 12 2 25t-2 25l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T732-180l-6 29q-3 14-13.5 22.5T688-120h-16q-14 0-24.5-9T634-152Zm102.5-111.5Q760-287 760-320t-23.5-56.5Q713-400 680-400t-56.5 23.5Q600-353 600-320t23.5 56.5Q647-240 680-240t56.5-23.5Zm-280-320Q480-607 480-640t-23.5-56.5Q433-720 400-720t-56.5 23.5Q320-673 320-640t23.5 56.5Q367-560 400-560t56.5-23.5ZM400-640Zm12 400Z"/></svg>
-              <span data-i18n="manageProfiles">管理配置文件</span>
-            </div>
-             <!-- 关于 -->
-            <div class="waffle-menu-item" id="btn-about">
-              <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="128" height="128"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
-              <span data-i18n="aboutTitle">关于 Litestart</span>
-            </div>
-            </div>
+            <!-- 菜单项 -->
+            <div class="settings-card">
+              <!-- 管理配置文件 -->
+              <button type="button" class="settings-nav-row" id="btn-manage-profiles">
+                <span class="setting-label-group">
+                  <svg width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M287-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM80-240v-32q0-33 17-62t47-44q58-29 120-45.5T391-440q17 0 28.5 12t11.5 29q0 17-11.5 28.5T391-359q-56 0-108.5 14T180-306q-10 5-15 14t-5 20v32h231q17 0 28.5 11.5T431-200q0 17-11.5 28.5T391-160H160q-33 0-56.5-23.5T80-240Zm554 88-6-28q-12-5-22.5-10.5T584-204l-29 9q-13 4-25.5-1T510-212l-8-14q-7-12-5-26t13-23l22-19q-2-14-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T628-460l6-29q3-14 13.5-22.5T672-520h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 11t21.5 15l27-9q14-5 27 0t20 17l8 14q7 12 5 26t-13 23l-22 19q2 12 2 25t-2 25l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T732-180l-6 29q-3 14-13.5 22.5T688-120h-16q-14 0-24.5-9T634-152Zm102.5-111.5Q760-287 760-320t-23.5-56.5Q713-400 680-400t-56.5 23.5Q600-353 600-320t23.5 56.5Q647-240 680-240t56.5-23.5Zm-280-320Q480-607 480-640t-23.5-56.5Q433-720 400-720t-56.5 23.5Q320-673 320-640t23.5 56.5Q367-560 400-560t56.5-23.5ZM400-640Zm12 400Z"/></svg>
+                  <span data-i18n="manageProfiles">管理配置文件</span>
+                </span>
+              </button>
+              <!-- 关于 -->
+              <button type="button" class="settings-nav-row" id="btn-about">
+                <span class="setting-label-group">
+                  <svg width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+                  <span data-i18n="aboutTitle">关于 Litestart</span>
+                </span>
+              </button>
             </div>
           </div>
         </div>
 
         <div id="header-right">
-          <button id="settings" class="header-button" type="button" aria-label="设置" title="设置" data-i18n-title="settingsTitle">
+          <button id="settings" class="header-button" type="button" aria-label="设置" data-tooltip="设置" data-i18n-title="settingsTitle" data-tooltip-placement="bottom">
             <svg fill="currentColor" aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg"><path d="M433-80q-27 0-46.5-18T363-142l-9-66q-13-5-24.5-12T307-235l-62 26q-25 11-50 2t-39-32l-47-82q-14-23-8-49t27-43l53-40q-1-7-1-13.5v-27q0-6.5 1-13.5l-53-40q-21-17-27-43t8-49l47-82q14-23 39-32t50 2l62 26q11-8 23-15t24-12l9-66q4-26 23.5-44t46.5-18h94q27 0 46.5 18t23.5 44l9 66q13 5 24.5 12t22.5 15l62-26q25-11 50-2t39 32l47 82q14 23 8 49t-27 43l-53 40q1 7 1 13.5v27q0 6.5-2 13.5l53 40q21 17 27 43t-8 49l-48 82q-14 23-39 32t-50-2l-60-26q-11 8-23 15t-24 12l-9 66q-4 26-23.5 44T527-80h-94Zm7-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-196q23 0 39.5 16.5T536-480q0 23-16.5 39.5T480-424q-23 0-39.5-16.5T424-480q0-23 16.5-39.5T480-536Z"/></svg>
           </button>
           
@@ -3601,98 +3575,21 @@
             <!-- 悬浮滚动条：不占内容宽度，位置与长度由脚本同步 -->
             <div id="settings-scrollbar" aria-hidden="true"><div id="settings-scrollbar-thumb"></div></div>
             <div class="settings-header">
-              <h2 class="settings-title" data-i18n="settingsTitle">页面设置</h2>
+              <h2 class="settings-title" data-i18n="settingsTitle">设置</h2>
             </div>
 
             <div class="settings-content">
-              <!-- 页面布局视图选择 -->
+              <!-- 页面布局入口 -->
               <div class="settings-card">
-                <!-- 标题与跳转合并：整行可点，进入布局设置二级页 -->
-                <div class="layout-presets">
-                  <div class="preset-card" data-layout-val="inspirational">
-                    <div class="preset-thumb">
-                      <div class="preset-thumb-box" style="bottom: 30px"></div>
-                      <div class="preset-thumb-dots" style="top: 26px">
-                        <span></span><span></span><span></span><span></span><span></span><span></span>
-                      </div>
-                    </div>
-                    <span class="preset-card-label" data-i18n="inspirational">展望</span>
-                  </div>
-                  <div class="preset-card" data-layout-val="focused">
-                    <div class="preset-thumb">
-                      <div class="preset-thumb-logo" style="top: 10px"></div>
-                      <div class="preset-thumb-box" style="bottom: 22px"></div>
-                      <div class="preset-thumb-dots" style="top: 28px">
-                        <span></span><span></span><span></span><span></span><span></span><span></span>
-                      </div>
-                    </div>
-                    <span class="preset-card-label" data-i18n="focused">聚焦</span>
-                  </div>
-                  <div class="preset-card" data-layout-val="appreciate">
-                    <div class="preset-thumb">
-                      <div class="preset-thumb-dots" style="bottom: 6px">
-                        <span></span><span></span><span></span><span></span><span></span><span></span>
-                      </div>
-                    </div>
-                    <span class="preset-card-label" data-i18n="appreciate">窗台</span>
-                  </div>
-                </div>
                 <button id="btn-open-layout-modal" class="settings-nav-row" type="button">
-                  <span data-i18n="editLayout">编辑页面布局</span>
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160q-33 0-56.5-23.5T80-240Zm720-280v-200H160v200h640ZM400-240h400v-200H400v200Zm-240 0h160v-200H160v200Z"/></svg>
+                    <span data-i18n="editLayout">页面布局</span>
+                  </span>
                   <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                   </svg>
                 </button>
-              </div>
-
-              <div class="settings-card">
-                <!-- 标题与下拉合并为同一行：左标签、右当前值 -->
-                <div class="setting-row">
-                  <div class="setting-label-group" data-i18n="searchEngine">搜索引擎</div>
-                  <div class="custom-select-wrapper">
-                    <select id="select-engine" class="select-box" tabindex="-1" aria-label="搜索引擎">
-                      <option value="bing" data-i18n="bing">Bing</option>
-                      <option value="baidu" data-i18n="baidu">Baidu</option>
-                      <option value="google">Google</option>
-                      <option value="custom" data-i18n="custom">自定义</option>
-                    </select>
-                    <div class="custom-select-display" data-for="select-engine">
-                      <span class="custom-select-text"></span>
-                      <svg class="custom-select-arrow" viewBox="0 0 12 12" fill="none">
-                        <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <button id="btn-edit-engine" class="icon-btn-text" style="display:none;" type="button">
-                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
-                  <span data-i18n="editCustomEngine">编辑自定义搜索引擎</span>
-                </button>
-                <div id="force-bing-cn-row" class="setting-row" style="display:none;">
-                  <div class="setting-label-group">
-                    <span data-i18n="forceBingCN">强制使用必应中国版</span>
-                    <span class="tooltip-icon" tabindex="0">
-                      <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 3px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
-                      <span class="tooltip-content" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。</span>
-                    </span>
-                  </div>
-                  <div class="switch-container">
-                    <label class="switch">
-                      <input type="checkbox" id="toggle-force-bing-cn">
-                      <span class="slider"></span>
-                    </label>
-                  </div>
-                </div>
-                <!-- 搜索历史记录开关 -->
-                <div class="setting-row">
-                  <div class="setting-label-group" data-i18n="saveHistory">保存搜索历史记录</div>
-                  <div class="switch-container">
-                    <label class="switch">
-                      <input type="checkbox" id="toggle-history-switch" checked>
-                      <span class="slider"></span>
-                    </label>
-                  </div>
-                </div>
               </div>
 
               <!-- 背景设置卡片：标题跳转 + 开关合并为一行 -->
@@ -3700,7 +3597,10 @@
                 <div class="setting-row">
                   <!-- 左侧：标题 + chevron，整块可点进入背景设置二级页 -->
                   <button id="btn-open-bg-modal" class="settings-nav-row" type="button">
-                    <span data-i18n="background">背景</span>
+                    <span class="setting-label-group">
+                      <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0 0v-560 560Zm80-80h400q12 0 18-11t-2-21L586-459q-6-8-16-8t-16 8L450-320l-74-99q-6-8-16-8t-16 8l-80 107q-8 10-2 21t18 11Z"/></svg>
+                      <span data-i18n="background">背景</span>
+                    </span>
                     <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                       <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                     </svg>
@@ -3717,48 +3617,35 @@
                 </div>
               </div>
 
-              <!-- 主题模式（系统/浅色/深色）：一级菜单直接可切换 -->
+              <!-- 颜色入口 -->
               <div class="settings-card">
-                <!-- 颜色跳转与主题滑块上下分块，中间留出与卡片间距一致的 10px 空隙 -->
-                <div class="settings-subblock">
-                <!-- 颜色：跳转到颜色设置二级页（同一卡片，置于主题滑块上方） -->
                 <button id="btn-open-color-modal" class="settings-nav-row" type="button">
-                  <span data-i18n="color">颜色</span>
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z"/></svg>
+                    <span data-i18n="color">颜色</span>
+                  </span>
                   <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                   </svg>
                 </button>
-                </div>
-
-                <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="主题模式">
-                    <button type="button" class="theme-option" data-theme-val="auto" role="radio" aria-checked="true">
-                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M408-412h146l25 73q3 8 10.5 13.5T606-320q15 0 23.5-12.5T633-359L519-661q-3-9-11-14t-17-5h-22q-9 0-17 5t-11 14L327-360q-5 14 3.5 27t24.5 13q10 0 17.5-5.5T383-340l25-72Zm18-52 52-150h4l52 150H426Zm-80 304H240q-33 0-56.5-23.5T160-240v-106l-77-78q-11-12-17-26.5T60-480q0-15 6-29.5T83-536l77-78v-106q0-33 23.5-56.5T240-800h106l78-77q12-11 26.5-17t29.5-6q15 0 29.5 6t26.5 17l78 77h106q33 0 56.5 23.5T800-720v106l77 78q11 12 17 26.5t6 29.5q0 15-6 29.5T877-424l-77 78v106q0 33-23.5 56.5T720-160H614l-78 77q-12 11-26.5 17T480-60q-15 0-29.5-6T424-83l-78-77Zm34-80 100 100 100-100h140v-140l100-100-100-100v-140H580L480-820 380-720H240v140L140-480l100 100v140h140Zm100-240Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeAuto">系统</span></span>
-                    </button>
-                    <button type="button" class="theme-option" data-theme-val="light" role="radio" aria-checked="false">
-                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM80-440q-17 0-28.5-11.5T40-480q0-17 11.5-28.5T80-520h80q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440H80Zm720 0q-17 0-28.5-11.5T760-480q0-17 11.5-28.5T800-520h80q17 0 28.5 11.5T920-480q0 17-11.5 28.5T880-440h-80ZM451.5-771.5Q440-783 440-800v-80q0-17 11.5-28.5T480-920q17 0 28.5 11.5T520-880v80q0 17-11.5 28.5T480-760q-17 0-28.5-11.5Zm0 720Q440-63 440-80v-80q0-17 11.5-28.5T480-200q17 0 28.5 11.5T520-160v80q0 17-11.5 28.5T480-40q-17 0-28.5-11.5ZM226-678l-43-42q-12-11-11.5-28t11.5-29q12-12 29-12t28 12l42 43q11 12 11 28t-11 28q-11 12-27.5 11.5T226-678Zm494 495-42-43q-11-12-11-28.5t11-27.5q11-12 27.5-11.5T734-282l43 42q12 11 11.5 28T777-183q-12 12-29 12t-28-12Zm-42-495q-12-11-11.5-27.5T678-734l42-43q11-12 28-11.5t29 11.5q12 12 12 29t-12 28l-43 42q-12 11-28 11t-28-11ZM183-183q-12-12-12-29t12-28l43-42q12-11 28.5-11t27.5 11q12 11 11.5 27.5T282-226l-42 43q-11 12-28 11.5T183-183Zm297-297Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeLight">浅色</span></span>
-                    </button>
-                    <button type="button" class="theme-option" data-theme-val="dark" role="radio" aria-checked="false">
-                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
-                      <span class="theme-option-label"><span class="theme-option-label-inner" data-i18n="themeDark">深色</span></span>
-                    </button>
-                  </div>
               </div>
 
               <!-- 页面语言选择卡片 -->
               <div class="settings-card">
                 <!-- 标题与下拉合并为同一行 -->
                 <div class="setting-row">
-                  <div class="setting-label-group" data-i18n="language">页面语言</div>
+                  <div class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg>
+                    <span data-i18n="language">显示语言</span>
+                  </div>
                   <div class="custom-select-wrapper">
                     <select id="select-language" class="select-box" tabindex="-1" aria-label="界面语言">
-                      <option value="auto" data-i18n="langAuto">默认（跟随设备）</option>
+                      <option value="auto" data-i18n="langAuto">默认（跟随系统）</option>
                       <option value="en">English</option>
                       <option value="ja">日本語</option>
                       <option value="ru">Русский</option>
-                      <option value="zh-CN">中文-简体</option>
-                      <option value="zh-TW">中文-繁體</option>
+                      <option value="zh-CN">中文（简体）</option>
+                      <option value="zh-TW">中文（繁體）</option>
                     </select>
                     <div class="custom-select-display" data-for="select-language">
                       <span class="custom-select-text"></span>
@@ -3776,13 +3663,13 @@
             <!-- 底部版权/链接区域 -->
             <div class="settings-footer">
               <div class="settings-footer-links settings-footer-center">
-                <a href="#" id="btn-footer-about">· Litestart 27.0.249 ·</a>
+                <a href="#" id="btn-footer-about" class="ui-link">Litestart 27.0.275</a>
               </div>
             </div>
             <!-- ===== 二级页：背景设置（内联在设置面板内） ===== -->
             <div id="settings-page-bg" class="settings-page">
               <div class="settings-header">
-                <button class="settings-back-btn" id="btn-close-wallpaper-modal" type="button" title="返回" data-i18n-title="back">
+                <button class="settings-back-btn" id="btn-close-wallpaper-modal" type="button" aria-label="返回" data-tooltip="返回" data-i18n-title="back">
                   <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
                 </button>
                 <h2 class="settings-title" data-i18n="background">背景</h2>
@@ -3791,7 +3678,7 @@
                 <!-- 背景总开关：关闭时下方所有背景设置置灰且不可交互 -->
                 <div class="settings-card">
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="background">背景</div>
+                    <div class="setting-label-group" data-i18n="enableBackground">启用背景</div>
                     <div class="switch-container">
                       <label class="switch">
                         <input type="checkbox" id="toggle-bg-master">
@@ -3807,8 +3694,8 @@
                     <img src="img/background.webp" alt="默认背景预览" style="width:100%;height:100%;object-fit:cover;">
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
-                  <div class="setting-row" style="margin-top: 6px;">
-                    <div class="setting-label-group" data-i18n="wallpaper">壁纸</div>
+                  <div class="setting-row">
+                    <div class="setting-label-group" data-i18n="wallpaper">背景样式</div>
                     <div class="custom-select-wrapper">
                       <select id="select-wallpaper-source" class="select-box" tabindex="-1" aria-label="壁纸来源">
                         <option value="default" data-i18n="defaultWallpaper">默认</option>
@@ -3826,9 +3713,9 @@
                   </div>
                   <input type="file" id="input-wallpaper-file" class="file-input-hidden" accept="image/*,video/*">
                   <!-- 「本地文件」显示选择文件；「自定义在线链接」显示编辑链接；恢复默认由下拉选「默认」完成 -->
-                  <div id="wallpaper-file-row" style="display: flex; gap: 8px; margin: 6px 0 6px; padding: 0 12px;">
-                    <button type="button" class="btn btn-secondary" id="btn-upload-wallpaper" style="flex: 1;" data-i18n="uploadFile">选择文件</button>
-                    <button type="button" class="btn btn-secondary" id="btn-edit-online-wallpaper" style="flex: 1; display: none;" data-i18n="editCustomLink">编辑自定义链接</button>
+                  <div id="wallpaper-file-row" class="panel-collapsible" hidden style="display: flex; gap: 8px; margin: 6px 0 12px; padding: 0 12px;">
+                    <button type="button" class="btn btn-card" id="btn-upload-wallpaper" style="flex: 1;" data-i18n="uploadFile">选择文件</button>
+                    <button type="button" class="btn btn-card" id="btn-edit-online-wallpaper" style="flex: 1; display: none;" data-i18n="editCustomLink">编辑自定义链接</button>
                   </div>
                 </div>
 
@@ -3884,12 +3771,50 @@
             <!-- ===== 二级页：布局设置 ===== -->
             <div id="settings-page-layout" class="settings-page">
               <div class="settings-header">
-                <button class="settings-back-btn" id="btn-close-layout-modal" type="button" title="返回" data-i18n-title="back">
+                <button class="settings-back-btn" id="btn-close-layout-modal" type="button" aria-label="返回" data-tooltip="返回" data-i18n-title="back">
                   <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
                 </button>
-                <h2 class="settings-title" data-i18n="editLayout">编辑页面布局</h2>
+                <h2 class="settings-title" data-i18n="editLayout">页面布局</h2>
               </div>
               <div class="settings-content">
+                <div class="settings-card">
+                  <div class="segmented-control layout-presets" style="--seg-count: 3">
+                    <div class="segmented-option preset-card" data-layout-val="inspirational">
+                      <div class="preset-thumb">
+                        <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                          <rect x="10" y="7" width="36" height="3.5" rx="1.75"/>
+                          <circle cx="12" cy="15.5" r="2"/><circle cx="18.4" cy="15.5" r="2"/><circle cx="24.8" cy="15.5" r="2"/><circle cx="31.2" cy="15.5" r="2"/><circle cx="37.6" cy="15.5" r="2"/><circle cx="44" cy="15.5" r="2"/>
+                        </svg>
+                      </div>
+                      <span class="preset-card-label"><span class="marquee-inner" data-i18n="inspirational">展望</span></span>
+                    </div>
+                    <div class="segmented-option preset-card" data-layout-val="focused">
+                      <div class="preset-thumb">
+                        <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                          <rect x="10" y="13.5" width="36" height="3.5" rx="1.75"/>
+                          <circle cx="12" cy="22" r="2"/><circle cx="18.4" cy="22" r="2"/><circle cx="24.8" cy="22" r="2"/><circle cx="31.2" cy="22" r="2"/><circle cx="37.6" cy="22" r="2"/><circle cx="44" cy="22" r="2"/>
+                        </svg>
+                      </div>
+                      <span class="preset-card-label"><span class="marquee-inner" data-i18n="focused">聚焦</span></span>
+                    </div>
+                    <div class="segmented-option preset-card" data-layout-val="appreciate">
+                      <div class="preset-thumb">
+                        <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                          <circle cx="12" cy="30.5" r="2"/><circle cx="18.4" cy="30.5" r="2"/><circle cx="24.8" cy="30.5" r="2"/><circle cx="31.2" cy="30.5" r="2"/><circle cx="37.6" cy="30.5" r="2"/><circle cx="44" cy="30.5" r="2"/>
+                        </svg>
+                      </div>
+                      <span class="preset-card-label"><span class="marquee-inner" data-i18n="appreciate">窗台</span></span>
+                    </div>
+                    <div class="layout-presets-overlay" aria-hidden="true">
+                      <div class="layout-presets-overlay-badge">
+                        <svg class="layout-presets-overlay-icon" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-17 0-28.5-11.5T440-160v-160q0-17 11.5-28.5T480-360q17 0 28.5 11.5T520-320v40h280q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H520v40q0 17-11.5 28.5T480-120Zm-320-80q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h160q17 0 28.5 11.5T360-240q0 17-11.5 28.5T320-200H160Zm160-160q-17 0-28.5-11.5T280-400v-40H160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h120v-40q0-17 11.5-28.5T320-600q17 0 28.5 11.5T360-560v160q0 17-11.5 28.5T320-360Zm160-80q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520h320q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H480Zm160-160q-17 0-28.5-11.5T600-640v-160q0-17 11.5-28.5T640-840q17 0 28.5 11.5T680-800v40h120q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H680v40q0 17-11.5 28.5T640-600Zm-480-80q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h320q17 0 28.5 11.5T520-720q0 17-11.5 28.5T480-680H160Z"/></svg>
+                        <span class="layout-presets-overlay-label" data-i18n="customStyle">已自定义样式</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-section-title" data-i18n="layoutSectionSearch">搜索框</div>
                 <div class="settings-card">
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showSearchBox">显示搜索框</div>
@@ -3902,7 +3827,7 @@
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="searchBoxPosition">搜索框位置</div>
+                    <div class="setting-label-group" data-i18n="searchBoxPosition">位置</div>
                     <div class="custom-select-wrapper">
                       <select id="select-layout" class="select-box" tabindex="-1" aria-label="搜索框位置">
                         <option value="inspirational" data-i18n="layoutHanging">悬挂</option>
@@ -3927,6 +3852,7 @@
                   </div>
                 </div>
 
+                <div class="settings-section-title" data-i18n="layoutSectionQuicklinks">快速链接</div>
                 <div class="settings-card">
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showQuicklinks">显示快速链接</div>
@@ -3939,7 +3865,7 @@
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="quicklinkPosition">快速链接位置</div>
+                    <div class="setting-label-group" data-i18n="quicklinkPosition">位置</div>
                     <div class="custom-select-wrapper">
                       <select id="select-quicklink-position" class="select-box" tabindex="-1" aria-label="快速链接位置">
                         <option value="auto" data-i18n="qlPositionDefault">跟随搜索框</option>
@@ -3956,7 +3882,7 @@
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="quicklinkStyle">快速链接样式</div>
+                    <div class="setting-label-group" data-i18n="quicklinkStyle">样式</div>
                     <div class="custom-select-wrapper">
                       <select id="select-quicklinks" class="select-box" tabindex="-1" aria-label="快速链接数量">
                         <option value="1" data-i18n="rows1">一行</option>
@@ -3981,16 +3907,8 @@
                   </div>
                 </div>
 
+                <div class="settings-section-title" data-i18n="layoutSectionOther">其他</div>
                 <div class="settings-card">
-                  <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="showMenuButton">显示菜单按钮</div>
-                    <div class="switch-container">
-                      <label class="switch">
-                        <input type="checkbox" id="toggle-menu-button-switch" checked>
-                        <span class="slider"></span>
-                      </label>
-                    </div>
-                  </div>
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showTimeCapsule">显示时间</div>
                     <div class="switch-container">
@@ -4006,13 +3924,39 @@
             <!-- ===== 二级页：颜色设置 ===== -->
             <div id="settings-page-color" class="settings-page">
               <div class="settings-header">
-                <button class="settings-back-btn" id="btn-close-color-modal" type="button" title="返回" data-i18n-title="back">
+                <button class="settings-back-btn" id="btn-close-color-modal" type="button" aria-label="返回" data-tooltip="返回" data-i18n-title="back">
                   <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
                 </button>
                 <h2 class="settings-title" data-i18n="color">颜色</h2>
               </div>
               <div class="settings-content">
-                <!-- 动态颜色开关：开启时从壁纸取色，下方预设置灰 -->
+                <div class="settings-card">
+                  <!-- 预设色板：动态颜色关闭时决定主题色（末位为自定义卡片） -->
+                  <div id="md-custom-settings">
+                    <div class="md-preset-grid">
+                      <button type="button" class="md-swatch md-swatch-default" data-mode="off" aria-label="默认" data-tooltip="默认" data-i18n-title="mdPresetDefault"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch" data-seed="#5f6368" aria-label="淡蓝" data-tooltip="淡蓝" data-i18n-title="mdPresetBlue"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch" data-seed="#6750a4" aria-label="丁香紫" data-tooltip="丁香紫" data-i18n-title="mdPresetPurple"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch" data-seed="#006c4c" aria-label="苔绿" data-tooltip="苔绿" data-i18n-title="mdPresetGreen"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch" data-seed="#b3261e" aria-label="陶红" data-tooltip="陶红" data-i18n-title="mdPresetRed"><span class="md-swatch-circle"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></span></button>
+                      <button type="button" class="md-swatch md-swatch-custom" data-custom="1" aria-label="自定义" data-tooltip="自定义" data-i18n-title="mdColorCustom" aria-expanded="false">
+                        <span class="md-swatch-circle md-swatch-custom-circle">
+                          <span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span>
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2.53 19.65l1.34.56v-9.03l-2.43 5.86c-.41 1.02.08 2.19 1.09 2.61m19.5-3.7L17.07 3.98a2.01 2.01 0 0 0-1.81-1.23c-.26 0-.53.04-.79.15L7.1 5.95a2 2 0 0 0-1.08 2.6l4.96 11.97a2 2 0 0 0 2.6 1.08l7.36-3.05a1.994 1.994 0 0 0 1.09-2.6m-9.2 3.8L7.87 7.79l7.35-3.04h.01l4.95 11.95z"/><circle cx="11" cy="9" r="1" fill="currentColor"/><path d="M5.88 19.75c0 1.1.9 2 2 2h1.45l-3.45-8.34z"/></svg>
+                        </span>
+                      </button>
+                    </div>
+
+                    <!-- 自定义面板：默认折叠，点末位卡片展开 -->
+                    <div class="md-custom-panel panel-collapsible" id="md-custom-panel" hidden>
+                      <div class="md-hue-wrap">
+                        <input type="range" id="md-hue-slider" class="md-hue-slider" min="0" max="360" step="1" value="220" aria-label="色相">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 动态颜色开关：开启时从壁纸取色 -->
                 <div class="settings-card">
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="mdColor">自适应颜色</div>
@@ -4025,29 +3969,22 @@
                   </div>
                 </div>
 
-                <!-- 预设色板：动态颜色关闭时决定主题色（末位为自定义卡片） -->
+                <!-- 主题模式（系统/浅色/深色） -->
+                <div class="settings-section-title" data-i18n="themeMode">主题模式</div>
                 <div class="settings-card">
-                  <div id="md-custom-settings">
-                    <div class="settings-card-title" data-i18n="mdPresets">预设配色</div>
-                    <!-- 色块底色与圆点色由 JS 按种子色生成 MD3 tonal 结果写入 -->
-                    <div class="md-preset-grid">
-                      <button type="button" class="md-swatch md-swatch-default" data-mode="off" title="默认" data-i18n-title="mdPresetDefault"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch" data-seed="#5f6368" title="淡蓝" data-i18n-title="mdPresetBlue"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch" data-seed="#6750a4" title="丁香紫" data-i18n-title="mdPresetPurple"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch" data-seed="#006c4c" title="苔绿" data-i18n-title="mdPresetGreen"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch" data-seed="#b3261e" title="陶红" data-i18n-title="mdPresetRed"><span class="md-swatch-top"></span><span class="md-swatch-b1"></span><span class="md-swatch-b2"></span></button>
-                      <button type="button" class="md-swatch md-swatch-custom" data-custom="1" title="自定义" data-i18n-title="mdColorCustom" aria-expanded="false">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2.53 19.65l1.34.56v-9.03l-2.43 5.86c-.41 1.02.08 2.19 1.09 2.61m19.5-3.7L17.07 3.98a2.01 2.01 0 0 0-1.81-1.23c-.26 0-.53.04-.79.15L7.1 5.95a2 2 0 0 0-1.08 2.6l4.96 11.97a2 2 0 0 0 2.6 1.08l7.36-3.05a1.994 1.994 0 0 0 1.09-2.6m-9.2 3.8L7.87 7.79l7.35-3.04h.01l4.95 11.95z"/><circle cx="11" cy="9" r="1" fill="currentColor"/><path d="M5.88 19.75c0 1.1.9 2 2 2h1.45l-3.45-8.34z"/></svg>
-                      </button>
-                    </div>
-
-                    <!-- 自定义面板：默认折叠，点末位「+」卡片展开 -->
-                    <div class="md-custom-panel" id="md-custom-panel" hidden>
-                      <div class="md-hue-wrap">
-                        <input type="range" id="md-hue-slider" class="md-hue-slider" min="0" max="360" step="1" value="220" aria-label="色相">
-                        <!-- 自绘 M3E 竖条手柄：原生 thumb 设为透明，位置由 JS 按 value 同步 -->
-                      </div>
-                    </div>
+                  <div class="segmented-control theme-switch" id="theme-switch" role="radiogroup" aria-label="主题模式" style="--seg-count: 3">
+                    <button type="button" class="segmented-option theme-option" data-theme-val="auto" role="radio" aria-checked="true">
+                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M408-412h146l25 73q3 8 10.5 13.5T606-320q15 0 23.5-12.5T633-359L519-661q-3-9-11-14t-17-5h-22q-9 0-17 5t-11 14L327-360q-5 14 3.5 27t24.5 13q10 0 17.5-5.5T383-340l25-72Zm18-52 52-150h4l52 150H426Zm-80 304H240q-33 0-56.5-23.5T160-240v-106l-77-78q-11-12-17-26.5T60-480q0-15 6-29.5T83-536l77-78v-106q0-33 23.5-56.5T240-800h106l78-77q12-11 26.5-17t29.5-6q15 0 29.5 6t26.5 17l78 77h106q33 0 56.5 23.5T800-720v106l77 78q11 12 17 26.5t6 29.5q0 15-6 29.5T877-424l-77 78v106q0 33-23.5 56.5T720-160H614l-78 77q-12 11-26.5 17T480-60q-15 0-29.5-6T424-83l-78-77Zm34-80 100 100 100-100h140v-140l100-100-100-100v-140H580L480-820 380-720H240v140L140-480l100 100v140h140Zm100-240Z"/></svg>
+                      <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeAuto">系统</span></span>
+                    </button>
+                    <button type="button" class="segmented-option theme-option" data-theme-val="light" role="radio" aria-checked="false">
+                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM80-440q-17 0-28.5-11.5T40-480q0-17 11.5-28.5T80-520h80q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440H80Zm720 0q-17 0-28.5-11.5T760-480q0-17 11.5-28.5T800-520h80q17 0 28.5 11.5T920-480q0 17-11.5 28.5T880-440h-80ZM451.5-771.5Q440-783 440-800v-80q0-17 11.5-28.5T480-920q17 0 28.5 11.5T520-880v80q0 17-11.5 28.5T480-760q-17 0-28.5-11.5Zm0 720Q440-63 440-80v-80q0-17 11.5-28.5T480-200q17 0 28.5 11.5T520-160v80q0 17-11.5 28.5T480-40q-17 0-28.5-11.5ZM226-678l-43-42q-12-11-11.5-28t11.5-29q12-12 29-12t28 12l42 43q11 12 11 28t-11 28q-11 12-27.5 11.5T226-678Zm494 495-42-43q-11-12-11-28.5t11-27.5q11-12 27.5-11.5T734-282l43 42q12 11 11.5 28T777-183q-12 12-29 12t-28-12Zm-42-495q-12-11-11.5-27.5T678-734l42-43q11-12 28-11.5t29 11.5q12 12 12 29t-12 28l-43 42q-12 11-28 11t-28-11ZM183-183q-12-12-12-29t12-28l43-42q12-11 28.5-11t27.5 11q12 11 11.5 27.5T282-226l-42 43q-11 12-28 11.5T183-183Zm297-297Z"/></svg>
+                      <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeLight">浅色</span></span>
+                    </button>
+                    <button type="button" class="segmented-option theme-option" data-theme-val="dark" role="radio" aria-checked="false">
+                      <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
+                      <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeDark">深色</span></span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -4074,9 +4011,6 @@
           <!-- 搜索推荐与历史词条下拉菜单 -->
           <div id="suggestions-box">
             <ul id="suggestion-list" class="suggestion-list"></ul>
-            <div class="suggestions-footer" id="suggestions-footer">
-              <span id="clear-history-btn" class="clear-history-btn" data-i18n="clearSearchHistory">清除搜索历史记录</span>
-            </div>
           </div>
         </div>
 
@@ -4275,10 +4209,17 @@
     <div id="modal-about" class="modal-overlay">
       <div class="modal-dialog about-dialog" role="dialog" aria-modal="true" aria-label="关于 Litestart" data-i18n-aria="aboutTitle">
         <div class="about-hero">
-          <img class="about-icon" src="img/icon.svg" alt="Litestart" width="76" height="76" draggable="false">
+          <svg class="about-icon" width="80" height="80" viewBox="0 0 600 600" fill="none" role="img" aria-label="Litestart" xmlns="http://www.w3.org/2000/svg">
+            <path class="about-icon-bg" d="M0 160C0 103.995 0 75.9921 10.8993 54.6009C20.4867 35.7847 35.7847 20.4867 54.6009 10.8993C75.9921 0 103.995 0 160 0H440C496.005 0 524.008 0 545.399 10.8993C564.215 20.4867 579.513 35.7847 589.101 54.6009C600 75.9921 600 103.995 600 160V440C600 496.005 600 524.008 589.101 545.399C579.513 564.215 564.215 579.513 545.399 589.101C524.008 600 496.005 600 440 600H160C103.995 600 75.9921 600 54.6009 589.101C35.7847 579.513 20.4867 564.215 10.8993 545.399C0 524.008 0 496.005 0 440V160Z"/>
+            <g class="about-icon-fg">
+              <rect x="75" y="135" width="450" height="125" rx="62.5"/>
+              <rect x="75" y="346" width="270" height="125" rx="62.5"/>
+              <rect x="400" y="346" width="125" height="125" rx="62.5"/>
+            </g>
+          </svg>
           <h2 class="about-name">Litestart</h2>
           <p class="about-desc" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
-          <p class="about-version" data-i18n="litever">版本 27.0.249 | 更新时间：2026-12-12</p>
+          <p class="about-version"><span data-i18n="litever">版本：27.0.275</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-14</span></p>
         </div>
 
         <!-- 可用更新提示框 -->
@@ -4302,19 +4243,19 @@
               </svg>
             </button>
           </div>
-          <!-- 下拉菜单：由 JS 定位到按钮下方 -->
-          <div id="update-skip-menu" class="update-skip-menu" role="menu" aria-labelledby="update-split-toggle">
-            <button type="button" id="update-skip-btn" class="update-skip-item" role="menuitem" data-i18n="skipThisUpdate">暂时忽略</button>
+          <!-- 下拉菜单：复用 .context-menu 样式，由 JS 定位到按钮下方 -->
+          <div id="update-skip-menu" class="context-menu" role="menu" aria-labelledby="update-split-toggle">
+            <button type="button" id="update-skip-btn" class="context-menu-item" role="menuitem" data-i18n="skipThisUpdate">暂时忽略</button>
           </div>
         </div>
 
         <div class="about-meta">
-          <p class="about-credits"><span data-i18n="developersLabel">开发者：</span><a class="about-credit-link" href="https://xingyuefox.pages.dev" target="_blank" rel="noopener" data-i18n="xingyuefox">星月_Fox</a> &amp; <a class="about-credit-link" href="https://raku404.com/" target="_blank" rel="noopener" data-i18n="AomiRaku">羽梦千景</a></p>
+          <p class="about-credits"><a class="ui-link" href="https://xingyuefox.pages.dev" target="_blank" rel="noopener" data-i18n="xingyuefox">星月_Fox</a><span aria-hidden="true">&amp;</span><a class="ui-link" href="https://raku404.com/" target="_blank" rel="noopener" data-i18n="AomiRaku">羽梦千景</a></p>
           <p class="about-license-note" data-i18n="aboutLicenseNotice">本开源项目采用 Apache License 2.0 协议</p>
           <div class="about-links">
-            <a class="about-link" href="https://github.com/XingYueFox/Litestart/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="license">开源协议</a>
-            <a class="about-link" href="https://github.com/XingYueFox/Litestart/blob/main/docs/legal/PRIVACY_POLICY.md" target="_blank" rel="noopener" data-i18n="cookieNotice">隐私政策</a>
-            <a class="about-link" href="https://github.com/XingYueFox/Litestart/issues" target="_blank" rel="noopener" data-i18n="helpFeedback">问题反馈</a>
+            <a class="ui-link" href="https://github.com/XingYueFox/Litestart/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="license">开源协议</a>
+            <a class="ui-link" href="https://github.com/XingYueFox/Litestart/blob/main/docs/legal/PRIVACY_POLICY.md" target="_blank" rel="noopener" data-i18n="cookieNotice">隐私政策</a>
+            <a class="ui-link" href="https://github.com/XingYueFox/Litestart/issues" target="_blank" rel="noopener" data-i18n="helpFeedback">问题反馈</a>
           </div>
         </div>
 
@@ -4387,7 +4328,7 @@
       <div class="modal-dialog">
         <div class="modal-header" data-i18n="addButtonHiddenTitle">添加按钮已隐藏</div>
         <div class="modal-text">
-          <p style="margin: 0;" data-i18n-html="addButtonHiddenDesc">添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 编辑页面布局 中重新开启此按钮。</p>
+          <p style="margin: 0;" data-i18n-html="addButtonHiddenDesc">添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 页面布局 中重新开启此按钮。</p>
         </div>
         <div class="modal-footer">
           <div class="modal-footer-right">
@@ -4448,7 +4389,7 @@
     <!-- 「预置」图标的二级宫格面板：5 列 × 7 行，内容由脚本填充。
          必须挂在 body 下：它是 position:fixed 的浮层，若留在 .modal-overlay 里，
          会被该 overlay 的层叠上下文限制，压不过挂在 body 上的自定义下拉浮层。 -->
-    <div class="icon-preset-panel" id="icon-preset-panel" role="listbox" aria-label="预置图标"></div>
+    <div class="custom-select-dropdown icon-preset-panel" id="icon-preset-panel" role="listbox" aria-label="预置图标"></div>
 
 <script src="js/script.js"></script>
 </body>
