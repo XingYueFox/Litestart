@@ -3848,13 +3848,13 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   }
 
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
+  let forceBingCN = Storage.get('ntp_force_bing_cn', false);
   // 首次使用时按时区/地区初始化并持久化，此后不再检测
-  let forceBingCN = Storage.get('ntp_force_bing_cn', null);
-  if (typeof forceBingCN !== 'boolean') {
-    forceBingCN = isMainlandChinaEnv();
-    Storage.set('ntp_force_bing_cn', forceBingCN);
+  let showForceBingCNInMenu = Storage.get('ntp_show_bing_cn_in_menu', null);
+  if (typeof showForceBingCNInMenu !== 'boolean') {
+    showForceBingCNInMenu = isMainlandChinaEnv();
+    Storage.set('ntp_show_bing_cn_in_menu', showForceBingCNInMenu);
   }
-  let showForceBingCNInMenu = Storage.get('ntp_show_bing_cn_in_menu', true);
   let emptySearchHomeEnabled = Storage.get('ntp_empty_search_home', true);
   const EMPTY_SEARCH_HOME_NOTICED_KEY = 'ntp_empty_search_home_noticed';
   let pendingEmptySearchHomeUrl = null;
