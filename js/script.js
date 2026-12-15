@@ -39,6 +39,7 @@ function getSavedLang() {
 const i18nData = {
   'zh-CN': {
     pageTitle: '新标签页',
+    menuTitle: '功能菜单',
     settingsTitle: '设置',
     close: '关闭',
     back: '返回',
@@ -226,6 +227,7 @@ const i18nData = {
   },
   'zh-TW': {
     pageTitle: '新分頁',
+    menuTitle: '功能選單',
     settingsTitle: '設定',
     close: '關閉',
     back: '返回',
@@ -399,6 +401,7 @@ const i18nData = {
  },
   'en': {
     pageTitle: 'New Tab',
+    menuTitle: 'Menu',
     settingsTitle: 'Settings',
     close: 'Close',
     back: 'Back',
@@ -572,6 +575,7 @@ const i18nData = {
   },
   'ja': {
     pageTitle: '新しいタブ',
+    menuTitle: 'メニュー',
     settingsTitle: '設定',
     close: '閉じる',
     back: '戻る',
@@ -745,6 +749,7 @@ const i18nData = {
   },
   'ru': {
     pageTitle: 'Новая вкладка',
+    menuTitle: 'Меню',
     settingsTitle: 'Настройки',
     close: 'Закрыть',
     back: 'Назад',
@@ -1037,7 +1042,7 @@ function positionFloatingTooltip(anchor, tooltip, { placement = 'top', pointer =
   const tipRect = tooltip.getBoundingClientRect();
   let left;
   let top;
-  if (placement === 'cursor' && pointer) {
+  if ((placement === 'cursor' || placement === 'cursor-once') && pointer) {
     left = pointer.x + 12;
     top = pointer.y + 16;
     if (top + tipRect.height + 8 > window.innerHeight) {
@@ -1138,10 +1143,11 @@ function bindDelegatedTooltip(container, {
   });
 
   container.addEventListener('pointermove', (e) => {
-    if (!activeTarget || activePlacement !== 'cursor') return;
+    if (!activeTarget || (activePlacement !== 'cursor' && activePlacement !== 'cursor-once')) return;
+    if (activePlacement === 'cursor-once' && tooltip.style.visibility === 'visible') return;
     lastPointer = { x: e.clientX, y: e.clientY };
     if (tooltip.style.visibility === 'visible') {
-      positionFloatingTooltip(activeTarget, tooltip, { placement: 'cursor', pointer: lastPointer });
+      positionFloatingTooltip(activeTarget, tooltip, { placement: activePlacement, pointer: lastPointer });
     }
   });
 
@@ -1160,7 +1166,7 @@ function bindDelegatedTooltip(container, {
     if (content) {
       clearTimeout(showTimer);
       const placement = resolvePlacement(item);
-      showNow(item, content, placement === 'cursor' ? 'top' : placement);
+      showNow(item, content, (placement === 'cursor' || placement === 'cursor-once') ? 'top' : placement);
     }
   });
 
@@ -1181,7 +1187,7 @@ function bindDelegatedTooltip(container, {
       if (content) {
         clearTimeout(showTimer);
         const placement = resolvePlacement(item);
-        showNow(item, content, placement === 'cursor' ? 'top' : placement);
+        showNow(item, content, (placement === 'cursor' || placement === 'cursor-once') ? 'top' : placement);
       }
     });
   } else {
@@ -2549,7 +2555,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ratio: m.maxScroll / Math.max(1, m.maxThumbTop)
     };
     if (settingsScrollbarThumb.setPointerCapture) {
-      settingsScrollbarThumb.setPointerCapture(e.pointerId);
+      try { settingsScrollbarThumb.setPointerCapture(e.pointerId); } catch (_) { /* 忽略 */ }
     }
   });
 
@@ -2565,6 +2571,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   settingsScrollbarThumb?.addEventListener('pointerup', endSettingsScrollbarDrag);
   settingsScrollbarThumb?.addEventListener('pointercancel', endSettingsScrollbarDrag);
+  window.addEventListener('blur', () => {
+    if (settingsScrollbarDrag) endSettingsScrollbarDrag();
+  });
 
   const searchContainer = document.getElementById('search-container');
   const fakebox = document.getElementById('fakebox');
@@ -6473,8 +6482,12 @@ function onDrop(e) {
   const historySvgIcon = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg>`;
   const searchSvgIcon = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>`;
 
-  // 关闭搜索联想下拉面板，重置选中索引
+  // 只渲染最后一次请求的结果，避免慢响应覆盖新输入或在失焦后弹出
+  let suggestRequestSeq = 0;
+
+  // 关闭搜索联想下拉面板，重置选中索引并作废在途异步建议请求
   function closeSuggestions() {
+    suggestRequestSeq++;
     searchContainer?.classList.remove('suggestions-open');
     selectedSuggestionIndex = -1;
   }
@@ -6526,6 +6539,7 @@ function onDrop(e) {
       // 右侧「填入搜索框」按钮：悬停或键盘选中时显现，点击只填充不直接搜索
       const fillBtn = document.createElement('button');
       fillBtn.type = 'button';
+      fillBtn.tabIndex = -1;
       fillBtn.className = 'suggestion-fill';
       const fillLabel = (window._i18nDict && window._i18nDict.fillSuggestion) || '填入搜索框';
       fillBtn.setAttribute('data-tooltip', fillLabel);
@@ -6553,6 +6567,7 @@ function onDrop(e) {
       if (itemObj.isHistory) {
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
+        delBtn.tabIndex = -1;
         delBtn.className = 'suggestion-fill suggestion-delete';
         const delLabel = (window._i18nDict && window._i18nDict.delete) || '删除';
         delBtn.setAttribute('data-tooltip', delLabel);
@@ -6724,12 +6739,12 @@ function onDrop(e) {
     return [];
   }
 
-  // 只渲染最后一次请求的结果，避免慢响应覆盖新输入
-  let suggestRequestSeq = 0;
-
   // 获取搜索联想建议：匹配历史记录 + 异步请求搜索引擎建议
   async function fetchAndShowSuggestions() {
-    if (!searchInput) return;
+    if (!searchInput || document.activeElement !== searchInput) {
+      closeSuggestions();
+      return;
+    }
     const seq = ++suggestRequestSeq;
     const query = searchInput.value.trim();
 
@@ -6759,8 +6774,8 @@ function onDrop(e) {
       fetchedSuggestions = await fetchSearchSuggestions(engine, query);
     }
 
-    // 丢弃已过期输入结果
-    if (seq !== suggestRequestSeq) return;
+    // 丢弃已过期或输入框已失焦的异步结果
+    if (seq !== suggestRequestSeq || document.activeElement !== searchInput) return;
 
     renderSuggestions(matchedHistory, fetchedSuggestions.slice(0, 8));
   }
@@ -6871,8 +6886,17 @@ function onDrop(e) {
     searchInput?.focus();
   });
 
+  // 建议面板内按下不抢走输入框焦点，保证点击条目、填入、删除按钮能正常触发
+  document.getElementById('suggestions-box')?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+  });
+
   searchInput?.addEventListener('focus', () => {
     fetchAndShowSuggestions();
+  });
+
+  searchInput?.addEventListener('blur', () => {
+    closeSuggestions();
   });
 
 
@@ -6920,7 +6944,9 @@ searchInput?.addEventListener('input', () => {
         doSearch(searchInput.value.trim());
       }
     } else if (e.key === 'Escape') {
+      e.preventDefault();
       closeSuggestions();
+      searchInput.blur();
     }
   });
 
