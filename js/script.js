@@ -47,6 +47,8 @@ const i18nData = {
     showQuicklinks: '显示快速链接',
     rows1: '一行',
     rows2: '多行',
+    showMenuIcon: '显示功能菜单图标',
+    menuIconDesc: '右键点击页面空白处也能打开功能菜单。',
     showSettingsIcon: '显示设置图标',
     settingsIconDesc: '右键点击页面空白处也能打开设置。',
     showTimeCapsule: '显示时间',
@@ -247,6 +249,8 @@ const i18nData = {
     showQuicklinks: '顯示快速連結',
     rows1: '一行',
     rows2: '多行',
+    showMenuIcon: '顯示功能選單圖示',
+    menuIconDesc: '在頁面空白處按右鍵也能開啟功能選單。',
     showSettingsIcon: '顯示設定圖示',
     settingsIconDesc: '在頁面空白處按右鍵也能開啟設定。',
     showTimeCapsule: '顯示時間',
@@ -433,6 +437,8 @@ const i18nData = {
     showQuicklinks: 'Show quicklinks',
     rows1: 'One row',
     rows2: 'Multiple rows',
+    showMenuIcon: 'Show menu icon',
+    menuIconDesc: 'You can also right-click an empty area of the page to open the menu.',
     showSettingsIcon: 'Show settings icon',
     settingsIconDesc: 'You can also right-click an empty area of the page to open settings.',
     showTimeCapsule: 'Show Time',
@@ -619,6 +625,8 @@ const i18nData = {
     showQuicklinks: 'クイックリンクを表示',
     rows1: '1 行',
     rows2: '複数行',
+    showMenuIcon: 'メニューアイコンを表示',
+    menuIconDesc: 'ページの余白を右クリックしてもメニューを開けます。',
     showSettingsIcon: '設定アイコンを表示',
     settingsIconDesc: 'ページの余白を右クリックしても設定を開けます。',
     showTimeCapsule: '時間を表示',
@@ -805,6 +813,8 @@ const i18nData = {
     showQuicklinks: 'Показывать быстрые ссылки',
     rows1: 'Одна строка',
     rows2: 'Несколько строк',
+    showMenuIcon: 'Показывать значок меню',
+    menuIconDesc: 'Чтобы открыть меню, можно также нажать правой кнопкой мыши на пустом месте страницы.',
     showSettingsIcon: 'Показывать значок настроек',
     settingsIconDesc: 'Чтобы открыть настройки, можно также нажать правой кнопкой мыши на пустом месте страницы.',
     showTimeCapsule: 'Показать время',
@@ -2601,7 +2611,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const scope = inSubpage
         ? popoverSettings.querySelector(':scope > .settings-page.active')
         : popoverSettings;
-      return { panel: popoverSettings, trigger: btnSettings.hidden ? btnMenu : btnSettings, scope, isMainSettings: !inSubpage };
+      return { panel: popoverSettings, trigger: btnSettings, scope, isMainSettings: !inSubpage };
     }
     if (popoverMenu?.classList.contains('active')) {
       return { panel: popoverMenu, trigger: btnMenu, scope: popoverMenu, isMainSettings: false };
@@ -2667,7 +2677,10 @@ document.addEventListener('DOMContentLoaded', () => {
         showSettingsPage('main');
       } else {
         ctx.panel.classList.remove('active');
-        ctx.trigger?.focus({ preventScroll: true });
+        const target = ctx.trigger.hidden
+          ? document.querySelector('#header .header-button:not([hidden]), #search-container:not([hidden]) #searchbutton')
+          : ctx.trigger;
+        target?.focus({ preventScroll: true });
       }
       return;
     }
@@ -3857,13 +3870,17 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     });
   }
 
-  const settingsIconToggle = document.getElementById('toggle-settings-icon');
-  settingsIconToggle.checked = Storage.get('ntp_show_settings_icon', true);
-  btnSettings.hidden = !settingsIconToggle.checked;
-  settingsIconToggle.addEventListener('change', () => {
-    btnSettings.hidden = !settingsIconToggle.checked;
-    Storage.set('ntp_show_settings_icon', settingsIconToggle.checked);
-  });
+  function bindHeaderIcon(button, toggleId, storageKey) {
+    const toggle = document.getElementById(toggleId);
+    toggle.checked = Storage.get(storageKey, true);
+    button.hidden = !toggle.checked;
+    toggle.addEventListener('change', () => {
+      button.hidden = !toggle.checked;
+      Storage.set(storageKey, toggle.checked);
+    });
+  }
+  bindHeaderIcon(btnMenu, 'toggle-menu-icon', 'ntp_show_menu_icon');
+  bindHeaderIcon(btnSettings, 'toggle-settings-icon', 'ntp_show_settings_icon');
 
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
   let forceBingCN = Storage.get('ntp_force_bing_cn', false);
@@ -4516,6 +4533,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_history_enabled',
     'ntp_search_history',
     'ntp_show_time_capsule',
+    'ntp_show_menu_icon',
     'ntp_show_settings_icon',
     'ntp_show_logo',
     'ntp_show_add_button',
@@ -6433,9 +6451,11 @@ function onDrop(e) {
     e.stopPropagation();
     const action = btn.dataset.action;
     hideContextMenu(backgroundMenu);
-    if (action === 'settings') {
-      if (currentSettingsPage !== 'main') showSettingsPage('main');
-      if (!popoverSettings.classList.contains('active')) btnSettings.click();
+    if (action === 'settings' || action === 'menu') {
+      const settings = action === 'settings';
+      if (settings && currentSettingsPage !== 'main') showSettingsPage('main');
+      const panel = settings ? popoverSettings : popoverMenu;
+      if (!panel.classList.contains('active')) (settings ? btnSettings : btnMenu).click();
       getPopoverNavRows(getActivePopoverContext())[0]?.items[0]?.focus({ preventScroll: true });
     } else if (action === 'edit-background') {
       const wasOpen = !!popoverSettings?.classList.contains('active');
@@ -7531,7 +7551,7 @@ searchInput?.addEventListener('input', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const active = document.activeElement;
-    if (btnSettings.hidden || (active !== btnMenu && active !== btnSettings)) return;
+    if (btnMenu.hidden || btnSettings.hidden || (active !== btnMenu && active !== btnSettings)) return;
     if (document.querySelector('.modal-overlay.active, .popover-panel.active, .context-menu.active, .custom-select-dropdown.active')) return;
     e.preventDefault();
     (active === btnMenu ? btnSettings : btnMenu)?.focus({ preventScroll: true });
