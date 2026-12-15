@@ -7551,10 +7551,14 @@ searchInput?.addEventListener('input', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const active = document.activeElement;
-    if (btnMenu.hidden || btnSettings.hidden || (active !== btnMenu && active !== btnSettings)) return;
+    const visibleHeaderButtons = [btnMenu, btnSettings].filter(button => button && !button.hidden);
+    if (!visibleHeaderButtons.includes(active) || visibleHeaderButtons.length < 2) return;
     if (document.querySelector('.modal-overlay.active, .popover-panel.active, .context-menu.active, .custom-select-dropdown.active')) return;
     e.preventDefault();
-    (active === btnMenu ? btnSettings : btnMenu)?.focus({ preventScroll: true });
+    const index = visibleHeaderButtons.indexOf(active);
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    const nextIndex = (index + step + visibleHeaderButtons.length) % visibleHeaderButtons.length;
+    visibleHeaderButtons[nextIndex]?.focus({ preventScroll: true });
   });
 
   // 快速链接组：方向键在快捷链接间切换并更新 roving tabindex，Tab 直接跳向添加按钮
