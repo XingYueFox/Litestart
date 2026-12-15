@@ -47,6 +47,8 @@ const i18nData = {
     showQuicklinks: '显示快速链接',
     rows1: '一行',
     rows2: '多行',
+    showSettingsIcon: '显示设置图标',
+    settingsIconDesc: '右键点击页面空白处也能打开设置。',
     showTimeCapsule: '显示时间',
     searchEngine: '搜索引擎',
     custom: '自定义',
@@ -245,6 +247,8 @@ const i18nData = {
     showQuicklinks: '顯示快速連結',
     rows1: '一行',
     rows2: '多行',
+    showSettingsIcon: '顯示設定圖示',
+    settingsIconDesc: '在頁面空白處按右鍵也能開啟設定。',
     showTimeCapsule: '顯示時間',
     searchEngine: '搜尋引擎',
     custom: '自訂',
@@ -429,6 +433,8 @@ const i18nData = {
     showQuicklinks: 'Show quicklinks',
     rows1: 'One row',
     rows2: 'Multiple rows',
+    showSettingsIcon: 'Show settings icon',
+    settingsIconDesc: 'You can also right-click an empty area of the page to open settings.',
     showTimeCapsule: 'Show Time',
     searchEngine: 'Search Engine',
     custom: 'Custom',
@@ -613,6 +619,8 @@ const i18nData = {
     showQuicklinks: 'クイックリンクを表示',
     rows1: '1 行',
     rows2: '複数行',
+    showSettingsIcon: '設定アイコンを表示',
+    settingsIconDesc: 'ページの余白を右クリックしても設定を開けます。',
     showTimeCapsule: '時間を表示',
     searchEngine: '検索エンジン',
     custom: 'カスタム',
@@ -797,6 +805,8 @@ const i18nData = {
     showQuicklinks: 'Показывать быстрые ссылки',
     rows1: 'Одна строка',
     rows2: 'Несколько строк',
+    showSettingsIcon: 'Показывать значок настроек',
+    settingsIconDesc: 'Чтобы открыть настройки, можно также нажать правой кнопкой мыши на пустом месте страницы.',
     showTimeCapsule: 'Показать время',
     searchEngine: 'Поисковая система',
     custom: 'Пользовательская',
@@ -2502,8 +2512,8 @@ document.addEventListener('DOMContentLoaded', () => {
     popoverSettings.style.overflowY = '';
     popoverSettings.classList.remove('page-fading');
 
-    // 系统开启"减少动态效果"时直接切换，不做过渡
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // 面板隐藏或系统开启减少动态效果时直接切页
+    if (!popoverSettings.classList.contains('active') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       applySettingsPageClasses(name);
       focusSettingsPageTarget(name, prevPage);
       syncOverflowScroll(popoverSettings);
@@ -2591,7 +2601,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const scope = inSubpage
         ? popoverSettings.querySelector(':scope > .settings-page.active')
         : popoverSettings;
-      return { panel: popoverSettings, trigger: btnSettings, scope, isMainSettings: !inSubpage };
+      return { panel: popoverSettings, trigger: btnSettings.hidden ? btnMenu : btnSettings, scope, isMainSettings: !inSubpage };
     }
     if (popoverMenu?.classList.contains('active')) {
       return { panel: popoverMenu, trigger: btnMenu, scope: popoverMenu, isMainSettings: false };
@@ -3847,6 +3857,14 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     });
   }
 
+  const settingsIconToggle = document.getElementById('toggle-settings-icon');
+  settingsIconToggle.checked = Storage.get('ntp_show_settings_icon', true);
+  btnSettings.hidden = !settingsIconToggle.checked;
+  settingsIconToggle.addEventListener('change', () => {
+    btnSettings.hidden = !settingsIconToggle.checked;
+    Storage.set('ntp_show_settings_icon', settingsIconToggle.checked);
+  });
+
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
   let forceBingCN = Storage.get('ntp_force_bing_cn', false);
   // 首次使用时按时区/地区初始化并持久化，此后不再检测
@@ -4498,6 +4516,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_history_enabled',
     'ntp_search_history',
     'ntp_show_time_capsule',
+    'ntp_show_settings_icon',
     'ntp_show_logo',
     'ntp_show_add_button',
     'ntp_add_button_notice_muted',
@@ -6208,6 +6227,67 @@ function onDrop(e) {
   const backgroundMenu = document.getElementById('background-menu');
 
   // 通用右键菜单：先定位，下一帧再显示，保证淡入有起点
+  const engineButton = document.getElementById('searchbutton');
+  const engineMenu = document.getElementById('engine-menu');
+
+  function closeEngineMenu() {
+    hideContextMenu(engineMenu);
+    engineButton.setAttribute('aria-expanded', 'false');
+  }
+
+  engineButton.addEventListener('click', () => {
+    if (engineMenu.classList.contains('active')) {
+      closeEngineMenu();
+      return;
+    }
+    closeSuggestions();
+    engineMenu.replaceChildren();
+    for (const option of selectEngine.options) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'context-menu-item';
+      item.tabIndex = -1;
+      item.setAttribute('role', 'menuitemradio');
+      item.setAttribute('aria-checked', String(option.selected));
+      item.classList.toggle('selected', option.selected);
+      const icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = option.textContent;
+      const name = option.value === 'custom' && customEngineConfig.name
+        ? decodeInput(customEngineConfig.name) : option.textContent;
+      renderEngineIcon(icon, option.value, name, customEngineConfig.logo);
+      item.append(icon, label);
+      item.addEventListener('click', () => {
+        closeEngineMenu();
+        engineButton.focus({ preventScroll: true });
+        if (!option.selected) {
+          selectEngine.value = option.value;
+          selectEngine.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        if (!customEngineModal.classList.contains('active')) searchInput.focus();
+      });
+      engineMenu.appendChild(item);
+    }
+    const box = fakebox.getBoundingClientRect();
+    const height = engineMenu.offsetHeight;
+    const top = box.bottom + height + 14 > innerHeight && box.top >= height + 14
+      ? box.top - height - 6 : box.bottom + 6;
+    showContextMenu(engineMenu, box.left, top);
+    engineButton.setAttribute('aria-expanded', 'true');
+    engineMenu.querySelector('.selected')?.focus({ preventScroll: true });
+  });
+
+  engineMenu.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' && e.key !== 'Tab') return;
+    closeEngineMenu();
+    engineButton.focus({ preventScroll: true });
+  });
+
+  document.addEventListener('pointerdown', e => {
+    if (!engineButton.contains(e.target) && !engineMenu.contains(e.target)) closeEngineMenu();
+  }, true);
+
   function showContextMenu(menuEl, x, y) {
     if (!menuEl) return;
     menuEl.classList.remove('active');
@@ -6216,7 +6296,8 @@ function onDrop(e) {
     if (y + rect.height > window.innerHeight - 8) y = window.innerHeight - rect.height - 8;
     menuEl.style.left = Math.max(8, x) + 'px';
     menuEl.style.top = Math.max(8, y) + 'px';
-    requestAnimationFrame(() => menuEl.classList.add('active'));
+    if (menuEl === engineMenu) menuEl.classList.add('active');
+    else requestAnimationFrame(() => menuEl.classList.add('active'));
   }
 
   function hideContextMenu(menuEl) {
@@ -6352,7 +6433,11 @@ function onDrop(e) {
     e.stopPropagation();
     const action = btn.dataset.action;
     hideContextMenu(backgroundMenu);
-    if (action === 'edit-background') {
+    if (action === 'settings') {
+      if (currentSettingsPage !== 'main') showSettingsPage('main');
+      if (!popoverSettings.classList.contains('active')) btnSettings.click();
+      getPopoverNavRows(getActivePopoverContext())[0]?.items[0]?.focus({ preventScroll: true });
+    } else if (action === 'edit-background') {
       const wasOpen = !!popoverSettings?.classList.contains('active');
       // 面板未展开时先触发打开，让展开过渡完整播放
       if (!wasOpen) btnSettings?.click();
@@ -6522,6 +6607,7 @@ function onDrop(e) {
 
   // 关闭所有临时浮层（右键菜单 + 预置宫格）
   function hideQuicklinkPopups() {
+    closeEngineMenu();
     hideQuicklinkMenu();
     hideContextMenu(backgroundMenu);
     hideContextMenu(engineLogoMenu);
@@ -7445,7 +7531,7 @@ searchInput?.addEventListener('input', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const active = document.activeElement;
-    if (active !== btnMenu && active !== btnSettings) return;
+    if (btnSettings.hidden || (active !== btnMenu && active !== btnSettings)) return;
     if (document.querySelector('.modal-overlay.active, .popover-panel.active, .context-menu.active, .custom-select-dropdown.active')) return;
     e.preventDefault();
     (active === btnMenu ? btnSettings : btnMenu)?.focus({ preventScroll: true });
@@ -7792,16 +7878,37 @@ function isTonight() {
   return h === 19 && m >= 40;             // 19:40 – 19:59
 }
 
+function renderEngineIcon(container, engine, name, logo) {
+  const src = engine === 'custom' ? logo : 'img/logo/' + engine + '.ico';
+  const fallback = Array.from(name)[0]?.toUpperCase() || '?';
+  container.textContent = fallback;
+  if (!src) return;
+  const img = new Image();
+  img.alt = '';
+  img.onerror = () => {
+    if (img.parentNode === container) container.textContent = fallback;
+  };
+  img.src = src;
+  container.replaceChildren(img);
+}
+
 function applySearchPlaceholder() {
   const el = document.getElementById('placeholder');
   if (!el) return;
   const dict = currentDict();
+  const button = document.getElementById('searchbutton');
+  const engine = document.getElementById('select-engine').value;
+  const name = getEngineDisplayName();
+  const logo = engine === 'custom' ? Storage.get('ntp_custom_engine_config', {})?.logo : '';
+  renderEngineIcon(button, engine, name, logo);
+  button.title = dict.searchEngine + ' · ' + name;
+  button.setAttribute('aria-label', button.title);
   // 优先级：愚人节彩蛋 > 今晚 > 今天；任一模板缺失都会自动回退，不会出现空白
   const tpl = (isAprilFools() && dict.searchPlaceholderAprilFool)
     || (isTonight() && dict.searchPlaceholderNight)
     || dict.searchPlaceholder;
   if (!tpl) return;
-  const text = String(tpl).replace('{name}', getEngineDisplayName());
+  const text = String(tpl).replace('{name}', name);
   el.textContent = text;
   const fakebox = document.getElementById('fakebox');
   if (fakebox) {
