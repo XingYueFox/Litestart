@@ -3782,6 +3782,16 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
   }
 
+  // 设置「增强元素可见性」并同步开关与存储
+  function setEnhancedVisibility(enabled) {
+    const next = !!enabled;
+    if (enhancedVisibility === next) return;
+    enhancedVisibility = next;
+    Storage.set('ntp_enhanced_visibility', next);
+    if (toggleEnhancedVisibility) toggleEnhancedVisibility.checked = next;
+    applyEnhancedVisibility();
+  }
+
   // 背景关闭时，依赖背景的设置（选择图片 / 在线内容）整体置灰且不可交互
   // 深色模式边角晕影：只切换 body 上的标记，具体遮罩在 CSS 里换掉 radial 那层
   function applyBgVignette() {
@@ -4575,6 +4585,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
         customWallpaperData = null;
       }
       updateWallpaperFileRow();
+      setEnhancedVisibility(false);
       if (hadWallpaper) {
         await saveWallpaperData(null);
         resetBgVignette();
@@ -4619,14 +4630,14 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     return typeof v === 'string' ? v : '';
   }
 
-  // 壁纸切换后的统一收尾：确保背景开启，并刷新渲染与文案
-  // 注：这里不自动改动「增强元素可见性」等其它附加设置，任何来源的壁纸都只切壁纸本身。
+  // 非默认壁纸生效后的统一收尾：确保背景与增强元素可见性开启，复位边角晕影并刷新渲染
   function commitWallpaperAsActive() {
     if (!bgEnabled) {
       bgEnabled = true;
       Storage.set('ntp_bg_enabled', true);
     }
     resetBgVignette();
+    setEnhancedVisibility(true);
     applyBackgroundState();
     if (toggleBgSwitch) toggleBgSwitch.checked = true;
     refreshMdColorFromWallpaper();
