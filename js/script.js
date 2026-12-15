@@ -68,7 +68,7 @@ const i18nData = {
     xingyuefox: '星月_Fox',
     AomiRaku: '羽梦千景',
     aboutTitle: '关于 Litestart',
-    download: '下载',
+    download: '前往下载',
     skipThisUpdate: '暂时忽略',
     updateAvailable: '可用更新',
     aboutDesc: '一个简洁、快速的浏览器起始页。',
@@ -266,7 +266,7 @@ const i18nData = {
     xingyuefox: '星月_Fox',
     AomiRaku: '羽梦千景',
     aboutTitle: '關於 Litestart',
-    download: '下載',
+    download: '前往下載',
     skipThisUpdate: '暫時忽略',
     updateAvailable: '可用更新',
     aboutDesc: '一個簡潔、快速的瀏覽器起始頁。',
@@ -450,7 +450,7 @@ const i18nData = {
     xingyuefox: 'XingYue_Fox',
     AomiRaku: 'Raku Inkyetta',
     aboutTitle: 'About Litestart',
-    download: 'Download',
+    download: 'Go to Download',
     skipThisUpdate: 'Pause for today',
     updateAvailable: 'Update available',
     aboutDesc: 'A simple and fast browser start page.',
@@ -634,7 +634,7 @@ const i18nData = {
     xingyuefox: 'XingYue_Fox',
     AomiRaku: 'Raku Inkyetta',
     aboutTitle: 'Litestart について',
-    download: 'ダウンロード',
+    download: 'ダウンロードへ',
     skipThisUpdate: '今日は表示しない',
     updateAvailable: 'アップデートがあります',
     aboutDesc: 'シンプルで高速なブラウザスタートページです。',
@@ -818,7 +818,7 @@ const i18nData = {
     xingyuefox: 'XingYue_Fox',
     AomiRaku: 'Raku Inkyetta',
     aboutTitle: 'О Litestart',
-    download: 'Скачать',
+    download: 'Перейти к загрузке',
     skipThisUpdate: 'Отложить до завтра',
     updateAvailable: 'Доступно обновление',
     aboutDesc: 'Простая и быстрая страница запуска браузера.',
@@ -2702,8 +2702,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // 按「发生日」而非固定 24 小时计算，跨天零点即恢复提醒；
   // 记录版本号是为了日后出现更新的版本时不再被旧的忽略状态挡住。
   const UPDATE_SKIP_KEY = 'ntp_update_skipped';
-  // 弹窗内其它浮层的关闭信号：隐藏「暂时忽略」菜单
-  const HIDE_UPDATE_LAYERS_EVT = 'liteStart:hideFloatingLayers';
 
   function getLocalDateStr(d = new Date()) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -2720,65 +2718,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateNotice = document.getElementById('update-notice');
   const updateVersionText = document.getElementById('update-version-text');
   const updateDownloadBtn = document.getElementById('update-download-btn');
-  const updateSplitBtn = document.getElementById('update-split-btn');
-  const updateSplitToggle = document.getElementById('update-split-toggle');
-  const updateSkipMenu = document.getElementById('update-skip-menu');
   const updateSkipBtn = document.getElementById('update-skip-btn');
-
-  // 下载按钮的矩形；用于让下拉菜单与其左边缘对齐
-  function updateDownloadRect() {
-    const el = updateDownloadBtn || updateSplitToggle || updateSplitBtn;
-    return el.getBoundingClientRect();
-  }
-
-  // 下拉菜单：左边缘与「下载」按钮对齐，垂直方向贴着整个拆分按钮下方
-  function positionUpdateSkipMenu() {
-    if (!updateSkipMenu || !updateSplitToggle) return;
-    const menuW = Math.max(updateSkipMenu.offsetWidth || 0, updateSplitBtn?.offsetWidth || 100);
-    const h = updateDownloadRect();
-    const anchor = updateSplitBtn || updateSplitToggle;
-    const r = anchor.getBoundingClientRect();
-    const menuH = updateSkipMenu.offsetHeight || 40;
-    const gap = 4;
-    // 与下载按钮左边缘对齐；右侧贴边时向左回收，不越出视口
-    const left = Math.max(8, Math.min(h.left, window.innerWidth - menuW - 8));
-    updateSkipMenu.style.minWidth = `${Math.round(menuW)}px`;
-    updateSkipMenu.style.left = `${Math.round(left)}px`;
-    const below = r.bottom + gap;
-    if (below + menuH > window.innerHeight - 8 && r.top - gap - menuH > 8) {
-      updateSkipMenu.style.top = `${Math.round(r.top - gap - menuH)}px`;
-    } else {
-      updateSkipMenu.style.top = `${Math.round(below)}px`;
-    }
-  }
-
-  function openUpdateSkipMenu() {
-    if (!updateSkipMenu) return;
-    updateSkipMenu.classList.add('active');
-    updateSplitToggle?.setAttribute('aria-expanded', 'true');
-    positionUpdateSkipMenu();
-    updateSkipBtn?.focus({ preventScroll: true });
-  }
-
-  function closeUpdateSkipMenu() {
-    if (!updateSkipMenu?.classList.contains('active')) return;
-    updateSkipMenu.classList.remove('active');
-    updateSplitToggle?.setAttribute('aria-expanded', 'false');
-  }
 
   async function refreshUpdateNotice() {
     if (!updateNotice) return;
     updateNotice.style.display = 'none';   // 先隐藏，避免上次结果残留
-    closeUpdateSkipMenu();
 
-    // 设计约定：不主动打扰用户。既不在没有新版本时提示，也不提示
-    // 检查失败（断网、GitHub 限流 403 等）——失败就是安静地什么都不显示。
+    // 仅在存在未忽略的新版本时展示提示，检查失败或无更新时保持隐藏
     const result = await checkForUpdate();
     if (!result?.hasUpdate) return;
 
     const skippedVersion = getSkippedUpdateVersion();
     if (skippedVersion !== null && skippedVersion === result.latest) {
-      // 今天已选择暂时忽略：不展示更新框
       return;
     }
 
@@ -2787,36 +2738,12 @@ document.addEventListener('DOMContentLoaded', () => {
     updateNotice.style.display = 'flex';
   }
 
-  updateSplitToggle?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (updateSkipMenu?.classList.contains('active')) {
-      closeUpdateSkipMenu();
-    } else {
-      openUpdateSkipMenu();
-    }
-  });
-
-  // 「暂时忽略」：记录今天已忽略该版本，收起提示框
+  // 「暂时忽略」：记录今天已忽略该版本并收起提示框
   updateSkipBtn?.addEventListener('click', () => {
-    // 版本号形如「1.8.10 (261026)」，取第一段即可
     const ver = (updateVersionText?.textContent || '').trim().split(' ')[0];
     Storage.set(UPDATE_SKIP_KEY, { date: getLocalDateStr(), version: ver });
-    closeUpdateSkipMenu();
     if (updateNotice) updateNotice.style.display = 'none';
   });
-
-  // 点其它位置 / Esc / 窗口尺寸变化时收起菜单
-  document.addEventListener('click', (e) => {
-    if (!updateSkipMenu?.classList.contains('active')) return;
-    if (e.target instanceof Element &&
-        (e.target.closest('#update-skip-menu') || e.target.closest('#update-split-toggle'))) return;
-    closeUpdateSkipMenu();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeUpdateSkipMenu();
-  });
-  window.addEventListener('resize', closeUpdateSkipMenu);
-  window.addEventListener(HIDE_UPDATE_LAYERS_EVT, closeUpdateSkipMenu);
 
   function openAboutModal() {
     popoverMenu?.classList.remove('active');
@@ -2833,7 +2760,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btn-about-close')?.addEventListener('click', () => {
     document.getElementById('modal-about')?.classList.remove('active');
-    closeUpdateSkipMenu();
   });
 
   // 点击遮罩层关闭
@@ -2841,7 +2767,6 @@ document.addEventListener('DOMContentLoaded', () => {
   modalAbout?.addEventListener('click', (e) => {
     if (e.target === modalAbout) {
       modalAbout.classList.remove('active');
-      closeUpdateSkipMenu();
     }
   });
   //关于弹窗（结束）
@@ -4778,8 +4703,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     modalOnlineWallpaper?.classList.add('active');
     setTimeout(() => {
       inputOnlineUrl?.focus();
-      // 关于页「更新」菜单是 fixed 定位，弹窗叠上来后需收起，避免残留在上层
-      window.dispatchEvent(new Event(HIDE_UPDATE_LAYERS_EVT));
     }, 50);
   }
 
@@ -6561,7 +6484,6 @@ function onDrop(e) {
       closeCustomEngineModal();
     } else if (modalAbout?.classList.contains('active')) {
       modalAbout.classList.remove('active');
-      closeUpdateSkipMenu();
     } else if (modalResetConfirm?.classList.contains('active')) {
       modalResetConfirm.classList.remove('active');
     } else if (modalManageProfiles?.classList.contains('active')) {

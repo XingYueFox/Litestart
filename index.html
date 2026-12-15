@@ -1728,11 +1728,13 @@
       padding: 2px 6px;
       margin: 0;
       border-radius: 5px;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       line-height: 1.4;
       color: var(--accent-foreground-rest);
       text-decoration: none;
+      white-space: nowrap;
       transition: background-color 0.08s ease, transform 0.08s ease;
     }
 
@@ -1827,7 +1829,7 @@
     }
 
     .about-dialog .update-notice {
-      margin: 20px 12px 0;
+      margin: 0;
     }
 
     .about-meta {
@@ -3248,13 +3250,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       padding: 12px 16px;
       margin: 0 0 16px 0;
-      border: 1px solid var(--settings-card-border);
+      border: none;
       border-radius: 8px;
       background-color: var(--neutral-fill-rest);
-      position: relative;              /* 下拉菜单定位基准 */
     }
 
     .update-notice-info {
@@ -3276,75 +3278,20 @@
       color: var(--settings-text-secondary);
     }
 
-    /* ===== 拆分按钮：左侧主操作 + 右侧下拉箭头 ===== */
-    .update-split-btn {
+    .update-notice-actions {
       display: flex;
-      align-items: stretch;
-      flex: 0 0 auto;
-      height: 28px;
-      border-radius: 6px;
-      background-color: var(--btn-primary-bg);
-      overflow: hidden;
-      transition: transform 0.08s ease;
-    }
-
-    .update-split-btn:has(> :active) {
-      transform: scale(0.96);
-    }
-
-    /* 左侧「下载」按钮：高 28px、左右内边距 16px、字号 13px */
-    .update-split-main {
-      flex: 0 0 auto;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 0 16px;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .btn.update-action-btn {
+      box-sizing: border-box;
+      height: 30px;
+      padding: 0 12px;
       font-size: 13px;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--btn-primary-text);
       text-decoration: none;
       white-space: nowrap;
-      transition: background-color 0.08s ease;
-    }
-
-    .update-split-main:hover {
-      background-color: var(--btn-primary-hover);
-    }
-
-    /* 竖分隔线：夹在「下载」与下拉按钮之间，不占两侧按钮的宽度 */
-    .update-split-sep {
-      flex: 0 0 1px;
-      align-self: stretch;
-      background-color: var(--btn-primary-text);
-      opacity: 0.2;
-    }
-
-    .update-split-toggle {
-      flex: 0 0 26px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      border: none;
-      background-color: transparent;
-      color: var(--btn-primary-text);
-      cursor: pointer;
-      transition: background-color 0.08s ease;
-    }
-
-    .update-split-toggle:hover {
-      background-color: var(--btn-primary-hover);
-    }
-
-    .update-split-toggle svg {
-      width: 12px;
-      height: 12px;
-      transition: transform 0.08s ease;
-    }
-
-    .update-split-toggle[aria-expanded="true"] svg {
-      transform: rotate(180deg);
     }
     /* ===== 设置面板内的二级页面（背景 / 布局） ===== */
 
@@ -3484,7 +3431,6 @@
     .md-swatch,
     .icon-preset-item,
     .suggestion-fill,
-    .update-split-btn,
     .ui-link,
     .form-row .custom-select-display {
       will-change: transform;
@@ -3498,7 +3444,6 @@
       .md-swatch,
       .icon-preset-item,
       .suggestion-fill,
-      .update-split-btn,
       .ui-link,
       .form-row .custom-select-display {
         will-change: auto;
@@ -3509,7 +3454,6 @@
       .md-swatch:active,
       .icon-preset-item:active,
       .suggestion-fill:active,
-      .update-split-btn:has(> :active),
       .ui-link:active,
       .form-row .custom-select-display:active,
       .quicklink-item:active {
@@ -4334,6 +4278,20 @@
     <!-- 关于弹窗 -->
     <div id="modal-about" class="modal-overlay">
       <div class="modal-dialog about-dialog" role="dialog" aria-modal="true" aria-label="关于 Litestart" data-i18n-aria="aboutTitle">
+        <!-- 可用更新提示框 -->
+        <div id="update-notice" class="update-notice" style="display: none;">
+          <div class="update-notice-info">
+            <div class="update-notice-title" data-i18n="updateAvailable">可用更新</div>
+            <div class="update-notice-version">
+              <span>Litestart <span id="update-version-text"></span></span>
+            </div>
+          </div>
+          <div class="update-notice-actions">
+            <button type="button" id="update-skip-btn" class="ui-link" data-i18n="skipThisUpdate">暂时忽略</button>
+            <a id="update-download-btn" class="btn btn-primary update-action-btn" href="#" target="_blank" rel="noopener" data-i18n="download">前往下载</a>
+          </div>
+        </div>
+
         <div class="about-hero">
           <svg class="about-icon" width="80" height="80" viewBox="0 0 600 600" fill="none" role="img" aria-label="Litestart" data-tooltip="Litestart~" data-tooltip-placement="cursor-once" xmlns="http://www.w3.org/2000/svg">
             <path class="about-icon-bg" d="M0 160C0 103.995 0 75.9921 10.8993 54.6009C20.4867 35.7847 35.7847 20.4867 54.6009 10.8993C75.9921 0 103.995 0 160 0H440C496.005 0 524.008 0 545.399 10.8993C564.215 20.4867 579.513 35.7847 589.101 54.6009C600 75.9921 600 103.995 600 160V440C600 496.005 600 524.008 589.101 545.399C579.513 564.215 564.215 579.513 545.399 589.101C524.008 600 496.005 600 440 600H160C103.995 600 75.9921 600 54.6009 589.101C35.7847 579.513 20.4867 564.215 10.8993 545.399C0 524.008 0 496.005 0 440V160Z"/>
@@ -4346,33 +4304,6 @@
           <h2 class="about-name" data-tooltip="Litestart~" data-tooltip-placement="cursor-once">Litestart</h2>
           <p class="about-desc" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
           <p class="about-version"><span data-i18n="litever">版本：27.0.278</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-15</span></p>
-        </div>
-
-        <!-- 可用更新提示框 -->
-        <div id="update-notice" class="update-notice" style="display: none;">
-          <div class="update-notice-info">
-            <div class="update-notice-title" data-i18n="updateAvailable">可用更新</div>
-            <div class="update-notice-version">
-              <span>Litestart <span id="update-version-text"></span></span>
-            </div>
-          </div>
-          <!-- 拆分按钮：左侧下载，右侧下拉箭头 -->
-          <div id="update-split-btn" class="update-split-btn">
-            <a id="update-download-btn" class="update-split-main" href="#" target="_blank" rel="noopener">
-              <span data-i18n="download">下载</span>
-            </a>
-            <span class="update-split-sep" aria-hidden="true"></span>
-            <button type="button" id="update-split-toggle" class="update-split-toggle"
-                    aria-haspopup="true" aria-expanded="false" aria-controls="update-skip-menu">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z"/>
-              </svg>
-            </button>
-          </div>
-          <!-- 下拉菜单：复用 .context-menu 样式，由 JS 定位到按钮下方 -->
-          <div id="update-skip-menu" class="context-menu" role="menu" aria-labelledby="update-split-toggle">
-            <button type="button" id="update-skip-btn" class="context-menu-item" role="menuitem" data-i18n="skipThisUpdate">暂时忽略</button>
-          </div>
         </div>
 
         <div class="about-meta">
