@@ -166,7 +166,9 @@ const i18nData = {
     enterUrl: '输入图片或视频URL',
     bing: 'Bing',
     forceBingCN: '使用必应中国版',
-    forceBingCNDesc: '<b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。',
+    forceBingCNDesc: '<b>开启</b>：强制使用必应中国版。<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com，从而获得更加本地化的搜索结果。',
+    showBingCNInMenu: '在功能菜单中显示必应中国版开关',
+    showBingCNInMenuDesc: '打开后，若搜索引擎为 Bing，功能菜单中也会显示“使用必应中国版”开关。',
     enhancedVisibility: '增强元素可见性',
     enhancedBlur: '衬底启用模糊',
     bgVignette: '深色模式边角晕影',
@@ -178,6 +180,12 @@ const i18nData = {
     addlink: '添加',
 
     // 其他设置
+    otherSectionSearch: '搜索',
+    emptySearchHome: '空白搜索框访问搜索引擎主页',
+    emptySearchHomeDesc: '搜索框为空白时按下回车，访问当前搜索引擎主页。',
+    emptySearchHomeNoticeTitle: '访问搜索引擎主页',
+    emptySearchHomeNoticeDesc: '您刚刚在空白搜索框时按下了回车。此操作将会访问当前搜索引擎的主页。<br>您可以在 设置 &gt; 其他设置 中关闭此功能。',
+    confirmOk: '确定',
     backupAndReset: '备份与重置',
     manageProfiles: '配置备份与恢复',
     resetAction: '重置',
@@ -356,7 +364,9 @@ const i18nData = {
     imageOrVideoUrl: '圖片或影片網址',
     enterUrl: '輸入圖片或影片網址',
     forceBingCN: '使用必應中國版',
-    forceBingCNDesc: '<b>開啟</b>：強制使用必應中國版<br><b>關閉</b>：根據網路環境自動選擇。<br>此選項可以避免代理設定導致 www.bing.com 無法自動跳轉到 cn.bing.com。',
+    forceBingCNDesc: '<b>開啟</b>：強制使用必應中國版。<br><b>關閉</b>：根據網路環境自動選擇。<br>此選項可以避免代理設定導致 www.bing.com 無法自動跳轉到 cn.bing.com，從而獲得更加在地化的搜尋結果。',
+    showBingCNInMenu: '在功能選單中顯示必應中國版開關',
+    showBingCNInMenuDesc: '開啟後，若搜尋引擎為 Bing，功能選單中也會顯示「使用必應中國版」開關。',
     enhancedVisibility: '增強元素可見性',
     enhancedBlur: '襯底啟用模糊',
     bgVignette: '深色模式邊角暈影',
@@ -366,6 +376,12 @@ const i18nData = {
     gotIt: '好',
     enhancedBlurTip: '此選項可能會對裝置耗電有輕微影響。',
     addlink: '新增',
+    otherSectionSearch: '搜尋',
+    emptySearchHome: '空白搜尋框造訪搜尋引擎主頁',
+    emptySearchHomeDesc: '搜尋框為空白時按下 Enter，造訪目前搜尋引擎主頁。',
+    emptySearchHomeNoticeTitle: '造訪搜尋引擎主頁',
+    emptySearchHomeNoticeDesc: '您剛剛在空白搜尋框時按下了 Enter。此操作將會造訪目前搜尋引擎的主頁。<br>您可以在 設定 &gt; 其他設定 中關閉此功能。',
+    confirmOk: '確定',
     backupAndReset: '備份與重設',
     manageProfiles: '設定備份與還原',
     resetAction: '重設',
@@ -532,7 +548,9 @@ const i18nData = {
     imageOrVideoUrl: 'Image or video URL',
     enterUrl: 'Enter image or video URL',
     forceBingCN: 'Use Bing China',
-    forceBingCNDesc: '<b>On</b>: Forces cn.bing.com<br><b>Off</b>: Automatically selects based on network conditions.<br>This option prevents proxy settings from interfering with automatic redirection of www.bing.com to cn.bing.com.',
+    forceBingCNDesc: '<b>On</b>: Forces cn.bing.com.<br><b>Off</b>: Automatically selects based on network conditions.<br>This option prevents proxy settings from interfering with automatic redirection of www.bing.com to cn.bing.com, providing more localized search results.',
+    showBingCNInMenu: 'Show Bing China toggle in menu',
+    showBingCNInMenuDesc: 'When enabled and Bing is the search engine, the "Use Bing China" toggle also appears in the quick menu.',
     enhancedVisibility: 'Enhance Element Visibility',
     enhancedBlur: 'Enable backdrop blur',
     bgVignette: 'Dark mode vignette',
@@ -542,6 +560,12 @@ const i18nData = {
     gotIt: 'OK',
     enhancedBlurTip: 'This option may slightly increase power consumption.',
     addlink: 'Add',
+    otherSectionSearch: 'Search',
+    emptySearchHome: 'Open homepage on empty search',
+    emptySearchHomeDesc: 'Press Enter in an empty search box to open the current search engine homepage.',
+    emptySearchHomeNoticeTitle: 'Visit Search Engine Homepage',
+    emptySearchHomeNoticeDesc: 'You just pressed Enter in an empty search box. This will open the current search engine\'s homepage.<br>You can turn this off in Settings &gt; Other settings.',
+    confirmOk: 'OK',
     backupAndReset: 'Backup & Reset',
     manageProfiles: 'Backup & Restore',
     resetAction: 'Reset',
@@ -708,7 +732,9 @@ const i18nData = {
     imageOrVideoUrl: '画像または動画のURL',
     enterUrl: '画像または動画のURLを入力',
     forceBingCN: 'Bing中国版を使用',
-    forceBingCNDesc: '<b>ON</b>：cn.bing.com を強制使用<br><b>OFF</b>：ネットワーク環境に応じて自動的に選択<br>このオプションにより、プロキシ設定による www.bing.com から cn.bing.com への自動リダイレクトの妨げを防ぎます。',
+    forceBingCNDesc: '<b>ON</b>：cn.bing.com を強制使用。<br><b>OFF</b>：ネットワーク環境に応じて自動的に選択。<br>このオプションにより、プロキシ設定による www.bing.com から cn.bing.com への自動リダイレクトの妨げを防ぎ、より地域に最適化された検索結果を得ることができます。',
+    showBingCNInMenu: '機能メニューに Bing 中国版スイッチを表示',
+    showBingCNInMenuDesc: 'オンにすると、検索エンジンが Bing のときに機能メニューにも「Bing中国版を使用」スイッチが表示されます。',
     enhancedVisibility: '要素の視認性を向上',
     enhancedBlur: '下地のぼかしを有効化',
     bgVignette: 'ダークモードのビネット',
@@ -718,6 +744,12 @@ const i18nData = {
     gotIt: 'OK',
     enhancedBlurTip: 'このオプションは消費電力にわずかな影響を与える可能性があります。',
     addlink: '追加',
+    otherSectionSearch: '検索',
+    emptySearchHome: '空欄で検索エンジンのホームを開く',
+    emptySearchHomeDesc: '検索ボックスが空の状態で Enter キーを押すと、現在の検索エンジンのホームページを開きます。',
+    emptySearchHomeNoticeTitle: '検索エンジンのホームページへ移動',
+    emptySearchHomeNoticeDesc: '空の検索ボックスで Enter キーが押されました。この操作により、現在の検索エンジンのホームページが開きます。<br>この機能は「設定 &gt; その他の設定」からオフにできます。',
+    confirmOk: 'OK',
     backupAndReset: 'バックアップとリセット',
     manageProfiles: 'バックアップと復元',
     resetAction: 'リセット',
@@ -883,7 +915,9 @@ const i18nData = {
     imageOrVideoUrl: 'URL изображения или видео',
     enterUrl: 'Введите URL изображения или видео',
     forceBingCN: 'Использовать Bing China',
-    forceBingCNDesc: '<b>Вкл.</b>: Принудительно использует cn.bing.com<br><b>Выкл.</b>: Автоматический выбор в зависимости от сетевых условий<br>Этот параметр предотвращает проблемы с прокси, мешающие автоматическому редиректу www.bing.com на cn.bing.com.',
+    forceBingCNDesc: '<b>Вкл.</b>: Принудительно использует cn.bing.com.<br><b>Выкл.</b>: Автоматический выбор в зависимости от сетевых условий.<br>Этот параметр предотвращает проблемы с прокси, мешающие автоматическому редиректу www.bing.com на cn.bing.com, и помогает получать более локализованные результаты поиска.',
+    showBingCNInMenu: 'Показывать переключатель Bing China в меню',
+    showBingCNInMenuDesc: 'Если включено и выбран поиск Bing, переключатель «Использовать Bing China» также отображается в меню функций.',
     enhancedVisibility: 'Повысить видимость элементов',
     enhancedBlur: 'Размытие подложки',
     bgVignette: 'Виньетка тёмной темы',
@@ -893,6 +927,12 @@ const i18nData = {
     gotIt: 'Хорошо',
     enhancedBlurTip: 'Эта опция может незначительно увеличить энергопотребление.',
     addlink: 'Добавить',
+    otherSectionSearch: 'Поиск',
+    emptySearchHome: 'Главная страница при пустом поиске',
+    emptySearchHomeDesc: 'Нажмите Enter в пустой поисковой строке, чтобы открыть главную страницу текущей поисковой системы.',
+    emptySearchHomeNoticeTitle: 'Переход на главную страницу поисковика',
+    emptySearchHomeNoticeDesc: 'Вы нажали Enter в пустой поисковой строке. Это действие откроет главную страницу текущей поисковой системы.<br>Эту функцию можно отключить в разделе «Настройки &gt; Другие настройки».',
+    confirmOk: 'ОК',
     backupAndReset: 'Резервное копирование и сброс',
     manageProfiles: 'Резервное копирование и восстановление',
     resetAction: 'Сброс',
@@ -1038,7 +1078,7 @@ function applyLanguage(langConfig) {
     // 全站 data-tooltip 元素统一使用公用工具提示样式
     bindDelegatedTooltip(document, {
       itemSelector: '[data-tooltip]',
-      delay: 600,
+      delay: 1000,
       getContent: (item) => {
         if (item.classList.contains('header-button') && item.classList.contains('active')) return '';
         return (item.getAttribute('data-tooltip') || '').trim();
@@ -2050,7 +2090,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnEditEngine = document.getElementById('btn-edit-engine');
   const forceBingCNRow = document.getElementById('force-bing-cn-row');
   const toggleForceBingCN = document.getElementById('toggle-force-bing-cn');
+  const toggleForceBingCNOther = document.getElementById('toggle-force-bing-cn-other');
+  const toggleShowBingCNInMenu = document.getElementById('toggle-show-bing-cn-in-menu');
   const toggleHistorySwitch = document.getElementById('toggle-history-switch');
+  const toggleEmptySearchHome = document.getElementById('toggle-empty-search-home');
+  const modalEmptySearchHome = document.getElementById('modal-empty-search-home');
+  const btnEmptySearchHomeOk = document.getElementById('btn-empty-search-home-ok');
   const selectQuicklinks = document.getElementById('select-quicklinks');
   const selectQuicklinkPosition = document.getElementById('select-quicklink-position');
   const quicklinksElem = document.getElementById('quicklinks');
@@ -3524,9 +3569,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     setPanelItemVisible(btnEditEngine, engine === 'custom');
   }
 
-  // 根据当前引擎决定是否显示"使用必应中国版"选项行
+  // 根据设置与当前引擎决定是否在功能菜单中显示「使用必应中国版」选项行
   function updateForceBingCNRow(engine) {
-    setPanelItemVisible(forceBingCNRow, engine === 'bing');
+    setPanelItemVisible(forceBingCNRow, showForceBingCNInMenu && engine === 'bing');
   }
 
     // 时间开关相关函数
@@ -3623,6 +3668,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   }
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
   let forceBingCN = Storage.get('ntp_force_bing_cn', false);
+  let showForceBingCNInMenu = Storage.get('ntp_show_bing_cn_in_menu', true);
+  let emptySearchHomeEnabled = Storage.get('ntp_empty_search_home', true);
+  const EMPTY_SEARCH_HOME_NOTICED_KEY = 'ntp_empty_search_home_noticed';
+  let pendingEmptySearchHomeUrl = null;
   
   let bgEnabled = Storage.get('ntp_bg_enabled', false);
   let customWallpaperData = null;
@@ -3690,6 +3739,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   if (selectQuicklinks) selectQuicklinks.value = savedQuicklinksRow;
   if (toggleHistorySwitch) toggleHistorySwitch.checked = historyEnabled;
   if (toggleForceBingCN) toggleForceBingCN.checked = forceBingCN;
+  if (toggleForceBingCNOther) toggleForceBingCNOther.checked = forceBingCN;
+  if (toggleShowBingCNInMenu) toggleShowBingCNInMenu.checked = showForceBingCNInMenu;
+  if (toggleEmptySearchHome) toggleEmptySearchHome.checked = emptySearchHomeEnabled;
   if (toggleEnhancedVisibility) toggleEnhancedVisibility.checked = enhancedVisibility;
   if (toggleEnhancedBlur) toggleEnhancedBlur.checked = enhancedBlur;
   if (toggleBgVignette) toggleBgVignette.checked = bgVignette;
@@ -4270,6 +4322,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_md_seed',
     'ntp_search_visible',
     'ntp_force_bing_cn',
+    'ntp_show_bing_cn_in_menu',
+    'ntp_empty_search_home',
+    'ntp_empty_search_home_noticed',
     'ntp_bg_enabled',
     'ntp_enhanced_visibility',
     'ntp_enhanced_blur',
@@ -5091,9 +5146,20 @@ inputOnlineUrl?.addEventListener('input', () => {
     }
   });
 
-  toggleForceBingCN?.addEventListener('change', (e) => {
+  function onForceBingCNToggle(e) {
     forceBingCN = e.target.checked;
     Storage.set('ntp_force_bing_cn', forceBingCN);
+    if (toggleForceBingCN) toggleForceBingCN.checked = forceBingCN;
+    if (toggleForceBingCNOther) toggleForceBingCNOther.checked = forceBingCN;
+  }
+
+  toggleForceBingCN?.addEventListener('change', onForceBingCNToggle);
+  toggleForceBingCNOther?.addEventListener('change', onForceBingCNToggle);
+
+  toggleShowBingCNInMenu?.addEventListener('change', (e) => {
+    showForceBingCNInMenu = e.target.checked;
+    Storage.set('ntp_show_bing_cn_in_menu', showForceBingCNInMenu);
+    updateForceBingCNRow(selectEngine ? selectEngine.value : 'bing');
   });
 
   btnEditEngine?.addEventListener('click', () => {
@@ -5104,6 +5170,19 @@ inputOnlineUrl?.addEventListener('input', () => {
     historyEnabled = e.target.checked;
     Storage.set('ntp_history_enabled', historyEnabled);
     fetchAndShowSuggestions();
+  });
+
+  toggleEmptySearchHome?.addEventListener('change', (e) => {
+    emptySearchHomeEnabled = e.target.checked;
+    Storage.set('ntp_empty_search_home', emptySearchHomeEnabled);
+  });
+
+  btnEmptySearchHomeOk?.addEventListener('click', () => {
+    Storage.set(EMPTY_SEARCH_HOME_NOTICED_KEY, true);
+    modalEmptySearchHome?.classList.remove('active');
+    const targetUrl = pendingEmptySearchHomeUrl || getEngineHomeUrl(selectEngine ? selectEngine.value : 'bing');
+    pendingEmptySearchHomeUrl = null;
+    window.location.href = targetUrl;
   });
 
   selectQuicklinks?.addEventListener('change', (e) => {
@@ -6464,6 +6543,7 @@ function onDrop(e) {
   // 模态弹窗 Escape 关闭（按叠放优先级处理，避免穿透到底层设置面板）
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    if (modalEmptySearchHome?.classList.contains('active')) return;
     if (document.querySelector('.custom-select-dropdown.active')) return;
     if (modalRestoreWarn?.classList.contains('active')) {
       modalRestoreWarn.classList.remove('active');
@@ -6913,6 +6993,26 @@ function onDrop(e) {
     searchInput?.focus();
   });
 
+  // 键盘 Tab 选中搜索框后保持默认态，按回车进入输入态
+  fakebox?.addEventListener('keydown', (e) => {
+    if (e.target === fakebox && e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      searchInput?.focus();
+    }
+  });
+
+  // 页面默认态（无元素获焦且无浮层展开）按回车直接进入搜索输入态
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing || e.defaultPrevented) return;
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (!searchVisible || !searchInput) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== document.documentElement) return;
+    if (document.querySelector('.modal-overlay.active, .popover-panel.active, .context-menu.active, .custom-select-dropdown.active')) return;
+    e.preventDefault();
+    searchInput.focus();
+  });
+
   // 建议面板内按下不抢走输入框焦点，保证点击条目、填入、删除按钮能正常触发
   document.getElementById('suggestions-box')?.addEventListener('mousedown', (e) => {
     e.preventDefault();
@@ -7011,6 +7111,16 @@ searchInput?.addEventListener('input', () => {
     closeSuggestions();
 
     if (!query) {
+      if (!emptySearchHomeEnabled) {
+        searchInput?.blur();
+        return;
+      }
+      if (!Storage.get(EMPTY_SEARCH_HOME_NOTICED_KEY, false)) {
+        pendingEmptySearchHomeUrl = getEngineHomeUrl(engine);
+        searchInput?.blur();
+        modalEmptySearchHome?.classList.add('active');
+        return;
+      }
       window.location.href = getEngineHomeUrl(engine);
       return;
     }

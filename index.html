@@ -569,11 +569,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px 14px 12px;
+      padding: 16px 16px 16px 12px;
     }
 
     .settings-title {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 600;
       line-height: 1.3;
       padding-bottom: 1px;
@@ -877,11 +877,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       box-sizing: border-box;
       width: 100%;
-      min-height: 40px;
+      min-height: 44px;
       margin: 0;
-      padding: 0 12px;
+      padding: 8px 12px;
       border-radius: 0;
     }
 
@@ -889,7 +890,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      min-width: 0;
+      font-size: 14px;
+      line-height: 1.4;
       color: var(--settings-text-primary);
       font-weight: 500;
     }
@@ -898,9 +901,31 @@
       flex-shrink: 0;
     }
 
+    /* 带描述的设置行：左侧标题与描述纵向排列 */
+    .setting-row-with-desc {
+      padding: 10px 12px;
+      gap: 12px;
+    }
+
+    .setting-label-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--settings-text-secondary);
+      font-weight: 400;
+      word-break: break-all;
+    }
+
     .switch-container {
       display: flex;
       align-items: center;
+      flex-shrink: 0;
     }
 
     /* 开关：胶囊轨道 + 圆形手柄 */
@@ -1295,14 +1320,21 @@
     /* 行内的跳转按钮：占据分隔线左侧的全部空间 */
     /* 行内的跳转按钮：占据分隔线左侧的全部空间 */
     /* 行内的跳转按钮：占据分隔线左侧全部空间 */
+    .setting-row:has(> .settings-nav-row) {
+      padding-top: 0;
+      padding-bottom: 0;
+      gap: 0;
+    }
+
     .setting-row > .settings-nav-row {
       flex: 1 1 0%;
+      align-self: stretch;
       min-width: 0;
-      min-height: 40px;
+      min-height: 44px;
       /* 负外边距抵消行 12px 内边距与分隔线 12px 间距：
          hover 底色左顶卡片边缘、右顶分隔线，内容位置由内边距保持 */
       margin: 0 -12px;
-      padding: 0 12px;
+      padding: 8px 12px;
       border: none;
       border-radius: 0;
       background-color: transparent;
@@ -1320,17 +1352,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      min-height: 40px;
+      min-height: 44px;
       margin: 0;
-      padding: 0 12px;
+      padding: 8px 12px;
       border: none;
       border-radius: 0;
       background-color: transparent;
       color: var(--settings-text-primary);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
       text-align: start;
       cursor: pointer;
@@ -1978,11 +2011,11 @@
     }
 
 
-    #search-container:focus-within {
+    #search-container:has(#search-input:focus) {
       width: calc(var(--search-width) + 36px);
     }
 
-    #search-container.suggestions-open, #search-container:focus-within {
+    #search-container.suggestions-open, #search-container:has(#search-input:focus) {
       z-index: 15;
     }
 
@@ -2027,7 +2060,7 @@
     }
 
     /* 聚焦时从指针位置放大并渐隐，作为选中反馈 */
-    #fakebox:focus-within::before {
+    #fakebox:has(#search-input:focus)::before {
       animation: search-glow-burst 0.8s ease-out forwards;
     }
 
@@ -2042,17 +2075,17 @@
       }
     }
     /* 悬停时底色做极轻微的深浅偏移 */
-    #fakebox:hover:not(:focus-within) {
+    #fakebox:hover:not(:has(#search-input:focus)) {
       background-color: var(--search-box-hover-bg);
     }
 
     /* 无背景浅色模式下改用固定悬停底色 */
-    :root[data-theme="light"] body:not(.bg-enabled) #fakebox:hover:not(:focus-within) {
+    :root[data-theme="light"] body:not(.bg-enabled) #fakebox:hover:not(:has(#search-input:focus)) {
       background-color: var(--plain-search-hover-bg);
     }
 
 
-    #fakebox:hover:not(:focus-within)::before {
+    #fakebox:hover:not(:has(#search-input:focus))::before {
       opacity: 1;
     }
 
@@ -2106,16 +2139,16 @@
       display: none;
     }
 
-    #fakebox:focus-within #search-input {
+    #fakebox:has(#search-input:focus) #search-input {
       opacity: 1;
     }
 
-    #fakebox:focus-within #placeholder {
+    #fakebox:has(#search-input:focus) #placeholder {
       display: none;
     }
 
     /* 选中态：阴影范围更大、透明度略高 */
-    #search-container:focus-within #fakebox {
+    #search-container:has(#search-input:focus) #fakebox {
       box-shadow: var(--search-box-shadow-active);
     }
 
@@ -2518,7 +2551,7 @@
       color: var(--settings-text-primary);
       /* 显式取全局字体：本菜单挂在 <body> 下，而全局字体只设在 ntp-shell 上，inherit 拿不到 */
       font-family: var(--font-family);
-      font-size: 13px;
+      font-size: 14px;
       text-align: left;
       white-space: nowrap;
       cursor: pointer;
@@ -3335,7 +3368,7 @@
       align-items: center;
       justify-content: flex-start;
       gap: 8px;
-      min-height: 60px;
+      min-height: 64px;
       box-sizing: border-box;
     }
 
@@ -3365,16 +3398,8 @@
 
     /* 二级页标题栏里的返回按钮 */
     .settings-back-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    /* 路径本身是细线条，叠加同色描边加粗 */
-    .settings-back-btn svg path {
-      stroke: currentColor;
-      stroke-width: 18;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 24px;
+      height: 24px;
     }
 
     .settings-back-btn {
@@ -3551,7 +3576,7 @@
                   <span data-i18n="forceBingCN">使用必应中国版</span>
                   <span class="tooltip-icon" tabindex="0">
                     <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 3px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
-                    <span class="tooltip-content" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。</span>
+                    <span class="tooltip-content" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版。<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com，从而获得更加本地化的搜索结果。</span>
                   </span>
                 </div>
                 <div class="switch-container">
@@ -4035,6 +4060,46 @@
                 <h2 class="settings-title" data-i18n="otherSettings">其他设置</h2>
               </div>
               <div class="settings-content">
+                <div class="settings-section-title" data-i18n="otherSectionSearch">搜索</div>
+                <div class="settings-card">
+                  <div class="setting-row setting-row-with-desc">
+                    <div class="setting-label-stack">
+                      <div class="setting-label-group" data-i18n="emptySearchHome">空白搜索框访问搜索引擎主页</div>
+                      <div class="setting-desc" data-i18n="emptySearchHomeDesc">搜索框为空白时按下回车，访问当前搜索引擎主页。</div>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-empty-search-home" checked>
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="setting-row setting-row-with-desc">
+                    <div class="setting-label-stack">
+                      <div class="setting-label-group" data-i18n="forceBingCN">使用必应中国版</div>
+                      <div class="setting-desc" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版。<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com，从而获得更加本地化的搜索结果。</div>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-force-bing-cn-other">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="setting-row setting-row-with-desc">
+                    <div class="setting-label-stack">
+                      <div class="setting-label-group" data-i18n="showBingCNInMenu">在功能菜单中显示必应中国版开关</div>
+                      <div class="setting-desc" data-i18n="showBingCNInMenuDesc">打开后，若搜索引擎为 Bing，功能菜单中也会显示“使用必应中国版”开关。</div>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-show-bing-cn-in-menu" checked>
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="settings-section-title" data-i18n="backupAndReset">备份与重置</div>
                 <div class="settings-card">
                   <!-- 配置备份与恢复 -->
@@ -4064,7 +4129,7 @@
             <div id="placeholder" aria-hidden="true" data-i18n="searchPlaceholder">
               今天想用 Bing 搜索什么？
             </div>
-            <input type="text" id="search-input" aria-label="搜索输入框" autocomplete="off" data-i18n-aria="searchInput">
+            <input type="text" id="search-input" tabindex="-1" aria-label="搜索输入框" autocomplete="off" data-i18n-aria="searchInput">
           </div>
 
           <!-- 搜索推荐与历史词条下拉菜单 -->
@@ -4434,6 +4499,21 @@
         <div class="modal-footer">
           <div class="modal-footer-right">
             <button type="button" id="btn-restore-done-confirm" class="btn btn-primary" data-i18n="refreshNow">立即刷新</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 首次空白搜索框按回车提示弹窗 -->
+    <div id="modal-empty-search-home" class="modal-overlay">
+      <div class="modal-dialog">
+        <div class="modal-header" data-i18n="emptySearchHomeNoticeTitle">访问搜索引擎主页</div>
+        <div class="modal-text">
+          <p style="margin: 0;" data-i18n-html="emptySearchHomeNoticeDesc">您刚刚在空白搜索框时按下了回车。此操作将会访问当前搜索引擎的主页。<br>您可以在 设置 &gt; 其他设置 中关闭此功能。</p>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" id="btn-empty-search-home-ok" class="btn btn-primary" data-i18n="confirmOk">确定</button>
           </div>
         </div>
       </div>
