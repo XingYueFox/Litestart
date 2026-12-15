@@ -1,4 +1,4 @@
-const APP_VERSION = '27.0.275';      // 发行版本
+const APP_VERSION = '27.0.278';      // 发行版本
 const GITHUB_REPO = 'XingYueFox/Litestart';
 
 const logos = {
@@ -73,8 +73,8 @@ const i18nData = {
     updateAvailable: '可用更新',
     aboutDesc: '一个简洁、快速的浏览器起始页。',
     aboutLicenseNotice: '本开源项目采用 Apache License 2.0 协议',
-    litever: '版本：27.0.275',
-    liteverDate: '更新时间：2026-12-14',
+    litever: '版本：27.0.278',
+    liteverDate: '更新时间：2026-12-15',
     searchPlaceholder: '今天想用 {name} 搜索什么？',
     searchPlaceholderNight: '今晚想用 {name} 搜索什么？',
     searchPlaceholderAprilFool: '哼！今天你什么都别想搜！',
@@ -263,8 +263,8 @@ const i18nData = {
     updateAvailable: '可用更新',
     aboutDesc: '一個簡潔、快速的瀏覽器起始頁。',
     aboutLicenseNotice: '本開源專案採用 Apache License 2.0 授權',
-    litever: '版本：27.0.275',
-    liteverDate: '更新時間：2026-12-14',
+    litever: '版本：27.0.278',
+    liteverDate: '更新時間：2026-12-15',
     searchPlaceholder: '今天想用 {name} 搜尋什麼？',
     searchPlaceholderNight: '今晚想用 {name} 搜尋什麼？',
     searchPlaceholderAprilFool: '哼！今天你什麼都別想搜！',
@@ -439,8 +439,8 @@ const i18nData = {
     updateAvailable: 'Update available',
     aboutDesc: 'A simple and fast browser start page.',
     aboutLicenseNotice: 'Licensed under the Apache License 2.0',
-    litever: 'Version: 27.0.275',
-    liteverDate: 'Updated: 2026-12-14',
+    litever: 'Version: 27.0.278',
+    liteverDate: 'Updated: 2026-12-15',
     searchPlaceholder: 'What do you want to search with {name} today?',
     searchPlaceholderNight: 'What do you want to search with {name} tonight?',
     searchPlaceholderAprilFool: "Hmph! You're not searching anything today!",
@@ -615,8 +615,8 @@ const i18nData = {
     updateAvailable: 'アップデートがあります',
     aboutDesc: 'シンプルで高速なブラウザスタートページです。',
     aboutLicenseNotice: 'Apache License 2.0 のもとで公開されています',
-    litever: 'バージョン: 27.0.275',
-    liteverDate: '更新日: 2026-12-14',
+    litever: 'バージョン: 27.0.278',
+    liteverDate: '更新日: 2026-12-15',
     searchPlaceholder: '今日は {name} で何を検索しますか？',
     searchPlaceholderNight: '今夜は {name} で何を検索しますか？',
     searchPlaceholderAprilFool: 'ふん！今日は何も検索させてあげない！',
@@ -791,8 +791,8 @@ const i18nData = {
     updateAvailable: 'Доступно обновление',
     aboutDesc: 'Простая и быстрая страница запуска браузера.',
     aboutLicenseNotice: 'Распространяется по лицензии Apache License 2.0',
-    litever: 'Версия: 27.0.275',
-    liteverDate: 'Обновлено: 2026-12-14',
+    litever: 'Версия: 27.0.278',
+    liteverDate: 'Обновлено: 2026-12-15',
     searchPlaceholder: 'Что поищем сегодня через {name}?',
     searchPlaceholderNight: 'Что поищем вечером через {name}?',
     searchPlaceholderAprilFool: 'Хм! Сегодня ты ничего не найдёшь!',
@@ -1038,6 +1038,7 @@ function applyLanguage(langConfig) {
     // 全站 data-tooltip 元素统一使用公用工具提示样式
     bindDelegatedTooltip(document, {
       itemSelector: '[data-tooltip]',
+      delay: 600,
       getContent: (item) => {
         if (item.classList.contains('header-button') && item.classList.contains('active')) return '';
         return (item.getAttribute('data-tooltip') || '').trim();
