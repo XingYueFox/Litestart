@@ -418,10 +418,14 @@
       background-color: var(--neutral-fill-rest);
     }
 
-    :is(button, a, [tabindex="0"], .md-hue-slider):focus-visible,
-    .switch:has(input:focus-visible) {
+    :is(button, a, [tabindex="0"], .md-hue-slider):focus-visible {
       outline: 2px solid var(--accent-foreground-rest);
       outline-offset: -2px;
+    }
+
+    .switch:has(input:focus-visible) {
+      outline: 2px solid var(--accent-foreground-rest);
+      outline-offset: 2px;
     }
 
     .btn-primary:focus-visible {
@@ -569,11 +573,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px 14px 12px;
+      padding: 16px 16px 16px 12px;
     }
 
     .settings-title {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 600;
       line-height: 1.3;
       padding-bottom: 1px;
@@ -738,15 +742,16 @@
       overflow: hidden;
     }
 
-    /* 含下拉的整行：整行可点击，悬停背景与内容同宽 */
-    /* 可点击的下拉整行：盒模型由 .setting-row 提供 */
-    .setting-row:has(> .custom-select-wrapper) {
+    /* 含下拉或开关的整行：整行可点击，悬停与按下底色与跳转行一致（组合跳转行除外） */
+    .setting-row:has(> .custom-select-wrapper),
+    .setting-row:has(> .switch-container):not(:has(> .settings-nav-row)) {
       cursor: pointer;
       transition: background-color 0.08s ease;
     }
 
     /* 悬停：整行铺底，与跳转行一致 */
-    .setting-row:has(> .custom-select-wrapper):hover {
+    .setting-row:has(> .custom-select-wrapper):hover,
+    .setting-row:has(> .switch-container):not(:has(> .settings-nav-row)):hover {
       background-color: var(--neutral-fill-rest);
     }
 
@@ -756,7 +761,8 @@
     }
 
     .setting-row:has(> .custom-select-wrapper):active,
-    .setting-row:has(> .custom-select-wrapper):has(.custom-select-display.active):active {
+    .setting-row:has(> .custom-select-wrapper):has(.custom-select-display.active):active,
+    .setting-row:has(> .switch-container):not(:has(> .settings-nav-row)):active {
       background-color: var(--neutral-fill-rest-active);
     }
 
@@ -838,8 +844,10 @@
     }
 
     .custom-select-option:hover,
+    .custom-select-option:focus-visible,
     .custom-select-option.submenu-open {
       background-color: var(--neutral-fill-hover);
+      outline: none;
     }
 
     .custom-select-option:not(.disabled):active {
@@ -877,11 +885,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       box-sizing: border-box;
       width: 100%;
-      min-height: 40px;
+      min-height: 44px;
       margin: 0;
-      padding: 0 12px;
+      padding: 8px 12px;
       border-radius: 0;
     }
 
@@ -889,7 +898,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      min-width: 0;
+      font-size: 14px;
+      line-height: 1.4;
       color: var(--settings-text-primary);
       font-weight: 500;
     }
@@ -898,9 +909,31 @@
       flex-shrink: 0;
     }
 
+    /* 带描述的设置行：左侧标题与描述纵向排列 */
+    .setting-row-with-desc {
+      padding: 10px 12px;
+      gap: 12px;
+    }
+
+    .setting-label-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--settings-text-secondary);
+      font-weight: 400;
+      word-break: break-all;
+    }
+
     .switch-container {
       display: flex;
       align-items: center;
+      flex-shrink: 0;
     }
 
     /* 开关：胶囊轨道 + 圆形手柄 */
@@ -1259,6 +1292,10 @@
       }
     }
 
+    .layout-presets.no-thumb:focus-within .layout-presets-overlay {
+      opacity: 0;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .layout-presets-overlay {
         transition: none;
@@ -1295,16 +1332,23 @@
     /* 行内的跳转按钮：占据分隔线左侧的全部空间 */
     /* 行内的跳转按钮：占据分隔线左侧的全部空间 */
     /* 行内的跳转按钮：占据分隔线左侧全部空间 */
+    .setting-row:has(> .settings-nav-row) {
+      padding-top: 0;
+      padding-bottom: 0;
+      gap: 0;
+    }
+
     .setting-row > .settings-nav-row {
       flex: 1 1 0%;
+      align-self: stretch;
       min-width: 0;
-      min-height: 40px;
+      min-height: 44px;
       /* 负外边距抵消行 12px 内边距与分隔线 12px 间距：
          hover 底色左顶卡片边缘、右顶分隔线，内容位置由内边距保持 */
       margin: 0 -12px;
-      padding: 0 12px;
+      padding: 8px 12px;
       border: none;
-      border-radius: 0;
+      border-radius: 8px 0 0 8px;
       background-color: transparent;
     }
 
@@ -1320,17 +1364,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      min-height: 40px;
+      min-height: 44px;
       margin: 0;
-      padding: 0 12px;
+      padding: 8px 12px;
       border: none;
       border-radius: 0;
       background-color: transparent;
       color: var(--settings-text-primary);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
       text-align: start;
       cursor: pointer;
@@ -1344,6 +1389,17 @@
 
     .settings-nav-row:active {
       background-color: var(--neutral-fill-rest-active);
+    }
+
+    /* 与 .settings-card 的 8px 圆角贴合，避免 :focus-visible 直角外框被卡片裁切 */
+    .settings-card > .settings-nav-row:first-child {
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    .settings-card > .settings-nav-row:last-child {
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
     }
 
     .settings-nav-chevron {
@@ -1693,11 +1749,13 @@
       padding: 2px 6px;
       margin: 0;
       border-radius: 5px;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       line-height: 1.4;
       color: var(--accent-foreground-rest);
       text-decoration: none;
+      white-space: nowrap;
       transition: background-color 0.08s ease, transform 0.08s ease;
     }
 
@@ -1792,7 +1850,7 @@
     }
 
     .about-dialog .update-notice {
-      margin: 20px 12px 0;
+      margin: 0;
     }
 
     .about-meta {
@@ -1876,6 +1934,8 @@
       width: 100%;
       height: 100vh;
       z-index: 2;
+      /* 空白区域穿透到 ntp-shell，保持点击背景后的 Tab 起点在顶栏之前 */
+      pointer-events: none;
       /* 布局由脚本写入后可能与首帧不同，就绪前不显示，避免看到位置跃迁 */
       opacity: 0;
       transition: opacity 0.15s ease;
@@ -1973,16 +2033,17 @@
       position: relative;
       width: var(--search-width);
       z-index: 5;
+      pointer-events: auto;
       /* 选中时按基准宽度加长，高度始终保持不变 */
       transition: width 0.15s ease;
     }
 
 
-    #search-container:focus-within {
+    #search-container:has(#search-input:focus) {
       width: calc(var(--search-width) + 36px);
     }
 
-    #search-container.suggestions-open, #search-container:focus-within {
+    #search-container.suggestions-open, #search-container:has(#search-input:focus) {
       z-index: 15;
     }
 
@@ -2027,7 +2088,7 @@
     }
 
     /* 聚焦时从指针位置放大并渐隐，作为选中反馈 */
-    #fakebox:focus-within::before {
+    #fakebox:has(#search-input:focus)::before {
       animation: search-glow-burst 0.8s ease-out forwards;
     }
 
@@ -2042,17 +2103,17 @@
       }
     }
     /* 悬停时底色做极轻微的深浅偏移 */
-    #fakebox:hover:not(:focus-within) {
+    #fakebox:hover:not(:has(#search-input:focus)) {
       background-color: var(--search-box-hover-bg);
     }
 
     /* 无背景浅色模式下改用固定悬停底色 */
-    :root[data-theme="light"] body:not(.bg-enabled) #fakebox:hover:not(:focus-within) {
+    :root[data-theme="light"] body:not(.bg-enabled) #fakebox:hover:not(:has(#search-input:focus)) {
       background-color: var(--plain-search-hover-bg);
     }
 
 
-    #fakebox:hover:not(:focus-within)::before {
+    #fakebox:hover:not(:has(#search-input:focus))::before {
       opacity: 1;
     }
 
@@ -2106,16 +2167,16 @@
       display: none;
     }
 
-    #fakebox:focus-within #search-input {
+    #fakebox:has(#search-input:focus) #search-input {
       opacity: 1;
     }
 
-    #fakebox:focus-within #placeholder {
+    #fakebox:has(#search-input:focus) #placeholder {
       display: none;
     }
 
     /* 选中态：阴影范围更大、透明度略高 */
-    #search-container:focus-within #fakebox {
+    #search-container:has(#search-input:focus) #fakebox {
       box-shadow: var(--search-box-shadow-active);
     }
 
@@ -2318,6 +2379,7 @@
 
     .quicklink-item {
       position: relative;
+      pointer-events: auto;
       /* 内部光晕需要裁在胶囊圆角内 */
       overflow: hidden;
       isolation: isolate;
@@ -2518,7 +2580,7 @@
       color: var(--settings-text-primary);
       /* 显式取全局字体：本菜单挂在 <body> 下，而全局字体只设在 ntp-shell 上，inherit 拿不到 */
       font-family: var(--font-family);
-      font-size: 13px;
+      font-size: 14px;
       text-align: left;
       white-space: nowrap;
       cursor: pointer;
@@ -3213,13 +3275,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       padding: 12px 16px;
       margin: 0 0 16px 0;
-      border: 1px solid var(--settings-card-border);
+      border: none;
       border-radius: 8px;
       background-color: var(--neutral-fill-rest);
-      position: relative;              /* 下拉菜单定位基准 */
     }
 
     .update-notice-info {
@@ -3241,75 +3303,20 @@
       color: var(--settings-text-secondary);
     }
 
-    /* ===== 拆分按钮：左侧主操作 + 右侧下拉箭头 ===== */
-    .update-split-btn {
+    .update-notice-actions {
       display: flex;
-      align-items: stretch;
-      flex: 0 0 auto;
-      height: 28px;
-      border-radius: 6px;
-      background-color: var(--btn-primary-bg);
-      overflow: hidden;
-      transition: transform 0.08s ease;
-    }
-
-    .update-split-btn:has(> :active) {
-      transform: scale(0.96);
-    }
-
-    /* 左侧「下载」按钮：高 28px、左右内边距 16px、字号 13px */
-    .update-split-main {
-      flex: 0 0 auto;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 0 16px;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .btn.update-action-btn {
+      box-sizing: border-box;
+      height: 30px;
+      padding: 0 12px;
       font-size: 13px;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--btn-primary-text);
       text-decoration: none;
       white-space: nowrap;
-      transition: background-color 0.08s ease;
-    }
-
-    .update-split-main:hover {
-      background-color: var(--btn-primary-hover);
-    }
-
-    /* 竖分隔线：夹在「下载」与下拉按钮之间，不占两侧按钮的宽度 */
-    .update-split-sep {
-      flex: 0 0 1px;
-      align-self: stretch;
-      background-color: var(--btn-primary-text);
-      opacity: 0.2;
-    }
-
-    .update-split-toggle {
-      flex: 0 0 26px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      border: none;
-      background-color: transparent;
-      color: var(--btn-primary-text);
-      cursor: pointer;
-      transition: background-color 0.08s ease;
-    }
-
-    .update-split-toggle:hover {
-      background-color: var(--btn-primary-hover);
-    }
-
-    .update-split-toggle svg {
-      width: 12px;
-      height: 12px;
-      transition: transform 0.08s ease;
-    }
-
-    .update-split-toggle[aria-expanded="true"] svg {
-      transform: rotate(180deg);
     }
     /* ===== 设置面板内的二级页面（背景 / 布局） ===== */
 
@@ -3335,7 +3342,7 @@
       align-items: center;
       justify-content: flex-start;
       gap: 8px;
-      min-height: 60px;
+      min-height: 64px;
       box-sizing: border-box;
     }
 
@@ -3365,16 +3372,8 @@
 
     /* 二级页标题栏里的返回按钮 */
     .settings-back-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    /* 路径本身是细线条，叠加同色描边加粗 */
-    .settings-back-btn svg path {
-      stroke: currentColor;
-      stroke-width: 18;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 24px;
+      height: 24px;
     }
 
     .settings-back-btn {
@@ -3457,7 +3456,6 @@
     .md-swatch,
     .icon-preset-item,
     .suggestion-fill,
-    .update-split-btn,
     .ui-link,
     .form-row .custom-select-display {
       will-change: transform;
@@ -3471,7 +3469,6 @@
       .md-swatch,
       .icon-preset-item,
       .suggestion-fill,
-      .update-split-btn,
       .ui-link,
       .form-row .custom-select-display {
         will-change: auto;
@@ -3482,7 +3479,6 @@
       .md-swatch:active,
       .icon-preset-item:active,
       .suggestion-fill:active,
-      .update-split-btn:has(> :active),
       .ui-link:active,
       .form-row .custom-select-display:active,
       .quicklink-item:active {
@@ -3550,8 +3546,8 @@
                   <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M796-148 568-376q-12-13-25.5-26.5T516-428q38-24 61-64t23-88q0-75-52.5-127.5T420-760q-75 0-127.5 52.5T240-580q0 6 .5 11.5T242-557q-18 2-39.5 8T164-535q-2-11-3-22t-1-23q0-109 75.5-184.5T420-840q109 0 184.5 75.5T680-580q0 43-13.5 81.5T629-428l223 224q11 11 11.5 27.5T852-148q-11 11-28 11t-28-11Zm-516-52q33 0 56.5-23.5T360-280q0-33-23.5-56.5T280-360q-33 0-56.5 23.5T200-280q0 33 23.5 56.5T280-200Zm-96 36-29 9q-13 4-25.5-1T110-172l-8-14q-7-12-5-26t13-23l22-19q-2-13-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T228-420l6-29q3-14 13.5-22.5T272-480h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 10.5T376-396l29-9q13-4 25.5 1t19.5 16l8 14q7 12 5 26t-13 23l-22 19q2 13 2 26t-2 26l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T332-140l-6 29q-3 14-13.5 22.5T288-80h-16q-14 0-24.5-9T234-112l-6-28q-12-5-22.5-10.5T184-164Z"/></svg>
                   <span data-i18n="forceBingCN">使用必应中国版</span>
                   <span class="tooltip-icon" tabindex="0">
-                    <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 3px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
-                    <span class="tooltip-content" data-i18n-html="forceBingCNDesc"><b>开启</b>：强制使用必应中国版<br><b>关闭</b>：根据网络环境自动选择。<br>此选项可以避免代理设置导致 www.bing.com 无法自动跳转到 cn.bing.com。</span>
+                    <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 1px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+                    <span class="tooltip-content" data-i18n="forceBingCNDesc">强制 Bing 搜索使用 cn.bing 域名，避免使用 VPN 时，搜索结果无法自动从必应国际版跳转至必应中国，从而获得更加本地化的搜索结果。</span>
                   </span>
                 </div>
                 <div class="switch-container">
@@ -3578,13 +3574,6 @@
 
             <!-- 菜单项 -->
             <div class="settings-card">
-              <!-- 管理配置文件 -->
-              <button type="button" class="settings-nav-row" id="btn-manage-profiles">
-                <span class="setting-label-group">
-                  <svg width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M287-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM80-240v-32q0-33 17-62t47-44q58-29 120-45.5T391-440q17 0 28.5 12t11.5 29q0 17-11.5 28.5T391-359q-56 0-108.5 14T180-306q-10 5-15 14t-5 20v32h231q17 0 28.5 11.5T431-200q0 17-11.5 28.5T391-160H160q-33 0-56.5-23.5T80-240Zm554 88-6-28q-12-5-22.5-10.5T584-204l-29 9q-13 4-25.5-1T510-212l-8-14q-7-12-5-26t13-23l22-19q-2-14-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T628-460l6-29q3-14 13.5-22.5T672-520h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 11t21.5 15l27-9q14-5 27 0t20 17l8 14q7 12 5 26t-13 23l-22 19q2 12 2 25t-2 25l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T732-180l-6 29q-3 14-13.5 22.5T688-120h-16q-14 0-24.5-9T634-152Zm102.5-111.5Q760-287 760-320t-23.5-56.5Q713-400 680-400t-56.5 23.5Q600-353 600-320t23.5 56.5Q647-240 680-240t56.5-23.5Zm-280-320Q480-607 480-640t-23.5-56.5Q433-720 400-720t-56.5 23.5Q320-673 320-640t23.5 56.5Q367-560 400-560t56.5-23.5ZM400-640Zm12 400Z"/></svg>
-                  <span data-i18n="manageProfiles">管理配置文件</span>
-                </span>
-              </button>
               <!-- 关于 -->
               <button type="button" class="settings-nav-row" id="btn-about">
                 <span class="setting-label-group">
@@ -3689,12 +3678,25 @@
 
               </div>
 
+              <!-- 其他设置入口 -->
+              <div class="settings-card">
+                <button id="btn-open-other-modal" class="settings-nav-row" type="button">
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+                    <span data-i18n="otherSettings">其他设置</span>
+                  </span>
+                  <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
+                  </svg>
+                </button>
+              </div>
+
             </div>
 
             <!-- 底部版权/链接区域 -->
             <div class="settings-footer">
               <div class="settings-footer-links settings-footer-center">
-                <a href="#" id="btn-footer-about" class="ui-link">Litestart 27.0.275</a>
+                <a href="#" id="btn-footer-about" class="ui-link">Litestart 27.0.278</a>
               </div>
             </div>
             <!-- ===== 二级页：背景设置（内联在设置面板内） ===== -->
@@ -3769,7 +3771,7 @@
                       <div class="setting-label-group">
                         <span data-i18n="enhancedBlur">衬底启用模糊</span>
                         <span class="tooltip-icon" tabindex="0">
-                          <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 3px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+                          <svg width="15" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" style="margin-top: 1px; margin-left: -2px;"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
                           <span class="tooltip-content" data-i18n="enhancedBlurTip">此选项可能会对设备功耗有轻微影响。</span>
                         </span>
                       </div>
@@ -3810,7 +3812,7 @@
               <div class="settings-content">
                 <div class="settings-card">
                   <div class="segmented-control layout-presets" style="--seg-count: 3">
-                    <div class="segmented-option preset-card" data-layout-val="inspirational">
+                    <div class="segmented-option preset-card" data-layout-val="inspirational" role="button" tabindex="0">
                       <div class="preset-thumb">
                         <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                           <rect x="10" y="7" width="36" height="3.5" rx="1.75"/>
@@ -3819,7 +3821,7 @@
                       </div>
                       <span class="preset-card-label"><span class="marquee-inner" data-i18n="inspirational">展望</span></span>
                     </div>
-                    <div class="segmented-option preset-card" data-layout-val="focused">
+                    <div class="segmented-option preset-card" data-layout-val="focused" role="button" tabindex="0">
                       <div class="preset-thumb">
                         <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                           <rect x="10" y="13.5" width="36" height="3.5" rx="1.75"/>
@@ -3828,7 +3830,7 @@
                       </div>
                       <span class="preset-card-label"><span class="marquee-inner" data-i18n="focused">聚焦</span></span>
                     </div>
-                    <div class="segmented-option preset-card" data-layout-val="appreciate">
+                    <div class="segmented-option preset-card" data-layout-val="appreciate" role="button" tabindex="0">
                       <div class="preset-thumb">
                         <svg class="preset-thumb-svg" viewBox="0 0 56 38" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                           <circle cx="12" cy="30.5" r="2"/><circle cx="18.4" cy="30.5" r="2"/><circle cx="24.8" cy="30.5" r="2"/><circle cx="31.2" cy="30.5" r="2"/><circle cx="37.6" cy="30.5" r="2"/><circle cx="44" cy="30.5" r="2"/>
@@ -3938,7 +3940,7 @@
                   </div>
                 </div>
 
-                <div class="settings-section-title" data-i18n="layoutSectionOther">其他</div>
+                <div class="settings-section-title" data-i18n="layoutSectionOther">其他元素</div>
                 <div class="settings-card">
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showTimeCapsule">显示时间</div>
@@ -4020,6 +4022,68 @@
                 </div>
               </div>
             </div>
+            <!-- ===== 二级页：其他设置 ===== -->
+            <div id="settings-page-other" class="settings-page">
+              <div class="settings-header">
+                <button class="settings-back-btn" id="btn-close-other-modal" type="button" aria-label="返回" data-tooltip="返回" data-i18n-title="back">
+                  <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
+                </button>
+                <h2 class="settings-title" data-i18n="otherSettings">其他设置</h2>
+              </div>
+              <div class="settings-content">
+                <div class="settings-section-title" data-i18n="otherSectionSearch">搜索</div>
+                <div class="settings-card">
+                  <div class="setting-row setting-row-with-desc">
+                    <div class="setting-label-stack">
+                      <div class="setting-label-group" data-i18n="emptySearchHome">空白搜索框访问搜索引擎主页</div>
+                      <div class="setting-desc" data-i18n="emptySearchHomeDesc">搜索框为空白时按下回车，访问当前搜索引擎主页。</div>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-empty-search-home" checked>
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="setting-row setting-row-with-desc">
+                    <div class="setting-label-stack">
+                      <div class="setting-label-group" data-i18n="forceBingCN">使用必应中国版</div>
+                      <div class="setting-desc" data-i18n="forceBingCNDesc">强制 Bing 搜索使用 cn.bing 域名，避免使用 VPN 时，搜索结果无法自动从必应国际版跳转至必应中国，从而获得更加本地化的搜索结果。</div>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-force-bing-cn-other">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="setting-row setting-row-with-desc">
+                    <div class="setting-label-stack">
+                      <div class="setting-label-group" data-i18n="showBingCNInMenu">在功能菜单中显示必应中国版开关</div>
+                      <div class="setting-desc" data-i18n="showBingCNInMenuDesc">打开后，若搜索引擎为 Bing，功能菜单中也会显示“使用必应中国版”开关。</div>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-show-bing-cn-in-menu">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-section-title" data-i18n="backupAndReset">备份与重置</div>
+                <div class="settings-card">
+                  <!-- 配置备份与恢复 -->
+                  <button type="button" class="settings-nav-row" id="btn-manage-profiles">
+                    <span class="setting-label-group" data-i18n="manageProfiles">配置备份与恢复</span>
+                  </button>
+                  <!-- 重置 -->
+                  <button type="button" class="settings-nav-row" id="btn-reset-settings">
+                    <span class="setting-label-group" data-i18n="resetAction">重置</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -4036,7 +4100,7 @@
             <div id="placeholder" aria-hidden="true" data-i18n="searchPlaceholder">
               今天想用 Bing 搜索什么？
             </div>
-            <input type="text" id="search-input" aria-label="搜索输入框" autocomplete="off" data-i18n-aria="searchInput">
+            <input type="text" id="search-input" tabindex="-1" aria-label="搜索输入框" autocomplete="off" data-i18n-aria="searchInput">
           </div>
 
           <!-- 搜索推荐与历史词条下拉菜单 -->
@@ -4239,6 +4303,20 @@
     <!-- 关于弹窗 -->
     <div id="modal-about" class="modal-overlay">
       <div class="modal-dialog about-dialog" role="dialog" aria-modal="true" aria-label="关于 Litestart" data-i18n-aria="aboutTitle">
+        <!-- 可用更新提示框 -->
+        <div id="update-notice" class="update-notice" style="display: none;">
+          <div class="update-notice-info">
+            <div class="update-notice-title" data-i18n="updateAvailable">可用更新</div>
+            <div class="update-notice-version">
+              <span>Litestart <span id="update-version-text"></span></span>
+            </div>
+          </div>
+          <div class="update-notice-actions">
+            <button type="button" id="update-skip-btn" class="ui-link" data-i18n="skipThisUpdate">暂时忽略</button>
+            <a id="update-download-btn" class="btn btn-primary update-action-btn" href="#" target="_blank" rel="noopener" data-i18n="download">前往下载</a>
+          </div>
+        </div>
+
         <div class="about-hero">
           <svg class="about-icon" width="80" height="80" viewBox="0 0 600 600" fill="none" role="img" aria-label="Litestart" data-tooltip="Litestart~" data-tooltip-placement="cursor-once" xmlns="http://www.w3.org/2000/svg">
             <path class="about-icon-bg" d="M0 160C0 103.995 0 75.9921 10.8993 54.6009C20.4867 35.7847 35.7847 20.4867 54.6009 10.8993C75.9921 0 103.995 0 160 0H440C496.005 0 524.008 0 545.399 10.8993C564.215 20.4867 579.513 35.7847 589.101 54.6009C600 75.9921 600 103.995 600 160V440C600 496.005 600 524.008 589.101 545.399C579.513 564.215 564.215 579.513 545.399 589.101C524.008 600 496.005 600 440 600H160C103.995 600 75.9921 600 54.6009 589.101C35.7847 579.513 20.4867 564.215 10.8993 545.399C0 524.008 0 496.005 0 440V160Z"/>
@@ -4250,34 +4328,7 @@
           </svg>
           <h2 class="about-name" data-tooltip="Litestart~" data-tooltip-placement="cursor-once">Litestart</h2>
           <p class="about-desc" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
-          <p class="about-version"><span data-i18n="litever">版本：27.0.275</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-14</span></p>
-        </div>
-
-        <!-- 可用更新提示框 -->
-        <div id="update-notice" class="update-notice" style="display: none;">
-          <div class="update-notice-info">
-            <div class="update-notice-title" data-i18n="updateAvailable">可用更新</div>
-            <div class="update-notice-version">
-              <span>Litestart <span id="update-version-text"></span></span>
-            </div>
-          </div>
-          <!-- 拆分按钮：左侧下载，右侧下拉箭头 -->
-          <div id="update-split-btn" class="update-split-btn">
-            <a id="update-download-btn" class="update-split-main" href="#" target="_blank" rel="noopener">
-              <span data-i18n="download">下载</span>
-            </a>
-            <span class="update-split-sep" aria-hidden="true"></span>
-            <button type="button" id="update-split-toggle" class="update-split-toggle"
-                    aria-haspopup="true" aria-expanded="false" aria-controls="update-skip-menu">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z"/>
-              </svg>
-            </button>
-          </div>
-          <!-- 下拉菜单：复用 .context-menu 样式，由 JS 定位到按钮下方 -->
-          <div id="update-skip-menu" class="context-menu" role="menu" aria-labelledby="update-split-toggle">
-            <button type="button" id="update-skip-btn" class="context-menu-item" role="menuitem" data-i18n="skipThisUpdate">暂时忽略</button>
-          </div>
+          <p class="about-version"><span data-i18n="litever">版本：27.0.278</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-15</span></p>
         </div>
 
         <div class="about-meta">
@@ -4302,13 +4353,13 @@
       </div>
     </div>
 
-    <!-- 管理配置文件模态框 -->
+    <!-- 配置备份与恢复模态框 -->
     <div id="modal-manage-profiles" class="modal-overlay">
       <div class="modal-dialog">
-        <div class="modal-header" data-i18n="manageProfilesTitle">管理配置文件</div>
+        <div class="modal-header" data-i18n="manageProfilesTitle">配置备份与恢复</div>
         <!-- 第一步：选择要执行的操作 -->
         <p class="manage-list-hint" data-i18n="selectOperation">选择要执行的操作</p>
-        <div class="manage-list" id="manage-profile-options" role="listbox" aria-label="管理配置文件" data-i18n-aria="manageProfilesTitle">
+        <div class="manage-list" id="manage-profile-options" role="listbox" aria-label="配置备份与恢复" data-i18n-aria="manageProfilesTitle">
           <!-- 导出配置 -->
           <div class="manage-option" role="option" tabindex="0" data-action="export" aria-selected="true">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Zm200-486-75 75q-12 12-28.5 11.5T308-572q-11-12-11.5-28t11.5-28l144-144q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l144 144q12 12 11.5 28T652-572q-12 12-28.5 12.5T595-571l-75-75v286q0 17-11.5 28.5T480-320q-17 0-28.5-11.5T440-360v-286Z"/></svg>
@@ -4318,11 +4369,6 @@
           <div class="manage-option" role="option" tabindex="-1" data-action="import" aria-selected="false">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M465-339.5q-7-2.5-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5q-8 0-15-2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z"/></svg>
             <span class="manage-option-label" data-i18n="importConfig">恢复配置</span>
-          </div>
-          <!-- 初始化 -->
-          <div class="manage-option" role="option" tabindex="-1" data-action="init" aria-selected="false">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M393-132q-103-29-168-113.5T160-440q0-57 19-108.5t54-94.5q11-12 27-12.5t29 12.5q11 11 11.5 27T290-586q-24 31-37 68t-13 78q0 81 47.5 144.5T410-209q13 4 21.5 15t8.5 24q0 20-14 31.5t-33 6.5Zm174 0q-19 5-33-7t-14-32q0-12 8.5-23t21.5-15q75-24 122.5-87T720-440q0-100-70-170t-170-70h-3l16 16q11 11 11 28t-11 28q-11 11-28 11t-28-11l-84-84q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l84-84q11-11 28-11t28 11q11 11 11 28t-11 28l-16 16h3q134 0 227 93t93 227q0 109-65 194T567-132Z"/></svg>
-            <span class="manage-option-label" data-i18n="initConfigOption">初始化</span>
           </div>
         </div>
         <div class="modal-footer">
@@ -4411,6 +4457,21 @@
         <div class="modal-footer">
           <div class="modal-footer-right">
             <button type="button" id="btn-restore-done-confirm" class="btn btn-primary" data-i18n="refreshNow">立即刷新</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 首次空白搜索框按回车提示弹窗 -->
+    <div id="modal-empty-search-home" class="modal-overlay">
+      <div class="modal-dialog">
+        <div class="modal-header" data-i18n="emptySearchHomeNoticeTitle">访问搜索引擎主页</div>
+        <div class="modal-text">
+          <p style="margin: 0;" data-i18n-html="emptySearchHomeNoticeDesc">您刚刚在空白搜索框时按下了回车。此操作将会访问当前搜索引擎的主页。<br>您可以在 设置 &gt; 其他设置 中关闭此功能。</p>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" id="btn-empty-search-home-ok" class="btn btn-primary" data-i18n="confirmOk">确定</button>
           </div>
         </div>
       </div>
