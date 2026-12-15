@@ -3578,13 +3578,6 @@
 
             <!-- 菜单项 -->
             <div class="settings-card">
-              <!-- 管理配置文件 -->
-              <button type="button" class="settings-nav-row" id="btn-manage-profiles">
-                <span class="setting-label-group">
-                  <svg width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M287-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM80-240v-32q0-33 17-62t47-44q58-29 120-45.5T391-440q17 0 28.5 12t11.5 29q0 17-11.5 28.5T391-359q-56 0-108.5 14T180-306q-10 5-15 14t-5 20v32h231q17 0 28.5 11.5T431-200q0 17-11.5 28.5T391-160H160q-33 0-56.5-23.5T80-240Zm554 88-6-28q-12-5-22.5-10.5T584-204l-29 9q-13 4-25.5-1T510-212l-8-14q-7-12-5-26t13-23l22-19q-2-14-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T628-460l6-29q3-14 13.5-22.5T672-520h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 11t21.5 15l27-9q14-5 27 0t20 17l8 14q7 12 5 26t-13 23l-22 19q2 12 2 25t-2 25l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T732-180l-6 29q-3 14-13.5 22.5T688-120h-16q-14 0-24.5-9T634-152Zm102.5-111.5Q760-287 760-320t-23.5-56.5Q713-400 680-400t-56.5 23.5Q600-353 600-320t23.5 56.5Q647-240 680-240t56.5-23.5Zm-280-320Q480-607 480-640t-23.5-56.5Q433-720 400-720t-56.5 23.5Q320-673 320-640t23.5 56.5Q367-560 400-560t56.5-23.5ZM400-640Zm12 400Z"/></svg>
-                  <span data-i18n="manageProfiles">管理配置文件</span>
-                </span>
-              </button>
               <!-- 关于 -->
               <button type="button" class="settings-nav-row" id="btn-about">
                 <span class="setting-label-group">
@@ -3654,6 +3647,19 @@
                   <span class="setting-label-group">
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z"/></svg>
                     <span data-i18n="color">颜色</span>
+                  </span>
+                  <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- 其他设置入口 -->
+              <div class="settings-card">
+                <button id="btn-open-other-modal" class="settings-nav-row" type="button">
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+                    <span data-i18n="otherSettings">其他设置</span>
                   </span>
                   <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
@@ -3938,7 +3944,7 @@
                   </div>
                 </div>
 
-                <div class="settings-section-title" data-i18n="layoutSectionOther">其他</div>
+                <div class="settings-section-title" data-i18n="layoutSectionOther">其他元素</div>
                 <div class="settings-card">
                   <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showTimeCapsule">显示时间</div>
@@ -4017,6 +4023,28 @@
                       <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeDark">深色</span></span>
                     </button>
                   </div>
+                </div>
+              </div>
+            </div>
+            <!-- ===== 二级页：其他设置 ===== -->
+            <div id="settings-page-other" class="settings-page">
+              <div class="settings-header">
+                <button class="settings-back-btn" id="btn-close-other-modal" type="button" aria-label="返回" data-tooltip="返回" data-i18n-title="back">
+                  <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
+                </button>
+                <h2 class="settings-title" data-i18n="otherSettings">其他设置</h2>
+              </div>
+              <div class="settings-content">
+                <div class="settings-section-title" data-i18n="backupAndReset">备份与重置</div>
+                <div class="settings-card">
+                  <!-- 配置备份与恢复 -->
+                  <button type="button" class="settings-nav-row" id="btn-manage-profiles">
+                    <span class="setting-label-group" data-i18n="manageProfiles">配置备份与恢复</span>
+                  </button>
+                  <!-- 重置 -->
+                  <button type="button" class="settings-nav-row" id="btn-reset-settings">
+                    <span class="setting-label-group" data-i18n="resetAction">重置</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -4302,13 +4330,13 @@
       </div>
     </div>
 
-    <!-- 管理配置文件模态框 -->
+    <!-- 配置备份与恢复模态框 -->
     <div id="modal-manage-profiles" class="modal-overlay">
       <div class="modal-dialog">
-        <div class="modal-header" data-i18n="manageProfilesTitle">管理配置文件</div>
+        <div class="modal-header" data-i18n="manageProfilesTitle">配置备份与恢复</div>
         <!-- 第一步：选择要执行的操作 -->
         <p class="manage-list-hint" data-i18n="selectOperation">选择要执行的操作</p>
-        <div class="manage-list" id="manage-profile-options" role="listbox" aria-label="管理配置文件" data-i18n-aria="manageProfilesTitle">
+        <div class="manage-list" id="manage-profile-options" role="listbox" aria-label="配置备份与恢复" data-i18n-aria="manageProfilesTitle">
           <!-- 导出配置 -->
           <div class="manage-option" role="option" tabindex="0" data-action="export" aria-selected="true">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Zm200-486-75 75q-12 12-28.5 11.5T308-572q-11-12-11.5-28t11.5-28l144-144q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l144 144q12 12 11.5 28T652-572q-12 12-28.5 12.5T595-571l-75-75v286q0 17-11.5 28.5T480-320q-17 0-28.5-11.5T440-360v-286Z"/></svg>
@@ -4318,11 +4346,6 @@
           <div class="manage-option" role="option" tabindex="-1" data-action="import" aria-selected="false">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M465-339.5q-7-2.5-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5q-8 0-15-2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z"/></svg>
             <span class="manage-option-label" data-i18n="importConfig">恢复配置</span>
-          </div>
-          <!-- 初始化 -->
-          <div class="manage-option" role="option" tabindex="-1" data-action="init" aria-selected="false">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M393-132q-103-29-168-113.5T160-440q0-57 19-108.5t54-94.5q11-12 27-12.5t29 12.5q11 11 11.5 27T290-586q-24 31-37 68t-13 78q0 81 47.5 144.5T410-209q13 4 21.5 15t8.5 24q0 20-14 31.5t-33 6.5Zm174 0q-19 5-33-7t-14-32q0-12 8.5-23t21.5-15q75-24 122.5-87T720-440q0-100-70-170t-170-70h-3l16 16q11 11 11 28t-11 28q-11 11-28 11t-28-11l-84-84q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l84-84q11-11 28-11t28 11q11 11 11 28t-11 28l-16 16h3q134 0 227 93t93 227q0 109-65 194T567-132Z"/></svg>
-            <span class="manage-option-label" data-i18n="initConfigOption">初始化</span>
           </div>
         </div>
         <div class="modal-footer">

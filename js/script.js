@@ -58,6 +58,7 @@ const i18nData = {
     customStyle: '已自定义样式',
     background: '背景',
     enableBackground: '启用背景',
+    otherSettings: '其他设置',
     language: '显示语言',
     langAuto: '默认（跟随系统）',
     cookieNotice: '隐私政策',
@@ -176,15 +177,16 @@ const i18nData = {
     enhancedBlurTip: '此选项可能会对设备功耗有轻微影响。',
     addlink: '添加',
 
-    // 个人资料菜单
-    manageProfiles: '备份与重置',
+    // 其他设置
+    backupAndReset: '备份与重置',
+    manageProfiles: '配置备份与恢复',
+    resetAction: '重置',
 
-    // 管理配置文件弹窗
-    manageProfilesTitle: '配置备份与重置',
+    // 配置备份与恢复弹窗
+    manageProfilesTitle: '配置备份与恢复',
     selectOperation: '选择要执行的操作',
     exportConfig: '导出配置',
     importConfig: '恢复配置',
-    initConfigOption: '初始化',
     next: '下一步',
 
     // 重置确认弹窗
@@ -205,7 +207,7 @@ const i18nData = {
     editLayout: '页面布局',
     layoutSectionSearch: '搜索框',
     layoutSectionQuicklinks: '快速链接',
-    layoutSectionOther: '其他',
+    layoutSectionOther: '其他元素',
     searchBoxPosition: '位置',
     showSearchBox: '显示搜索框',
     quicklinkPosition: '位置',
@@ -246,6 +248,7 @@ const i18nData = {
     customStyle: '已自訂樣式',
     background: '背景',
     enableBackground: '啟用背景',
+    otherSettings: '其他設定',
     language: '顯示語言',
     langAuto: '預設（跟隨系統）',
     cookieNotice: '隱私政策',
@@ -363,12 +366,13 @@ const i18nData = {
     gotIt: '好',
     enhancedBlurTip: '此選項可能會對裝置耗電有輕微影響。',
     addlink: '新增',
-    manageProfiles: '備份與重設',
-    manageProfilesTitle: '設定備份與重設',
+    backupAndReset: '備份與重設',
+    manageProfiles: '設定備份與還原',
+    resetAction: '重設',
+    manageProfilesTitle: '設定備份與還原',
     selectOperation: '選擇要執行的操作',
     exportConfig: '匯出設定',
     importConfig: '還原設定',
-    initConfigOption: '重設設定',
     next: '下一步',
     resetTitle: '重設 Litestart',
     resetDesc: '如果你遇到了一些問題，或是對於目前的設定不滿意，重設可以清除所有數據並還原 Litestart 為初始狀態，請注意，此操作不可撤回！',
@@ -381,7 +385,7 @@ const i18nData = {
     editLayout: '頁面佈局',
     layoutSectionSearch: '搜尋框',
     layoutSectionQuicklinks: '快速連結',
-    layoutSectionOther: '其他',
+    layoutSectionOther: '其他元素',
     searchBoxPosition: '位置',
     showSearchBox: '顯示搜尋框',
     quicklinkPosition: '位置',
@@ -420,6 +424,7 @@ const i18nData = {
     customStyle: 'Customized style',
     background: 'Background',
     enableBackground: 'Enable background',
+    otherSettings: 'Other settings',
     language: 'Display language',
     langAuto: 'Default (System)',
     cookieNotice: 'Privacy Policy',
@@ -537,12 +542,13 @@ const i18nData = {
     gotIt: 'OK',
     enhancedBlurTip: 'This option may slightly increase power consumption.',
     addlink: 'Add',
-    manageProfiles: 'Backup & Reset',
-    manageProfilesTitle: 'Backup & Reset',
+    backupAndReset: 'Backup & Reset',
+    manageProfiles: 'Backup & Restore',
+    resetAction: 'Reset',
+    manageProfilesTitle: 'Backup & Restore',
     selectOperation: 'Select an action',
     exportConfig: 'Export Config',
     importConfig: 'Import Config',
-    initConfigOption: 'Reset Config',
     next: 'Next',
     resetTitle: 'Reset Litestart',
     resetDesc: 'If you encounter issues or are unsatisfied with current settings, resetting will clear all data and restore Litestart to its initial state. Note: This action cannot be undone!',
@@ -555,7 +561,7 @@ const i18nData = {
     editLayout: 'Page Layout',
     layoutSectionSearch: 'Search box',
     layoutSectionQuicklinks: 'Quick links',
-    layoutSectionOther: 'Other',
+    layoutSectionOther: 'Other elements',
     searchBoxPosition: 'Position',
     showSearchBox: 'Show search box',
     quicklinkPosition: 'Position',
@@ -594,6 +600,7 @@ const i18nData = {
     customStyle: 'カスタム済み',
     background: '背景',
     enableBackground: '背景を有効にする',
+    otherSettings: 'その他の設定',
     language: '表示言語',
     langAuto: 'デフォルト（システムに従う）',
     cookieNotice: 'プライバシーポリシー',
@@ -711,12 +718,13 @@ const i18nData = {
     gotIt: 'OK',
     enhancedBlurTip: 'このオプションは消費電力にわずかな影響を与える可能性があります。',
     addlink: '追加',
-    manageProfiles: 'バックアップとリセット',
-    manageProfilesTitle: 'バックアップとリセット',
+    backupAndReset: 'バックアップとリセット',
+    manageProfiles: 'バックアップと復元',
+    resetAction: 'リセット',
+    manageProfilesTitle: 'バックアップと復元',
     selectOperation: '実行する操作を選択',
     exportConfig: '設定をエクスポート',
     importConfig: '設定をインポート',
-    initConfigOption: '設定をリセット',
     next: '次へ',
     resetTitle: 'Litestartをリセット',
     resetDesc: '問題が発生した場合や現在の設定に満足できない場合、リセットするとすべてのデータが消去されLitestartが初期状態に戻ります。この操作は元に戻せません！',
@@ -729,7 +737,7 @@ const i18nData = {
     editLayout: 'ページレイアウト',
     layoutSectionSearch: '検索ボックス',
     layoutSectionQuicklinks: 'クイックリンク',
-    layoutSectionOther: 'その他',
+    layoutSectionOther: 'その他の要素',
     searchBoxPosition: '位置',
     showSearchBox: '検索ボックスを表示',
     quicklinkPosition: '位置',
@@ -768,6 +776,7 @@ const i18nData = {
     customStyle: 'Настроенный стиль',
     background: 'Фон',
     enableBackground: 'Включить фон',
+    otherSettings: 'Другие настройки',
     language: 'Язык отображения',
     langAuto: 'По умолчанию (системный)',
     cookieNotice: 'Политика конфиденциальности',
@@ -884,12 +893,13 @@ const i18nData = {
     gotIt: 'Хорошо',
     enhancedBlurTip: 'Эта опция может незначительно увеличить энергопотребление.',
     addlink: 'Добавить',
-    manageProfiles: 'Резервная копия',
-    manageProfilesTitle: 'Резервное копирование и сброс',
+    backupAndReset: 'Резервное копирование и сброс',
+    manageProfiles: 'Резервное копирование и восстановление',
+    resetAction: 'Сброс',
+    manageProfilesTitle: 'Резервное копирование и восстановление',
     selectOperation: 'Выберите действие',
     exportConfig: 'Экспорт настроек',
     importConfig: 'Импорт настроек',
-    initConfigOption: 'Сброс настроек',
     next: 'Далее',
     resetTitle: 'Сбросить Litestart',
     resetDesc: 'Если у вас возникли проблемы или вы недовольны текущими настройками, сброс удалит все данные и восстановит Litestart в исходное состояние. Обратите внимание: это действие необратимо!',
@@ -902,7 +912,7 @@ const i18nData = {
     editLayout: 'Макет страницы',
     layoutSectionSearch: 'Поисковая строка',
     layoutSectionQuicklinks: 'Быстрые ссылки',
-    layoutSectionOther: 'Другое',
+    layoutSectionOther: 'Другие элементы',
     searchBoxPosition: 'Положение',
     showSearchBox: 'Показывать поисковую строку',
     quicklinkPosition: 'Положение',
@@ -2055,10 +2065,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnOpenLayoutModal = document.getElementById('btn-open-layout-modal');
   const btnCloseLayoutModal = document.getElementById('btn-close-layout-modal');
 
-  // 设置面板内的二级页面（背景 / 布局 / 颜色）
+  // 设置面板内的二级页面（背景 / 布局 / 颜色 / 其他设置）
   const settingsPageBg = document.getElementById('settings-page-bg');
   const settingsPageLayout = document.getElementById('settings-page-layout');
   const settingsPageColor = document.getElementById('settings-page-color');
+  const settingsPageOther = document.getElementById('settings-page-other');
+  const btnOpenOtherModal = document.getElementById('btn-open-other-modal');
+  const btnCloseOtherModal = document.getElementById('btn-close-other-modal');
 
   const SETTINGS_PAGE_ANIM_MS = 200;
   let settingsPageAnimTimer = null;
@@ -2310,6 +2323,7 @@ document.addEventListener('DOMContentLoaded', () => {
     settingsPageBg?.classList.toggle('active', name === 'bg');
     settingsPageLayout?.classList.toggle('active', name === 'layout');
     settingsPageColor?.classList.toggle('active', name === 'color');
+    settingsPageOther?.classList.toggle('active', name === 'other');
   }
 
   function showSettingsPage(name) {
@@ -3342,6 +3356,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   });
   btnCloseColorModal?.addEventListener('click', () => showSettingsPage('main'));
 
+  // 其他设置二级页跳转
+  btnOpenOtherModal?.addEventListener('click', () => showSettingsPage('other'));
+  btnCloseOtherModal?.addEventListener('click', () => showSettingsPage('main'));
+
   // 初始化（MCU 加载失败则静默保持原配色）
   try {
     applyMdColor();
@@ -4265,23 +4283,24 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       option.setAttribute('aria-selected', selected ? 'true' : 'false');
       option.tabIndex = selected ? 0 : -1;
     });
-    // 选中「初始化」（不可撤回）时，把「下一步」换成与"重置 Litestart"同款的危险按钮样式
-    if (btnManageProfilesNext) {
-      const isDanger = action === 'init';
-      btnManageProfilesNext.classList.toggle('btn-danger', isDanger);
-      btnManageProfilesNext.classList.toggle('btn-primary', !isDanger);
-    }
   }
 
   function closeManageProfilesModal() {
     modalManageProfiles?.classList.remove('active');
   }
 
-  // 打开管理配置文件弹窗（默认选中“导出配置”）
+  // 打开配置备份与恢复弹窗（默认选中“导出配置”）
   btnManageProfiles?.addEventListener('click', () => {
-    popoverMenu?.classList.remove('active'); // 关闭菜单
+    popoverMenu?.classList.remove('active');
+    popoverSettings?.classList.remove('active');
     setManageSelectedAction(DEFAULT_MANAGE_ACTION);
     modalManageProfiles?.classList.add('active');
+  });
+
+  // 其他设置中的重置入口：关闭面板并弹出重置确认窗口
+  document.getElementById('btn-reset-settings')?.addEventListener('click', () => {
+    popoverSettings?.classList.remove('active');
+    modalResetConfirm?.classList.add('active');
   });
 
   // 取消按钮
@@ -4331,10 +4350,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (manageSelectedAction === 'import') {
       // 先弹风险提示，用户点「继续」才打开文件选择器
       modalRestoreWarn?.classList.add('active');
-    } else if (manageSelectedAction === 'init') {
-      closeManageProfilesModal();
-      // 初始化需要二次确认，沿用原有确认弹窗
-      modalResetConfirm?.classList.add('active');
     } else {
       exportConfigFile();
       closeManageProfilesModal();
