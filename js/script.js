@@ -7169,6 +7169,18 @@ searchInput?.addEventListener('input', () => {
 
   // 初始化悬浮滚动条
   updateSettingsScrollbar();
+
+  // 开关设置行整行可点：点击非子控件区域时切换同行开关（组合跳转行除外）
+  document.addEventListener('click', (e) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+    if (target.closest('.switch-container, .custom-select-wrapper, .custom-select-dropdown, .settings-nav-row, button, a, input, label, .tooltip-icon')) return;
+    const row = target.closest('.setting-row');
+    if (!row || row.closest('.disabled, [inert]') || row.querySelector(':scope > .settings-nav-row')) return;
+    const input = row.querySelector(':scope > .switch-container input[type="checkbox"]');
+    if (!input || input.disabled) return;
+    input.click();
+  });
 });
 
 // ===== 开关手柄拖拽 =====

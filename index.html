@@ -738,15 +738,16 @@
       overflow: hidden;
     }
 
-    /* 含下拉的整行：整行可点击，悬停背景与内容同宽 */
-    /* 可点击的下拉整行：盒模型由 .setting-row 提供 */
-    .setting-row:has(> .custom-select-wrapper) {
+    /* 含下拉或开关的整行：整行可点击，悬停与按下底色与跳转行一致（组合跳转行除外） */
+    .setting-row:has(> .custom-select-wrapper),
+    .setting-row:has(> .switch-container):not(:has(> .settings-nav-row)) {
       cursor: pointer;
       transition: background-color 0.08s ease;
     }
 
     /* 悬停：整行铺底，与跳转行一致 */
-    .setting-row:has(> .custom-select-wrapper):hover {
+    .setting-row:has(> .custom-select-wrapper):hover,
+    .setting-row:has(> .switch-container):not(:has(> .settings-nav-row)):hover {
       background-color: var(--neutral-fill-rest);
     }
 
@@ -756,7 +757,8 @@
     }
 
     .setting-row:has(> .custom-select-wrapper):active,
-    .setting-row:has(> .custom-select-wrapper):has(.custom-select-display.active):active {
+    .setting-row:has(> .custom-select-wrapper):has(.custom-select-display.active):active,
+    .setting-row:has(> .switch-container):not(:has(> .settings-nav-row)):active {
       background-color: var(--neutral-fill-rest-active);
     }
 
