@@ -3747,8 +3747,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
     const timeValue = display.querySelector('.time-value');
     const timeDate = display.querySelector('.time-date');
-    if (timeValue) timeValue.innerText = timeStr;
-    if (timeDate) timeDate.innerText = dateStr;
+    if (timeValue && timeValue.textContent !== timeStr) timeValue.textContent = timeStr;
+    if (timeDate && timeDate.textContent !== dateStr) timeDate.textContent = dateStr;
   }
 
   // 根据设置控制时间的显示/隐藏与定时器启停
@@ -3757,7 +3757,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (!display) return;
     if (showTimeCapsule) {
       display.classList.add('active');
-      updateTimeCapsule();
       startTimeCapsuleTimer();
     } else {
       display.classList.remove('active');
@@ -3765,20 +3764,36 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
   }
 
-  // 启动时间定时器（每分钟更新一次）
+  // 启动时间定时器，对齐到下一整分钟边界触发
   function startTimeCapsuleTimer() {
-    if (timeCapsuleTimer) clearInterval(timeCapsuleTimer);
+    stopTimeCapsuleTimer();
     updateTimeCapsule();
-    timeCapsuleTimer = setInterval(updateTimeCapsule, 60000);
+    const now = new Date();
+    const delay = 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50;
+    timeCapsuleTimer = setTimeout(() => {
+      timeCapsuleTimer = null;
+      if (!showTimeCapsule) return;
+      startTimeCapsuleTimer();
+    }, delay);
   }
 
   // 停止时间定时器
   function stopTimeCapsuleTimer() {
     if (timeCapsuleTimer) {
-      clearInterval(timeCapsuleTimer);
+      clearTimeout(timeCapsuleTimer);
       timeCapsuleTimer = null;
     }
   }
+
+  // 标签页恢复可见或窗口重新获焦时立即刷新并重新对齐整分钟
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && showTimeCapsule) {
+      startTimeCapsuleTimer();
+    }
+  });
+  window.addEventListener('focus', () => {
+    if (showTimeCapsule) startTimeCapsuleTimer();
+  });
 
     // B1.读取并应用保存的页面设置/此为默认配置值
   let savedEngine = Storage.get('ntp_engine', 'bing');
