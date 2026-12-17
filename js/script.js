@@ -178,6 +178,7 @@ const i18nData = {
     gotIt: '好',
     enhancedBlurTip: '此选项可能会对设备功耗有轻微影响。',
     addlink: '添加',
+    addQuicklink: '添加快速链接',
 
     // 其他设置
     otherSectionSearch: '搜索',
@@ -376,6 +377,7 @@ const i18nData = {
     gotIt: '好',
     enhancedBlurTip: '此選項可能會對裝置耗電有輕微影響。',
     addlink: '新增',
+    addQuicklink: '新增快速連結',
     otherSectionSearch: '搜尋',
     emptySearchHome: '空白搜尋框造訪搜尋引擎主頁',
     emptySearchHomeDesc: '搜尋框為空白時按下 Enter，造訪目前搜尋引擎主頁。',
@@ -560,6 +562,7 @@ const i18nData = {
     gotIt: 'OK',
     enhancedBlurTip: 'This option may slightly increase power consumption.',
     addlink: 'Add',
+    addQuicklink: 'Add quick link',
     otherSectionSearch: 'Search',
     emptySearchHome: 'Open homepage on empty search',
     emptySearchHomeDesc: 'Press Enter in an empty search box to open the current search engine homepage.',
@@ -744,6 +747,7 @@ const i18nData = {
     gotIt: 'OK',
     enhancedBlurTip: 'このオプションは消費電力にわずかな影響を与える可能性があります。',
     addlink: '追加',
+    addQuicklink: 'クイックリンクを追加',
     otherSectionSearch: '検索',
     emptySearchHome: '空欄で検索エンジンのホームを開く',
     emptySearchHomeDesc: '検索ボックスが空の状態で Enter キーを押すと、現在の検索エンジンのホームページを開きます。',
@@ -927,6 +931,7 @@ const i18nData = {
     gotIt: 'Хорошо',
     enhancedBlurTip: 'Эта опция может незначительно увеличить энергопотребление.',
     addlink: 'Добавить',
+    addQuicklink: 'Добавить быструю ссылку',
     otherSectionSearch: 'Поиск',
     emptySearchHome: 'Главная страница при пустом поиске',
     emptySearchHomeDesc: 'Нажмите Enter в пустой поисковой строке, чтобы открыть главную страницу текущей поисковой системы.',
@@ -5840,19 +5845,24 @@ inputOnlineUrl?.addEventListener('input', () => {
     return linkElem;
   }
 
-  // 创建"添加"按钮项
-  function createQuicklinkAddNode() {
+  // 创建"添加"按钮项（withLabel 为 true 时显示文字胶囊，否则显示纯加号圆形）
+  function createQuicklinkAddNode(withLabel = false) {
+    const labelText = (window._i18nDict && window._i18nDict.addQuicklink) || '添加快速链接';
     const addElem = document.createElement('div');
-    addElem.className = 'quicklink-item quicklink-add-btn';
+    addElem.className = withLabel
+      ? 'quicklink-item quicklink-add-btn quicklink-add-btn-labeled'
+      : 'quicklink-item quicklink-add-btn';
     addElem.setAttribute('role', 'button');
+    addElem.setAttribute('data-i18n-aria', 'addQuicklink');
+    addElem.setAttribute('aria-label', labelText);
     addElem.tabIndex = 0;
     addElem.innerHTML = `
       <div class="quicklink-icon quicklink-add-icon">
-        <svg width="18" height="18" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <svg width="18" height="18" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true">
           <path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/>
         </svg>
       </div>
-      <span class="quicklink-title" data-i18n="addlink">添加</span>
+      ${withLabel ? `<span class="quicklink-title" data-i18n="addQuicklink">${labelText}</span>` : ''}
     `;
     addElem.addEventListener('click', () => openAddModal());
     addElem.addEventListener('keydown', (e) => {
@@ -5881,15 +5891,20 @@ inputOnlineUrl?.addEventListener('input', () => {
     links.forEach(el => { el.tabIndex = el === chosen ? 0 : -1; });
   }
 
-  // 只同步"添加"按钮的文案；语言切换时无需整页重扫，也不用重建列表
+  // 同步"添加"按钮的无障碍标签与空状态文案；语言切换时无需重建列表
   function syncQuicklinksLanguage() {
     if (!quicklinksElem) return;
-    const label = quicklinksElem.querySelector('.quicklink-add-btn .quicklink-title');
-    if (!label) return;
-    const dict = window._i18nDict
-      || i18nData[getResolvedLanguageCode(localStorage.getItem(LANG_KEY) || 'auto')]
-      || i18nData['zh-CN'];
-    if (dict && dict.addlink !== undefined) label.textContent = dict.addlink;
+    const addBtn = quicklinksElem.querySelector('.quicklink-add-btn');
+    if (addBtn) {
+      const dict = window._i18nDict
+        || i18nData[getResolvedLanguageCode(localStorage.getItem(LANG_KEY) || 'auto')]
+        || i18nData['zh-CN'];
+      if (dict && dict.addQuicklink !== undefined) {
+        addBtn.setAttribute('aria-label', dict.addQuicklink);
+        const label = addBtn.querySelector('.quicklink-title');
+        if (label) label.textContent = dict.addQuicklink;
+      }
+    }
     syncOverflowScroll(quicklinksElem);
   }
 
@@ -5944,7 +5959,9 @@ inputOnlineUrl?.addEventListener('input', () => {
     // 单行模式按实际渲染项数收缩，左右不留空档
     const widthColumns = multiRow
       ? perRow
-      : Math.min(perRow, Math.max(1, shownLinks.length + (hasAddButton ? 1 : 0)));
+      : (shownLinks.length === 0 && hasAddButton)
+        ? Math.min(perRow, 3)
+        : Math.min(perRow, Math.max(1, shownLinks.length + (hasAddButton ? 1 : 0)));
     const contentWidth = quicklinksWidthForColumns(widthColumns);
     // 缓存键必须带上标题与网址：只改名称时项数与 id 都没变，
     // 否则这里会被判成"无需重建"，界面要刷新才更新
@@ -5958,10 +5975,10 @@ inputOnlineUrl?.addEventListener('input', () => {
     quicklinksElem.style.setProperty('--quicklink-cols', String(perRow));
     quicklinksElem.style.setProperty('--quicklink-item-width', QUICKLINK_ITEM_WIDTH + 'px');
 
-    // 整体重建：链接项在前，"添加"按钮在末尾
+    // 整体重建：链接项在前，"添加"按钮在末尾（无快捷链接时展示带文字胶囊）
     const allNodes = [];
     shownLinks.forEach(item => { allNodes.push(createQuicklinkNode(item)); });
-    if (hasAddButton) allNodes.push(createQuicklinkAddNode());
+    if (hasAddButton) allNodes.push(createQuicklinkAddNode(shownLinks.length === 0));
 
     const isBottomMulti = multiRow && document.body.getAttribute('data-quicklink-position') === 'bottom';
 
@@ -7251,12 +7268,16 @@ function onDrop(e) {
     item.classList.remove('glow-cooldown');
   });
 
-  // 超长被裁切名称的快速链接工具提示：复用通用事件委托工具提示
+  // 超长被裁切名称与添加按钮的快速链接工具提示：复用通用事件委托工具提示
   if (quicklinksElem) {
     bindDelegatedTooltip(quicklinksElem, {
       itemSelector: '.quicklink-item',
       getContent: (item) => {
         if (item.classList.contains('menu-open') || item.classList.contains('dragging')) return '';
+        if (item.classList.contains('quicklink-add-btn')) {
+          if (item.classList.contains('quicklink-add-btn-labeled')) return '';
+          return (window._i18nDict && window._i18nDict.addQuicklink) || '添加快速链接';
+        }
         const titleEl = item.querySelector('.quicklink-title.is-overflowing');
         return titleEl ? titleEl.textContent.trim() : '';
       }
