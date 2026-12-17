@@ -2527,6 +2527,18 @@
 
     .quicklink-add-btn {
       cursor: pointer;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      gap: 0;
+    }
+
+    /* 无快速链接时恢复胶囊形态并展示文字 */
+    .quicklink-add-btn.quicklink-add-btn-labeled {
+      width: auto;
+      max-width: min(320px, calc(100vw - 40px));
+      padding: 4px 18px 4px 9px;
+      gap: 6px;
     }
 
     /* ===== 快速链接的右键菜单 ===== */
@@ -3696,7 +3708,7 @@
             <!-- 底部版权/链接区域 -->
             <div class="settings-footer">
               <div class="settings-footer-links settings-footer-center">
-                <a href="#" id="btn-footer-about" class="ui-link">Litestart 27.0.278</a>
+                <a href="#" id="btn-footer-about" class="ui-link">Litestart 27.0.279</a>
               </div>
             </div>
             <!-- ===== 二级页：背景设置（内联在设置面板内） ===== -->
@@ -4328,7 +4340,7 @@
           </svg>
           <h2 class="about-name" data-tooltip="Litestart~" data-tooltip-placement="cursor-once">Litestart</h2>
           <p class="about-desc" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
-          <p class="about-version"><span data-i18n="litever">版本：27.0.278</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-15</span></p>
+          <p class="about-version"><span data-i18n="litever">版本：27.0.279</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-17</span></p>
         </div>
 
         <div class="about-meta">
