@@ -165,10 +165,7 @@ const i18nData = {
     imageOrVideoUrl: '图片或视频URL',
     enterUrl: '输入图片或视频URL',
     bing: 'Bing',
-    forceBingCN: '使用必应中国版',
-    forceBingCNDesc: '强制 Bing 搜索使用 cn.bing 域名，避免使用 VPN 时，搜索结果无法自动从必应国际版跳转至必应中国，从而获得更加本地化的搜索结果。',
-    showBingCNInMenu: '在功能菜单中显示必应中国版开关',
-    showBingCNInMenuDesc: '打开后，若搜索引擎为 Bing，功能菜单中也会显示“使用必应中国版”开关。',
+    bingCN: 'Bing 中国',
     enhancedVisibility: '增强元素可见性',
     enhancedBlur: '衬底启用模糊',
     bgVignette: '深色模式边角晕影',
@@ -364,10 +361,7 @@ const i18nData = {
     customOnlineWallpaper: '自訂線上桌布',
     imageOrVideoUrl: '圖片或影片網址',
     enterUrl: '輸入圖片或影片網址',
-    forceBingCN: '使用必應中國版',
-    forceBingCNDesc: '強制 Bing 搜尋使用 cn.bing 網域，避免使用 VPN 時，搜尋結果無法自動從必應國際版跳轉至必應中國，從而獲得更加在地化的搜尋結果。',
-    showBingCNInMenu: '在功能選單中顯示必應中國版開關',
-    showBingCNInMenuDesc: '開啟後，若搜尋引擎為 Bing，功能選單中也會顯示「使用必應中國版」開關。',
+    bingCN: 'Bing 中國',
     enhancedVisibility: '增強元素可見性',
     enhancedBlur: '襯底啟用模糊',
     bgVignette: '深色模式邊角暈影',
@@ -549,10 +543,7 @@ const i18nData = {
     customOnlineWallpaper: 'Custom online wallpaper',
     imageOrVideoUrl: 'Image or video URL',
     enterUrl: 'Enter image or video URL',
-    forceBingCN: 'Use Bing China',
-    forceBingCNDesc: 'Forces Bing search to use the cn.bing domain so that when using a VPN, results are not stuck on Bing International instead of redirecting to Bing China, providing more localized search results.',
-    showBingCNInMenu: 'Show Bing China toggle in menu',
-    showBingCNInMenuDesc: 'When enabled and Bing is the search engine, the "Use Bing China" toggle also appears in the quick menu.',
+    bingCN: 'Bing China',
     enhancedVisibility: 'Enhance Element Visibility',
     enhancedBlur: 'Enable backdrop blur',
     bgVignette: 'Dark mode vignette',
@@ -734,10 +725,7 @@ const i18nData = {
     customOnlineWallpaper: 'カスタムオンライン壁紙',
     imageOrVideoUrl: '画像または動画のURL',
     enterUrl: '画像または動画のURLを入力',
-    forceBingCN: 'Bing中国版を使用',
-    forceBingCNDesc: 'Bing 検索で cn.bing ドメインを強制使用し、VPN 利用時に国際版から中国版へ自動リダイレクトされない問題を回避して、より地域に最適化された検索結果を得ます。',
-    showBingCNInMenu: '機能メニューに Bing 中国版スイッチを表示',
-    showBingCNInMenuDesc: 'オンにすると、検索エンジンが Bing のときに機能メニューにも「Bing中国版を使用」スイッチが表示されます。',
+    bingCN: 'Bing 中国版',
     enhancedVisibility: '要素の視認性を向上',
     enhancedBlur: '下地のぼかしを有効化',
     bgVignette: 'ダークモードのビネット',
@@ -918,10 +906,7 @@ const i18nData = {
     customOnlineWallpaper: 'Пользовательские онлайн-обои',
     imageOrVideoUrl: 'URL изображения или видео',
     enterUrl: 'Введите URL изображения или видео',
-    forceBingCN: 'Использовать Bing China',
-    forceBingCNDesc: 'Принудительно использует домен cn.bing для поиска Bing, чтобы при использовании VPN результаты не оставались на международной версии вместо перенаправления на Bing China, обеспечивая более локализованные результаты.',
-    showBingCNInMenu: 'Показывать переключатель Bing China в меню',
-    showBingCNInMenuDesc: 'Если включено и выбран поиск Bing, переключатель «Использовать Bing China» также отображается в меню функций.',
+    bingCN: 'Bing China',
     enhancedVisibility: 'Повысить видимость элементов',
     enhancedBlur: 'Размытие подложки',
     bgVignette: 'Виньетка тёмной темы',
@@ -2183,10 +2168,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const selectEngine = document.getElementById('select-engine');
   const btnEditEngine = document.getElementById('btn-edit-engine');
-  const forceBingCNRow = document.getElementById('force-bing-cn-row');
-  const toggleForceBingCN = document.getElementById('toggle-force-bing-cn');
-  const toggleForceBingCNOther = document.getElementById('toggle-force-bing-cn-other');
-  const toggleShowBingCNInMenu = document.getElementById('toggle-show-bing-cn-in-menu');
   const toggleHistorySwitch = document.getElementById('toggle-history-switch');
   const toggleEmptySearchHome = document.getElementById('toggle-empty-search-home');
   const modalEmptySearchHome = document.getElementById('modal-empty-search-home');
@@ -3639,17 +3620,17 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   const engineSearchUrls = {
     bing: 'https://www.bing.com/search?q=',
+    bingCN: 'https://cn.bing.com/search?q=',
     baidu: 'https://www.baidu.com/s?wd=',
     google: 'https://www.google.com/search?q='
   };
 
-  const bingCNSearchUrl = 'https://cn.bing.com/search?q=';
   const engineHomeUrls = {
     bing: 'https://www.bing.com/',
+    bingCN: 'https://cn.bing.com/',
     baidu: 'https://www.baidu.com/',
     google: 'https://www.google.com/'
   };
-  const bingCNHomeUrl = 'https://cn.bing.com/';
 
   // 切换弹出层动画
   function togglePopover(popoverToToggle, otherPopover) {
@@ -3718,19 +3699,15 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       return;
     }
     logoContainer.hidden = false;
-    if (logos[engine] !== undefined) {
-      logoContainer.innerHTML = logos[engine];
+    const logoEngine = engine === 'bingCN' ? 'bing' : engine;
+    if (logos[logoEngine] !== undefined) {
+      logoContainer.innerHTML = logos[logoEngine];
     }
   }
 
   // 动态管理自定义搜索引擎编辑按钮显隐
   function updateEngineEditButton(engine) {
     setPanelItemVisible(btnEditEngine, engine === 'custom');
-  }
-
-  // 根据设置与当前引擎决定是否在功能菜单中显示「使用必应中国版」选项行
-  function updateForceBingCNRow(engine) {
-    setPanelItemVisible(forceBingCNRow, showForceBingCNInMenu && engine === 'bing');
   }
 
     // 时间开关相关函数
@@ -3802,11 +3779,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
     // B1.读取并应用保存的页面设置/此为默认配置值
   let savedEngine = Storage.get('ntp_engine', 'bing');
-  if (savedEngine === 'bingCN') {
-    savedEngine = 'bing';
-    Storage.set('ntp_engine', 'bing');
-    Storage.set('ntp_force_bing_cn', true);
-  }
   const savedLayout = Storage.get('ntp_layout', 'focused');
   // 快速链接的"样式"（一行 / 多行）与"是否显示"现在分开：
   // 旧版本用 ntp_quicklinks = '0' 表示关闭，这里迁移成"样式=一行 + 显示开关关闭"
@@ -3840,41 +3812,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     searchHistory = searchHistory.slice(0, MAX_SEARCH_HISTORY);
     Storage.set('ntp_search_history', searchHistory);
   }
-  // 判断系统时区或浏览器上报地区是否属于中国大陆（任一命中即返回 true）
-  function isMainlandChinaEnv() {
-    const MAINLAND_CHINA_TZS = new Set([
-      'Asia/Shanghai',
-      'Asia/Chongqing',
-      'Asia/Chungking',
-      'Asia/Harbin',
-      'Asia/Urumqi',
-      'Asia/Kashgar',
-      'PRC'
-    ]);
-    const locales = [];
-    try {
-      const opts = Intl.DateTimeFormat().resolvedOptions();
-      if (opts && MAINLAND_CHINA_TZS.has(opts.timeZone)) return true;
-      if (opts && opts.locale) locales.push(opts.locale);
-    } catch (e) { /* 忽略 */ }
-    if (navigator.language) locales.push(navigator.language);
-    if (Array.isArray(navigator.languages)) {
-      navigator.languages.forEach(l => { if (l) locales.push(l); });
-    }
-    return locales.some(tag => {
-      const parts = String(tag).toLowerCase().split(/[-_]/);
-      return parts.slice(1).includes('cn');
-    });
-  }
-
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
-  let forceBingCN = Storage.get('ntp_force_bing_cn', false);
-  // 首次使用时按时区/地区初始化并持久化，此后不再检测
-  let showForceBingCNInMenu = Storage.get('ntp_show_bing_cn_in_menu', null);
-  if (typeof showForceBingCNInMenu !== 'boolean') {
-    showForceBingCNInMenu = isMainlandChinaEnv();
-    Storage.set('ntp_show_bing_cn_in_menu', showForceBingCNInMenu);
-  }
   let emptySearchHomeEnabled = Storage.get('ntp_empty_search_home', true);
   const EMPTY_SEARCH_HOME_NOTICED_KEY = 'ntp_empty_search_home_noticed';
   let pendingEmptySearchHomeUrl = null;
@@ -3944,9 +3882,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   if (selectEngine) selectEngine.value = savedEngine;
   if (selectQuicklinks) selectQuicklinks.value = savedQuicklinksRow;
   if (toggleHistorySwitch) toggleHistorySwitch.checked = historyEnabled;
-  if (toggleForceBingCN) toggleForceBingCN.checked = forceBingCN;
-  if (toggleForceBingCNOther) toggleForceBingCNOther.checked = forceBingCN;
-  if (toggleShowBingCNInMenu) toggleShowBingCNInMenu.checked = showForceBingCNInMenu;
   if (toggleEmptySearchHome) toggleEmptySearchHome.checked = emptySearchHomeEnabled;
   if (toggleEnhancedVisibility) toggleEnhancedVisibility.checked = enhancedVisibility;
   if (toggleEnhancedBlur) toggleEnhancedBlur.checked = enhancedBlur;
@@ -3954,7 +3889,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   setLogo(savedEngine);
   updateEngineEditButton(savedEngine);
-  updateForceBingCNRow(savedEngine);
   // data-layout 同时写在 <html> 和 <body> 上，两处必须一致：
   // <html> 上的值由 early.js 在首帧前设置（避免悬挂布局下搜索框先出现在页面中部），
   // 不一致会让 CSS 选择器继续命中旧的布局。
@@ -4527,8 +4461,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_md_prev_mode',
     'ntp_md_seed',
     'ntp_search_visible',
-    'ntp_force_bing_cn',
-    'ntp_show_bing_cn_in_menu',
     'ntp_empty_search_home',
     'ntp_empty_search_home_noticed',
     'ntp_bg_enabled',
@@ -5356,7 +5288,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     const previousEngine = Storage.get('ntp_engine', 'bing');
     setLogo(val);
     updateEngineEditButton(val);
-    updateForceBingCNRow(val);
     Storage.set('ntp_engine', val);
     applySearchPlaceholder();
     if (val === 'custom' && (!customEngineConfig.url || customEngineConfig.url === 'https://duckduckgo.com/?q=%s')) {
@@ -5364,22 +5295,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       engineBeforeCustom = previousEngine === 'custom' ? 'bing' : previousEngine;
       openCustomEngineModal();
     }
-  });
-
-  function onForceBingCNToggle(e) {
-    forceBingCN = e.target.checked;
-    Storage.set('ntp_force_bing_cn', forceBingCN);
-    if (toggleForceBingCN) toggleForceBingCN.checked = forceBingCN;
-    if (toggleForceBingCNOther) toggleForceBingCNOther.checked = forceBingCN;
-  }
-
-  toggleForceBingCN?.addEventListener('change', onForceBingCNToggle);
-  toggleForceBingCNOther?.addEventListener('change', onForceBingCNToggle);
-
-  toggleShowBingCNInMenu?.addEventListener('change', (e) => {
-    showForceBingCNInMenu = e.target.checked;
-    Storage.set('ntp_show_bing_cn_in_menu', showForceBingCNInMenu);
-    updateForceBingCNRow(selectEngine ? selectEngine.value : 'bing');
   });
 
   btnEditEngine?.addEventListener('click', () => {
@@ -5539,7 +5454,6 @@ inputOnlineUrl?.addEventListener('input', () => {
       selectEngine.value = target;
       setLogo(target);
       updateEngineEditButton(target);
-      updateForceBingCNRow(target);
       Storage.set('ntp_engine', target);
       refreshCustomSelects();    // 同步自定义下拉的显示文本
       applySearchPlaceholder();  // 搜索框提示里也带着引擎名，一起退回
@@ -5560,7 +5474,6 @@ inputOnlineUrl?.addEventListener('input', () => {
     selectEngine.value = 'bing';
     setLogo('bing');
     updateEngineEditButton('bing');
-    updateForceBingCNRow('bing');
     Storage.set('ntp_engine', 'bing');
     refreshCustomSelects();
     applySearchPlaceholder();
@@ -7395,7 +7308,6 @@ searchInput?.addEventListener('input', () => {
         return raw.split('?')[0].split('#')[0].replace(/%s/g, '') || engineHomeUrls.bing;
       }
     }
-    if (engine === 'bing' && forceBingCN) return bingCNHomeUrl;
     return engineHomeUrls[engine] || engineHomeUrls.bing;
   }
 
@@ -7427,10 +7339,7 @@ searchInput?.addEventListener('input', () => {
     if (engine === 'custom' && customEngineConfig.url) {
       targetUrl = customEngineConfig.url.replace('%s', encodeURIComponent(query));
     } else {
-      let baseUrl = engineSearchUrls[engine] || engineSearchUrls.bing;
-      if (engine === 'bing' && forceBingCN) {
-        baseUrl = bingCNSearchUrl;
-      }
+      const baseUrl = engineSearchUrls[engine] || engineSearchUrls.bing;
       targetUrl = baseUrl + encodeURIComponent(query);
     }
     window.location.href = targetUrl;
@@ -7713,7 +7622,12 @@ function getEngineDisplayName() {
     const cfg = Storage.get('ntp_custom_engine_config', {}) || {};
     return decodeInput(cfg.name || '') || 'Custom';
   }
-  const names = { bing: 'Bing', baidu: 'Baidu', google: 'Google' };
+  const names = {
+    bing: 'Bing',
+    bingCN: (typeof currentDict === 'function' && currentDict().bingCN) || 'Bing China',
+    baidu: 'Baidu',
+    google: 'Google'
+  };
   return names[engine] || 'Bing';
 }
 
