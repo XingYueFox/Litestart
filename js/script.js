@@ -3918,8 +3918,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 切换弹出层动画
   function togglePopover(popoverToToggle, otherPopover) {
     closeAllDropdowns();
-    otherPopover.classList.remove('active');
-    popoverToToggle.classList.toggle('active');
+    otherPopover?.classList.remove('active');
+    popoverToToggle?.classList.toggle('active');
   }
 
   btnMenu?.addEventListener('click', (e) => {

@@ -1400,20 +1400,6 @@
       border-bottom-right-radius: 8px;
     }
 
-    .settings-nav-chevron {
-      width: 12px;
-      height: 12px;
-      /* 与行内下拉按钮一致的内边距与圆角 */
-      padding: 8px;
-      box-sizing: content-box;
-      border-radius: 6px;
-      flex-shrink: 0;
-      color: var(--settings-text-secondary);
-      /* 与下拉「预置」项同一 chevron，旋转 90° 指向右侧子级 */
-      transform: rotate(-90deg);
-      transition: color 0.08s ease, background-color 0.08s ease;
-    }
-
     /* ===== MD3 预设色板 =====
        每个色块不是直接铺种子色（饱和原色很刺眼），
        而是按 M3 的做法用「 tonal 容器色 + 同色系圆点」表达：
@@ -1702,23 +1688,12 @@
     .md-hue-slider:active::-moz-range-thumb { cursor: grabbing; }
 
 
-    /* 悬停时箭头只做颜色加深，底色反馈由整行承担 */
-    .settings-nav-row:hover .settings-nav-chevron {
-      color: var(--settings-text-primary);
-    }
-
     /* 跳转行与右侧开关之间的竖线分隔 */
     .settings-nav-divider {
       width: 1px;
       align-self: stretch;
       margin: 6px 12px;
       background-color: var(--modal-border);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .settings-nav-chevron {
-        transition: none;
-      }
     }
 
     /* 底部链接样式 */
@@ -3646,33 +3621,16 @@
       <!-- 顶部导航栏 -->
       <div id="header">
         <div>
-          <button id="menu" class="header-button" type="button" aria-label="功能菜单" data-tooltip="功能菜单" data-i18n-title="menuTitle" data-tooltip-placement="bottom">
-            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="M160-680q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h640q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H160Zm0 480q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h640q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H160Zm0-240q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Z"/></svg>
-          </button>
-
-          <!-- 时间显示：与菜单按钮同一行 -->
+          <!-- 时间显示 -->
           <div id="time-display">
             <span class="time-value"></span>
             <span class="time-date"></span>
-          </div>
-          <!-- 左侧菜单 -->
-          <div id="popover-menu" class="popover-panel">
-            <!-- 菜单项 -->
-            <div class="settings-card">
-              <!-- 关于 -->
-              <button type="button" class="settings-nav-row" id="btn-about">
-                <span class="setting-label-group">
-                  <svg width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
-                  <span data-i18n="aboutTitle">关于 Litestart</span>
-                </span>
-              </button>
-            </div>
           </div>
         </div>
 
         <div id="header-right">
           <button id="settings" class="header-button" type="button" aria-label="设置" data-tooltip="设置" data-i18n-title="settingsTitle" data-tooltip-placement="bottom">
-            <svg fill="currentColor" aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg"><path d="M433-80q-27 0-46.5-18T363-142l-9-66q-13-5-24.5-12T307-235l-62 26q-25 11-50 2t-39-32l-47-82q-14-23-8-49t27-43l53-40q-1-7-1-13.5v-27q0-6.5 1-13.5l-53-40q-21-17-27-43t8-49l47-82q14-23 39-32t50 2l62 26q11-8 23-15t24-12l9-66q4-26 23.5-44t46.5-18h94q27 0 46.5 18t23.5 44l9 66q13 5 24.5 12t22.5 15l62-26q25-11 50-2t39 32l47 82q14 23 8 49t-27 43l-53 40q1 7 1 13.5v27q0 6.5-2 13.5l53 40q21 17 27 43t-8 49l-48 82q-14 23-39 32t-50-2l-60-26q-11 8-23 15t-24 12l-9 66q-4 26-23.5 44T527-80h-94Zm7-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-196q23 0 39.5 16.5T536-480q0 23-16.5 39.5T480-424q-23 0-39.5-16.5T424-480q0-23 16.5-39.5T480-536Z"/></svg>
+            <svg fill="currentColor" aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg"><path d="M160-680q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h640q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H160Zm0 480q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h640q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H160Zm0-240q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Z"/></svg>
           </button>
           
           <!-- 设置弹窗面板 -->
@@ -3691,9 +3649,6 @@
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
                     <span data-i18n="searchSettings">搜索设置</span>
                   </span>
-                  <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
-                  </svg>
                 </button>
               </div>
 
@@ -3704,24 +3659,18 @@
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160q-33 0-56.5-23.5T80-240Zm720-280v-200H160v200h640ZM400-240h400v-200H400v200Zm-240 0h160v-200H160v200Z"/></svg>
                     <span data-i18n="editLayout">页面布局</span>
                   </span>
-                  <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
-                  </svg>
                 </button>
 
                 <!-- 背景设置卡片：标题跳转 + 开关合并为一行 -->
                 <div class="setting-row">
-                  <!-- 左侧：标题 + chevron，整块可点进入背景设置二级页 -->
+                  <!-- 左侧：标题，整块可点进入背景设置二级页 -->
                   <button id="btn-open-bg-modal" class="settings-nav-row" type="button">
                     <span class="setting-label-group">
                       <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0 0v-560 560Zm80-80h400q12 0 18-11t-2-21L586-459q-6-8-16-8t-16 8L450-320l-74-99q-6-8-16-8t-16 8l-80 107q-8 10-2 21t18 11Z"/></svg>
                       <span data-i18n="background">背景</span>
                     </span>
-                    <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                      <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
-                    </svg>
                   </button>
-                  <!-- 箭头与开关之间的竖线分隔 -->
+                  <!-- 标题与开关之间的竖线分隔 -->
                   <div class="settings-nav-divider" aria-hidden="true"></div>
                   <!-- 右侧：背景开关 -->
                   <div class="switch-container">
@@ -3737,13 +3686,10 @@
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z"/></svg>
                     <span data-i18n="color">颜色</span>
                   </span>
-                  <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
-                  </svg>
                 </button>
               </div>
 
-              <!-- 显示语言与备份恢复 -->
+              <!-- 显示语言、备份恢复与关于 -->
               <div class="settings-card">
                 <!-- 标题与下拉合并为同一行 -->
                 <div class="setting-row">
@@ -3771,12 +3717,16 @@
 
                 <button id="btn-open-other-modal" class="settings-nav-row" type="button">
                   <span class="setting-label-group">
-                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M367-320H120q-17 0-28.5-11.5T80-360q0-17 11.5-28.5T120-400h247l-75-75q-11-11-11-27.5t11-28.5q12-12 28.5-12t28.5 12l143 143q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L348-188q-12 12-28 11.5T292-189q-11-12-11.5-28t11.5-28l75-75Zm226-240 75 75q11 11 11 27.5T668-429q-12 12-28.5 12T611-429L468-572q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l144-144q12-12 28-11.5t28 12.5q11 12 11.5 28T668-715l-75 75h247q17 0 28.5 11.5T880-600q0 17-11.5 28.5T840-560H593Z"/></svg>
                     <span data-i18n="otherSettings">备份与恢复</span>
                   </span>
-                  <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
-                  </svg>
+                </button>
+
+                <button type="button" class="settings-nav-row" id="btn-about">
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+                    <span data-i18n="aboutTitle">关于 Litestart</span>
+                  </span>
                 </button>
               </div>
 
