@@ -196,6 +196,9 @@ const i18nData = {
 
     // 搜索与备份
     otherSectionSearch: '搜索',
+    searchTools: '搜索工具',
+    searchToolsDesc: '开启后可通过搜索框左侧的加号选择本次搜索使用的搜索引擎。',
+    searchToolPrivate: '隐私搜索',
     emptySearchHome: '空白搜索框访问搜索引擎主页',
     emptySearchHomeDesc: '搜索框为空白时按下回车，访问当前搜索引擎主页。',
     emptySearchHomeNoticeTitle: '访问搜索引擎主页',
@@ -407,6 +410,9 @@ const i18nData = {
     quicklinkRestored: '快速連結已還原',
     clickToUndo: '復原',
     otherSectionSearch: '搜尋',
+    searchTools: '搜尋工具',
+    searchToolsDesc: '開啟後可透過搜尋框左側的加號選擇本次搜尋使用的搜尋引擎。',
+    searchToolPrivate: '隱私搜尋',
     emptySearchHome: '空白搜尋框造訪搜尋引擎主頁',
     emptySearchHomeDesc: '搜尋框為空白時按下 Enter，造訪目前搜尋引擎主頁。',
     emptySearchHomeNoticeTitle: '造訪搜尋引擎主頁',
@@ -606,6 +612,9 @@ const i18nData = {
     quicklinkRestored: 'Quicklink restored',
     clickToUndo: 'Undo',
     otherSectionSearch: 'Search',
+    searchTools: 'Search tools',
+    searchToolsDesc: 'Turn on to choose the search engine for this search from the plus button on the left of the search box.',
+    searchToolPrivate: 'Private search',
     emptySearchHome: 'Open homepage on empty search',
     emptySearchHomeDesc: 'Press Enter in an empty search box to open the current search engine homepage.',
     emptySearchHomeNoticeTitle: 'Visit Search Engine Homepage',
@@ -805,6 +814,9 @@ const i18nData = {
     quicklinkRestored: 'クイックリンクを復元しました',
     clickToUndo: '元に戻す',
     otherSectionSearch: '検索',
+    searchTools: '検索ツール',
+    searchToolsDesc: '有効にすると、検索ボックス左側のプラスボタンから今回の検索に使う検索エンジンを選べます。',
+    searchToolPrivate: 'プライベート検索',
     emptySearchHome: '空欄で検索エンジンのホームを開く',
     emptySearchHomeDesc: '検索ボックスが空の状態で Enter キーを押すと、現在の検索エンジンのホームページを開きます。',
     emptySearchHomeNoticeTitle: '検索エンジンのホームページへ移動',
@@ -1003,6 +1015,9 @@ const i18nData = {
     quicklinkRestored: 'Быстрая ссылка восстановлена',
     clickToUndo: 'Отменить',
     otherSectionSearch: 'Поиск',
+    searchTools: 'Инструменты поиска',
+    searchToolsDesc: 'Включите, чтобы выбрать поисковую систему для этого поиска с помощью кнопки «плюс» слева от поисковой строки.',
+    searchToolPrivate: 'Приватный поиск',
     emptySearchHome: 'Главная страница при пустом поиске',
     emptySearchHomeDesc: 'Нажмите Enter в пустой поисковой строке, чтобы открыть главную страницу текущей поисковой системы.',
     emptySearchHomeNoticeTitle: 'Переход на главную страницу поисковика',
@@ -1126,6 +1141,7 @@ function applyLanguage(langConfig) {
   // 13.搜索框提示与"自定义"选项都含引擎名，要在上面刷完后再覆盖一次
   try {
     applySearchPlaceholder();
+    if (typeof window.refreshSearchToolUI === 'function') window.refreshSearchToolUI();
     updateCustomEngineOption();
     syncOverflowScroll();   // 文案长度随语言变化，重新测量溢出滚动
     updateIconPresetOption();   // 「预置（图标名）」里的名称也随语言变
@@ -3974,6 +3990,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     const cur = getCurrentEngine();
     syncEngineMirrorSelect();
     setLogo(cur ? cur.id : 'bing');
+    if (typeof window.refreshSearchToolUI === 'function') window.refreshSearchToolUI();
     applySearchPlaceholder();
   }
 
@@ -7681,7 +7698,7 @@ function onDrop(e) {
       return;
     }
 
-    const eng = getCurrentEngine();
+    const eng = getActiveSearchEngine();
     let fetchedSuggestions = [];
 
     // 联想词服务仅支持内置引擎；自定义引擎跳过
@@ -7831,6 +7848,7 @@ function onDrop(e) {
   });
 
   searchInput?.addEventListener('focus', () => {
+    closeSearchToolMenu();
     fetchAndShowSuggestions();
   });
 
@@ -7840,6 +7858,7 @@ function onDrop(e) {
 
 
 searchInput?.addEventListener('input', () => {
+  closeSearchToolMenu();
   const fakebox = document.getElementById('fakebox');
   if (searchInput.value.trim() !== '') {
     fakebox?.classList.add('has-value');
@@ -7852,7 +7871,17 @@ searchInput?.addEventListener('input', () => {
   searchInput?.addEventListener('keydown', (e) => {
     if (!suggestionList) return;
     const items = suggestionList.querySelectorAll('.suggestion-item');
-    
+
+    if (e.key === 'Backspace' && (getSearchToolEngines().length || (searchToolsEnabled && searchToolPrivate))) {
+      const start = searchInput.selectionStart ?? 0;
+      const end = searchInput.selectionEnd ?? 0;
+      if (start === end && start === 0) {
+        e.preventDefault();
+        removeLastSearchToolPill();
+        return;
+      }
+    }
+
     if (e.key === 'ArrowDown') {
       if (items.length > 0) {
         e.preventDefault();
@@ -7901,15 +7930,279 @@ searchInput?.addEventListener('input', () => {
     });
   }
 
-  // 当前引擎的主页地址；始终取列表第一项
-  function getEngineHomeUrl() {
-    return engineHome(getCurrentEngine());
+  // ===== 搜索工具 =====
+  const searchToolBtn = document.getElementById('search-tool-btn');
+  const searchToolPills = document.getElementById('search-tool-pills');
+  const searchToolMenu = document.getElementById('search-tool-menu');
+  const toggleSearchTools = document.getElementById('toggle-search-tools');
+  let searchToolsEnabled = Storage.get('ntp_search_tools', false);
+  let searchToolEngineIds = [];
+  let searchToolPrivate = false;
+  const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468q-12-12-11.5-28t12.5-28q12-12 28-11.5t28 12.5l155 155 338-338q12-12 28-11.5t28 12.5q12 12 12 28t-12 28L410-240q-12 12-28 12t-28-12Z"/></svg>';
+
+  // 本次搜索勾选的引擎，按引擎列表顺序返回
+  function getSearchToolEngines() {
+    if (!searchToolsEnabled || !searchToolEngineIds.length) return [];
+    const list = getEngineList();
+    const engines = list.filter(eng => searchToolEngineIds.includes(eng.id));
+    if (!engines.length) {
+      searchToolEngineIds = [];
+      return [];
+    }
+    searchToolEngineIds = engines.map(eng => eng.id);
+    return engines;
   }
 
-  // 执行搜索逻辑；搜索与跳转始终使用列表第一项（当前引擎）
+  // 本次搜索实际使用的引擎：搜索工具已选时优先，否则取当前引擎
+  function getActiveSearchEngine() {
+    return getSearchToolEngines()[0] || getCurrentEngine();
+  }
+
+  // 本次搜索全部引擎：勾选多个时同时搜索，未勾选时仅当前引擎
+  function getActiveSearchEngines() {
+    const engines = getSearchToolEngines();
+    return engines.length ? engines : [getCurrentEngine()];
+  }
+  window.getActiveSearchEngine = getActiveSearchEngine;
+
+  // 退格逐项移除末尾胶囊
+  function removeLastSearchToolPill() {
+    const engines = getSearchToolEngines();
+    if (searchToolPrivate) {
+      searchToolPrivate = false;
+    } else if (engines.length) {
+      const lastId = engines[engines.length - 1].id;
+      searchToolEngineIds = searchToolEngineIds.filter(id => id !== lastId);
+    } else {
+      return;
+    }
+    updateSearchToolPill();
+    applySearchPlaceholder();
+    if (searchToolMenu?.classList.contains('active')) renderSearchToolMenu();
+  }
+
+  function clearSearchToolEngine() {
+    if (!searchToolEngineIds.length && !searchToolPrivate) return;
+    searchToolEngineIds = [];
+    searchToolPrivate = false;
+    closeSearchToolMenu();
+    updateSearchToolPill();
+    applySearchPlaceholder();
+  }
+
+  function updateSearchToolPill() {
+    if (!searchToolPills) return;
+    const engines = getSearchToolEngines();
+    const privateOn = searchToolsEnabled && searchToolPrivate;
+    searchToolPills.innerHTML = '';
+    if (!engines.length && !privateOn) {
+      searchToolPills.classList.remove('active');
+      fakebox?.style.setProperty('--search-tool-shift', '0px');
+      return;
+    }
+    engines.forEach(eng => {
+      const pill = document.createElement('span');
+      pill.className = 'search-tool-pill';
+      pill.textContent = engineName(eng);
+      searchToolPills.appendChild(pill);
+    });
+    if (privateOn) {
+      const pill = document.createElement('span');
+      pill.className = 'search-tool-pill';
+      pill.textContent = currentDict().searchToolPrivate || '隐私搜索';
+      searchToolPills.appendChild(pill);
+    }
+    searchToolPills.classList.add('active');
+    fakebox?.style.setProperty('--search-tool-shift', (searchToolPills.offsetWidth + 7) + 'px');
+  }
+
+  function renderSearchToolMenu() {
+    if (!searchToolMenu) return;
+    searchToolMenu.innerHTML = '';
+    const dict = currentDict();
+    // 菜单列出引擎列表前三个（含当前默认引擎）
+    getEngineList().slice(0, 3).forEach(eng => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'context-menu-item search-tool-menu-item';
+      item.setAttribute('role', 'option');
+      item.dataset.engineId = eng.id;
+      const selected = searchToolEngineIds.includes(eng.id);
+      item.setAttribute('aria-selected', selected ? 'true' : 'false');
+      if (selected) {
+        item.classList.add('selected');
+        item.innerHTML = SEARCH_TOOL_CHECK_SVG;
+      }
+      const name = document.createElement('span');
+      name.textContent = engineName(eng);
+      item.appendChild(name);
+      searchToolMenu.appendChild(item);
+    });
+
+    const divider = document.createElement('div');
+    divider.className = 'search-tool-divider';
+    divider.setAttribute('role', 'separator');
+    searchToolMenu.appendChild(divider);
+
+    const tools = [
+      { key: 'private', label: dict.searchToolPrivate || '隐私搜索', active: searchToolPrivate }
+    ];
+    tools.forEach(tool => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'context-menu-item search-tool-menu-item search-tool-option';
+      item.setAttribute('role', 'option');
+      item.dataset.tool = tool.key;
+      item.setAttribute('aria-selected', tool.active ? 'true' : 'false');
+      if (tool.active) {
+        item.classList.add('selected');
+        item.innerHTML = SEARCH_TOOL_CHECK_SVG;
+      }
+      const name = document.createElement('span');
+      name.textContent = tool.label;
+      item.appendChild(name);
+      searchToolMenu.appendChild(item);
+    });
+  }
+
+  function openSearchToolMenu() {
+    if (!searchToolsEnabled || !searchToolMenu || !searchToolBtn) return;
+    closeSuggestions();
+    renderSearchToolMenu();
+    searchToolMenu.classList.add('active');
+    searchToolBtn.setAttribute('aria-expanded', 'true');
+    const items = Array.from(searchToolMenu.querySelectorAll('.search-tool-menu-item'));
+    const target = items.find(el => el.classList.contains('selected')) || items[0];
+    target?.focus({ preventScroll: true });
+  }
+
+  function closeSearchToolMenu({ restoreFocus = false } = {}) {
+    if (!searchToolMenu) return;
+    const wasActive = searchToolMenu.classList.contains('active');
+    searchToolMenu.classList.remove('active');
+    searchToolBtn?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && wasActive) searchToolBtn?.focus({ preventScroll: true });
+  }
+
+  function applySearchToolsState() {
+    fakebox?.classList.toggle('search-tools-enabled', !!searchToolsEnabled);
+    if (!searchToolsEnabled) {
+      closeSearchToolMenu();
+      searchToolEngineIds = [];
+      searchToolPrivate = false;
+    }
+    updateSearchToolPill();
+    applySearchPlaceholder();
+  }
+
+  if (toggleSearchTools) {
+    toggleSearchTools.checked = searchToolsEnabled;
+    toggleSearchTools.addEventListener('change', (e) => {
+      searchToolsEnabled = e.target.checked;
+      Storage.set('ntp_search_tools', searchToolsEnabled);
+      applySearchToolsState();
+    });
+  }
+
+  // 按下加号时不抢走输入框焦点，避免搜索框收起导致按钮位移
+  searchToolBtn?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+  });
+
+  searchToolBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (searchToolMenu?.classList.contains('active')) closeSearchToolMenu();
+    else openSearchToolMenu();
+  });
+
+  searchToolBtn?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      openSearchToolMenu();
+    }
+  });
+
+  searchToolMenu?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+  });
+
+  searchToolMenu?.addEventListener('click', (e) => {
+    const item = e.target instanceof Element ? e.target.closest('.search-tool-menu-item') : null;
+    if (!item || !searchToolMenu.contains(item)) return;
+    e.stopPropagation();
+    const tool = item.dataset.tool;
+    if (tool) {
+      if (tool === 'private') searchToolPrivate = !searchToolPrivate;
+      renderSearchToolMenu();
+      searchToolMenu.querySelector(`[data-tool="${tool}"]`)?.focus({ preventScroll: true });
+      updateSearchToolPill();
+      return;
+    }
+    const id = item.dataset.engineId;
+    if (!id || !getEngineById(id)) return;
+    const idx = searchToolEngineIds.indexOf(id);
+    if (idx >= 0) searchToolEngineIds.splice(idx, 1);
+    else searchToolEngineIds.push(id);
+    renderSearchToolMenu();
+    searchToolMenu.querySelector(`[data-engine-id="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+    updateSearchToolPill();
+    applySearchPlaceholder();
+  });
+
+  searchToolMenu?.addEventListener('keydown', (e) => {
+    const items = Array.from(searchToolMenu.querySelectorAll('.search-tool-menu-item'));
+    if (!items.length) return;
+    const idx = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      const next = idx < 0 ? (step > 0 ? 0 : items.length - 1) : (idx + step + items.length) % items.length;
+      items[next].focus({ preventScroll: true });
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      items[e.key === 'Home' ? 0 : items.length - 1].focus({ preventScroll: true });
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeSearchToolMenu({ restoreFocus: true });
+    } else if (e.key === 'Tab') {
+      closeSearchToolMenu();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!searchToolMenu?.classList.contains('active')) return;
+    if (searchToolMenu.contains(e.target) || searchToolBtn?.contains(e.target)) return;
+    closeSearchToolMenu();
+  });
+
+  window.addEventListener('resize', updateSearchToolPill);
+
+  window.refreshSearchToolUI = function () {
+    if (!searchToolsEnabled) return;
+    const validIds = new Set(getEngineList().map(eng => eng.id));
+    const filtered = searchToolEngineIds.filter(id => validIds.has(id));
+    if (filtered.length !== searchToolEngineIds.length) {
+      searchToolEngineIds = filtered;
+      applySearchPlaceholder();
+    }
+    updateSearchToolPill();
+    if (searchToolMenu?.classList.contains('active')) closeSearchToolMenu();
+  };
+
+  applySearchToolsState();
+
+  // 当前引擎的主页地址；搜索工具选定引擎时同样生效
+  function getEngineHomeUrl() {
+    return engineHome(getActiveSearchEngine());
+  }
+
+  // 执行搜索逻辑；搜索与跳转使用本次选定的引擎，未选时取列表第一项
   function doSearch(queryText = searchInput ? searchInput.value.trim() : '') {
     const query = queryText;
-    const eng = getCurrentEngine();
+    const engines = getActiveSearchEngines();
+    const eng = engines[0];
+    closeSearchToolMenu();
     closeSuggestions();
 
     if (!query) {
@@ -7927,10 +8220,15 @@ searchInput?.addEventListener('input', () => {
       return;
     }
 
-    saveSearchHistory(query);
+    if (!searchToolPrivate) saveSearchHistory(query);
 
-    const tpl = (eng && eng.url) || BUILTIN_ENGINES[0].url;
-    window.location.href = tpl.replace('%s', encodeURIComponent(query));
+    const encoded = encodeURIComponent(query);
+    const searchUrl = ((eng && eng.url) || BUILTIN_ENGINES[0].url).replace('%s', encoded);
+    engines.slice(1).forEach(extra => {
+      const tpl = extra.url || BUILTIN_ENGINES[0].url;
+      window.open(tpl.replace('%s', encoded), '_blank', 'noopener');
+    });
+    window.location.href = searchUrl;
   }
 
   // 语言选择与应用初始化
@@ -8204,7 +8502,9 @@ function initSwitchDrag() {
 
 // 当前搜索引擎的展示名：取引擎列表第一项（当前引擎）
 function getEngineDisplayName() {
-  const eng = (typeof getCurrentEngine === 'function') ? getCurrentEngine() : null;
+  const eng = (typeof window.getActiveSearchEngine === 'function')
+    ? window.getActiveSearchEngine()
+    : ((typeof getCurrentEngine === 'function') ? getCurrentEngine() : null);
   return engineName(eng);
 }
 

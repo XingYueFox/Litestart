@@ -2174,7 +2174,8 @@
     }
 
 
-    #search-container:has(#search-input:focus) {
+    #search-container:has(#search-input:focus),
+    #search-container:has(#search-tool-menu.active) {
       width: calc(var(--search-width) + 36px);
     }
 
@@ -2271,6 +2272,106 @@
       flex-shrink: 0;
     }
 
+    /* 搜索工具：左侧加号、已选引擎药丸与引擎菜单 */
+    .search-tool-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--neutral-foreground-secondary);
+      opacity: 0.85;
+      cursor: pointer;
+    }
+
+    #fakebox.search-tools-enabled #searchbutton {
+      display: none;
+    }
+
+    #fakebox.search-tools-enabled .search-tool-btn {
+      display: flex;
+    }
+
+    .search-tool-btn:hover {
+      background-color: var(--neutral-fill-rest);
+      opacity: 1;
+    }
+
+    .search-tool-btn:focus-visible {
+      outline: 2px solid var(--accent-foreground-rest);
+      outline-offset: 2px;
+      opacity: 1;
+    }
+
+    .search-tool-pills {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      min-width: 0;
+      max-width: 220px;
+      overflow: hidden;
+    }
+
+    .search-tool-pills.active {
+      display: flex;
+    }
+
+    .search-tool-pill {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background-color: var(--about-badge-bg);
+      color: var(--accent-foreground-rest);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-tool-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 20;
+      min-width: 180px;
+      max-width: min(260px, var(--search-width));
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 6px 0;
+      box-sizing: border-box;
+      border: none;
+      border-radius: 6px;
+      background-color: var(--fill-popup-color);
+      box-shadow: var(--dropdown-shadow);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: none;
+    }
+
+    .search-tool-menu.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.1s ease-out;
+    }
+
+    .search-tool-divider {
+      height: 1px;
+      margin: 6px 0;
+      background-color: var(--modal-border);
+    }
+
     #fakebox #placeholder {
       flex: 1;
       color: var(--placeholder-color);
@@ -2285,7 +2386,7 @@
 
     #search-input {
       position: absolute;
-      left: 46px;
+      left: calc(46px + var(--search-tool-shift, 0px));
       right: 10px;
       top: 0;
       bottom: 0;
@@ -2311,7 +2412,8 @@
     }
 
     /* 选中态：阴影范围更大、透明度略高 */
-    #search-container:has(#search-input:focus) #fakebox {
+    #search-container:has(#search-input:focus) #fakebox,
+    #search-container:has(#search-tool-menu.active) #fakebox {
       box-shadow: var(--search-box-shadow-active);
     }
 
@@ -4267,8 +4369,21 @@
                     </div>
                   </div>
                 </div>
-                <!-- 空白搜索框访问搜索引擎主页 -->
+                <!-- 搜索工具 -->
                 <div class="settings-card">
+                  <div class="setting-row setting-row-with-desc">
+                    <div class="setting-label-stack">
+                      <div class="setting-label-group" data-i18n="searchTools">搜索工具</div>
+                      <div class="setting-desc" data-i18n="searchToolsDesc">开启后可通过搜索框左侧的加号选择本次搜索使用的搜索引擎。</div>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-search-tools">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <!-- 空白搜索框访问搜索引擎主页 -->
                   <div class="setting-row setting-row-with-desc">
                     <div class="setting-label-stack">
                       <div class="setting-label-group" data-i18n="emptySearchHome">空白搜索框访问搜索引擎主页</div>
@@ -4303,11 +4418,16 @@
         <div id="search-container">
           <div id="fakebox" role="searchbox" tabindex="0" aria-label="今天想用 Bing 搜索什么？" data-i18n-aria="searchPlaceholder">
             <svg aria-hidden="true" id="searchbutton" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+            <button type="button" id="search-tool-btn" class="search-tool-btn" aria-label="选择搜索引擎" data-i18n-aria="searchToolSelectEngine" aria-haspopup="listbox" aria-expanded="false">
+              <svg width="26" height="26" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/></svg>
+            </button>
+            <span id="search-tool-pills" class="search-tool-pills" aria-live="polite"></span>
             <div id="placeholder" aria-hidden="true" data-i18n="searchPlaceholder">
               今天想用 Bing 搜索什么？
             </div>
             <input type="text" id="search-input" tabindex="-1" aria-label="搜索输入框" autocomplete="off" data-i18n-aria="searchInput">
           </div>
+          <div id="search-tool-menu" class="search-tool-menu" role="listbox" aria-multiselectable="true" aria-label="选择搜索引擎" data-i18n-aria="searchToolSelectEngine"></div>
 
           <!-- 搜索推荐与历史词条下拉菜单 -->
           <div id="suggestions-box">
