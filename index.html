@@ -3625,6 +3625,61 @@
       }
     }
 
+    /* ===== 拖入链接保存提示 ===== */
+    #quicklink-drop-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;                   /* 高于弹窗与下拉浮层 */
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 56px 24px 24px;
+      box-sizing: border-box;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+
+    #quicklink-drop-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .quicklink-drop-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: min(460px, calc(100vw - 48px));
+      padding: 14px 20px;
+      box-sizing: border-box;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--fill-popup-color);
+      box-shadow: var(--shadow16);
+      color: var(--neutral-foreground-rest);
+    }
+
+    .quicklink-drop-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--accent-foreground-rest);
+    }
+
+    .quicklink-drop-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .quicklink-drop-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
     </style>
 </head>
 
@@ -4557,6 +4612,16 @@
          必须挂在 body 下：它是 position:fixed 的浮层，若留在 .modal-overlay 里，
          会被该 overlay 的层叠上下文限制，压不过挂在 body 上的自定义下拉浮层。 -->
     <div class="custom-select-dropdown icon-preset-panel" id="icon-preset-panel" role="listbox" aria-label="预置图标"></div>
+
+    <!-- 将链接拖入页面时的快速链接保存提示 -->
+    <div id="quicklink-drop-overlay" role="status" aria-live="polite">
+      <div class="quicklink-drop-card">
+        <svg class="quicklink-drop-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/></svg>
+        <div class="quicklink-drop-text">
+          <span class="quicklink-drop-title" id="quicklink-drop-title" data-i18n="dropQuicklinkHint">松开以保存为快速链接</span>
+        </div>
+      </div>
+    </div>
 
 <script src="js/script.js"></script>
 </body>

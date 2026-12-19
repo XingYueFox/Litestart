@@ -183,6 +183,10 @@ const i18nData = {
     enhancedBlurTip: '此选项可能会对设备功耗有轻微影响。',
     addlink: '添加',
     addQuicklink: '添加快速链接',
+    dropQuicklinkHint: '松开以保存为快速链接',
+    dropQuicklinkSaved: '已保存为快速链接',
+    dropQuicklinkDuplicate: '该链接已在快速链接中',
+    dropQuicklinkUnsupported: '仅支持 http/https 链接',
 
     // 搜索与备份
     otherSectionSearch: '搜索',
@@ -386,6 +390,10 @@ const i18nData = {
     enhancedBlurTip: '此選項可能會對裝置耗電有輕微影響。',
     addlink: '新增',
     addQuicklink: '新增快速連結',
+    dropQuicklinkHint: '鬆開以儲存為快速連結',
+    dropQuicklinkSaved: '已儲存為快速連結',
+    dropQuicklinkDuplicate: '此連結已在快速連結中',
+    dropQuicklinkUnsupported: '僅支援 http/https 連結',
     otherSectionSearch: '搜尋',
     emptySearchHome: '空白搜尋框造訪搜尋引擎主頁',
     emptySearchHomeDesc: '搜尋框為空白時按下 Enter，造訪目前搜尋引擎主頁。',
@@ -575,6 +583,10 @@ const i18nData = {
     enhancedBlurTip: 'This option may slightly increase power consumption.',
     addlink: 'Add',
     addQuicklink: 'Add quick link',
+    dropQuicklinkHint: 'Drop to save as a quicklink',
+    dropQuicklinkSaved: 'Saved as a quicklink',
+    dropQuicklinkDuplicate: 'This link is already a quicklink',
+    dropQuicklinkUnsupported: 'Only http/https links are supported',
     otherSectionSearch: 'Search',
     emptySearchHome: 'Open homepage on empty search',
     emptySearchHomeDesc: 'Press Enter in an empty search box to open the current search engine homepage.',
@@ -764,6 +776,10 @@ const i18nData = {
     enhancedBlurTip: 'このオプションは消費電力にわずかな影響を与える可能性があります。',
     addlink: '追加',
     addQuicklink: 'クイックリンクを追加',
+    dropQuicklinkHint: '離してクイックリンクとして保存',
+    dropQuicklinkSaved: 'クイックリンクとして保存しました',
+    dropQuicklinkDuplicate: 'このリンクはすでにクイックリンクにあります',
+    dropQuicklinkUnsupported: 'http/https リンクのみ対応しています',
     otherSectionSearch: '検索',
     emptySearchHome: '空欄で検索エンジンのホームを開く',
     emptySearchHomeDesc: '検索ボックスが空の状態で Enter キーを押すと、現在の検索エンジンのホームページを開きます。',
@@ -952,6 +968,10 @@ const i18nData = {
     enhancedBlurTip: 'Эта опция может незначительно увеличить энергопотребление.',
     addlink: 'Добавить',
     addQuicklink: 'Добавить быструю ссылку',
+    dropQuicklinkHint: 'Отпустите, чтобы сохранить как быструю ссылку',
+    dropQuicklinkSaved: 'Сохранено как быстрая ссылка',
+    dropQuicklinkDuplicate: 'Эта ссылка уже есть в быстрых ссылках',
+    dropQuicklinkUnsupported: 'Поддерживаются только ссылки http/https',
     otherSectionSearch: 'Поиск',
     emptySearchHome: 'Главная страница при пустом поиске',
     emptySearchHomeDesc: 'Нажмите Enter в пустой поисковой строке, чтобы открыть главную страницу текущей поисковой системы.',
@@ -6416,6 +6436,141 @@ function onDrop(e) {
   commitDropOrder();
 }
 // ========== 拖拽事件处理函数结束 ==========
+
+  // ===== 拖入链接保存为快速链接 =====
+  const quicklinkDropOverlay = document.getElementById('quicklink-drop-overlay');
+  const quicklinkDropTitle = document.getElementById('quicklink-drop-title');
+  let quicklinkDropTimer = 0;
+  let quicklinkDropMode = '';
+
+  function hideQuicklinkDropOverlay() {
+    clearTimeout(quicklinkDropTimer);
+    quicklinkDropTimer = 0;
+    quicklinkDropMode = '';
+    quicklinkDropOverlay?.classList.remove('active');
+  }
+
+  // 拖入过程中只显示提示文案，链接地址在松开后才可读取
+  function showQuicklinkDropHint() {
+    if (!quicklinkDropOverlay || quicklinkDropMode === 'hint') return;
+    clearTimeout(quicklinkDropTimer);
+    quicklinkDropTimer = 0;
+    quicklinkDropMode = 'hint';
+    quicklinkDropTitle.textContent = currentDict().dropQuicklinkHint || '松开以保存为快速链接';
+    quicklinkDropOverlay.classList.add('active');
+  }
+
+  function showQuicklinkDropResult(messageKey) {
+    if (!quicklinkDropOverlay) return;
+    clearTimeout(quicklinkDropTimer);
+    quicklinkDropMode = 'result';
+    quicklinkDropTitle.textContent = currentDict()[messageKey] || '';
+    quicklinkDropOverlay.classList.add('active');
+    quicklinkDropTimer = setTimeout(hideQuicklinkDropOverlay, 1800);
+  }
+
+  // 仅接管外部拖入的链接，快速链接自身排序不经过这里
+  function isExternalLinkDrag(e) {
+    if (draggedId) return false;
+    const dt = e.dataTransfer;
+    if (!dt) return false;
+    const types = Array.from(dt.types || []);
+    return types.includes('text/uri-list');
+  }
+
+  function readDroppedLinkUrl(dt) {
+    if (!dt) return '';
+    const firstUrl = (text) => {
+      const lines = String(text || '').split(/\r?\n/);
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (trimmed && !trimmed.startsWith('#')) return trimmed;
+      }
+      return '';
+    };
+    let candidate = '';
+    try { candidate = firstUrl(dt.getData('text/uri-list')); } catch (err) { /* 忽略 */ }
+    if (!candidate) {
+      try { candidate = firstUrl(dt.getData('text/plain')); } catch (err) { /* 忽略 */ }
+    }
+    return candidate.replace(/^<|>$/g, '').trim();
+  }
+
+  function isWebLinkUrl(value) {
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function normalizeLinkUrl(value) {
+    try {
+      return new URL(value).href;
+    } catch (err) {
+      return String(value || '').trim();
+    }
+  }
+
+  // 以链接地址作为名称追加到快速链接列表末尾；同一地址不重复添加
+  function saveDroppedQuicklink(url) {
+    const normalized = normalizeLinkUrl(url);
+    const exists = quicklinksList.some(item => normalizeLinkUrl(item.url) === normalized);
+    if (exists) {
+      showQuicklinkDropResult('dropQuicklinkDuplicate');
+      return;
+    }
+    const newItem = {
+      id: Date.now().toString(),
+      title: sanitizeInput(url),
+      url,
+      iconMode: 'auto',
+      iconPreset: '',
+      iconPresetStyle: ''
+    };
+    quicklinksList.push(newItem);
+    Storage.set('ntp_quicklinks_list', quicklinksList);
+    renderQuicklinks();
+    showQuicklinkDropResult('dropQuicklinkSaved');
+  }
+
+  document.addEventListener('dragenter', (e) => {
+    if (!isExternalLinkDrag(e)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    showQuicklinkDropHint();
+  }, true);
+
+  document.addEventListener('dragover', (e) => {
+    if (!isExternalLinkDrag(e)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    showQuicklinkDropHint();
+  }, true);
+
+  document.addEventListener('dragleave', (e) => {
+    if (quicklinkDropMode !== 'hint') return;
+    if (e.clientX <= 0 || e.clientY <= 0 ||
+        e.clientX >= window.innerWidth || e.clientY >= window.innerHeight) {
+      hideQuicklinkDropOverlay();
+    }
+  }, true);
+
+  document.addEventListener('drop', (e) => {
+    if (!isExternalLinkDrag(e)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    clearTimeout(quicklinkDropTimer);
+    const url = readDroppedLinkUrl(e.dataTransfer);
+    if (!isWebLinkUrl(url)) {
+      showQuicklinkDropResult('dropQuicklinkUnsupported');
+      return;
+    }
+    saveDroppedQuicklink(url);
+  }, true);
 
 
   // B3.自定义校验与 Modal 对话框逻辑
