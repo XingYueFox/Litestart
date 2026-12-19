@@ -187,6 +187,10 @@ const i18nData = {
     dropQuicklinkSaved: '已保存为快速链接',
     dropQuicklinkDuplicate: '该链接已在快速链接中',
     dropQuicklinkUnsupported: '仅支持 http/https 链接',
+    quicklinkCopied: '快速链接已复制',
+    quicklinkDeleted: '快速链接已删除',
+    quicklinkRestored: '快速链接已恢复',
+    clickToUndo: '撤销',
 
     // 搜索与备份
     otherSectionSearch: '搜索',
@@ -394,6 +398,10 @@ const i18nData = {
     dropQuicklinkSaved: '已儲存為快速連結',
     dropQuicklinkDuplicate: '此連結已在快速連結中',
     dropQuicklinkUnsupported: '僅支援 http/https 連結',
+    quicklinkCopied: '快速連結已複製',
+    quicklinkDeleted: '快速連結已刪除',
+    quicklinkRestored: '快速連結已還原',
+    clickToUndo: '復原',
     otherSectionSearch: '搜尋',
     emptySearchHome: '空白搜尋框造訪搜尋引擎主頁',
     emptySearchHomeDesc: '搜尋框為空白時按下 Enter，造訪目前搜尋引擎主頁。',
@@ -587,6 +595,10 @@ const i18nData = {
     dropQuicklinkSaved: 'Saved as a quicklink',
     dropQuicklinkDuplicate: 'This link is already a quicklink',
     dropQuicklinkUnsupported: 'Only http/https links are supported',
+    quicklinkCopied: 'Quicklink copied',
+    quicklinkDeleted: 'Quicklink deleted',
+    quicklinkRestored: 'Quicklink restored',
+    clickToUndo: 'Undo',
     otherSectionSearch: 'Search',
     emptySearchHome: 'Open homepage on empty search',
     emptySearchHomeDesc: 'Press Enter in an empty search box to open the current search engine homepage.',
@@ -780,6 +792,10 @@ const i18nData = {
     dropQuicklinkSaved: 'クイックリンクとして保存しました',
     dropQuicklinkDuplicate: 'このリンクはすでにクイックリンクにあります',
     dropQuicklinkUnsupported: 'http/https リンクのみ対応しています',
+    quicklinkCopied: 'クイックリンクをコピーしました',
+    quicklinkDeleted: 'クイックリンクを削除しました',
+    quicklinkRestored: 'クイックリンクを復元しました',
+    clickToUndo: '元に戻す',
     otherSectionSearch: '検索',
     emptySearchHome: '空欄で検索エンジンのホームを開く',
     emptySearchHomeDesc: '検索ボックスが空の状態で Enter キーを押すと、現在の検索エンジンのホームページを開きます。',
@@ -972,6 +988,10 @@ const i18nData = {
     dropQuicklinkSaved: 'Сохранено как быстрая ссылка',
     dropQuicklinkDuplicate: 'Эта ссылка уже есть в быстрых ссылках',
     dropQuicklinkUnsupported: 'Поддерживаются только ссылки http/https',
+    quicklinkCopied: 'Быстрая ссылка скопирована',
+    quicklinkDeleted: 'Быстрая ссылка удалена',
+    quicklinkRestored: 'Быстрая ссылка восстановлена',
+    clickToUndo: 'Отменить',
     otherSectionSearch: 'Поиск',
     emptySearchHome: 'Главная страница при пустом поиске',
     emptySearchHomeDesc: 'Нажмите Enter в пустой поисковой строке, чтобы открыть главную страницу текущей поисковой системы.',
@@ -6440,13 +6460,50 @@ function onDrop(e) {
   // ===== 拖入链接保存为快速链接 =====
   const quicklinkDropOverlay = document.getElementById('quicklink-drop-overlay');
   const quicklinkDropTitle = document.getElementById('quicklink-drop-title');
+  const quicklinkDropIcon = quicklinkDropOverlay?.querySelector('.quicklink-drop-icon');
+  const quicklinkDropCard = quicklinkDropOverlay?.querySelector('.quicklink-drop-card');
   let quicklinkDropTimer = 0;
   let quicklinkDropMode = '';
+  let quicklinkUndoDelete = null;
+  const QUICKLINK_UNDO_TIMEOUT = 2300;
+
+  const QUICKLINK_TOAST_ICONS = {
+    add: {
+      viewBox: '0 -960 960 960',
+      path: 'M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z'
+    },
+    copy: {
+      viewBox: '0 -960 960 960',
+      path: 'M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z'
+    },
+    delete: {
+      viewBox: '0 0 24 24',
+      path: 'M7 21q-.825 0-1.412-.587T5 19V6q-.425 0-.712-.288T4 5t.288-.712T5 4h4q0-.425.288-.712T10 3h4q.425 0 .713.288T15 4h4q.425 0 .713.288T20 5t-.288.713T19 6v13q0 .825-.587 1.413T17 21zM17 6H7v13h10zm-6.287 10.713Q11 16.425 11 16V9q0-.425-.288-.712T10 8t-.712.288T9 9v7q0 .425.288.713T10 17t.713-.288m4 0Q15 16.426 15 16V9q0-.425-.288-.712T14 8t-.712.288T13 9v7q0 .425.288.713T14 17t.713-.288M7 6v13z'
+    }
+  };
+
+  function setQuicklinkToastIcon(kind) {
+    const icon = QUICKLINK_TOAST_ICONS[kind] || QUICKLINK_TOAST_ICONS.add;
+    if (!quicklinkDropIcon) return;
+    quicklinkDropIcon.setAttribute('viewBox', icon.viewBox);
+    quicklinkDropIcon.innerHTML = `<path d="${icon.path}"/>`;
+  }
+
+  function clearQuicklinkUndoState() {
+    quicklinkUndoDelete = null;
+    quicklinkDropOverlay?.classList.remove('undoable');
+    if (!quicklinkDropCard) return;
+    quicklinkDropCard.removeAttribute('role');
+    quicklinkDropCard.removeAttribute('tabindex');
+    quicklinkDropCard.removeAttribute('aria-label');
+    quicklinkDropCard.removeAttribute('title');
+  }
 
   function hideQuicklinkDropOverlay() {
     clearTimeout(quicklinkDropTimer);
     quicklinkDropTimer = 0;
     quicklinkDropMode = '';
+    clearQuicklinkUndoState();
     quicklinkDropOverlay?.classList.remove('active');
   }
 
@@ -6456,18 +6513,63 @@ function onDrop(e) {
     clearTimeout(quicklinkDropTimer);
     quicklinkDropTimer = 0;
     quicklinkDropMode = 'hint';
+    clearQuicklinkUndoState();
+    setQuicklinkToastIcon('add');
     quicklinkDropTitle.textContent = currentDict().dropQuicklinkHint || '松开以保存为快速链接';
     quicklinkDropOverlay.classList.add('active');
   }
 
-  function showQuicklinkDropResult(messageKey) {
+  function openQuicklinkToast(messageKey, iconKind, duration) {
     if (!quicklinkDropOverlay) return;
     clearTimeout(quicklinkDropTimer);
+    clearQuicklinkUndoState();
     quicklinkDropMode = 'result';
+    setQuicklinkToastIcon(iconKind);
     quicklinkDropTitle.textContent = currentDict()[messageKey] || '';
     quicklinkDropOverlay.classList.add('active');
-    quicklinkDropTimer = setTimeout(hideQuicklinkDropOverlay, 1800);
+    quicklinkDropTimer = setTimeout(hideQuicklinkDropOverlay, duration);
   }
+
+  function showQuicklinkToast(messageKey, iconKind = 'add') {
+    openQuicklinkToast(messageKey, iconKind, 1800);
+  }
+
+  // 删除后的提示在限定时间内可点击卡片撤销
+  function showQuicklinkUndoDeleteToast(item, index) {
+    openQuicklinkToast('quicklinkDeleted', 'delete', QUICKLINK_UNDO_TIMEOUT);
+    if (!quicklinkDropOverlay || !quicklinkDropCard) return;
+    quicklinkUndoDelete = { item, index };
+    quicklinkDropOverlay.classList.add('undoable');
+    const hint = currentDict().clickToUndo || '撤销';
+    quicklinkDropCard.setAttribute('role', 'button');
+    quicklinkDropCard.tabIndex = 0;
+    quicklinkDropCard.setAttribute('title', hint);
+    quicklinkDropCard.setAttribute('aria-label', `${quicklinkDropTitle.textContent}，${hint}`);
+  }
+
+  function undoDeletedQuicklink() {
+    if (!quicklinkUndoDelete) return;
+    const { item, index } = quicklinkUndoDelete;
+    if (!quicklinksList.some(x => x.id === item.id)) {
+      const at = Math.max(0, Math.min(index, quicklinksList.length));
+      quicklinksList.splice(at, 0, item);
+      Storage.set('ntp_quicklinks_list', quicklinksList);
+      renderQuicklinks();
+    }
+    openQuicklinkToast('quicklinkRestored', 'add', 1800);
+  }
+
+  quicklinkDropCard?.addEventListener('click', () => {
+    if (quicklinkUndoDelete) undoDeletedQuicklink();
+  });
+
+  quicklinkDropCard?.addEventListener('keydown', (e) => {
+    if (!quicklinkUndoDelete) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      undoDeletedQuicklink();
+    }
+  });
 
   // 仅接管外部拖入的链接，快速链接自身排序不经过这里
   function isExternalLinkDrag(e) {
@@ -6518,7 +6620,7 @@ function onDrop(e) {
     const normalized = normalizeLinkUrl(url);
     const exists = quicklinksList.some(item => normalizeLinkUrl(item.url) === normalized);
     if (exists) {
-      showQuicklinkDropResult('dropQuicklinkDuplicate');
+      showQuicklinkToast('dropQuicklinkDuplicate');
       return;
     }
     const newItem = {
@@ -6532,7 +6634,7 @@ function onDrop(e) {
     quicklinksList.push(newItem);
     Storage.set('ntp_quicklinks_list', quicklinksList);
     renderQuicklinks();
-    showQuicklinkDropResult('dropQuicklinkSaved');
+    showQuicklinkToast('dropQuicklinkSaved');
   }
 
   document.addEventListener('dragenter', (e) => {
@@ -6566,7 +6668,7 @@ function onDrop(e) {
     clearTimeout(quicklinkDropTimer);
     const url = readDroppedLinkUrl(e.dataTransfer);
     if (!isWebLinkUrl(url)) {
-      showQuicklinkDropResult('dropQuicklinkUnsupported');
+      showQuicklinkToast('dropQuicklinkUnsupported');
       return;
     }
     saveDroppedQuicklink(url);
@@ -6869,14 +6971,20 @@ function onDrop(e) {
     if (action === 'open') {
       window.open(link.url, '_blank', 'noopener');
     } else if (action === 'copy') {
-      copyTextToClipboard(link.url);
+      copyTextToClipboard(link.url).then(ok => {
+        if (ok) showQuicklinkToast('quicklinkCopied', 'copy');
+      });
     } else if (action === 'edit') {
       openEditModal(link);            // 与三个点按钮同一个入口
     } else if (action === 'delete') {
       // 与编辑弹窗的删除按钮同一套数据操作：移除后立即持久化并重渲染
+      const removedIndex = quicklinksList.findIndex(item => item.id === link.id);
+      const removedItem = removedIndex >= 0 ? quicklinksList[removedIndex] : null;
       quicklinksList = quicklinksList.filter(item => item.id !== link.id);
       Storage.set('ntp_quicklinks_list', quicklinksList);
       renderQuicklinks();
+      if (removedItem) showQuicklinkUndoDeleteToast(removedItem, removedIndex);
+      else showQuicklinkToast('quicklinkDeleted', 'delete');
     }
   });
 
@@ -7115,10 +7223,14 @@ function onDrop(e) {
 
   btnDelete?.addEventListener('click', () => {
     if (currentEditingId) {
+      const removedIndex = quicklinksList.findIndex(item => item.id === currentEditingId);
+      const removedItem = removedIndex >= 0 ? quicklinksList[removedIndex] : null;
       quicklinksList = quicklinksList.filter(item => item.id !== currentEditingId);
       Storage.set('ntp_quicklinks_list', quicklinksList);
       renderQuicklinks();
       closeModal();
+      if (removedItem) showQuicklinkUndoDeleteToast(removedItem, removedIndex);
+      else showQuicklinkToast('quicklinkDeleted', 'delete');
     }
   });
 

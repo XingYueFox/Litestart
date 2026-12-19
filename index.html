@@ -3631,9 +3631,9 @@
       inset: 0;
       z-index: 3000;                   /* 高于弹窗与下拉浮层 */
       display: flex;
-      align-items: flex-start;
+      align-items: flex-end;
       justify-content: center;
-      padding: 56px 24px 24px;
+      padding: 24px 24px 56px;
       box-sizing: border-box;
       pointer-events: none;
       opacity: 0;
@@ -3654,10 +3654,26 @@
       padding: 14px 20px;
       box-sizing: border-box;
       border: none;
-      border-radius: 12px;
+      border-radius: 6px;
       background-color: var(--fill-popup-color);
       box-shadow: var(--shadow16);
       color: var(--neutral-foreground-rest);
+      transition: background-color 0.15s ease;
+    }
+
+    /* 删除撤销态：仅卡片本身可点击，其余区域不拦截页面操作 */
+    #quicklink-drop-overlay.undoable .quicklink-drop-card {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    #quicklink-drop-overlay.undoable .quicklink-drop-card:hover {
+      background-color: var(--neutral-layer-floating-hover);
+    }
+
+    #quicklink-drop-overlay.undoable .quicklink-drop-card:focus-visible {
+      outline: 2px solid var(--accent-foreground-rest);
+      outline-offset: 2px;
     }
 
     .quicklink-drop-icon {
