@@ -4001,6 +4001,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     });
     if (list[0]) selectEngine.value = list[0].id;
   }
+  window.syncEngineMirrorSelect = syncEngineMirrorSelect;
 
   // 当前引擎发生变化后统一刷新：镜像 select / Logo / 搜索框提示
   function applyCurrentEngine() {
@@ -8676,7 +8677,7 @@ function updateCustomEngineOption() {
   // 引擎列表的名称含 i18n 文案，语言切换后需整表重绘
   if (typeof renderEngineList === 'function') {
     renderEngineList();
-    syncEngineMirrorSelect();
+    if (typeof window.syncEngineMirrorSelect === 'function') window.syncEngineMirrorSelect();
   }
   if (typeof refreshCustomSelects === 'function') refreshCustomSelects();
 }
