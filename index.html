@@ -62,7 +62,7 @@
       /* ===== 强调色 ===== */
       --accent-foreground-rest: #262320;    /* 强调色 */
       --theme-icon-strong: #262320;         /* 自适应图标暗部色 */
-      --theme-icon-soft: #77736d;           /* 自适应图标亮部色 */
+      --theme-icon-soft: #918c84;           /* 自适应图标亮部色 */
       --accent-foreground-hover: #3a3733;   /* 第二强调色 */
       --accent-foreground-invert: #f0f0f0;  /* 反色强调色 */
       --about-title-gradient: linear-gradient(100deg, #262320 0%, #5b5750 50%, #262320 100%);   /* 关于弹窗标题渐变 */
@@ -147,8 +147,8 @@
         --btn-danger-hover: #3d1a1a;
 
         --accent-foreground-rest: #ffffff;       /* 强调色 */
-        --theme-icon-strong: #ffffff;            /* 自适应图标暗部色 */
-        --theme-icon-soft: #b8b8b8;              /* 自适应图标亮部色 */
+        --theme-icon-strong: #f5f5f5;            /* 自适应图标暗部色 */
+        --theme-icon-soft: #3a3a3a;              /* 自适应图标亮部色 */
         --accent-foreground-hover: #E0E0E0;      /* 第二强调色 */
         --accent-foreground-invert: #000000;     /* 反色强调色 */
         --about-title-gradient: linear-gradient(100deg, #ffffff 0%, #b8b3ad 50%, #ffffff 100%);   /* 关于弹窗标题渐变 */
@@ -2636,11 +2636,9 @@
       filter: url(#theme-icon-filter);
     }
 
-    /* 站点图标覆盖（如 GitHub）：尺寸与 img 一致，颜色用 currentColor 跟随主题 */
-    .quicklink-site-icon {
-      width: 18px;
-      height: 18px;
-      display: block;
+    /* 首字符图标：颜色跟随强调色 */
+    .quicklink-initial {
+      color: var(--accent-foreground-rest);
     }
 
     /* 预置图标：颜色跟随强调色 */
@@ -3725,8 +3723,11 @@
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute;">
       <filter id="theme-icon-filter" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.2126 0.7152 0.0722 0 0" result="lum"/>
-        <feComposite in="SourceAlpha" in2="lum" operator="out" result="darkMask"/>
-        <feComposite in="lum" in2="SourceAlpha" operator="in" result="lightMask"/>
+        <feComponentTransfer in="lum" result="lumContrast">
+          <feFuncA type="linear" slope="1.6" intercept="-0.3"/>
+        </feComponentTransfer>
+        <feComposite in="SourceAlpha" in2="lumContrast" operator="out" result="darkMask"/>
+        <feComposite in="lumContrast" in2="SourceAlpha" operator="in" result="lightMask"/>
         <feFlood style="flood-color: var(--theme-icon-strong)" result="strongFlood"/>
         <feFlood style="flood-color: var(--theme-icon-soft)" result="softFlood"/>
         <feComposite in="strongFlood" in2="darkMask" operator="in" result="darkPart"/>
