@@ -49,6 +49,7 @@ const i18nData = {
     rows2: '多行',
     showTimeCapsule: '显示时间',
     searchEngine: '搜索引擎',
+    searchSettings: '搜索设置',
     custom: '自定义',
     editCustomEngine: '编辑自定义搜索引擎',
     saveHistory: '保存搜索历史记录',
@@ -58,7 +59,7 @@ const i18nData = {
     customStyle: '已自定义样式',
     background: '背景',
     enableBackground: '启用背景',
-    otherSettings: '其他设置',
+    otherSettings: '备份与恢复',
     language: '显示语言',
     langAuto: '默认（跟随系统）',
     cookieNotice: '隐私政策',
@@ -181,12 +182,12 @@ const i18nData = {
     addlink: '添加',
     addQuicklink: '添加快速链接',
 
-    // 其他设置
+    // 搜索与备份
     otherSectionSearch: '搜索',
     emptySearchHome: '空白搜索框访问搜索引擎主页',
     emptySearchHomeDesc: '搜索框为空白时按下回车，访问当前搜索引擎主页。',
     emptySearchHomeNoticeTitle: '访问搜索引擎主页',
-    emptySearchHomeNoticeDesc: '您刚刚在空白搜索框时按下了回车。此操作将会访问当前搜索引擎的主页。<br>您可以在 设置 &gt; 其他设置 中关闭此功能。',
+    emptySearchHomeNoticeDesc: '您刚刚在空白搜索框时按下了回车。此操作将会访问当前搜索引擎的主页。<br>您可以在 设置 &gt; 搜索设置 中关闭此功能。',
     confirmOk: '确定',
     backupAndReset: '备份与重置',
     manageProfiles: '配置备份与恢复',
@@ -249,6 +250,7 @@ const i18nData = {
     rows2: '多行',
     showTimeCapsule: '顯示時間',
     searchEngine: '搜尋引擎',
+    searchSettings: '搜尋設定',
     custom: '自訂',
     editCustomEngine: '編輯自訂搜尋引擎',
     saveHistory: '儲存搜尋紀錄',
@@ -258,7 +260,7 @@ const i18nData = {
     customStyle: '已自訂樣式',
     background: '背景',
     enableBackground: '啟用背景',
-    otherSettings: '其他設定',
+    otherSettings: '備份與恢復',
     language: '顯示語言',
     langAuto: '預設（跟隨系統）',
     cookieNotice: '隱私政策',
@@ -384,7 +386,7 @@ const i18nData = {
     emptySearchHome: '空白搜尋框造訪搜尋引擎主頁',
     emptySearchHomeDesc: '搜尋框為空白時按下 Enter，造訪目前搜尋引擎主頁。',
     emptySearchHomeNoticeTitle: '造訪搜尋引擎主頁',
-    emptySearchHomeNoticeDesc: '您剛剛在空白搜尋框時按下了 Enter。此操作將會造訪目前搜尋引擎的主頁。<br>您可以在 設定 &gt; 其他設定 中關閉此功能。',
+    emptySearchHomeNoticeDesc: '您剛剛在空白搜尋框時按下了 Enter。此操作將會造訪目前搜尋引擎的主頁。<br>您可以在 設定 &gt; 搜尋設定 中關閉此功能。',
     confirmOk: '確定',
     backupAndReset: '備份與重設',
     manageProfiles: '設定備份與還原',
@@ -435,6 +437,7 @@ const i18nData = {
     rows2: 'Multiple rows',
     showTimeCapsule: 'Show Time',
     searchEngine: 'Search Engine',
+    searchSettings: 'Search settings',
     custom: 'Custom',
     editCustomEngine: 'Edit custom search engine',
     saveHistory: 'Save search history',
@@ -444,7 +447,7 @@ const i18nData = {
     customStyle: 'Customized style',
     background: 'Background',
     enableBackground: 'Enable background',
-    otherSettings: 'Other settings',
+    otherSettings: 'Backup & Restore',
     language: 'Display language',
     langAuto: 'Default (System)',
     cookieNotice: 'Privacy Policy',
@@ -570,7 +573,7 @@ const i18nData = {
     emptySearchHome: 'Open homepage on empty search',
     emptySearchHomeDesc: 'Press Enter in an empty search box to open the current search engine homepage.',
     emptySearchHomeNoticeTitle: 'Visit Search Engine Homepage',
-    emptySearchHomeNoticeDesc: 'You just pressed Enter in an empty search box. This will open the current search engine\'s homepage.<br>You can turn this off in Settings &gt; Other settings.',
+    emptySearchHomeNoticeDesc: 'You just pressed Enter in an empty search box. This will open the current search engine\'s homepage.<br>You can turn this off in Settings &gt; Search settings.',
     confirmOk: 'OK',
     backupAndReset: 'Backup & Reset',
     manageProfiles: 'Backup & Restore',
@@ -621,6 +624,7 @@ const i18nData = {
     rows2: '複数行',
     showTimeCapsule: '時間を表示',
     searchEngine: '検索エンジン',
+    searchSettings: '検索設定',
     custom: 'カスタム',
     editCustomEngine: 'カスタム検索エンジンを編集',
     saveHistory: '検索履歴を保存',
@@ -630,7 +634,7 @@ const i18nData = {
     customStyle: 'カスタム済み',
     background: '背景',
     enableBackground: '背景を有効にする',
-    otherSettings: 'その他の設定',
+    otherSettings: 'バックアップと復元',
     language: '表示言語',
     langAuto: 'デフォルト（システムに従う）',
     cookieNotice: 'プライバシーポリシー',
@@ -756,7 +760,7 @@ const i18nData = {
     emptySearchHome: '空欄で検索エンジンのホームを開く',
     emptySearchHomeDesc: '検索ボックスが空の状態で Enter キーを押すと、現在の検索エンジンのホームページを開きます。',
     emptySearchHomeNoticeTitle: '検索エンジンのホームページへ移動',
-    emptySearchHomeNoticeDesc: '空の検索ボックスで Enter キーが押されました。この操作により、現在の検索エンジンのホームページが開きます。<br>この機能は「設定 &gt; その他の設定」からオフにできます。',
+    emptySearchHomeNoticeDesc: '空の検索ボックスで Enter キーが押されました。この操作により、現在の検索エンジンのホームページが開きます。<br>この機能は「設定 &gt; 検索設定」からオフにできます。',
     confirmOk: 'OK',
     backupAndReset: 'バックアップとリセット',
     manageProfiles: 'バックアップと復元',
@@ -807,6 +811,7 @@ const i18nData = {
     rows2: 'Несколько строк',
     showTimeCapsule: 'Показать время',
     searchEngine: 'Поисковая система',
+    searchSettings: 'Настройки поиска',
     custom: 'Пользовательская',
     editCustomEngine: 'Изменить поисковую систему',
     saveHistory: 'Сохранять историю поиска',
@@ -816,7 +821,7 @@ const i18nData = {
     customStyle: 'Настроенный стиль',
     background: 'Фон',
     enableBackground: 'Включить фон',
-    otherSettings: 'Другие настройки',
+    otherSettings: 'Резервное копирование и восстановление',
     language: 'Язык отображения',
     langAuto: 'По умолчанию (системный)',
     cookieNotice: 'Политика конфиденциальности',
@@ -941,7 +946,7 @@ const i18nData = {
     emptySearchHome: 'Главная страница при пустом поиске',
     emptySearchHomeDesc: 'Нажмите Enter в пустой поисковой строке, чтобы открыть главную страницу текущей поисковой системы.',
     emptySearchHomeNoticeTitle: 'Переход на главную страницу поисковика',
-    emptySearchHomeNoticeDesc: 'Вы нажали Enter в пустой поисковой строке. Это действие откроет главную страницу текущей поисковой системы.<br>Эту функцию можно отключить в разделе «Настройки &gt; Другие настройки».',
+    emptySearchHomeNoticeDesc: 'Вы нажали Enter в пустой поисковой строке. Это действие откроет главную страницу текущей поисковой системы.<br>Эту функцию можно отключить в разделе «Настройки &gt; Настройки поиска».',
     confirmOk: 'ОК',
     backupAndReset: 'Резервное копирование и сброс',
     manageProfiles: 'Резервное копирование и восстановление',
@@ -2446,11 +2451,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnOpenLayoutModal = document.getElementById('btn-open-layout-modal');
   const btnCloseLayoutModal = document.getElementById('btn-close-layout-modal');
 
-  // 设置面板内的二级页面（背景 / 布局 / 颜色 / 其他设置）
+  // 设置面板内的二级页面（背景 / 布局 / 颜色 / 搜索 / 备份恢复）
   const settingsPageBg = document.getElementById('settings-page-bg');
   const settingsPageLayout = document.getElementById('settings-page-layout');
   const settingsPageColor = document.getElementById('settings-page-color');
   const settingsPageOther = document.getElementById('settings-page-other');
+  const settingsPageSearch = document.getElementById('settings-page-search');
   const btnOpenOtherModal = document.getElementById('btn-open-other-modal');
   const btnCloseOtherModal = document.getElementById('btn-close-other-modal');
 
@@ -2707,6 +2713,7 @@ document.addEventListener('DOMContentLoaded', () => {
     settingsPageLayout?.classList.toggle('active', name === 'layout');
     settingsPageColor?.classList.toggle('active', name === 'color');
     settingsPageOther?.classList.toggle('active', name === 'other');
+    settingsPageSearch?.classList.toggle('active', name === 'search');
   }
 
   // 切页后保持焦点留在当前可见页内，避免原按钮隐藏后焦点掉回 body
@@ -2717,7 +2724,8 @@ document.addEventListener('DOMContentLoaded', () => {
         bg: settingsPageBg,
         layout: settingsPageLayout,
         color: settingsPageColor,
-        other: settingsPageOther
+        other: settingsPageOther,
+        search: settingsPageSearch
       };
       pageMap[name]?.querySelector('.settings-back-btn')?.focus({ preventScroll: true });
     } else if (prevPage && prevPage !== 'main') {
@@ -2725,7 +2733,8 @@ document.addEventListener('DOMContentLoaded', () => {
         bg: btnOpenBgModal,
         layout: btnOpenLayoutModal,
         color: btnOpenColorModal,
-        other: btnOpenOtherModal
+        other: btnOpenOtherModal,
+        search: btnOpenSearchModal
       };
       triggerMap[prevPage]?.focus({ preventScroll: true });
     }
@@ -3800,7 +3809,13 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   });
   btnCloseColorModal?.addEventListener('click', () => showSettingsPage('main'));
 
-  // 其他设置二级页跳转
+  // 搜索设置二级页跳转
+  const btnOpenSearchModal = document.getElementById('btn-open-search-modal');
+  const btnCloseSearchModal = document.getElementById('btn-close-search-modal');
+  btnOpenSearchModal?.addEventListener('click', () => showSettingsPage('search'));
+  btnCloseSearchModal?.addEventListener('click', () => showSettingsPage('main'));
+
+  // 备份与恢复二级页跳转
   btnOpenOtherModal?.addEventListener('click', () => showSettingsPage('other'));
   btnCloseOtherModal?.addEventListener('click', () => showSettingsPage('main'));
 
@@ -4819,7 +4834,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     modalManageProfiles?.classList.add('active');
   });
 
-  // 其他设置中的重置入口：关闭面板并弹出重置确认窗口
+  // 备份与恢复中的重置入口：关闭面板并弹出重置确认窗口
   document.getElementById('btn-reset-settings')?.addEventListener('click', () => {
     popoverSettings?.classList.remove('active');
     modalResetConfirm?.classList.add('active');

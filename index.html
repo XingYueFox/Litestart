@@ -3657,35 +3657,6 @@
           </div>
           <!-- 左侧菜单 -->
           <div id="popover-menu" class="popover-panel">
-            <!-- 搜索引擎列表 -->
-            <div id="engine-list" class="engine-list"></div>
-            <!-- 添加搜索引擎 -->
-            <div class="settings-card">
-              <button id="btn-add-engine" class="settings-nav-row" type="button">
-                <span class="setting-label-group">
-                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
-                  <span data-i18n="addSearchEngine">添加搜索引擎</span>
-                </span>
-              </button>
-            </div>
-            <!-- 隐藏镜像 select -->
-            <select id="select-engine" class="engine-mirror-select" tabindex="-1" aria-hidden="true"></select>
-            <!-- 搜索历史记录开关 -->
-            <div class="settings-card">
-              <div class="setting-row">
-                <div class="setting-label-group">
-                  <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg>
-                  <span data-i18n="saveHistory">保存搜索历史记录</span>
-                </div>
-                <div class="switch-container">
-                  <label class="switch">
-                    <input type="checkbox" id="toggle-history-switch" checked>
-                    <span class="slider"></span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
             <!-- 菜单项 -->
             <div class="settings-card">
               <!-- 关于 -->
@@ -3713,7 +3684,20 @@
             </div>
 
             <div class="settings-content">
-              <!-- 页面布局入口 -->
+              <!-- 搜索设置入口 -->
+              <div class="settings-card">
+                <button id="btn-open-search-modal" class="settings-nav-row" type="button">
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+                    <span data-i18n="searchSettings">搜索设置</span>
+                  </span>
+                  <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- 界面设置 -->
               <div class="settings-card">
                 <button id="btn-open-layout-modal" class="settings-nav-row" type="button">
                   <span class="setting-label-group">
@@ -3724,10 +3708,8 @@
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
                   </svg>
                 </button>
-              </div>
 
-              <!-- 背景设置卡片：标题跳转 + 开关合并为一行 -->
-              <div class="settings-card">
+                <!-- 背景设置卡片：标题跳转 + 开关合并为一行 -->
                 <div class="setting-row">
                   <!-- 左侧：标题 + chevron，整块可点进入背景设置二级页 -->
                   <button id="btn-open-bg-modal" class="settings-nav-row" type="button">
@@ -3749,10 +3731,7 @@
                     </label>
                   </div>
                 </div>
-              </div>
 
-              <!-- 颜色入口 -->
-              <div class="settings-card">
                 <button id="btn-open-color-modal" class="settings-nav-row" type="button">
                   <span class="setting-label-group">
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z"/></svg>
@@ -3764,7 +3743,7 @@
                 </button>
               </div>
 
-              <!-- 页面语言选择卡片 -->
+              <!-- 显示语言与备份恢复 -->
               <div class="settings-card">
                 <!-- 标题与下拉合并为同一行 -->
                 <div class="setting-row">
@@ -3790,14 +3769,10 @@
                   </div>
                 </div>
 
-              </div>
-
-              <!-- 其他设置入口 -->
-              <div class="settings-card">
                 <button id="btn-open-other-modal" class="settings-nav-row" type="button">
                   <span class="setting-label-group">
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
-                    <span data-i18n="otherSettings">其他设置</span>
+                    <span data-i18n="otherSettings">备份与恢复</span>
                   </span>
                   <svg class="settings-nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
@@ -4136,16 +4111,66 @@
                 </div>
               </div>
             </div>
-            <!-- ===== 二级页：其他设置 ===== -->
+            <!-- ===== 二级页：备份与恢复 ===== -->
             <div id="settings-page-other" class="settings-page">
               <div class="settings-header">
                 <button class="settings-back-btn" id="btn-close-other-modal" type="button" aria-label="返回" data-tooltip="返回" data-i18n-title="back">
                   <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
                 </button>
-                <h2 class="settings-title" data-i18n="otherSettings">其他设置</h2>
+                <h2 class="settings-title" data-i18n="otherSettings">备份与恢复</h2>
               </div>
               <div class="settings-content">
-                <div class="settings-section-title" data-i18n="otherSectionSearch">搜索</div>
+                <div class="settings-card">
+                  <!-- 配置备份与恢复 -->
+                  <button type="button" class="settings-nav-row" id="btn-manage-profiles">
+                    <span class="setting-label-group" data-i18n="manageProfiles">配置备份与恢复</span>
+                  </button>
+                  <!-- 重置 -->
+                  <button type="button" class="settings-nav-row" id="btn-reset-settings">
+                    <span class="setting-label-group" data-i18n="resetAction">重置</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== 二级页：搜索设置 ===== -->
+            <div id="settings-page-search" class="settings-page">
+              <div class="settings-header">
+                <button class="settings-back-btn" id="btn-close-search-modal" type="button" aria-label="返回" data-tooltip="返回" data-i18n-title="back">
+                  <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
+                </button>
+                <h2 class="settings-title" data-i18n="searchSettings">搜索设置</h2>
+              </div>
+              <div class="settings-content">
+                <!-- 搜索引擎列表 -->
+                <div id="engine-list" class="engine-list"></div>
+                <!-- 添加搜索引擎 -->
+                <div class="settings-card">
+                  <button id="btn-add-engine" class="settings-nav-row" type="button">
+                    <span class="setting-label-group">
+                      <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+                      <span data-i18n="addSearchEngine">添加搜索引擎</span>
+                    </span>
+                  </button>
+                </div>
+                <!-- 隐藏镜像 select -->
+                <select id="select-engine" class="engine-mirror-select" tabindex="-1" aria-hidden="true"></select>
+                <!-- 搜索历史记录开关 -->
+                <div class="settings-card">
+                  <div class="setting-row">
+                    <div class="setting-label-group">
+                      <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg>
+                      <span data-i18n="saveHistory">保存搜索历史记录</span>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-history-switch" checked>
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <!-- 空白搜索框访问搜索引擎主页 -->
                 <div class="settings-card">
                   <div class="setting-row setting-row-with-desc">
                     <div class="setting-label-stack">
@@ -4159,20 +4184,11 @@
                       </label>
                     </div>
                   </div>
+                </div>
+                <!-- 恢复默认搜索引擎 -->
+                <div class="settings-card">
                   <button type="button" class="settings-nav-row" id="btn-restore-engines">
                     <span class="setting-label-group" data-i18n="restoreDefaultEngines">恢复默认搜索引擎</span>
-                  </button>
-                </div>
-
-                <div class="settings-section-title" data-i18n="backupAndReset">备份与重置</div>
-                <div class="settings-card">
-                  <!-- 配置备份与恢复 -->
-                  <button type="button" class="settings-nav-row" id="btn-manage-profiles">
-                    <span class="setting-label-group" data-i18n="manageProfiles">配置备份与恢复</span>
-                  </button>
-                  <!-- 重置 -->
-                  <button type="button" class="settings-nav-row" id="btn-reset-settings">
-                    <span class="setting-label-group" data-i18n="resetAction">重置</span>
                   </button>
                 </div>
               </div>
@@ -4552,7 +4568,7 @@
       <div class="modal-dialog">
         <div class="modal-header" data-i18n="emptySearchHomeNoticeTitle">访问搜索引擎主页</div>
         <div class="modal-text">
-          <p style="margin: 0;" data-i18n-html="emptySearchHomeNoticeDesc">您刚刚在空白搜索框时按下了回车。此操作将会访问当前搜索引擎的主页。<br>您可以在 设置 &gt; 其他设置 中关闭此功能。</p>
+          <p style="margin: 0;" data-i18n-html="emptySearchHomeNoticeDesc">您刚刚在空白搜索框时按下了回车。此操作将会访问当前搜索引擎的主页。<br>您可以在 设置 &gt; 搜索设置 中关闭此功能。</p>
         </div>
         <div class="modal-footer">
           <div class="modal-footer-right">
