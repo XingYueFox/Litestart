@@ -61,6 +61,8 @@
 
       /* ===== 强调色 ===== */
       --accent-foreground-rest: #262320;    /* 强调色 */
+      --theme-icon-strong: #262320;         /* 自适应图标暗部色 */
+      --theme-icon-soft: #77736d;           /* 自适应图标亮部色 */
       --accent-foreground-hover: #3a3733;   /* 第二强调色 */
       --accent-foreground-invert: #f0f0f0;  /* 反色强调色 */
       --about-title-gradient: linear-gradient(100deg, #262320 0%, #5b5750 50%, #262320 100%);   /* 关于弹窗标题渐变 */
@@ -145,6 +147,8 @@
         --btn-danger-hover: #3d1a1a;
 
         --accent-foreground-rest: #ffffff;       /* 强调色 */
+        --theme-icon-strong: #ffffff;            /* 自适应图标暗部色 */
+        --theme-icon-soft: #b8b8b8;              /* 自适应图标亮部色 */
         --accent-foreground-hover: #E0E0E0;      /* 第二强调色 */
         --accent-foreground-invert: #000000;     /* 反色强调色 */
         --about-title-gradient: linear-gradient(100deg, #ffffff 0%, #b8b3ad 50%, #ffffff 100%);   /* 关于弹窗标题渐变 */
@@ -903,6 +907,18 @@
       line-height: 1.4;
       color: var(--settings-text-primary);
       font-weight: 500;
+    }
+
+    /* 设置行内的功能状态标签 */
+    .setting-tag {
+      flex-shrink: 0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--about-badge-bg);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--settings-text-secondary);
     }
 
     .setting-label-group > svg {
@@ -2615,6 +2631,11 @@
       object-fit: contain;
     }
 
+    /* 自适应图标：位图图标按明暗映射到双色主题色 */
+    html.theme-icons .quicklink-icon img {
+      filter: url(#theme-icon-filter);
+    }
+
     /* 站点图标覆盖（如 GitHub）：尺寸与 img 一致，颜色用 currentColor 跟随主题 */
     .quicklink-site-icon {
       width: 18px;
@@ -3700,6 +3721,20 @@
 </head>
 
 <body data-layout="focused">
+    <!-- 自适应图标滤镜：按原图亮度映射到明暗两档主题色 -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute;">
+      <filter id="theme-icon-filter" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.2126 0.7152 0.0722 0 0" result="lum"/>
+        <feComposite in="SourceAlpha" in2="lum" operator="out" result="darkMask"/>
+        <feComposite in="lum" in2="SourceAlpha" operator="in" result="lightMask"/>
+        <feFlood style="flood-color: var(--theme-icon-strong)" result="strongFlood"/>
+        <feFlood style="flood-color: var(--theme-icon-soft)" result="softFlood"/>
+        <feComposite in="strongFlood" in2="darkMask" operator="in" result="darkPart"/>
+        <feComposite in="softFlood" in2="lightMask" operator="in" result="lightPart"/>
+        <feComposite in="darkPart" in2="lightPart" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+      </filter>
+    </svg>
+
     <!-- 视频/图片背景容器 -->
     <div id="background-container">
       <video id="bg-video" autoplay loop muted playsinline></video>
@@ -4125,6 +4160,22 @@
                       <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
                       <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeDark">深色</span></span>
                     </button>
+                  </div>
+                </div>
+
+                <!-- 自适应图标：快速链接位图图标跟随主题色 -->
+                <div class="settings-card">
+                  <div class="setting-row">
+                    <div class="setting-label-group">
+                      <span data-i18n="themeIcons">自适应图标</span>
+                      <span class="setting-tag" data-i18n="experimentalTag">实验/Beta</span>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-theme-icons">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
                   </div>
                 </div>
               </div>

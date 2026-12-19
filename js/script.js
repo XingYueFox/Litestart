@@ -93,6 +93,8 @@ const i18nData = {
     wallpaper: '背景样式',
     color: '颜色',
     themeMode: '主题模式',
+    themeIcons: '自适应图标',
+    experimentalTag: '实验',
     mdColor: '自适应颜色',
     mdColorCustom: '手动',
     mdPresetDefault: '默认',
@@ -304,6 +306,8 @@ const i18nData = {
     wallpaper: '背景樣式',
     color: '顏色',
     themeMode: '主題模式',
+    themeIcons: '自適應圖示',
+    experimentalTag: '實驗',
     mdColor: '自適應顏色',
     mdColorCustom: '手動',
     mdPresetDefault: '預設',
@@ -501,6 +505,8 @@ const i18nData = {
     wallpaper: 'Background style',
     color: 'Color',
     themeMode: 'Theme mode',
+    themeIcons: 'Adaptive icons',
+    experimentalTag: 'Beta',
     mdColor: 'Adaptive color',
     mdColorCustom: 'Manual',
     mdPresetDefault: 'Default',
@@ -698,6 +704,8 @@ const i18nData = {
     wallpaper: '背景スタイル',
     color: '色',
     themeMode: 'テーマモード',
+    themeIcons: 'アダプティブアイコン',
+    experimentalTag: 'Beta',
     mdColor: 'アダプティブカラー',
     mdColorCustom: '手動',
     mdPresetDefault: '既定',
@@ -895,6 +903,8 @@ const i18nData = {
     wallpaper: 'Стиль фона',
     color: 'Цвет',
     themeMode: 'Режим темы',
+    themeIcons: 'Адаптивные значки',
+    experimentalTag: 'Beta',
     mdColor: 'Адаптивный цвет',
     mdColorCustom: 'Вручную',
     mdPresetDefault: 'По умолчанию',
@@ -3456,6 +3466,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--logo-color': c('onSurfaceVariant'),
       /* 强调色 */
       '--accent-foreground-rest': c('primary'),
+      '--theme-icon-strong': c('primary'),
+      '--theme-icon-soft': scheme.primaryPalette
+        ? MCU_API.hexFromArgb(scheme.primaryPalette.tone(dark ? 55 : 65))
+        : c('primary'),
       '--accent-foreground-hover': layer('primary', 'onPrimary', 0.08),
       '--accent-foreground-invert': c('onPrimary'),
       '--about-title-gradient': 'linear-gradient(100deg, ' + c('primary') + ' 0%, ' + c('onSurfaceVariant') + ' 50%, ' + c('primary') + ' 100%)',
@@ -3920,6 +3934,20 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       applyTheme();
     });
   });
+
+  // 自适应图标：开启后位图图标套用主题色滤镜
+  const THEME_ICONS_KEY = 'ntp_theme_icons';
+  const toggleThemeIcons = document.getElementById('toggle-theme-icons');
+  function applyThemeIcons() {
+    const on = !!Storage.get(THEME_ICONS_KEY, false);
+    document.documentElement.classList.toggle('theme-icons', on);
+    if (toggleThemeIcons) toggleThemeIcons.checked = on;
+  }
+  toggleThemeIcons?.addEventListener('change', () => {
+    Storage.set(THEME_ICONS_KEY, toggleThemeIcons.checked);
+    applyThemeIcons();
+  });
+  applyThemeIcons();
 
   // 系统主题变化：只有"跟随系统"时才需要跟着变
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
