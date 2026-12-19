@@ -3373,6 +3373,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--settings-card-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--settings-card-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
       '--switch-knob-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerLowest'),
+      '--switch-track-off-bg': c('surfaceContainerHighest'),
       /* 状态层填充：基于 primary 的透明叠加（浅色档位避开面板底色） */
       '--neutral-fill-rest': c('primary') + (dark ? '1A' : '2E'),
       '--neutral-fill-rest-active': c('primary') + (dark ? '0F' : '1F'),

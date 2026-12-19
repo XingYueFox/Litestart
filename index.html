@@ -74,7 +74,8 @@
       --btn-secondary-text: #262626;
       --btn-secondary-hover: #e0e0e0;
       --md-hue-thumb: #262320;
-      --switch-knob-bg: #ffffff;   /* 开关手柄底色（= 卡片底色） */
+      --switch-knob-bg: #ffffff;   /* 开关打开态手柄底色（= 卡片底色） */
+      --switch-track-off-bg: #e8e8e8;   /* 开关关闭态轨道底色 */
       --btn-danger-color: #d13438;   /* 危险/删除操作文字色 */
       --btn-danger-hover: #fde8e8;   /* 危险按钮 Hover 背景 */
       --neutral-fill-rest: rgba(0, 0, 0, 0.04);   /* 按钮常规浅灰填充 */
@@ -156,6 +157,7 @@
         --btn-secondary-hover: #454545;
         --md-hue-thumb: #ffffff;
         --switch-knob-bg: #2b2b2b;
+        --switch-track-off-bg: #333333;
 
         --settings-panel-bg: #242424;
         --settings-card-bg: #2b2b2b;
@@ -604,7 +606,7 @@
     .settings-section-title {
       font-size: 12px;
       font-weight: 400;
-      color: var(--settings-text-secondary);
+      color: var(--accent-foreground-rest);
       padding: 0 12px;
       margin: 2px 0 -4px;
     }
@@ -907,6 +909,11 @@
       flex-shrink: 0;
     }
 
+    /* 一级设置面板内的图标使用强调色 */
+    #popover-settings > .settings-content .setting-label-group > svg {
+      color: var(--accent-foreground-rest);
+    }
+
     /* 带描述的设置行：左侧标题与描述纵向排列 */
     .setting-row-with-desc {
       padding: 10px 12px;
@@ -986,10 +993,11 @@
       right: 0;
       bottom: 0;
       border-radius: 999px;
-      /* 关闭态底色 */
-      background-color: var(--modal-border);
+      /* 关闭态底色与描边 */
+      background-color: var(--switch-track-off-bg);
+      box-shadow: inset 0 0 0 1px var(--settings-text-secondary);
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     /* 手柄：一个圆，在轨道内左右移动 */
@@ -1005,10 +1013,10 @@
       --hover-factor: 1;
       transform: scale(calc((0.625 + var(--p) * 0.225) * var(--hover-factor)));
       /* 过渡悬停系数 */
-      transition: --hover-factor 0.2s ease;
+      transition: --hover-factor 0.2s ease, background-color 0.2s ease;
       border-radius: 50%;
-      /* 深色取色时固定用暗档，不随卡片提亮，保证与轨道的明暗差 */
-      background-color: var(--switch-knob-bg);
+      /* 关闭态手柄底色 */
+      background-color: var(--settings-text-secondary);
       /* 不拦截指针：拖拽由 .slider 接收 */
       pointer-events: none;
     }
@@ -1043,6 +1051,11 @@
 
     .switch:has(input:checked) .slider {
       background-color: var(--accent-foreground-rest);
+      box-shadow: none;
+    }
+
+    .switch:has(input:checked) .slider::before {
+      background-color: var(--switch-knob-bg);
     }
 
     /* 通用分段滑块控件（主题模式 / 布局预设共用） */
