@@ -94,7 +94,7 @@ const i18nData = {
     color: '颜色',
     themeMode: '主题模式',
     themeIcons: '自适应图标',
-    experimentalTag: '实验',
+    experimentalTag: '实验性',
     mdColor: '自适应颜色',
     mdColorCustom: '手动',
     mdPresetDefault: '默认',
@@ -310,7 +310,7 @@ const i18nData = {
     color: '顏色',
     themeMode: '主題模式',
     themeIcons: '自適應圖示',
-    experimentalTag: '實驗',
+    experimentalTag: '實驗性',
     mdColor: '自適應顏色',
     mdColorCustom: '手動',
     mdPresetDefault: '預設',
@@ -7960,7 +7960,7 @@ searchInput?.addEventListener('input', () => {
   let searchToolsEnabled = Storage.get('ntp_search_tools', false);
   let searchToolEngineIds = [];
   let searchToolPrivate = false;
-  const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468q-12-12-11.5-28t12.5-28q12-12 28-11.5t28 12.5l155 155 338-338q12-12 28-11.5t28 12.5q12 12 12 28t-12 28L410-240q-12 12-28 12t-28-12Z"/></svg>';
+  const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9.55 18l-5.7-5.7l1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"/></svg>';
 
   // 本次搜索勾选的引擎，按引擎列表顺序返回
   function getSearchToolEngines() {
@@ -8245,10 +8245,22 @@ searchInput?.addEventListener('input', () => {
     if (!searchToolPrivate) saveSearchHistory(query);
 
     const encoded = encodeURIComponent(query);
-    const searchUrl = ((eng && eng.url) || BUILTIN_ENGINES[0].url).replace('%s', encoded);
+    // 内置引擎的地址是查询前缀（如 ...?q=），自定义引擎可能用 %s 占位，两种都要支持
+    const buildSearchUrl = (engine) => {
+      const tpl = (engine && engine.url) || BUILTIN_ENGINES[0].url;
+      return tpl.includes('%s') ? tpl.replace('%s', encoded) : tpl + encoded;
+    };
+    const searchUrl = buildSearchUrl(eng);
     engines.slice(1).forEach(extra => {
-      const tpl = extra.url || BUILTIN_ENGINES[0].url;
-      window.open(tpl.replace('%s', encoded), '_blank', 'noopener');
+      const extraUrl = buildSearchUrl(extra);
+      // 扩展环境用 chrome.tabs 创建后台标签页，避免浏览器弹窗拦截只放行第一个窗口
+      if (typeof chrome !== 'undefined' && chrome.tabs && typeof chrome.tabs.create === 'function') {
+        try {
+          chrome.tabs.create({ url: extraUrl, active: false });
+          return;
+        } catch (e) {}
+      }
+      window.open(extraUrl, '_blank', 'noopener');
     });
     window.location.href = searchUrl;
   }
