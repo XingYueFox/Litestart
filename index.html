@@ -859,6 +859,7 @@
     }
 
     .custom-select-option.selected {
+      background-color: var(--neutral-fill-hover);
       color: var(--accent-foreground-rest);
       font-weight: 600;
     }
@@ -2736,6 +2737,14 @@
     /* 自适应图标：位图图标按明暗映射到双色主题色 */
     html.theme-icons .quicklink-icon img {
       filter: url(#theme-icon-filter);
+    }
+
+    /* 站点图标覆盖（如 GitHub）：尺寸与 img 一致，颜色用强调色跟随主题 */
+    .quicklink-site-icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+      color: var(--accent-foreground-rest);
     }
 
     /* 首字符图标：颜色跟随强调色 */
