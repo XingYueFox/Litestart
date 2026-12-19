@@ -59,8 +59,10 @@ const i18nData = {
     customStyle: '已自定义样式',
     background: '背景',
     enableBackground: '启用背景',
-    otherSettings: '备份与恢复',
-    language: '显示语言',
+    otherSettings: '其他设置',
+    languageSection: '语言',
+    backupRestoreSection: '备份与恢复',
+    language: '语言',
     langAuto: '默认（跟随系统）',
     cookieNotice: '隐私政策',
     license: '开源协议',
@@ -260,8 +262,10 @@ const i18nData = {
     customStyle: '已自訂樣式',
     background: '背景',
     enableBackground: '啟用背景',
-    otherSettings: '備份與恢復',
-    language: '顯示語言',
+    otherSettings: '其他設定',
+    languageSection: '語言',
+    backupRestoreSection: '備份與恢復',
+    language: '語言',
     langAuto: '預設（跟隨系統）',
     cookieNotice: '隱私政策',
     license: '開源協議',
@@ -447,8 +451,10 @@ const i18nData = {
     customStyle: 'Customized style',
     background: 'Background',
     enableBackground: 'Enable background',
-    otherSettings: 'Backup & Restore',
-    language: 'Display language',
+    otherSettings: 'Other settings',
+    languageSection: 'Language',
+    backupRestoreSection: 'Backup & Restore',
+    language: 'Language',
     langAuto: 'Default (System)',
     cookieNotice: 'Privacy Policy',
     license: 'License',
@@ -634,8 +640,10 @@ const i18nData = {
     customStyle: 'カスタム済み',
     background: '背景',
     enableBackground: '背景を有効にする',
-    otherSettings: 'バックアップと復元',
-    language: '表示言語',
+    otherSettings: 'その他の設定',
+    languageSection: '言語',
+    backupRestoreSection: 'バックアップと復元',
+    language: '言語',
     langAuto: 'デフォルト（システムに従う）',
     cookieNotice: 'プライバシーポリシー',
     license: 'License',
@@ -821,8 +829,10 @@ const i18nData = {
     customStyle: 'Настроенный стиль',
     background: 'Фон',
     enableBackground: 'Включить фон',
-    otherSettings: 'Резервное копирование и восстановление',
-    language: 'Язык отображения',
+    otherSettings: 'Другие настройки',
+    languageSection: 'Язык',
+    backupRestoreSection: 'Резервное копирование и восстановление',
+    language: 'Язык',
     langAuto: 'По умолчанию (системный)',
     cookieNotice: 'Политика конфиденциальности',
     license: 'Лицензия',
@@ -2451,7 +2461,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnOpenLayoutModal = document.getElementById('btn-open-layout-modal');
   const btnCloseLayoutModal = document.getElementById('btn-close-layout-modal');
 
-  // 设置面板内的二级页面（背景 / 布局 / 颜色 / 搜索 / 备份恢复）
+  // 设置面板内的二级页面（背景 / 布局 / 颜色 / 搜索 / 其他设置）
   const settingsPageBg = document.getElementById('settings-page-bg');
   const settingsPageLayout = document.getElementById('settings-page-layout');
   const settingsPageColor = document.getElementById('settings-page-color');
