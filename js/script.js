@@ -5976,7 +5976,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     let iconContent = '';
     if (presetBody) {
       const label = presetLabel ? sanitizeInput(presetLabel) : safeTitle;
-      iconContent = `<svg viewBox="0 -960 960 960" width="20" height="20" role="img" aria-label="${label}">${presetBody}</svg>`;
+      iconContent = `<svg class="quicklink-preset-icon" viewBox="0 -960 960 960" width="20" height="20" role="img" aria-label="${label}">${presetBody}</svg>`;
     } else if (siteOverride) {
       // 用站点官方标记替代 favicon；fill=currentColor 让它跟随主题（深色下自动变浅）
       iconContent = `<svg class="quicklink-site-icon" viewBox="${siteOverride.viewBox}" role="img" aria-label="${safeTitle}">${siteOverride.body}</svg>`;
