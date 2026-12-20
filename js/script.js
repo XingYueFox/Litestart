@@ -4256,6 +4256,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   btnSettings?.addEventListener('click', (e) => {
     e.stopPropagation();
     closeSuggestions();
+    closeSearchToolMenu();
     togglePopover(popoverSettings);
     if (popoverSettings?.classList.contains('active')) {
       syncOverflowScroll(popoverSettings);
@@ -8536,7 +8537,7 @@ searchInput?.addEventListener('input', () => {
   let searchToolMultiEngine = false;
   let searchToolPrivate = false;
   const SEARCH_TOOL_VISIBLE_COUNT = 5;
-  const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468q-12-12-11.5-28t12.5-28q12-12 28-11.5t28 12.5l155 155 338-338q12-12 28-11.5t28 12.5q12 12 12 28t-12 28L410-240q-12 12-28 12t-28-12Z"/></svg>';
+  const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg>';
   const SEARCH_TOOL_DOT_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><circle cx="480" cy="-480" r="133"/></svg>';
   const SEARCH_TOOL_ICON_SLOT = '<svg width="18" height="18" viewBox="0 -960 960 960" aria-hidden="true"></svg>';
   // 通用悬浮滚动条控制器：挂载于 wrapEl，联动 scrollEl 滚动与上下边界柔化
@@ -9114,12 +9115,19 @@ searchInput?.addEventListener('input', () => {
     }
   });
 
-  document.addEventListener('click', (e) => {
+  // 外部指针按下或呼出右键菜单时收起搜索工具菜单（捕获阶段执行，不受控件 stopPropagation 影响；首次引导弹窗激活期间除外）
+  function dismissSearchToolMenuOnOutside(e) {
     if (!searchToolMenu?.classList.contains('active')) return;
     if (modalSearchToolsIntro?.classList.contains('active')) return;
-    if (searchToolMenu.contains(e.target) || searchToolBtn?.contains(e.target)) return;
+    if (e.target instanceof Element && (
+      searchToolMenu.contains(e.target) ||
+      searchToolBtn?.contains(e.target) ||
+      modalSearchToolsIntro?.contains(e.target)
+    )) return;
     closeSearchToolMenu();
-  });
+  }
+  document.addEventListener('pointerdown', dismissSearchToolMenuOnOutside, true);
+  document.addEventListener('contextmenu', dismissSearchToolMenuOnOutside, true);
 
   window.addEventListener('resize', () => {
     updateSearchToolPill();
