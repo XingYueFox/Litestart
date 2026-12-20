@@ -44,6 +44,8 @@
       --modal-border: #e0e0e0;
       --settings-card-border: #d4d4d4;
       --settings-thumb-border: #d4d4d4;   /* ※ 与 --settings-card-border 同值（浅色/深色均是） */
+      --scrollbar-thumb: rgba(0, 0, 0, 0.22);
+      --scrollbar-thumb-hover: rgba(0, 0, 0, 0.38);
       --input-border: #e8e8e8;
       --input-rest-bg: #f0f0f0;
       --input-hover-bg: #F2F2F2;
@@ -166,6 +168,8 @@
         --settings-text-secondary: #9e9e9e;
         --settings-thumb-bg: #212121;
         --settings-thumb-border: #3d3d3d;
+        --scrollbar-thumb: rgba(255, 255, 255, 0.24);
+        --scrollbar-thumb-hover: rgba(255, 255, 255, 0.40);
       --input-border: #333333;
       --input-rest-bg: #282828;
       --input-hover-bg: #3a3a3a;
@@ -536,7 +540,7 @@
       width: 4px;
       height: 0;
       border-radius: 4px;
-      background: var(--settings-thumb-border);
+      background: var(--scrollbar-thumb);
       opacity: 0;
       transition: opacity 0.2s ease, background-color 0.15s ease;
       pointer-events: none;   /* 隐藏时不拦截鼠标 */
@@ -549,7 +553,7 @@
     }
 
     #settings-scrollbar-thumb:hover {
-      background: var(--settings-text-secondary);
+      background: var(--scrollbar-thumb-hover);
     }
 
     .settings-header {
@@ -778,8 +782,8 @@
     .custom-select-dropdown {
       position: fixed;
       background-color: var(--fill-popup-color);
-      border-radius: 6px;
-      padding: 6px 0;
+      border-radius: 12px;
+      padding: 4px;
       box-shadow: var(--dropdown-shadow);
       z-index: 2000;
       max-height: 260px;
@@ -806,6 +810,7 @@
     .custom-select-option {
       position: relative;
       padding: 8px 12px 8px 24px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 13px;
       color: var(--settings-text-primary);
@@ -2326,17 +2331,14 @@
       max-width: none;
     }
 
-    /* 搜索工具菜单：复用 .context-menu 作为锚点定位变体，仅引擎列表可滚动 */
+    /* 搜索工具菜单：分组菜单的锚点定位与下拉动画变体 */
     .context-menu.search-tool-menu {
       position: absolute;
       top: calc(100% + 6px);
       left: 0;
       z-index: 20;
-      display: flex;
-      flex-direction: column;
       max-width: min(260px, var(--search-width));
       max-height: min(580px, var(--search-tool-max-height, calc(100vh - 140px)));
-      overflow: hidden;
       transform: translateY(-4px);
       transition: opacity 0.08s ease-out, transform 0.08s ease-out, visibility 0s linear 0.08s;
     }
@@ -2346,89 +2348,13 @@
       transition: opacity 0.08s ease-out, transform 0.08s ease-out;
     }
 
-    .search-tool-scroll-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 0;
+    .context-menu.search-tool-menu .context-menu-item {
+      gap: 6px;
     }
 
-    .search-tool-scroll-list {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      scrollbar-width: none;
-      overscroll-behavior: contain;
-    }
-
-    .search-tool-scroll-list.is-scrollable {
-      --fade-t: 0px;
-      --fade-b: 0px;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0,
-        #000 var(--fade-t),
-        #000 calc(100% - var(--fade-b)),
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0,
-        #000 var(--fade-t),
-        #000 calc(100% - var(--fade-b)),
-        transparent 100%
-      );
-    }
-
-    .search-tool-scroll-list.fade-top {
-      --fade-t: 8px;
-    }
-
-    .search-tool-scroll-list.fade-bottom {
-      --fade-b: 8px;
-    }
-
-    .search-tool-scroll-list::-webkit-scrollbar {
-      width: 0;
-      height: 0;
-    }
-
-    .search-tool-scrollbar {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 10px;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .search-tool-scrollbar-thumb {
-      position: absolute;
-      top: 0;
-      right: 3px;
-      width: 4px;
-      height: 0;
-      border-radius: 4px;
-      background: var(--settings-thumb-border);
-      opacity: 0;
-      transition: opacity 0.2s ease, background-color 0.15s ease;
-      pointer-events: none;
-      cursor: default;
-    }
-
-    .search-tool-scrollbar.visible .search-tool-scrollbar-thumb {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .search-tool-scrollbar-thumb:hover {
-      background: var(--settings-text-secondary);
-    }
-
-    .search-tool-footer {
-      flex-shrink: 0;
+    .context-menu.search-tool-menu .context-menu-item svg {
+      width: 16px;
+      height: 16px;
     }
 
     #fakebox #placeholder {
@@ -2863,11 +2789,10 @@
       display: block;
       min-width: 184px;
       max-width: min(380px, calc(100vw - 16px));
-      /* 容器不留内边距：项的底色可直接铺到菜单左右边缘，
-         上下同样顶到菜单边（圆角由 overflow:hidden 裁切） */
-      padding: 6px 0;
+      /* 容器留 4px 内边距，与 12px 外圆角、8px 项圆角形成同心圆角 */
+      padding: 4px;
       border: none;
-      border-radius: 6px;
+      border-radius: 12px;
       background-color: var(--fill-popup-color);
       box-shadow: var(--dropdown-shadow);
       overflow: hidden;
@@ -2893,17 +2818,17 @@
     /* 每项四边等宽：上下统一，左右加宽一档（内容离边缘更远、底色仍顶到菜单边缘） */
     .context-menu-item {
       --ql-menu-item-pad-y: 8px;
-      --ql-menu-item-pad-x: 12px;
+      --ql-menu-item-pad-x: 8px;
       display: flex;
       align-items: center;
       justify-content: flex-start;   /* 图标与文字一律靠左 */
-      gap: 10px;
+      gap: 8px;
       width: 100%;
       padding: var(--ql-menu-item-pad-y) var(--ql-menu-item-pad-x);
       box-sizing: border-box;
       border: none;
-      /* 项自身不设圆角：整行铺到菜单边缘，外角由菜单 overflow:hidden 裁切 */
-      border-radius: 0;
+      /* 同心圆角矩形，留出容器内边距 */
+      border-radius: 8px;
       background-color: transparent;
       color: var(--settings-text-primary);
       /* 显式取全局字体：本菜单挂在 <body> 下，而全局字体只设在 ntp-shell 上，inherit 拿不到 */
@@ -2925,10 +2850,126 @@
       white-space: nowrap;
     }
 
-    .context-menu-divider {
-      height: 1px;
-      margin: 6px 0;
-      background-color: var(--modal-border);
+    /* 分组卡片菜单：各组为独立卡片，组间 4px 缝隙、相邻内角 4px、外角 12px */
+    .context-menu.menu-grouped {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0;
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .menu-group {
+      padding: 4px;
+      border-radius: 4px;
+      background-color: var(--fill-popup-color);
+      box-shadow: var(--suggestions-shadow);
+      overflow: hidden;
+    }
+
+    .menu-group:first-child {
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      box-shadow: var(--dropdown-shadow);
+    }
+
+    .menu-group:last-child {
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+
+    .menu-group:only-child {
+      border-radius: 12px;
+      box-shadow: var(--dropdown-shadow);
+    }
+
+    .menu-group-fixed {
+      flex-shrink: 0;
+    }
+
+    .menu-group-scroll-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .menu-group-scroll-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+    }
+
+    .menu-group-scroll-list::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .menu-group-scroll-list.is-scrollable {
+      --fade-t: 0px;
+      --fade-b: 0px;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        #000 var(--fade-t),
+        #000 calc(100% - var(--fade-b)),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        #000 var(--fade-t),
+        #000 calc(100% - var(--fade-b)),
+        transparent 100%
+      );
+    }
+
+    .menu-group-scroll-list.fade-top {
+      --fade-t: 8px;
+    }
+
+    .menu-group-scroll-list.fade-bottom {
+      --fade-b: 8px;
+    }
+
+    /* 通用悬浮滚动条：覆盖在内容之上，不占用内容宽度 */
+    .overlay-scrollbar {
+      position: absolute;
+      top: 4px;
+      right: 0;
+      bottom: 4px;
+      width: 10px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .overlay-scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      right: 1px;
+      width: 4px;
+      height: 0;
+      border-radius: 4px;
+      background: var(--scrollbar-thumb);
+      opacity: 0;
+      transition: opacity 0.2s ease, background-color 0.15s ease;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .overlay-scrollbar.visible .overlay-scrollbar-thumb {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay-scrollbar-thumb:hover {
+      background: var(--scrollbar-thumb-hover);
     }
 
     .context-menu-item svg {
@@ -4516,7 +4557,7 @@
             </div>
             <input type="text" id="search-input" tabindex="-1" aria-label="搜索输入框" autocomplete="off" data-i18n-aria="searchInput">
           </div>
-          <div id="search-tool-menu" class="context-menu search-tool-menu" role="listbox" aria-multiselectable="false" aria-label="选择搜索引擎" data-i18n-aria="searchToolSelectEngine"></div>
+          <div id="search-tool-menu" class="context-menu menu-grouped search-tool-menu" role="listbox" aria-multiselectable="false" aria-label="选择搜索引擎" data-i18n-aria="searchToolSelectEngine"></div>
 
           <!-- 搜索推荐与历史词条下拉菜单 -->
           <div id="suggestions-box">

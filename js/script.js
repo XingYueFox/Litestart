@@ -3101,7 +3101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 上下安全间距（与面板 12px 圆角一致），避免滑块贴边被圆角裁切
   const SETTINGS_SCROLLBAR_INSET = 12;
   // 页面出现后 / 停止滚动后，多久自动隐藏（1.3s）
-  const SETTINGS_SCROLLBAR_HIDE_DELAY = 1300;
+  const SETTINGS_SCROLLBAR_HIDE_DELAY = 1500;
   // 鼠标进入面板右侧多宽的条带，算作"停在滚动条上"
   const SETTINGS_SCROLLBAR_HOVER_ZONE = 20;
 
@@ -3534,6 +3534,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--modal-border': c('outlineVariant'),
       '--settings-card-border': c('outlineVariant'),
       '--settings-thumb-border': c('outlineVariant'),
+      '--scrollbar-thumb': c('onSurface') + (dark ? '3D' : '38'),
+      '--scrollbar-thumb-hover': c('onSurface') + (dark ? '66' : '61'),
       '--input-border': c('outlineVariant'),
       /* 文字 */
       '--neutral-foreground-rest': c('onSurface'),
@@ -8160,18 +8162,150 @@ searchInput?.addEventListener('input', () => {
   const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468q-12-12-11.5-28t12.5-28q12-12 28-11.5t28 12.5l155 155 338-338q12-12 28-11.5t28 12.5q12 12 12 28t-12 28L410-240q-12 12-28 12t-28-12Z"/></svg>';
   const SEARCH_TOOL_DOT_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><circle cx="480" cy="-480" r="133"/></svg>';
   const SEARCH_TOOL_ICON_SLOT = '<svg width="18" height="18" viewBox="0 -960 960 960" aria-hidden="true"></svg>';
-  const SEARCH_TOOL_SCROLLBAR_INSET = 4;
-  const SEARCH_TOOL_SCROLLBAR_HIDE_DELAY = 2000;
-  const SEARCH_TOOL_SCROLLBAR_HOVER_ZONE = 16;
+  // 通用悬浮滚动条控制器：挂载于 wrapEl，联动 scrollEl 滚动与上下边界柔化
+  function createOverlayScrollbar(wrapEl, scrollEl, { inset = 4, hideDelay = 1500, hoverZone = 16 } = {}) {
+    const track = document.createElement('div');
+    track.className = 'overlay-scrollbar';
+    track.setAttribute('aria-hidden', 'true');
+
+    const thumb = document.createElement('div');
+    thumb.className = 'overlay-scrollbar-thumb';
+    track.appendChild(thumb);
+    wrapEl.appendChild(track);
+
+    let hideTimer = null;
+    let hovering = false;
+    let canScroll = false;
+    let drag = null;
+
+    const measure = () => {
+      const viewHeight = scrollEl.clientHeight;
+      const contentHeight = scrollEl.scrollHeight;
+      const maxScroll = contentHeight - viewHeight;
+      const trackHeight = Math.max(1, viewHeight - inset * 2);
+      const thumbHeight = Math.min(
+        trackHeight,
+        Math.max(24, Math.round(trackHeight * viewHeight / Math.max(1, contentHeight)))
+      );
+      return { maxScroll, thumbHeight, maxThumbTop: Math.max(0, trackHeight - thumbHeight) };
+    };
+
+    const hide = () => {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      track.classList.remove('visible');
+    };
+
+    const scheduleHide = () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        hideTimer = null;
+        if (hovering || drag) return;
+        track.classList.remove('visible');
+      }, hideDelay);
+    };
+
+    const reveal = () => {
+      if (!canScroll) return;
+      track.classList.add('visible');
+      scheduleHide();
+    };
+
+    const update = () => {
+      const m = measure();
+      canScroll = m.maxScroll > 2;
+      scrollEl.classList.toggle('is-scrollable', canScroll);
+      scrollEl.classList.toggle('fade-top', canScroll && scrollEl.scrollTop > 1);
+      scrollEl.classList.toggle('fade-bottom', canScroll && scrollEl.scrollTop < m.maxScroll - 1);
+      if (!canScroll) {
+        if (scrollEl.scrollTop !== 0) scrollEl.scrollTop = 0;
+        hide();
+        return;
+      }
+      const progress = scrollEl.scrollTop / m.maxScroll;
+      const top = inset + Math.round(progress * m.maxThumbTop);
+      thumb.style.height = m.thumbHeight + 'px';
+      thumb.style.transform = 'translateY(' + top + 'px)';
+    };
+
+    scrollEl.addEventListener('scroll', () => {
+      update();
+      reveal();
+    }, { passive: true });
+
+    scrollEl.addEventListener('wheel', (e) => {
+      if (!canScroll) e.preventDefault();
+    }, { passive: false });
+
+    wrapEl.addEventListener('pointermove', (e) => {
+      const rect = wrapEl.getBoundingClientRect();
+      const inZone = e.clientX >= rect.right - hoverZone &&
+        e.clientY >= rect.top && e.clientY <= rect.bottom;
+      if (inZone === hovering) return;
+      hovering = inZone;
+      if (inZone) reveal();
+      else scheduleHide();
+    });
+
+    wrapEl.addEventListener('pointerleave', () => {
+      if (!hovering) return;
+      hovering = false;
+      scheduleHide();
+    });
+
+    thumb.addEventListener('pointerdown', (e) => {
+      if (!canScroll) return;
+      const m = measure();
+      e.preventDefault();
+      e.stopPropagation();
+      drag = {
+        startY: e.clientY,
+        startScroll: scrollEl.scrollTop,
+        ratio: m.maxScroll / Math.max(1, m.maxThumbTop)
+      };
+      if (thumb.setPointerCapture) {
+        try { thumb.setPointerCapture(e.pointerId); } catch (_) { /* 忽略 */ }
+      }
+    });
+
+    thumb.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const delta = e.clientY - drag.startY;
+      scrollEl.scrollTop = drag.startScroll + delta * drag.ratio;
+    });
+
+    const endDrag = (e) => {
+      if (!drag) return;
+      if (e) e.stopPropagation();
+      drag = null;
+      scheduleHide();
+    };
+    thumb.addEventListener('pointerup', endDrag);
+    thumb.addEventListener('pointercancel', endDrag);
+    thumb.addEventListener('click', (e) => e.stopPropagation());
+    window.addEventListener('blur', () => endDrag());
+
+    const reset = () => {
+      hovering = false;
+      drag = null;
+      hide();
+    };
+
+    return {
+      update,
+      reveal,
+      hide,
+      reset,
+      canScroll: () => canScroll
+    };
+  }
+
   let searchToolScrollWrap = null;
   let searchToolScrollList = null;
-  let searchToolScrollbar = null;
-  let searchToolScrollbarThumb = null;
+  let searchToolScrollbarCtrl = null;
   let searchToolFooter = null;
-  let searchToolScrollbarHideTimer = null;
-  let searchToolScrollbarHovering = false;
-  let searchToolScrollbarCanScroll = false;
-  let searchToolScrollbarDrag = null;
 
   function ensureSearchToolMenuStructure() {
     if (!searchToolMenu) return false;
@@ -8181,149 +8315,21 @@ searchInput?.addEventListener('input', () => {
     searchToolMenu.innerHTML = '';
 
     searchToolScrollWrap = document.createElement('div');
-    searchToolScrollWrap.className = 'search-tool-scroll-wrap';
+    searchToolScrollWrap.className = 'menu-group menu-group-scroll-wrap';
 
     searchToolScrollList = document.createElement('div');
-    searchToolScrollList.className = 'search-tool-scroll-list';
-
-    searchToolScrollbar = document.createElement('div');
-    searchToolScrollbar.className = 'search-tool-scrollbar';
-    searchToolScrollbar.setAttribute('aria-hidden', 'true');
-
-    searchToolScrollbarThumb = document.createElement('div');
-    searchToolScrollbarThumb.className = 'search-tool-scrollbar-thumb';
-    searchToolScrollbar.appendChild(searchToolScrollbarThumb);
+    searchToolScrollList.className = 'menu-group-scroll-list';
 
     searchToolScrollWrap.appendChild(searchToolScrollList);
-    searchToolScrollWrap.appendChild(searchToolScrollbar);
+    searchToolScrollbarCtrl = createOverlayScrollbar(searchToolScrollWrap, searchToolScrollList);
 
     searchToolFooter = document.createElement('div');
-    searchToolFooter.className = 'search-tool-footer';
+    searchToolFooter.className = 'menu-group menu-group-fixed';
 
     searchToolMenu.appendChild(searchToolScrollWrap);
     searchToolMenu.appendChild(searchToolFooter);
-
-    searchToolScrollList.addEventListener('scroll', () => {
-      updateSearchToolScrollbar();
-      revealSearchToolScrollbar();
-    }, { passive: true });
-
-    searchToolScrollList.addEventListener('wheel', (e) => {
-      if (!searchToolScrollbarCanScroll) e.preventDefault();
-    }, { passive: false });
-
-    searchToolScrollWrap.addEventListener('pointermove', (e) => {
-      const rect = searchToolScrollWrap.getBoundingClientRect();
-      const inZone = e.clientX >= rect.right - SEARCH_TOOL_SCROLLBAR_HOVER_ZONE &&
-        e.clientY >= rect.top && e.clientY <= rect.bottom;
-      if (inZone === searchToolScrollbarHovering) return;
-      searchToolScrollbarHovering = inZone;
-      if (inZone) revealSearchToolScrollbar();
-      else scheduleSearchToolScrollbarHide();
-    });
-
-    searchToolScrollWrap.addEventListener('pointerleave', () => {
-      if (!searchToolScrollbarHovering) return;
-      searchToolScrollbarHovering = false;
-      scheduleSearchToolScrollbarHide();
-    });
-
-    searchToolScrollbarThumb.addEventListener('pointerdown', (e) => {
-      if (!searchToolScrollList || !searchToolScrollbarCanScroll) return;
-      const m = measureSearchToolScrollbar();
-      e.preventDefault();
-      e.stopPropagation();
-      searchToolScrollbarDrag = {
-        startY: e.clientY,
-        startScroll: searchToolScrollList.scrollTop,
-        ratio: m.maxScroll / Math.max(1, m.maxThumbTop)
-      };
-      if (searchToolScrollbarThumb.setPointerCapture) {
-        try { searchToolScrollbarThumb.setPointerCapture(e.pointerId); } catch (_) { /* 忽略 */ }
-      }
-    });
-
-    searchToolScrollbarThumb.addEventListener('pointermove', (e) => {
-      if (!searchToolScrollbarDrag || !searchToolScrollList) return;
-      const delta = e.clientY - searchToolScrollbarDrag.startY;
-      searchToolScrollList.scrollTop = searchToolScrollbarDrag.startScroll + delta * searchToolScrollbarDrag.ratio;
-    });
-
-    const endDrag = (e) => {
-      if (!searchToolScrollbarDrag) return;
-      if (e) e.stopPropagation();
-      searchToolScrollbarDrag = null;
-      scheduleSearchToolScrollbarHide();
-    };
-    searchToolScrollbarThumb.addEventListener('pointerup', endDrag);
-    searchToolScrollbarThumb.addEventListener('pointercancel', endDrag);
-    searchToolScrollbarThumb.addEventListener('click', (e) => e.stopPropagation());
     return true;
   }
-
-  function measureSearchToolScrollbar() {
-    const viewHeight = searchToolScrollList ? searchToolScrollList.clientHeight : 0;
-    const contentHeight = searchToolScrollList ? searchToolScrollList.scrollHeight : 0;
-    const maxScroll = contentHeight - viewHeight;
-    const trackHeight = Math.max(1, viewHeight - SEARCH_TOOL_SCROLLBAR_INSET * 2);
-    const thumbHeight = Math.min(
-      trackHeight,
-      Math.max(24, Math.round(trackHeight * viewHeight / Math.max(1, contentHeight)))
-    );
-    return {
-      maxScroll,
-      thumbHeight,
-      maxThumbTop: Math.max(0, trackHeight - thumbHeight)
-    };
-  }
-
-  function hideSearchToolScrollbar() {
-    if (searchToolScrollbarHideTimer) {
-      clearTimeout(searchToolScrollbarHideTimer);
-      searchToolScrollbarHideTimer = null;
-    }
-    searchToolScrollbar?.classList.remove('visible');
-  }
-
-  function scheduleSearchToolScrollbarHide() {
-    if (searchToolScrollbarHideTimer) clearTimeout(searchToolScrollbarHideTimer);
-    searchToolScrollbarHideTimer = setTimeout(() => {
-      searchToolScrollbarHideTimer = null;
-      if (searchToolScrollbarHovering || searchToolScrollbarDrag) return;
-      searchToolScrollbar?.classList.remove('visible');
-    }, SEARCH_TOOL_SCROLLBAR_HIDE_DELAY);
-  }
-
-  function revealSearchToolScrollbar() {
-    if (!searchToolScrollbarCanScroll) return;
-    searchToolScrollbar?.classList.add('visible');
-    scheduleSearchToolScrollbarHide();
-  }
-
-  function updateSearchToolScrollbar() {
-    if (!searchToolScrollList || !searchToolScrollbar || !searchToolScrollbarThumb) return;
-    const m = measureSearchToolScrollbar();
-    searchToolScrollbarCanScroll = m.maxScroll > 2;
-    searchToolScrollList.classList.toggle('is-scrollable', searchToolScrollbarCanScroll);
-    searchToolScrollList.classList.toggle('fade-top', searchToolScrollbarCanScroll && searchToolScrollList.scrollTop > 1);
-    searchToolScrollList.classList.toggle('fade-bottom', searchToolScrollbarCanScroll && searchToolScrollList.scrollTop < m.maxScroll - 1);
-    if (!searchToolScrollbarCanScroll) {
-      if (searchToolScrollList.scrollTop !== 0) searchToolScrollList.scrollTop = 0;
-      hideSearchToolScrollbar();
-      return;
-    }
-    const progress = searchToolScrollList.scrollTop / m.maxScroll;
-    const top = SEARCH_TOOL_SCROLLBAR_INSET + Math.round(progress * m.maxThumbTop);
-    searchToolScrollbarThumb.style.height = m.thumbHeight + 'px';
-    searchToolScrollbarThumb.style.transform = 'translateY(' + top + 'px)';
-  }
-
-  window.addEventListener('blur', () => {
-    if (searchToolScrollbarDrag) {
-      searchToolScrollbarDrag = null;
-      scheduleSearchToolScrollbarHide();
-    }
-  });
 
   // 本次搜索勾选的引擎，按全部引擎列表顺序返回并剔除已删除项
   function getSearchToolEngines() {
@@ -8536,11 +8542,6 @@ searchInput?.addEventListener('input', () => {
       searchToolScrollList.appendChild(item);
     });
 
-    const divider = document.createElement('div');
-    divider.className = 'context-menu-divider';
-    divider.setAttribute('role', 'separator');
-    searchToolFooter.appendChild(divider);
-
     const tools = [
       { key: 'multi', label: dict.searchToolMultiEngine || '多引擎搜索', active: searchToolMultiEngine },
       { key: 'private', label: dict.searchToolPrivate || '隐私搜索', active: searchToolPrivate }
@@ -8564,7 +8565,7 @@ searchInput?.addEventListener('input', () => {
 
     applySearchToolListMaxHeight();
     searchToolScrollList.scrollTop = prevScrollTop;
-    updateSearchToolScrollbar();
+    searchToolScrollbarCtrl?.update();
     syncOverflowScroll(searchToolMenu);
   }
 
@@ -8583,8 +8584,8 @@ searchInput?.addEventListener('input', () => {
     searchToolMenu.classList.add('active');
     searchToolBtn.classList.add('active');
     searchToolBtn.setAttribute('aria-expanded', 'true');
-    updateSearchToolScrollbar();
-    if (searchToolScrollbarCanScroll) revealSearchToolScrollbar();
+    searchToolScrollbarCtrl?.update();
+    if (searchToolScrollbarCtrl?.canScroll()) searchToolScrollbarCtrl.reveal();
     if (!Storage.get(SEARCH_TOOLS_INTRO_NOTICED_KEY, false) && modalSearchToolsIntro) {
       searchInput?.blur();
       modalSearchToolsIntro.classList.add('active');
@@ -8610,9 +8611,7 @@ searchInput?.addEventListener('input', () => {
     const wasActive = searchToolMenu.classList.contains('active');
     searchToolMenu.classList.remove('active');
     searchToolBtn?.classList.remove('active');
-    searchToolScrollbarHovering = false;
-    searchToolScrollbarDrag = null;
-    hideSearchToolScrollbar();
+    searchToolScrollbarCtrl?.reset();
     searchToolBtn?.setAttribute('aria-expanded', 'false');
     if (restoreFocus && wasActive) searchToolBtn?.focus({ preventScroll: true });
   }
@@ -8749,7 +8748,7 @@ searchInput?.addEventListener('input', () => {
     updateSearchToolPill();
     if (searchToolMenu?.classList.contains('active')) {
       updateSearchToolMenuMaxHeight();
-      updateSearchToolScrollbar();
+      searchToolScrollbarCtrl?.update();
       syncOverflowScroll(searchToolMenu);
     }
   });
