@@ -1768,20 +1768,79 @@
       margin-bottom: 0;
     }
 
-    /* ===== 搜索引擎管理列表 ===== */
+    /* ===== 搜索引擎管理列表与编辑弹窗 ===== */
+    .modal-dialog.engine-manager-dialog {
+      width: 640px;
+      max-width: 92vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .engine-manager-desc {
+      margin: -4px 0 14px 0;
+      font-size: 13px;
+      color: var(--settings-text-secondary);
+      line-height: 1.5;
+    }
+
+    .engine-manager-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+
+    .engine-manager-list-scroll {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      border-radius: 8px;
+      background-color: var(--input-rest-bg);
+    }
+
+    .engine-manager-list-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .engine-manager-list-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .engine-manager-list-scroll::-webkit-scrollbar-thumb {
+      background-color: var(--scrollbar-thumb);
+      border-radius: 3px;
+    }
+
+    .engine-manager-list-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: var(--scrollbar-thumb-hover);
+    }
+
+    .engine-manager-add-card {
+      flex: 0 0 auto;
+      background-color: var(--input-rest-bg);
+    }
+
     .engine-list {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 0;
       border-radius: 8px;
-      background-color: var(--settings-card-bg);
+      background-color: transparent;
       overflow: hidden;
     }
 
+    .engine-list.is-dragging {
+      cursor: grabbing;
+    }
+
     .engine-list-item {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       box-sizing: border-box;
       min-height: 44px;
       padding: 8px 8px 8px 12px;
@@ -1790,28 +1849,29 @@
       cursor: grab;
       user-select: none;
       touch-action: none;
-      transition: background-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
+      transition: background-color 0.08s ease, box-shadow 0.12s ease;
     }
 
     .engine-list-item:hover {
-      background-color: var(--settings-card-hover);
+      background-color: var(--neutral-fill-rest);
+    }
+
+    .engine-list.is-dragging .engine-list-item:not(.dragging):hover {
+      background-color: transparent;
     }
 
     .engine-list-item:active {
       cursor: grabbing;
     }
 
-    .engine-list-item.dragging {
-      opacity: 0.45;
+    .engine-list-item.dragging,
+    .engine-list-item.dragging:hover {
+      z-index: 2;
+      background-color: var(--settings-card-bg);
+      box-shadow: var(--dropdown-shadow);
+      border-radius: 6px;
       cursor: grabbing;
-    }
-
-    .engine-list-item.drop-target-before {
-      box-shadow: inset 0 2px 0 0 var(--accent-foreground-rest);
-    }
-
-    .engine-list-item.drop-target-after {
-      box-shadow: inset 0 -2px 0 0 var(--accent-foreground-rest);
+      will-change: transform;
     }
 
     .engine-item-grip {
@@ -1822,8 +1882,17 @@
       opacity: 0.7;
     }
 
-    .engine-item-name {
+    .engine-item-info {
       flex: 1 1 auto;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(96px, 132px) minmax(0, 1fr);
+      align-items: baseline;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .engine-item-name {
       min-width: 0;
       font-size: 14px;
       font-weight: 400;
@@ -1833,9 +1902,20 @@
       white-space: nowrap;
     }
 
-    .engine-list-item.is-hidden .engine-item-name {
+    .engine-item-url {
+      min-width: 0;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--settings-text-secondary);
-      opacity: 0.6;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .engine-list-item.is-hidden .engine-item-name,
+    .engine-list-item.is-hidden .engine-item-url {
+      color: var(--settings-text-secondary);
+      opacity: 0.55;
     }
 
     .engine-item-current {
@@ -1856,7 +1936,8 @@
     }
 
     .engine-list-item:hover .engine-item-actions,
-    .engine-list-item:focus-within .engine-item-actions {
+    .engine-list-item:focus-within .engine-item-actions,
+    .engine-list-item.is-hidden .engine-item-actions {
       opacity: 1;
     }
 
@@ -4010,16 +4091,6 @@
             </div>
 
             <div class="settings-content">
-              <!-- 搜索设置入口 -->
-              <div class="settings-card">
-                <button id="btn-open-search-modal" class="settings-nav-row" type="button">
-                  <span class="setting-label-group">
-                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M796-148 568-376q-12-13-25.5-26.5T516-428q38-24 61-64t23-88q0-75-52.5-127.5T420-760q-75 0-127.5 52.5T240-580q0 6 .5 11.5T242-557q-18 2-39.5 8T164-535q-2-11-3-22t-1-23q0-109 75.5-184.5T420-840q109 0 184.5 75.5T680-580q0 43-13.5 81.5T629-428l223 224q11 11 11.5 27.5T852-148q-11 11-28 11t-28-11Zm-516-52q33 0 56.5-23.5T360-280q0-33-23.5-56.5T280-360q-33 0-56.5 23.5T200-280q0 33 23.5 56.5T280-200Zm-96 36-29 9q-13 4-25.5-1T110-172l-8-14q-7-12-5-26t13-23l22-19q-2-13-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T228-420l6-29q3-14 13.5-22.5T272-480h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 10.5T376-396l29-9q13-4 25.5 1t19.5 16l8 14q7 12 5 26t-13 23l-22 19q2 13 2 26t-2 26l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T332-140l6 29q3 14-13.5 22.5T288-80h-16q-14 0-24.5-9T234-112l-6-28q-12-5-22.5-10.5T184-164Z"/></svg>
-                    <span data-i18n="searchSettings">搜索设置</span>
-                  </span>
-                </button>
-              </div>
-
               <!-- 界面设置 -->
               <div class="settings-card">
                 <button id="btn-open-layout-modal" class="settings-nav-row" type="button">
@@ -4057,11 +4128,21 @@
                 </button>
               </div>
 
+              <!-- 搜索设置入口 -->
+              <div class="settings-card">
+                <button id="btn-open-search-modal" class="settings-nav-row" type="button">
+                  <span class="setting-label-group">
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M796-148 568-376q-12-13-25.5-26.5T516-428q38-24 61-64t23-88q0-75-52.5-127.5T420-760q-75 0-127.5 52.5T240-580q0 6 .5 11.5T242-557q-18 2-39.5 8T164-535q-2-11-3-22t-1-23q0-109 75.5-184.5T420-840q109 0 184.5 75.5T680-580q0 43-13.5 81.5T629-428l223 224q11 11 11.5 27.5T852-148q-11 11-28 11t-28-11Zm-516-52q33 0 56.5-23.5T360-280q0-33-23.5-56.5T280-360q-33 0-56.5 23.5T200-280q0 33 23.5 56.5T280-200Zm-96 36-29 9q-13 4-25.5-1T110-172l-8-14q-7-12-5-26t13-23l22-19q-2-13-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T228-420l6-29q3-14 13.5-22.5T272-480h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 10.5T376-396l29-9q13-4 25.5 1t19.5 16l8 14q7 12 5 26t-13 23l-22 19q2 13 2 26t-2 26l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T332-140l6 29q3 14-13.5 22.5T288-80h-16q-14 0-24.5-9T234-112l-6-28q-12-5-22.5-10.5T184-164Z"/></svg>
+                    <span data-i18n="searchSettings">搜索设置</span>
+                  </span>
+                </button>
+              </div>
+
               <!-- 其他设置与关于 -->
               <div class="settings-card">
                 <button id="btn-open-other-modal" class="settings-nav-row" type="button">
                   <span class="setting-label-group">
-                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-17 0-28.5-11.5T440-160v-160q0-17 11.5-28.5T480-360q17 0 28.5 11.5T520-320v40h280q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H520v40q0 17-11.5 28.5T480-120Zm-320-80q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h160q17 0 28.5 11.5T360-240q0 17-11.5 28.5T320-200H160Zm160-160q-17 0-28.5-11.5T280-400v-40H160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h120v-40q0-17 11.5-28.5T320-600q17 0 28.5 11.5T360-560v160q0 17-11.5 28.5T320-360Zm160-80q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520h320q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H480Zm160-160q-17 0-28.5-11.5T600-640v-160q0-17 11.5-28.5T640-840q17 0 28.5 11.5T680-800v40h120q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H680v40q0 17-11.5 28.5T640-600Zm-480-80q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h320q17 0 28.5 11.5T520-720q0 17-11.5 28.5T480-680H160Z"/></svg>
+                    <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
                     <span data-i18n="otherSettings">其他设置</span>
                   </span>
                 </button>
@@ -4462,6 +4543,10 @@
                   <button type="button" class="settings-nav-row" id="btn-manage-profiles">
                     <span class="setting-label-group" data-i18n="manageProfiles">配置备份与恢复</span>
                   </button>
+                  <!-- 重置首次提示 -->
+                  <button type="button" class="settings-nav-row" id="btn-reset-guides">
+                    <span class="setting-label-group" data-i18n="resetGuidesAction">重置首次提示</span>
+                  </button>
                   <!-- 重置 -->
                   <button type="button" class="settings-nav-row" id="btn-reset-settings">
                     <span class="setting-label-group" data-i18n="resetAction">重置</span>
@@ -4479,24 +4564,28 @@
                 <h2 class="settings-title" data-i18n="searchSettings">搜索设置</h2>
               </div>
               <div class="settings-content">
-                <!-- 搜索引擎列表 -->
-                <div id="engine-list" class="engine-list"></div>
-                <!-- 添加搜索引擎 -->
+                <!-- 搜索引擎切换与编辑入口 -->
                 <div class="settings-card">
-                  <button id="btn-add-engine" class="settings-nav-row" type="button">
-                    <span class="setting-label-group">
-                      <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
-                      <span data-i18n="addSearchEngine">添加搜索引擎</span>
-                    </span>
+                  <div class="setting-row">
+                    <div class="setting-label-group" data-i18n="searchEngine">搜索引擎</div>
+                    <div class="custom-select-wrapper">
+                      <select id="select-search-engine" class="select-box" tabindex="-1" aria-label="搜索引擎" data-i18n-aria="searchEngine"></select>
+                      <div class="custom-select-display" data-for="select-search-engine">
+                        <span class="custom-select-text"></span>
+                        <svg class="custom-select-arrow" viewBox="0 0 12 12" fill="none">
+                          <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z" fill="currentColor"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <button id="btn-edit-engines" class="settings-nav-row" type="button">
+                    <span class="setting-label-group" data-i18n="editEnginesTitle">管理搜索引擎</span>
                   </button>
                 </div>
                 <!-- 搜索历史记录开关 -->
                 <div class="settings-card">
                   <div class="setting-row">
-                    <div class="setting-label-group">
-                      <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg>
-                      <span data-i18n="saveHistory">保存搜索历史记录</span>
-                    </div>
+                    <div class="setting-label-group" data-i18n="saveHistory">保存搜索历史记录</div>
                     <div class="switch-container">
                       <label class="switch">
                         <input type="checkbox" id="toggle-history-switch" checked>
@@ -4703,6 +4792,32 @@
       </button>
     </div>
 
+    <!-- 管理搜索引擎大尺寸弹窗 -->
+    <div id="modal-edit-engines" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="edit-engines-title">
+      <div class="modal-dialog engine-manager-dialog">
+        <div class="modal-header" id="edit-engines-title" data-i18n="editEnginesTitle">管理搜索引擎</div>
+        <p class="engine-manager-desc" data-i18n="editEnginesDesc">在下方排序和编辑搜索引擎。</p>
+        <div class="engine-manager-body">
+          <div class="engine-manager-list-scroll">
+            <div id="engine-list" class="engine-list"></div>
+          </div>
+          <div class="settings-card engine-manager-add-card">
+            <button id="btn-add-engine" class="settings-nav-row" type="button">
+              <span class="setting-label-group">
+                <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+                <span data-i18n="addSearchEngine">添加搜索引擎</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" id="btn-edit-engines-done" class="btn btn-primary" data-i18n="doneAction">完成</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 自定义搜索引擎配置 Modal 对话框 -->
     <div id="custom-engine-modal" class="modal-overlay">
       <div class="modal-dialog">
@@ -4831,6 +4946,22 @@
     <!-- 隐藏的文件输入框，用于导入配置 -->
     <input type="file" id="file-input-restore" accept=".json,application/json" style="display: none;">
 
+
+    <!-- 重置首次提示确认弹窗 -->
+    <div id="modal-reset-guides-confirm" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-guides-title">
+      <div class="modal-dialog">
+        <div class="modal-header" id="reset-guides-title" data-i18n="resetGuidesAction">重置首次提示</div>
+        <div class="modal-text">
+          <p style="margin: 0;" data-i18n="resetGuidesDesc">此操作将会重置所有首次提示，使其重新显示一次。</p>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" id="btn-reset-guides-cancel" class="btn btn-secondary" data-i18n="cancel">取消</button>
+            <button type="button" id="btn-reset-guides-confirm" class="btn btn-primary" data-i18n="confirmOk">确定</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- 重置确认弹窗 -->
     <div id="modal-reset-confirm" class="modal-overlay">
