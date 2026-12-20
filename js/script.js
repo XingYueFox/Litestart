@@ -4873,6 +4873,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 需要备份的设置项（由 Storage 写入的 JSON 值）
   const CONFIG_KEYS = [
     'ntp_engine',
+    'ntp_engine_list',
     'ntp_layout',
     'ntp_quicklinks',
     'ntp_quicklinks_rows_v2',
@@ -4881,15 +4882,18 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_online_wallpaper_url',
     'ntp_history_enabled',
     'ntp_search_history',
+    'ntp_search_tools',
     'ntp_show_time_capsule',
     'ntp_show_logo',
     'ntp_show_add_button',
     'ntp_add_button_notice_muted',
     'ntp_show_quicklinks',
     'ntp_theme',
+    'ntp_theme_icons',
     'ntp_md_color_mode',
     'ntp_md_prev_mode',
     'ntp_md_seed',
+    'ntp_md_wallpaper_seed',
     'ntp_search_visible',
     'ntp_empty_search_home',
     'ntp_empty_search_home_noticed',
@@ -4898,7 +4902,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_enhanced_blur',
     'ntp_bg_vignette',
     'ntp_custom_engine_config',
-    'ntp_custom_wallpaper'
+    'ntp_custom_wallpaper',
+    'ntp_local_wallpaper_type'
   ];
   // 以纯字符串保存的设置项（界面语言），导入时需要原样写回
   const RAW_CONFIG_KEYS = [LANG_KEY];
