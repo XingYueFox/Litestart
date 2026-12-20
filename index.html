@@ -1931,6 +1931,12 @@
       font-weight: 500;
     }
 
+    @media (hover: none) {
+      .engine-item-actions {
+        opacity: 1;
+      }
+    }
+
     .engine-item-actions {
       flex: 0 0 auto;
       display: flex;
@@ -1941,8 +1947,9 @@
     }
 
     .engine-list-item:hover .engine-item-actions,
-    .engine-list-item:focus-within .engine-item-actions,
-    .engine-list-item.is-hidden .engine-item-actions {
+    .engine-list-item:has(:focus-visible) .engine-item-actions,
+    .engine-list-item.is-hidden .engine-item-actions,
+    .engine-list-item.menu-open .engine-item-actions {
       opacity: 1;
     }
 
@@ -1961,13 +1968,22 @@
       transition: background-color 0.08s ease, color 0.08s ease;
     }
 
-    .engine-item-icon-btn:hover {
+    .engine-item-icon-btn:hover,
+    .engine-list-item.menu-open .engine-item-menu-btn {
       background-color: var(--neutral-fill-hover);
       color: var(--settings-text-primary);
     }
 
-    .engine-item-icon-btn.danger:hover {
-      color: var(--btn-danger-color);
+    .context-menu.engine-action-menu {
+      min-width: 132px;
+    }
+
+    .context-menu.engine-action-menu .context-menu-item {
+      padding: 8px 12px;
+    }
+
+    .context-menu.engine-action-menu .context-menu-item > span:last-child {
+      margin-right: 0;
     }
 
     /* 关于弹窗 */
@@ -2952,14 +2968,13 @@
       padding: 4px;
       border-radius: 4px;
       background-color: var(--fill-popup-color);
-      box-shadow: var(--suggestions-shadow);
+      box-shadow: var(--dropdown-shadow);
       overflow: hidden;
     }
 
     .menu-group:first-child {
       border-top-left-radius: 12px;
       border-top-right-radius: 12px;
-      box-shadow: var(--dropdown-shadow);
     }
 
     .menu-group:last-child {
@@ -2969,7 +2984,6 @@
 
     .menu-group:only-child {
       border-radius: 12px;
-      box-shadow: var(--dropdown-shadow);
     }
 
     .menu-group-fixed {
@@ -3084,6 +3098,13 @@
     /* 删除项：文字与图标用危险色，悬停底色与其它项一致 */
     .context-menu-item[data-action="delete"] {
       color: var(--btn-danger-color);
+    }
+
+    .context-menu-item:disabled {
+      color: var(--settings-text-secondary);
+      opacity: 0.5;
+      cursor: default;
+      pointer-events: none;
     }
 
     /* 已选中项：无默认背景，保留强调色、加粗与前置标记 */
@@ -4795,6 +4816,22 @@
       <button type="button" class="context-menu-item" data-action="remove" role="menuitem">
         <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21q-.825 0-1.412-.587T5 19V6q-.425 0-.712-.288T4 5t.288-.712T5 4h4q0-.425.288-.712T10 3h4q.425 0 .713.288T15 4h4q.425 0 .713.288T20 5t-.288.713T19 6v13q0 .825-.587 1.413T17 21zM17 6H7v13h10zm-6.287 10.713Q11 16.425 11 16V9q0-.425-.288-.712T10 8t-.712.288T9 9v7q0 .425.288.713T10 17t.713-.288m4 0Q15 16.426 15 16V9q0-.425-.288-.712T14 8t-.712.288T13 9v7q0 .425.288.713T14 17t.713-.288M7 6v13z"/></svg>
         <span data-i18n="removeImage">删除图片</span>
+      </button>
+    </div>
+
+    <!-- 搜索引擎行操作菜单 -->
+    <div class="context-menu engine-action-menu" id="engine-action-menu" role="menu">
+      <button type="button" class="context-menu-item" data-action="set-default" role="menuitem">
+        <span data-i18n="setDefaultEngine">设为默认</span>
+      </button>
+      <button type="button" class="context-menu-item" data-action="edit" role="menuitem">
+        <span data-i18n="edit">编辑</span>
+      </button>
+      <button type="button" class="context-menu-item" data-action="toggle-hide" role="menuitem">
+        <span data-i18n="hideEngine">隐藏</span>
+      </button>
+      <button type="button" class="context-menu-item" data-action="delete" role="menuitem">
+        <span data-i18n="delete">删除</span>
       </button>
     </div>
 

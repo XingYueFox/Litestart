@@ -165,6 +165,9 @@ const i18nData = {
     editEnginesDesc: '在下方排序和编辑搜索引擎。',
     doneAction: '完成',
     addSearchEngine: '添加搜索引擎',
+    setDefaultEngine: '设为默认',
+    alreadyDefaultEngine: '已是默认',
+    moreActions: '更多操作',
     currentEngine: '当前',
     hideEngine: '隐藏',
     showEngine: '显示',
@@ -395,6 +398,9 @@ const i18nData = {
     editEnginesDesc: '在下方排序與編輯搜尋引擎。',
     doneAction: '完成',
     addSearchEngine: '新增搜尋引擎',
+    setDefaultEngine: '設為預設',
+    alreadyDefaultEngine: '已是預設',
+    moreActions: '更多操作',
     currentEngine: '目前',
     hideEngine: '隱藏',
     showEngine: '顯示',
@@ -610,6 +616,9 @@ const i18nData = {
     editEnginesDesc: 'Reorder and edit search engines below.',
     doneAction: 'Done',
     addSearchEngine: 'Add search engine',
+    setDefaultEngine: 'Make default',
+    alreadyDefaultEngine: 'Already default',
+    moreActions: 'More actions',
     currentEngine: 'Current',
     hideEngine: 'Hide',
     showEngine: 'Show',
@@ -825,6 +834,9 @@ const i18nData = {
     editEnginesDesc: '以下から検索エンジンの並び替えと編集を行えます。',
     doneAction: '完了',
     addSearchEngine: '検索エンジンを追加',
+    setDefaultEngine: 'デフォルトに設定',
+    alreadyDefaultEngine: 'デフォルトに設定済み',
+    moreActions: 'その他の操作',
     currentEngine: '現在',
     hideEngine: '非表示',
     showEngine: '表示',
@@ -1040,6 +1052,9 @@ const i18nData = {
     editEnginesDesc: 'Измените порядок и настройки поисковых систем ниже.',
     doneAction: 'Готово',
     addSearchEngine: 'Добавить поисковик',
+    setDefaultEngine: 'По умолчанию',
+    alreadyDefaultEngine: 'Уже по умолчанию',
+    moreActions: 'Ещё',
     currentEngine: 'Текущий',
     hideEngine: 'Скрыть',
     showEngine: 'Показать',
@@ -1601,17 +1616,18 @@ function ensureEngineListListeners(container) {
   if (!container || container._engineListBound) return;
   container._engineListBound = true;
 
-  // 列表项按钮事件
+  // 列表项操作菜单按钮事件
   container.addEventListener('click', (e) => {
-    const btn = e.target instanceof Element ? e.target.closest('.engine-item-icon-btn') : null;
+    const btn = e.target instanceof Element ? e.target.closest('.engine-item-menu-btn') : null;
     if (!btn) return;
     e.preventDefault();
     e.stopPropagation();
     btn.dispatchEvent(new PointerEvent('pointerout', { bubbles: true }));
     const id = btn.closest('.engine-list-item')?.dataset.id;
-    const action = btn.dataset.action;
     if (!id) return;
-    document.dispatchEvent(new CustomEvent('engine-list-action', { detail: { action, id } }));
+    document.dispatchEvent(new CustomEvent('engine-list-menu', {
+      detail: { id, anchor: btn, viaKeyboard: e.detail === 0 }
+    }));
   });
 
   // 轨道内纵向指针拖拽（支持鼠标、触屏与手写笔）
@@ -1737,6 +1753,7 @@ function ensureEngineListListeners(container) {
     if (e.target instanceof Element && e.target.closest('.engine-item-icon-btn')) return;
     const row = e.target instanceof Element ? e.target.closest('.engine-list-item') : null;
     if (!row) return;
+    document.dispatchEvent(new CustomEvent('engine-list-menu-close'));
     if (dragCtx) finishDrag(false);
     const rowRect = row.getBoundingClientRect();
     dragCtx = {
@@ -1794,12 +1811,8 @@ function renderEngineList(listOverride) {
   const currentId = getCurrentEngine(list)?.id;
   const dict = (typeof currentDict === 'function') ? currentDict() : (window._i18nDict || {});
   const currentLabel = dict.currentEngine || '当前';
-  const editLabel = dict.edit || '编辑';
-  const hideLabel = dict.hideEngine || '隐藏';
-  const showLabel = dict.showEngine || '显示';
-  const deleteLabel = dict.delete || '删除';
-  const visibilityOffSvg = '<svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M607-627q29 29 42.5 66t9.5 76q0 15-11 25.5T622-449q-15 0-25.5-10.5T586-485q5-26-3-50t-25-41q-17-17-41-26t-51-4q-15 0-25.5-11T430-643q0-15 10.5-25.5T466-679q38-4 75 9.5t66 42.5Zm-127-93q-19 0-37 1.5t-36 5.5q-17 3-30.5-5T358-742q-5-16 3.5-31t24.5-18q23-5 46.5-7t47.5-2q137 0 250.5 72T904-534q4 8 6 16.5t2 17.5q0 9-1.5 17.5T905-466q-18 40-44.5 75T802-327q-12 11-28 9t-26-16q-10-14-8.5-30.5T753-392q24-23 44-50t35-58q-50-101-144.5-160.5T480-720Zm0 520q-134 0-245-72.5T60-463q-5-8-7.5-17.5T50-500q0-10 2-19t7-18q20-40 46.5-76.5T166-680l-83-84q-11-12-10.5-28.5T84-820q11-11 28-11t28 11l680 680q11 11 11.5 27.5T820-84q-11 11-28 11t-28-11L624-222q-35 11-71 16.5t-73 5.5ZM222-624q-29 26-53 57t-41 67q50 101 144.5 160.5T480-280q20 0 39-2.5t39-5.5l-36-38q-11 3-21 4.5t-21 1.5q-75 0-127.5-52.5T300-500q0-11 1.5-21t4.5-21l-84-82Zm319 93Zm-151 75Z"/></svg>';
-  const visibilityOnSvg = '<svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/></svg>';
+  const moreLabel = dict.moreActions || '更多操作';
+  const moreVertSvg = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg>';
 
   container.innerHTML = '';
   list.forEach((eng) => {
@@ -1842,39 +1855,15 @@ function renderEngineList(listOverride) {
 
     const actions = document.createElement('span');
     actions.className = 'engine-item-actions';
-    if (!eng.builtin) {
-      const editBtn = document.createElement('button');
-      editBtn.type = 'button';
-      editBtn.className = 'engine-item-icon-btn';
-      editBtn.dataset.action = 'edit';
-      editBtn.setAttribute('data-tooltip', editLabel);
-      editBtn.setAttribute('aria-label', editLabel);
-      editBtn.innerHTML = '<svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>';
-      actions.appendChild(editBtn);
-    }
-    // 当前引擎不可隐藏；其余引擎支持隐藏/显示
-    if (!isCurrent) {
-      const toggleBtn = document.createElement('button');
-      toggleBtn.type = 'button';
-      toggleBtn.className = 'engine-item-icon-btn';
-      toggleBtn.dataset.action = 'toggle-hide';
-      const tip = isHidden ? showLabel : hideLabel;
-      toggleBtn.setAttribute('data-tooltip', tip);
-      toggleBtn.setAttribute('aria-label', tip);
-      toggleBtn.innerHTML = isHidden ? visibilityOnSvg : visibilityOffSvg;
-      actions.appendChild(toggleBtn);
-    }
-    // 当前引擎及内置引擎不可删除
-    if (!isCurrent && !eng.builtin) {
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'engine-item-icon-btn danger';
-      delBtn.dataset.action = 'delete';
-      delBtn.setAttribute('data-tooltip', deleteLabel);
-      delBtn.setAttribute('aria-label', deleteLabel);
-      delBtn.innerHTML = '<svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>';
-      actions.appendChild(delBtn);
-    }
+    const menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.className = 'engine-item-icon-btn engine-item-menu-btn';
+    menuBtn.setAttribute('aria-haspopup', 'menu');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', moreLabel);
+    menuBtn.setAttribute('data-tooltip', moreLabel);
+    menuBtn.innerHTML = moreVertSvg;
+    actions.appendChild(menuBtn);
     row.appendChild(actions);
     container.appendChild(row);
   });
@@ -2779,6 +2768,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalEditEngines = document.getElementById('modal-edit-engines');
   const btnEditEnginesDone = document.getElementById('btn-edit-engines-done');
   const btnAddEngine = document.getElementById('btn-add-engine');
+  const engineActionMenu = document.getElementById('engine-action-menu');
   const toggleHistorySwitch = document.getElementById('toggle-history-switch');
   const toggleEmptySearchHome = document.getElementById('toggle-empty-search-home');
   const modalEmptySearchHome = document.getElementById('modal-empty-search-home');
@@ -4276,7 +4266,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   });
 
   document.addEventListener('click', (e) => {
-    if (e.target.closest && e.target.closest('.modal-overlay')) return;
+    if (e.target.closest && e.target.closest('.modal-overlay, .context-menu')) return;
 
     if (!popoverSettings?.contains(e.target) && !btnSettings?.contains(e.target)) {
       popoverSettings?.classList.remove('active');
@@ -4502,29 +4492,110 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   });
 
   // ===== 管理搜索引擎大尺寸弹窗（改动实时生效） =====
-  function openEditEnginesModal() {
-    closeAllDropdowns();
-    renderEngineList();
-    modalEditEngines?.classList.add('active');
-    setTimeout(() => btnEditEnginesDone?.focus({ preventScroll: true }), 50);
-  }
+  let engineActionTargetId = null;
+  let engineActionAnchor = null;
 
-  function closeEditEnginesModal() {
-    modalEditEngines?.classList.remove('active');
-    if (popoverSettings?.classList.contains('active')) {
-      btnEditEngines?.focus({ preventScroll: true });
+  function hideEngineActionMenu(restoreFocus = false) {
+    const prevAnchor = engineActionAnchor;
+    engineActionMenu?.classList.remove('active');
+    document.querySelectorAll('.engine-list-item.menu-open').forEach(r => r.classList.remove('menu-open'));
+    if (prevAnchor) prevAnchor.setAttribute('aria-expanded', 'false');
+    engineActionTargetId = null;
+    engineActionAnchor = null;
+    if (restoreFocus && prevAnchor?.isConnected) {
+      prevAnchor.focus({ preventScroll: true });
+    } else if (prevAnchor && document.activeElement === prevAnchor) {
+      prevAnchor.blur();
     }
   }
 
-  btnEditEngines?.addEventListener('click', openEditEnginesModal);
-  btnEditEnginesDone?.addEventListener('click', closeEditEnginesModal);
+  function openEngineActionMenu(id, anchor, viaKeyboard = false) {
+    if (!engineActionMenu || !anchor) return;
+    if (engineActionMenu.classList.contains('active') && engineActionTargetId === id) {
+      hideEngineActionMenu(viaKeyboard);
+      return;
+    }
+    hideEngineActionMenu(false);
 
-  // 列表项编辑 / 隐藏 / 删除（实时生效）
-  document.addEventListener('engine-list-action', (e) => {
-    const { action, id } = (e && e.detail) || {};
+    const list = getEngineList();
+    const eng = list.find(e => e.id === id);
+    if (!eng) return;
+    const curId = getCurrentEngine(list)?.id;
+    const isCurrent = eng.id === curId;
+    const isHidden = !isCurrent && !!eng.hidden;
+    const dict = currentDict();
+
+    const itemDefault = engineActionMenu.querySelector('[data-action="set-default"]');
+    const itemEdit = engineActionMenu.querySelector('[data-action="edit"]');
+    const itemHide = engineActionMenu.querySelector('[data-action="toggle-hide"]');
+    const itemDelete = engineActionMenu.querySelector('[data-action="delete"]');
+
+    if (itemDefault) {
+      itemDefault.hidden = false;
+      itemDefault.disabled = isCurrent;
+      const span = itemDefault.querySelector('span');
+      if (span) {
+        const key = isCurrent ? 'alreadyDefaultEngine' : 'setDefaultEngine';
+        span.setAttribute('data-i18n', key);
+        span.textContent = dict[key] || (isCurrent ? '已是默认' : '设为默认');
+      }
+    }
+    if (itemEdit) itemEdit.hidden = !!eng.builtin;
+    if (itemHide) {
+      itemHide.hidden = isCurrent;
+      const span = itemHide.querySelector('span');
+      if (span) {
+        const key = isHidden ? 'showEngine' : 'hideEngine';
+        span.setAttribute('data-i18n', key);
+        span.textContent = dict[key] || (isHidden ? '显示' : '隐藏');
+      }
+    }
+    if (itemDelete) itemDelete.hidden = isCurrent || !!eng.builtin;
+
+    engineActionTargetId = id;
+    engineActionAnchor = anchor;
+    anchor.setAttribute('aria-expanded', 'true');
+    anchor.closest('.engine-list-item')?.classList.add('menu-open');
+
+    syncOverflowScroll(engineActionMenu);
+    const anchorRect = anchor.getBoundingClientRect();
+    const menuRect = engineActionMenu.getBoundingClientRect();
+    let x = anchorRect.right - menuRect.width;
+    if (x < 8) x = 8;
+    if (x + menuRect.width > window.innerWidth - 8) x = window.innerWidth - menuRect.width - 8;
+    let y = anchorRect.bottom + 4;
+    if (y + menuRect.height > window.innerHeight - 8) {
+      y = anchorRect.top - menuRect.height - 4;
+    }
+    engineActionMenu.style.left = Math.max(8, x) + 'px';
+    engineActionMenu.style.top = Math.max(8, y) + 'px';
+
+    requestAnimationFrame(() => {
+      if (engineActionTargetId !== id) return;
+      engineActionMenu.classList.add('active');
+      if (viaKeyboard) {
+        const first = Array.from(engineActionMenu.querySelectorAll('.context-menu-item')).find(el => !el.hidden && !el.disabled);
+        first?.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function runEngineAction(action, id) {
     const list = getEngineList();
     const curId = getCurrentEngine(list)?.id;
-    if (action === 'edit') {
+    if (action === 'set-default') {
+      const idx = list.findIndex(eng => eng.id === id);
+      if (idx < 0) return;
+      if (list[idx].hidden) {
+        list[idx] = { ...list[idx], hidden: false };
+      }
+      savedEngine = list[idx].id;
+      Storage.set('ntp_engine', savedEngine);
+      saveEngineList(list);
+      renderEngineList();
+      renderSearchEngineSelect();
+      applyCurrentEngine();
+    } else if (action === 'edit') {
       openCustomEngineModal(id);
     } else if (action === 'toggle-hide') {
       const idx = list.findIndex(eng => eng.id === id);
@@ -4543,7 +4614,50 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       renderSearchEngineSelect();
       applyCurrentEngine();
     }
+  }
+
+  document.addEventListener('engine-list-menu', (e) => {
+    const { id, anchor, viaKeyboard } = (e && e.detail) || {};
+    if (id && anchor) openEngineActionMenu(id, anchor, !!viaKeyboard);
   });
+  document.addEventListener('engine-list-menu-close', () => hideEngineActionMenu(false));
+
+  engineActionMenu?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const btn = e.target instanceof Element ? e.target.closest('.context-menu-item') : null;
+    if (!btn || btn.disabled) return;
+    const action = btn.dataset.action;
+    const id = engineActionTargetId;
+    hideEngineActionMenu(false);
+    if (action && id) runEngineAction(action, id);
+  });
+
+  engineActionMenu?.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') hideEngineActionMenu(false);
+  });
+
+  modalEditEngines?.querySelector('.engine-manager-list-scroll')?.addEventListener('scroll', () => {
+    if (engineActionMenu?.classList.contains('active')) hideEngineActionMenu(false);
+  });
+
+  function openEditEnginesModal() {
+    closeAllDropdowns();
+    hideEngineActionMenu(false);
+    renderEngineList();
+    modalEditEngines?.classList.add('active');
+    setTimeout(() => btnEditEnginesDone?.focus({ preventScroll: true }), 50);
+  }
+
+  function closeEditEnginesModal() {
+    hideEngineActionMenu(false);
+    modalEditEngines?.classList.remove('active');
+    if (popoverSettings?.classList.contains('active')) {
+      btnEditEngines?.focus({ preventScroll: true });
+    }
+  }
+
+  btnEditEngines?.addEventListener('click', openEditEnginesModal);
+  btnEditEnginesDone?.addEventListener('click', closeEditEnginesModal);
 
   // 拖拽排序后实时同步下拉与页面
   document.addEventListener('engine-list-reordered', () => {
@@ -7513,6 +7627,9 @@ function onDrop(e) {
     if (e.target instanceof Element && e.target.closest('.context-menu')) return;
     hideQuicklinkMenu();
     hideContextMenu(backgroundMenu);
+    if (!(e.target instanceof Element && e.target.closest('.engine-item-menu-btn'))) {
+      hideEngineActionMenu(false);
+    }
   }, true);
   // 选中项按选项菜单的规则：单选、铺满整项、加粗强调色。
   // 菜单内的当前选中项以 aria-current 标记，供样式与键盘导航共用。
@@ -7531,7 +7648,7 @@ function onDrop(e) {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     const menu = document.querySelector('.context-menu.active:not(.search-tool-menu)');
     if (!menu) return;
-    const items = Array.from(menu.querySelectorAll('.context-menu-item')).filter(el => !el.hidden);
+    const items = Array.from(menu.querySelectorAll('.context-menu-item')).filter(el => !el.hidden && !el.disabled);
     if (!items.length) return;
     e.preventDefault();
     const cur = items.indexOf(document.activeElement);
@@ -7550,9 +7667,19 @@ function onDrop(e) {
     hideQuicklinkMenu();
     hideContextMenu(backgroundMenu);
     hideContextMenu(engineLogoMenu);
+    hideEngineActionMenu(false);
     hideIconPresetPanel();
   }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideQuicklinkPopups(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (engineActionMenu?.classList.contains('active')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      hideEngineActionMenu(true);
+      return;
+    }
+    hideQuicklinkPopups();
+  });
   window.addEventListener('blur', hideQuicklinkPopups);
   window.addEventListener('resize', hideQuicklinkPopups);
 
