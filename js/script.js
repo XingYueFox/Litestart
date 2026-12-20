@@ -187,6 +187,7 @@ const i18nData = {
     dropQuicklinkUnsupported: '仅支持 http/https 链接',
     quicklinkCopied: '快速链接已复制',
     quicklinkDeleted: '快速链接已删除',
+    quicklinkDeletedNamed: '已删除 “{name}” 快速链接',
     quicklinkRestored: '快速链接已恢复',
     clickToUndo: '撤销',
 
@@ -398,6 +399,7 @@ const i18nData = {
     dropQuicklinkUnsupported: '僅支援 http/https 連結',
     quicklinkCopied: '快速連結已複製',
     quicklinkDeleted: '快速連結已刪除',
+    quicklinkDeletedNamed: '已刪除「{name}」快速連結',
     quicklinkRestored: '快速連結已還原',
     clickToUndo: '復原',
     searchTools: '搜尋工具',
@@ -595,6 +597,7 @@ const i18nData = {
     dropQuicklinkUnsupported: 'Only http/https links are supported',
     quicklinkCopied: 'Quicklink copied',
     quicklinkDeleted: 'Quicklink deleted',
+    quicklinkDeletedNamed: 'Deleted "{name}" quicklink',
     quicklinkRestored: 'Quicklink restored',
     clickToUndo: 'Undo',
     searchTools: 'Search tools',
@@ -792,6 +795,7 @@ const i18nData = {
     dropQuicklinkUnsupported: 'http/https リンクのみ対応しています',
     quicklinkCopied: 'クイックリンクをコピーしました',
     quicklinkDeleted: 'クイックリンクを削除しました',
+    quicklinkDeletedNamed: '「{name}」クイックリンクを削除しました',
     quicklinkRestored: 'クイックリンクを復元しました',
     clickToUndo: '元に戻す',
     searchTools: '検索ツール',
@@ -988,6 +992,7 @@ const i18nData = {
     dropQuicklinkUnsupported: 'Поддерживаются только ссылки http/https',
     quicklinkCopied: 'Быстрая ссылка скопирована',
     quicklinkDeleted: 'Быстрая ссылка удалена',
+    quicklinkDeletedNamed: 'Быстрая ссылка «{name}» удалена',
     quicklinkRestored: 'Быстрая ссылка восстановлена',
     clickToUndo: 'Отменить',
     searchTools: 'Инструменты поиска',
@@ -6436,19 +6441,17 @@ function onDrop(e) {
 // ========== 拖拽事件处理函数结束 ==========
 
   // ===== 拖入链接保存为快速链接 =====
-  const quicklinkDropOverlay = document.getElementById('quicklink-drop-overlay');
-  const quicklinkDropTitle = document.getElementById('quicklink-drop-title');
-  const quicklinkDropIcon = quicklinkDropOverlay?.querySelector('.quicklink-drop-icon');
-  const quicklinkDropCard = quicklinkDropOverlay?.querySelector('.quicklink-drop-card');
-  let quicklinkDropTimer = 0;
-  let quicklinkDropMode = '';
-  let quicklinkUndoDelete = null;
-  let quicklinkUndoPaused = false;
+  const toastOverlay = document.getElementById('toast-overlay');
+  const activeToastEntries = [];
+  let activeHintToast = null;
   let isInternalDrag = false;
-  const QUICKLINK_UNDO_TIMEOUT = 3500;
+  const TOAST_EXIT_MS = 190;
+  const TOAST_MAX_COUNT = 5;
+  const TOAST_DEFAULT_TIMEOUT = 2000;
+  const QUICKLINK_UNDO_TIMEOUT = 4000;
   const QUICKLINK_UNDO_RESUME_DELAY = 1500;
 
-  const QUICKLINK_TOAST_ICONS = {
+  const TOAST_ICONS = {
     add: {
       viewBox: '0 -960 960 960',
       path: 'M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z'
@@ -6463,115 +6466,239 @@ function onDrop(e) {
     }
   };
 
-  function setQuicklinkToastIcon(kind) {
-    const icon = QUICKLINK_TOAST_ICONS[kind] || QUICKLINK_TOAST_ICONS.add;
-    if (!quicklinkDropIcon) return;
-    quicklinkDropIcon.setAttribute('viewBox', icon.viewBox);
-    quicklinkDropIcon.innerHTML = `<path d="${icon.path}"/>`;
+  function buildToastCard(messageText, iconKind) {
+    const icon = TOAST_ICONS[iconKind] || TOAST_ICONS.add;
+    const card = document.createElement('div');
+    card.className = 'toast-card';
+    card.setAttribute('role', 'status');
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'toast-icon');
+    svg.setAttribute('viewBox', icon.viewBox);
+    svg.setAttribute('fill', 'currentColor');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', icon.path);
+    svg.appendChild(path);
+
+    const textWrap = document.createElement('div');
+    textWrap.className = 'toast-text';
+    const title = document.createElement('span');
+    title.className = 'toast-title';
+    title.textContent = messageText;
+    textWrap.appendChild(title);
+
+    card.appendChild(svg);
+    card.appendChild(textWrap);
+    return { card, title };
   }
 
-  function clearQuicklinkUndoState() {
-    quicklinkUndoDelete = null;
-    quicklinkUndoPaused = false;
-    quicklinkDropOverlay?.classList.remove('undoable');
-    if (!quicklinkDropCard) return;
-    quicklinkDropCard.removeAttribute('role');
-    quicklinkDropCard.removeAttribute('tabindex');
-    quicklinkDropCard.removeAttribute('aria-label');
-    quicklinkDropCard.removeAttribute('data-tooltip');
+  // FLIP 位移过渡：新增或移除卡片时让其余卡片平滑移动到目标位置
+  function reflowToasts(mutateFn) {
+    if (!toastOverlay) {
+      mutateFn();
+      return;
+    }
+    const existing = Array.from(toastOverlay.querySelectorAll('.toast-card'));
+    const firstTops = new Map(existing.map(el => [el, el.getBoundingClientRect().top]));
+    mutateFn();
+    const connected = existing.filter(el => el.isConnected);
+    if (!connected.length) return;
+    for (const el of connected) {
+      el.style.transition = 'none';
+      el.style.transform = 'translateY(0)';
+    }
+    void toastOverlay.offsetHeight;
+    const moved = [];
+    for (const el of connected) {
+      const deltaY = firstTops.get(el) - el.getBoundingClientRect().top;
+      if (Math.abs(deltaY) > 0.5) {
+        el.style.transform = `translateY(${deltaY}px)`;
+        moved.push(el);
+      } else {
+        el.style.transition = '';
+        el.style.transform = '';
+      }
+    }
+    if (!moved.length) return;
+    void toastOverlay.offsetHeight;
+    for (const el of moved) {
+      el.style.transition = '';
+      el.style.transform = '';
+    }
   }
 
-  function hideQuicklinkDropOverlay() {
-    clearTimeout(quicklinkDropTimer);
-    quicklinkDropTimer = 0;
-    quicklinkDropMode = '';
-    clearQuicklinkUndoState();
-    quicklinkDropOverlay?.classList.remove('active');
+  function removeToastEntryNode(entry) {
+    clearTimeout(entry.removeTimer);
+    entry.removeTimer = 0;
+    if (activeHintToast === entry) activeHintToast = null;
+    if (entry.el.isConnected) {
+      reflowToasts(() => entry.el.remove());
+    }
+  }
+
+  function dismissToastEntry(entry, { immediate = false } = {}) {
+    if (!entry || entry.removed) return;
+    clearTimeout(entry.timer);
+    entry.timer = 0;
+    entry.paused = false;
+    entry.pinned = false;
+    entry.expired = false;
+    entry.undo = null;
+    const idx = activeToastEntries.indexOf(entry);
+    if (idx !== -1) activeToastEntries.splice(idx, 1);
+    if (activeHintToast === entry) activeHintToast = null;
+
+    entry.removed = true;
+    entry.el.classList.add('is-exiting');
+    if (immediate) {
+      removeToastEntryNode(entry);
+      return;
+    }
+    entry.removeTimer = setTimeout(() => removeToastEntryNode(entry), TOAST_EXIT_MS);
+  }
+
+  function hideQuicklinkDropHint({ immediate = false } = {}) {
+    if (!activeHintToast) return;
+    dismissToastEntry(activeHintToast, { immediate });
+  }
+
+  function scheduleToastExpiry(entry, duration) {
+    clearTimeout(entry.timer);
+    entry.timer = 0;
+    if (duration <= 0) return;
+    entry.timer = setTimeout(() => {
+      entry.timer = 0;
+      if (entry.removed) return;
+      entry.expired = true;
+      if (!entry.pinned) dismissToastEntry(entry);
+    }, duration);
+  }
+
+  function pinToastEntry(entry) {
+    if (!entry || entry.removed || entry.pinned) return;
+    entry.pinned = true;
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    const target = e.target;
+    for (const entry of activeToastEntries.slice()) {
+      if (entry.pinned && entry.expired && !entry.el.contains(target)) {
+        dismissToastEntry(entry);
+      }
+    }
+  }, true);
+
+  function openToast(messageKey, iconKind, duration, { textOverride = null, isHint = false } = {}) {
+    if (!toastOverlay) return null;
+    const messageText = textOverride !== null ? textOverride : (currentDict()[messageKey] || '');
+    const { card, title } = buildToastCard(messageText, iconKind);
+    if (isHint) card.classList.add('is-hint');
+    const entry = {
+      el: card,
+      title,
+      timer: 0,
+      removeTimer: 0,
+      paused: false,
+      pinned: false,
+      expired: false,
+      removed: false,
+      undo: null
+    };
+
+    if (!isHint) {
+      card.addEventListener('click', (e) => {
+        if (entry.removed) return;
+        if (e.target instanceof Element && e.target.closest('.toast-action')) return;
+        pinToastEntry(entry);
+      });
+    }
+
+    while (activeToastEntries.length >= TOAST_MAX_COUNT) {
+      dismissToastEntry(activeToastEntries[activeToastEntries.length - 1]);
+    }
+
+    activeToastEntries.unshift(entry);
+    reflowToasts(() => {
+      toastOverlay.prepend(card);
+    });
+    void card.offsetHeight;
+    card.classList.add('is-visible');
+
+    scheduleToastExpiry(entry, duration);
+    return entry;
   }
 
   // 拖入过程中只显示提示文案，链接地址在松开后才可读取
   function showQuicklinkDropHint() {
-    if (!quicklinkDropOverlay || quicklinkDropMode === 'hint') return;
-    clearTimeout(quicklinkDropTimer);
-    quicklinkDropTimer = 0;
-    quicklinkDropMode = 'hint';
-    clearQuicklinkUndoState();
-    setQuicklinkToastIcon('add');
-    quicklinkDropTitle.textContent = currentDict().dropQuicklinkHint || '松开以保存为快速链接';
-    quicklinkDropOverlay.classList.add('active');
+    if (!toastOverlay || (activeHintToast && !activeHintToast.removed)) return;
+    const hintText = currentDict().dropQuicklinkHint || '松开以保存为快速链接';
+    activeHintToast = openToast('dropQuicklinkHint', 'add', 0, { textOverride: hintText, isHint: true });
   }
 
-  function openQuicklinkToast(messageKey, iconKind, duration) {
-    if (!quicklinkDropOverlay) return;
-    clearTimeout(quicklinkDropTimer);
-    clearQuicklinkUndoState();
-    quicklinkDropMode = 'result';
-    setQuicklinkToastIcon(iconKind);
-    quicklinkDropTitle.textContent = currentDict()[messageKey] || '';
-    quicklinkDropOverlay.classList.add('active');
-    quicklinkDropTimer = setTimeout(hideQuicklinkDropOverlay, duration);
+  function showToast(messageKey, iconKind = 'add') {
+    openToast(messageKey, iconKind, TOAST_DEFAULT_TIMEOUT);
   }
 
-  function showQuicklinkToast(messageKey, iconKind = 'add') {
-    openQuicklinkToast(messageKey, iconKind, 1800);
-  }
-
-  // 删除后的提示在限定时间内可点击卡片撤销
-  function showQuicklinkUndoDeleteToast(item, index) {
-    openQuicklinkToast('quicklinkDeleted', 'delete', QUICKLINK_UNDO_TIMEOUT);
-    if (!quicklinkDropOverlay || !quicklinkDropCard) return;
-    quicklinkUndoDelete = { item, index };
-    quicklinkDropOverlay.classList.add('undoable');
-    const hint = currentDict().clickToUndo || '撤销';
-    quicklinkDropCard.setAttribute('role', 'button');
-    quicklinkDropCard.tabIndex = 0;
-    quicklinkDropCard.setAttribute('data-tooltip', hint);
-    quicklinkDropCard.setAttribute('aria-label', `${quicklinkDropTitle.textContent}，${hint}`);
-  }
-
-  function pauseQuicklinkUndoTimer() {
-    if (!quicklinkUndoDelete || quicklinkUndoPaused) return;
-    quicklinkUndoPaused = true;
-    clearTimeout(quicklinkDropTimer);
-    quicklinkDropTimer = 0;
-  }
-
-  function resumeQuicklinkUndoTimer() {
-    if (!quicklinkUndoDelete || !quicklinkUndoPaused) return;
-    if (quicklinkDropCard?.matches(':hover') || quicklinkDropCard?.contains(document.activeElement)) return;
-    quicklinkUndoPaused = false;
-    clearTimeout(quicklinkDropTimer);
-    quicklinkDropTimer = setTimeout(hideQuicklinkDropOverlay, QUICKLINK_UNDO_RESUME_DELAY);
-  }
-
-  quicklinkDropCard?.addEventListener('mouseenter', pauseQuicklinkUndoTimer);
-  quicklinkDropCard?.addEventListener('mouseleave', resumeQuicklinkUndoTimer);
-  quicklinkDropCard?.addEventListener('focusin', pauseQuicklinkUndoTimer);
-  quicklinkDropCard?.addEventListener('focusout', resumeQuicklinkUndoTimer);
-
-  function undoDeletedQuicklink() {
-    if (!quicklinkUndoDelete) return;
-    const { item, index } = quicklinkUndoDelete;
+  function undoDeletedQuicklink(entry) {
+    if (!entry || !entry.undo) return;
+    const { item, index } = entry.undo;
+    dismissToastEntry(entry, { immediate: true });
     if (!quicklinksList.some(x => x.id === item.id)) {
       const at = Math.max(0, Math.min(index, quicklinksList.length));
       quicklinksList.splice(at, 0, item);
       Storage.set('ntp_quicklinks_list', quicklinksList);
       renderQuicklinks();
     }
-    openQuicklinkToast('quicklinkRestored', 'add', 1800);
+    openToast('quicklinkRestored', 'add', TOAST_DEFAULT_TIMEOUT);
   }
 
-  quicklinkDropCard?.addEventListener('click', () => {
-    if (quicklinkUndoDelete) undoDeletedQuicklink();
-  });
+  function formatToastQuicklinkName(item) {
+    const raw = decodeInput(item && item.title ? item.title : '').trim();
+    if (!raw) return '';
+    const chars = Array.from(raw);
+    return chars.length > 25 ? `${chars.slice(0, 25).join('')}…` : raw;
+  }
 
-  quicklinkDropCard?.addEventListener('keydown', (e) => {
-    if (!quicklinkUndoDelete) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      undoDeletedQuicklink();
-    }
-  });
+  // 删除后的提示在限定时间内可通过右侧文字按钮撤销
+  function showQuicklinkUndoDeleteToast(item, index) {
+    const name = formatToastQuicklinkName(item);
+    const template = currentDict().quicklinkDeletedNamed;
+    const textOverride = (name && template) ? template.replace('{name}', () => name) : null;
+    const entry = openToast('quicklinkDeleted', 'delete', QUICKLINK_UNDO_TIMEOUT, { textOverride });
+    if (!entry) return;
+    const card = entry.el;
+    entry.undo = { item, index };
+    card.classList.add('undoable');
+
+    const undoLabel = currentDict().clickToUndo || '撤销';
+    const actionBtn = document.createElement('button');
+    actionBtn.type = 'button';
+    actionBtn.className = 'toast-action';
+    actionBtn.textContent = undoLabel;
+    actionBtn.setAttribute('aria-label', `${entry.title.textContent}，${undoLabel}`);
+    card.appendChild(actionBtn);
+
+    const pauseTimer = () => {
+      if (entry.removed || !entry.undo || entry.paused || entry.expired) return;
+      entry.paused = true;
+      clearTimeout(entry.timer);
+      entry.timer = 0;
+    };
+
+    const resumeTimer = () => {
+      if (entry.removed || !entry.undo || !entry.paused || entry.expired) return;
+      if (card.matches(':hover') || card.contains(document.activeElement)) return;
+      entry.paused = false;
+      scheduleToastExpiry(entry, QUICKLINK_UNDO_RESUME_DELAY);
+    };
+
+    card.addEventListener('mouseenter', pauseTimer);
+    card.addEventListener('mouseleave', resumeTimer);
+    card.addEventListener('focusin', pauseTimer);
+    card.addEventListener('focusout', resumeTimer);
+    actionBtn.addEventListener('click', () => undoDeletedQuicklink(entry));
+  }
 
   // 仅接管外部拖入的链接，排除页内拖拽、模态弹窗与文本输入框
   function isExternalLinkDrag(e) {
@@ -6624,7 +6751,7 @@ function onDrop(e) {
     const normalized = normalizeLinkUrl(url);
     const exists = quicklinksList.some(item => normalizeLinkUrl(item.url) === normalized);
     if (exists) {
-      showQuicklinkToast('dropQuicklinkDuplicate');
+      showToast('dropQuicklinkDuplicate');
       return;
     }
     const newItem = {
@@ -6638,7 +6765,7 @@ function onDrop(e) {
     quicklinksList.push(newItem);
     Storage.set('ntp_quicklinks_list', quicklinksList);
     renderQuicklinks();
-    showQuicklinkToast('dropQuicklinkSaved');
+    showToast('dropQuicklinkSaved');
   }
 
   document.addEventListener('dragstart', () => {
@@ -6647,17 +6774,17 @@ function onDrop(e) {
 
   document.addEventListener('dragend', () => {
     isInternalDrag = false;
-    if (quicklinkDropMode === 'hint') hideQuicklinkDropOverlay();
+    hideQuicklinkDropHint();
   }, true);
 
   window.addEventListener('blur', () => {
     isInternalDrag = false;
-    if (quicklinkDropMode === 'hint') hideQuicklinkDropOverlay();
+    hideQuicklinkDropHint();
   });
 
   document.addEventListener('dragenter', (e) => {
     if (!isExternalLinkDrag(e)) {
-      if (quicklinkDropMode === 'hint') hideQuicklinkDropOverlay();
+      hideQuicklinkDropHint();
       return;
     }
     e.preventDefault();
@@ -6668,7 +6795,7 @@ function onDrop(e) {
 
   document.addEventListener('dragover', (e) => {
     if (!isExternalLinkDrag(e)) {
-      if (quicklinkDropMode === 'hint') hideQuicklinkDropOverlay();
+      hideQuicklinkDropHint();
       return;
     }
     e.preventDefault();
@@ -6678,11 +6805,11 @@ function onDrop(e) {
   }, true);
 
   document.addEventListener('dragleave', (e) => {
-    if (quicklinkDropMode !== 'hint') return;
+    if (!activeHintToast) return;
     if (!e.relatedTarget ||
         e.clientX <= 0 || e.clientY <= 0 ||
         e.clientX >= window.innerWidth || e.clientY >= window.innerHeight) {
-      hideQuicklinkDropOverlay();
+      hideQuicklinkDropHint();
     }
   }, true);
 
@@ -6690,10 +6817,10 @@ function onDrop(e) {
     if (!isExternalLinkDrag(e)) return;
     e.preventDefault();
     e.stopPropagation();
-    clearTimeout(quicklinkDropTimer);
+    hideQuicklinkDropHint({ immediate: true });
     const url = readDroppedLinkUrl(e.dataTransfer);
     if (!isWebLinkUrl(url)) {
-      showQuicklinkToast('dropQuicklinkUnsupported');
+      showToast('dropQuicklinkUnsupported');
       return;
     }
     saveDroppedQuicklink(url);
@@ -6996,7 +7123,7 @@ function onDrop(e) {
       window.open(link.url, '_blank', 'noopener');
     } else if (action === 'copy') {
       copyTextToClipboard(link.url).then(ok => {
-        if (ok) showQuicklinkToast('quicklinkCopied', 'copy');
+        if (ok) showToast('quicklinkCopied', 'copy');
       });
     } else if (action === 'edit') {
       openEditModal(link);            // 与三个点按钮同一个入口
@@ -7008,7 +7135,7 @@ function onDrop(e) {
       Storage.set('ntp_quicklinks_list', quicklinksList);
       renderQuicklinks();
       if (removedItem) showQuicklinkUndoDeleteToast(removedItem, removedIndex);
-      else showQuicklinkToast('quicklinkDeleted', 'delete');
+      else showToast('quicklinkDeleted', 'delete');
     }
   });
 
@@ -7254,7 +7381,7 @@ function onDrop(e) {
       renderQuicklinks();
       closeModal();
       if (removedItem) showQuicklinkUndoDeleteToast(removedItem, removedIndex);
-      else showQuicklinkToast('quicklinkDeleted', 'delete');
+      else showToast('quicklinkDeleted', 'delete');
     }
   });
 

@@ -3700,75 +3700,114 @@
       }
     }
 
-    /* ===== 拖入链接保存提示 ===== */
-    #quicklink-drop-overlay {
+    /* ===== 顶部 Toast 提示 ===== */
+    #toast-overlay {
       position: fixed;
       inset: 0;
       z-index: 3000;                   /* 高于弹窗与下拉浮层 */
       display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 24px 24px 56px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: calc(var(--header-height) + 24px) 24px 24px;
       box-sizing: border-box;
       pointer-events: none;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.15s ease, visibility 0.15s ease;
     }
 
-    #quicklink-drop-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .quicklink-drop-card {
+    .toast-card {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-height: 48px;
       max-width: min(460px, calc(100vw - 48px));
-      padding: 14px 20px;
+      padding: 12px;
       box-sizing: border-box;
       border: none;
       border-radius: 6px;
       background-color: var(--fill-popup-color);
       box-shadow: var(--shadow16);
       color: var(--neutral-foreground-rest);
-      transition: background-color 0.15s ease;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1), opacity 0.18s ease, background-color 0.15s ease;
+      will-change: transform, opacity;
     }
 
-    /* 删除撤销态：仅卡片本身可点击，其余区域不拦截页面操作 */
-    #quicklink-drop-overlay.undoable .quicklink-drop-card {
+    .toast-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-card.is-exiting {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 可交互提示：非拖拽占位且未退出时接收点击，用于取消自动消失 */
+    .toast-card:not(.is-exiting):not(.is-hint) {
       pointer-events: auto;
+    }
+
+    .toast-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      height: 24px;
+      margin-left: 4px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--accent-foreground-rest);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
       cursor: pointer;
+      transition: background-color 0.12s ease;
     }
 
-    #quicklink-drop-overlay.undoable .quicklink-drop-card:hover {
-      background-color: var(--neutral-layer-floating-hover);
+    .toast-action:hover {
+      background-color: var(--neutral-fill-hover);
     }
 
-    #quicklink-drop-overlay.undoable .quicklink-drop-card:focus-visible {
+    .toast-action:active {
+      background-color: var(--neutral-fill-hover-active);
+    }
+
+    .toast-action:focus-visible {
       outline: 2px solid var(--accent-foreground-rest);
       outline-offset: 2px;
     }
 
-    .quicklink-drop-icon {
-      width: 24px;
-      height: 24px;
+    .toast-icon {
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
       color: var(--accent-foreground-rest);
     }
 
-    .quicklink-drop-text {
+    .toast-text {
       display: flex;
       flex-direction: column;
       gap: 2px;
       min-width: 0;
     }
 
-    .quicklink-drop-title {
+    .toast-title {
       font-size: 14px;
       font-weight: 600;
       line-height: 1.4;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-card {
+        transform: none;
+        transition: opacity 0.12s ease;
+      }
     }
 
     </style>
@@ -4753,15 +4792,8 @@
          会被该 overlay 的层叠上下文限制，压不过挂在 body 上的自定义下拉浮层。 -->
     <div class="custom-select-dropdown icon-preset-panel" id="icon-preset-panel" role="listbox" aria-label="预置图标"></div>
 
-    <!-- 将链接拖入页面时的快速链接保存提示 -->
-    <div id="quicklink-drop-overlay" role="status" aria-live="polite">
-      <div class="quicklink-drop-card">
-        <svg class="quicklink-drop-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/></svg>
-        <div class="quicklink-drop-text">
-          <span class="quicklink-drop-title" id="quicklink-drop-title" data-i18n="dropQuicklinkHint">松开以保存为快速链接</span>
-        </div>
-      </div>
-    </div>
+    <!-- 顶部 Toast 提示 -->
+    <div id="toast-overlay" aria-live="polite" aria-relevant="additions"></div>
 
 <script src="js/script.js"></script>
 </body>
