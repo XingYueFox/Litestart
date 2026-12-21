@@ -1521,7 +1521,7 @@ function getVisibleEngineList(listOverride) {
 function saveEngineList(list) {
   if (!Array.isArray(list) || !list.length) return;
   const savedId = Storage.get('ntp_engine', null);
-  let curIdx = savedId ? list.findIndex(e => e.id === savedId) : -1;
+  let curIdx = savedId ? list.findIndex(e => e.id === savedId && !e.hidden) : -1;
   if (curIdx < 0) {
     curIdx = list.findIndex(e => !e.hidden);
     if (curIdx < 0) curIdx = 0;
@@ -4580,6 +4580,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     const curId = getCurrentEngine(list)?.id;
     const isCurrent = eng.id === curId;
     const isHidden = !isCurrent && !!eng.hidden;
+    const visibleCount = getVisibleEngineList(list).length;
     const dict = currentDict();
 
     const itemDefault = engineActionMenu.querySelector('[data-action="set-default"]');
@@ -4599,7 +4600,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
     if (itemEdit) itemEdit.hidden = !!eng.builtin;
     if (itemHide) {
-      itemHide.hidden = isCurrent;
+      itemHide.hidden = false;
+      itemHide.disabled = !isHidden && visibleCount <= 1;
       const span = itemHide.querySelector('span');
       if (span) {
         const key = isHidden ? 'showEngine' : 'hideEngine';
@@ -4656,8 +4658,19 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       openCustomEngineModal(id);
     } else if (action === 'toggle-hide') {
       const idx = list.findIndex(eng => eng.id === id);
-      if (idx < 0 || list[idx].id === curId) return;
-      list[idx] = { ...list[idx], hidden: !list[idx].hidden };
+      if (idx < 0) return;
+      const nextHidden = !list[idx].hidden;
+      if (nextHidden) {
+        const fallback = list.find((eng, i) => i !== idx && !eng.hidden);
+        if (!fallback) return;
+        list[idx] = { ...list[idx], hidden: true };
+        if (list[idx].id === curId) {
+          savedEngine = fallback.id;
+          Storage.set('ntp_engine', savedEngine);
+        }
+      } else {
+        list[idx] = { ...list[idx], hidden: false };
+      }
       saveEngineList(list);
       renderEngineList();
       renderSearchEngineSelect();
