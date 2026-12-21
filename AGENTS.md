@@ -100,26 +100,47 @@
 
 新增图标时优先复用项目已有路径；面板与菜单行内常规尺寸为 `18×18`，顶栏按钮为 `24×24`。
 
+## 单行控件文字居中
+
+为避免 CJK 与拉丁混排在不同缩放下基线偏下，新增或修改单行控件（按钮、链接、下拉项、菜单项、标签、药丸、单行标题等）时按以下规则处理；优先复用已有控件类（`.btn`、`.ui-link`、`.marquee-inner`、`.setting-label-group`、`.setting-tag` 等）。
+
+**① `text-box` 与 `1px` 顶部补偿**
+
+- `text-box` 不可继承且仅对块级容器（`block` / `inline-block`）生效，对 `flex` / `inline-flex` 容器内的裸文本无效。
+- **纯文本单行控件**：使用 `display: inline-block; align-content: center; text-box: trim-both cap alphabetic;`，并增加 `1px` 顶部内边距（固定高度控件写 `padding: 1px <x> 0`，自撑高控件在原上下内边距基础上将 `padding-top` 增加 `1px`），以补偿 CJK 字形与拉丁升部相对 `cap` 线的上偏。
+- **图文混排控件**：外层保持 `flex` / `inline-flex` 与 `align-items: center`，将 `text-box: trim-both cap alphabetic; padding-top: 1px;` 写在文字子 `<span>` 上。
+- 脚本切换 `.btn` 等控件显隐时恢复 `style.display = ''`，不得写死 `'inline-flex'` 覆盖块级居中。
+
+**② 横向溢出裁切与防切字**
+
+- 应用 `text-box: trim-both cap alphabetic` 后，CJK 字形上下笔画会超出盒边界。上下内边距不足（`< 5px`）的单行裁切容器不得使用 `overflow: hidden`，须改用 `overflow-x: clip; overflow-y: visible;`（在 Flex 容器内同步设 `min-width: 0`）。
+- 使用横向 `mask-image` 柔化边缘时（如 `.is-overflowing`），配合 `padding-block: 6px; margin-block: -6px;` 预留纵向蒙版余量。
+
+**③ 不适用范围**
+
+- **原生 `<input>` / `<textarea>`**：不得使用 `text-box: trim-both cap alphabetic`（内部编辑区会纵向上下裁切字形），改用 `padding-bottom: 1px` 补偿。
+- **多行正文段落**（如 `.setting-desc`、`.modal-text`、`.about-desc`、`.tooltip-content` 正文）：不使用 `text-box`。
+
 ## 键盘导航与焦点
 
 新增或改动交互控件、浮层、面板及弹窗时，必须遵守以下键盘与焦点约定：
 
 **① 全局 Tab 顺序与起点**
 
-- `#inner` 保持 `pointer-events: none`，仅对交互区（`#search-container`、`.quicklink-item`）恢复 `pointer-events: auto`，确保点击任意空白背景后按 `Tab` 统一从顶栏开始（菜单 → 设置 → 搜索框 → 快速链接组 → 添加按钮）。
+- `#inner` 保持 `pointer-events: none`，仅对交互区（`#search-container`、`.quicklink-item`）恢复 `pointer-events: auto`，确保点击任意空白背景后按 `Tab` 统一从顶栏开始（设置 → 搜索框 → 快速链接组 → 添加按钮）。
 - 搜索框外层 `#fakebox` 参与 Tab（`tabindex="0"`），内层 `#search-input` 设 `tabindex="-1"`；Tab 选中搜索框保持默认外观，按 `Enter` 进入输入态，再按 `Tab` 跳到下一元素；页面默认态（无元素获焦、无浮层展开、搜索框可见）直接按 `Enter` 进入输入态。
 
 **② 方向键与 Esc 分层**
 
 | 区域 | 导航键 | 确认 / 关闭 |
 | --- | --- | --- |
-| 顶栏按钮（`#menu` / `#settings`） | 面板关闭时 `←` / `→` 在菜单与设置按钮间切换 | `Enter` / `Space` 展开或收起对应面板 |
-| 功能菜单与设置面板（含二级页） | `↑` / `↓` 按行循环切换；同行多控件（分段卡、色板、组合行、带提示图标行）用 `←` / `→` 切换 | `Enter` / `Space` 激活或切换；`Esc` 二级页退回主页，主页或菜单收起并归还焦点 |
+| 顶栏按钮（`#settings`） | — | `Enter` / `Space` 展开或收起设置面板 |
+| 设置面板（含二级页） | `↑` / `↓` 按行循环切换；同行多控件（分段卡、色板、组合行、引擎列表行、带提示图标行）用 `←` / `→` 切换 | `Enter` / `Space` 激活或切换；`Esc` 二级页退回主页，主页收起并归还焦点 |
 | 自定义下拉（`.custom-select-display`） | 面板内 `↑` / `↓` 留给行切换；展开后 `↑` / `↓` 切选项 | `Enter` / `Space` 展开与确认；`Esc` 仅收起下拉并归还焦点，不穿透到底层面板或弹窗 |
 | 右键菜单（`.context-menu`） | `↑` / `↓` 在可见项间循环并聚焦 | `Enter` / `Space` 触发；`Esc` 收起 |
 | 快速链接区（`#quicklinks`） | 快捷链接采用 roving tabindex，仅由 `←` / `→` / `↑` / `↓` 切换；`Tab` 直达添加按钮，再按 `Tab` 跳至下一组 | `Enter` 打开链接；添加按钮支持 `Enter` / `Space` |
 | 滑块（`input[type="range"]`） | 保留 `←` / `→` 调值，`↑` / `↓` 切到上下条目 | — |
-| 搜索建议 / 配置操作列表 | `↑` / `↓` 切项 | `Enter` 执行；`Esc` 关闭 |
+| 搜索建议 / 搜索工具菜单 / 配置操作列表 | `↑` / `↓` 切项 | `Enter` 执行；`Esc` 关闭 |
 
 **③ 可聚焦性与焦点保持**
 
@@ -144,7 +165,6 @@
 | --- | --- |
 | `js/script.js` 的 `APP_VERSION` | 一处 |
 | `js/script.js` 五语种 `litever` / `liteverDate` | 版本与更新日期分两项，日期取发布当天 |
-| `index.html` 页脚 `Litestart x.y.z` | 一处 |
 | `index.html` 关于弹窗版本行 | 与 `litever` / `liteverDate` 同格式 |
 
 替换时注意：

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "27.0.289",
-  "version_name": "27.0.289",
+  "version": "27.1.300",
+  "version_name": "27.1.300",
   "minimum_chrome_version": "109",
   "description": "__MSG_extDescription__",
   "default_locale": "zh_CN",
