@@ -1,13 +1,13 @@
 # Litestart
 
-<img src="pics/1113.webp" alt="main_banner" style="max-width: 600px; width: 100%; height: auto;" />
+<img src="pics/1114.webp" alt="main_banner" style="max-width: 600px; width: 100%; height: auto;" />
 
 <strong>Cut the clutter. This time, Litestart brings you a smooth, fast, and light experience.</strong>
 
 A customizable, native-like start page for desktop browsers.
 
-<a href="../README.md">简体中文</a> | [<u>English</u>]
-⚠ This translation may not be 100% accurate.
+<a href="../README.md">简体中文</a> | English
+  ⚠ This translation may not be 100% accurate.
 
 
 

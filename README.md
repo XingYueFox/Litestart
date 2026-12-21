@@ -1,12 +1,12 @@
 # Litestart 
 
-<img src="docs/pics/1113.webp" alt="main_banner" style="max-width: 650px; width: 100%; height: auto;" />
+<img src="docs/pics/1114.webp" alt="main_banner" style="max-width: 650px; width: 100%; height: auto;" />
 
 <strong>删繁就简。这次就由 Litestart 带来顺滑、迅捷、轻盈的体验。</strong>
 
 面向桌面浏览器可定制的类原生浏览器起始页
 
-[<u>简体中文</u>] | <a href="docs/README_EN.md">English</a>
+简体中文 | <a href="docs/README_EN.md">English</a>
 
 
 ## 快速开始
