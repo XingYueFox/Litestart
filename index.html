@@ -105,6 +105,8 @@
       /* 搜索框基准宽度，窄屏媒体查询中覆盖此值 */
       --search-width: 720px;
       --modal-mask: rgba(0, 0, 0, 0.52);
+      --drop-overlay-bg: rgba(0, 0, 0, 0.85);
+      --drop-overlay-fg: #ffffff;
 
       /* ===== 背景图上的半透明层 ===== */
       --enhanced-visibility-bg: rgba(255, 255, 255, 0.60);
@@ -143,6 +145,8 @@
         --modal-bg: #242424;
         --modal-card-bg: #383838;   /* 模态窗口内卡片底色 */
         --modal-mask: rgba(0, 0, 0, 0.65);
+        --drop-overlay-bg: rgba(0, 0, 0, 0.88);
+        --drop-overlay-fg: #ffffff;
         --input-bg: #202020;
         --btn-danger-color: #ff6b6b;
         --btn-danger-hover: #3d1a1a;
@@ -1848,10 +1852,6 @@
       overflow: hidden;
     }
 
-    .engine-list.is-dragging {
-      cursor: grabbing;
-    }
-
     .engine-list-item {
       position: relative;
       display: flex;
@@ -1862,22 +1862,19 @@
       padding: 8px 8px 8px 12px;
       background-color: transparent;
       color: var(--settings-text-primary);
-      cursor: grab;
+      cursor: default;
       user-select: none;
       touch-action: none;
       transition: background-color 0.08s ease, box-shadow 0.12s ease;
     }
 
-    .engine-list-item:hover {
+    .engine-list-item:hover,
+    .engine-list-item.menu-open {
       background-color: var(--neutral-fill-rest);
     }
 
     .engine-list.is-dragging .engine-list-item:not(.dragging):hover {
       background-color: transparent;
-    }
-
-    .engine-list-item:active {
-      cursor: grabbing;
     }
 
     .engine-list-item.dragging,
@@ -1886,7 +1883,6 @@
       background-color: var(--settings-card-bg);
       box-shadow: var(--dropdown-shadow);
       border-radius: 12px;
-      cursor: grabbing;
       will-change: transform;
     }
 
@@ -2134,8 +2130,8 @@
       justify-content: space-between;
       gap: 12px;
       flex-shrink: 0;
-      margin: 36px -20px 0;
-      padding: 16px 20px;
+      margin: 36px -16px 0;
+      padding: 16px;
     }
 
     .btn.about-github-link {
@@ -3292,7 +3288,7 @@
       border-radius: 16px;
       width: 420px;
       max-width: 90vw;
-      padding: 20px 20px 0;
+      padding: 20px 16px 0;
       overflow: hidden;
       box-sizing: border-box;
       box-shadow: var(--shadow16);
@@ -3490,8 +3486,8 @@
       justify-content: space-between;
       align-items: center;
       flex-shrink: 0;
-      margin: 20px -20px 0;
-      padding: 16px 20px;
+      margin: 20px -16px 0;
+      padding: 16px;
     }
 
     .modal-footer-right {
@@ -4056,8 +4052,8 @@
       pointer-events: none;
     }
 
-    /* 可交互提示：非拖拽占位且未退出时接收点击，用于取消自动消失 */
-    .toast-card:not(.is-exiting):not(.is-hint) {
+    /* 可交互提示：未退出时接收点击，用于取消自动消失 */
+    .toast-card:not(.is-exiting) {
       pointer-events: auto;
     }
 
@@ -4073,7 +4069,7 @@
       border: none;
       border-radius: 6px;
       background: transparent;
-      color: var(--accent-foreground-rest);
+      color: var(--action-text-color);
       font: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -4119,10 +4115,131 @@
       text-box: trim-both cap alphabetic;
     }
 
+    /* ===== 拖入快速链接全屏遮罩 ===== */
+    #drop-link-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--drop-overlay-fg);
+      pointer-events: none;
+      visibility: hidden;
+      transition: visibility 0s linear 0.16s;
+    }
+
+    #drop-link-overlay.active {
+      visibility: visible;
+      transition: visibility 0s linear 0s;
+    }
+
+    #drop-link-overlay.no-transition,
+    #drop-link-overlay.no-transition::before,
+    #drop-link-overlay.no-transition * {
+      transition: none !important;
+    }
+
+    #drop-link-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-color: var(--drop-overlay-bg);
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    #drop-link-overlay.active::before {
+      opacity: 1;
+    }
+
+    .drop-link-blur {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 0;
+      width: 1450px;
+      height: 850px;
+      margin-left: -725px;
+      margin-top: -425px;
+      pointer-events: none;
+    }
+
+    .drop-link-blur > span {
+      position: absolute;
+      inset: 0;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    #drop-link-overlay.active .drop-link-blur > span {
+      opacity: 1;
+    }
+
+    .drop-link-blur > span:nth-child(1) {
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+      -webkit-mask-image: radial-gradient(ellipse closest-side, #000 0%, transparent 100%);
+      mask-image: radial-gradient(ellipse closest-side, #000 0%, transparent 100%);
+    }
+
+    .drop-link-blur > span:nth-child(2) {
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      -webkit-mask-image: radial-gradient(ellipse closest-side, #000 0%, transparent 75%);
+      mask-image: radial-gradient(ellipse closest-side, #000 0%, transparent 75%);
+    }
+
+    .drop-link-blur > span:nth-child(3) {
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      -webkit-mask-image: radial-gradient(ellipse closest-side, #000 0%, transparent 50%);
+      mask-image: radial-gradient(ellipse closest-side, #000 0%, transparent 50%);
+    }
+
+    .drop-link-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.28));
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    #drop-link-overlay.active .drop-link-content {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .drop-link-icon {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .drop-link-label {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .toast-card {
         transform: none;
         transition: opacity 0.12s ease;
+      }
+      .drop-link-content {
+        transform: none;
+        transition: none;
       }
     }
 
@@ -4899,7 +5016,7 @@
     <div id="modal-edit-engines" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="edit-engines-title">
       <div class="modal-dialog engine-manager-dialog">
         <div class="modal-header" id="edit-engines-title" data-i18n="editEnginesTitle">管理搜索引擎</div>
-        <p class="engine-manager-desc" data-i18n="editEnginesDesc">在下方排序和编辑搜索引擎。</p>
+        <p class="engine-manager-desc" data-i18n="editEnginesDesc">在下方拖动排序和编辑搜索引擎。</p>
         <div class="engine-manager-body">
           <div class="engine-manager-list-scroll">
             <div id="engine-list" class="engine-list"></div>
@@ -5179,6 +5296,17 @@
          必须挂在 body 下：它是 position:fixed 的浮层，若留在 .modal-overlay 里，
          会被该 overlay 的层叠上下文限制，压不过挂在 body 上的自定义下拉浮层。 -->
     <div class="custom-select-dropdown icon-preset-panel" id="icon-preset-panel" role="listbox" aria-label="预置图标"></div>
+
+    <!-- 拖入快速链接全屏遮罩 -->
+    <div id="drop-link-overlay" aria-hidden="true">
+      <div class="drop-link-blur" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="drop-link-content">
+        <svg class="drop-link-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/></svg>
+        <span class="drop-link-label" data-i18n="dropQuicklinkHint">松开以保存为快速链接</span>
+      </div>
+    </div>
 
     <!-- 顶部 Toast 提示 -->
     <div id="toast-overlay" aria-live="polite" aria-relevant="additions"></div>

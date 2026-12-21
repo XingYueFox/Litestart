@@ -164,7 +164,7 @@ const i18nData = {
     customEngineTitle: '自定义搜索引擎',
     searchEngine: '搜索引擎',
     editEnginesTitle: '管理搜索引擎',
-    editEnginesDesc: '在下方排序和编辑搜索引擎。',
+    editEnginesDesc: '在下方拖动排序和编辑搜索引擎。',
     doneAction: '完成',
     addSearchEngine: '添加搜索引擎',
     setDefaultEngine: '设为默认',
@@ -203,7 +203,6 @@ const i18nData = {
     quicklinkCopied: '快速链接已复制',
     quicklinkDeleted: '快速链接已删除',
     quicklinkDeletedNamed: '已删除 “{name}” 快速链接',
-    quicklinkRestored: '快速链接已恢复',
     clickToUndo: '撤销',
 
     // 搜索与备份
@@ -399,7 +398,7 @@ const i18nData = {
     customEngineTitle: '自訂搜尋引擎',
     searchEngine: '搜尋引擎',
     editEnginesTitle: '管理搜尋引擎',
-    editEnginesDesc: '在下方排序與編輯搜尋引擎。',
+    editEnginesDesc: '在下方拖動排序與編輯搜尋引擎。',
     doneAction: '完成',
     addSearchEngine: '新增搜尋引擎',
     setDefaultEngine: '設為預設',
@@ -437,7 +436,6 @@ const i18nData = {
     quicklinkCopied: '快速連結已複製',
     quicklinkDeleted: '快速連結已刪除',
     quicklinkDeletedNamed: '已刪除「{name}」快速連結',
-    quicklinkRestored: '快速連結已還原',
     clickToUndo: '復原',
     searchTools: '搜尋工具',
     searchToolsDesc: '可透過搜尋框左側的加號選擇本次搜尋使用的搜尋引擎。',
@@ -619,7 +617,7 @@ const i18nData = {
     customEngineTitle: 'Custom Search Engine',
     searchEngine: 'Search engine',
     editEnginesTitle: 'Manage search engines',
-    editEnginesDesc: 'Reorder and edit search engines below.',
+    editEnginesDesc: 'Drag to reorder and edit search engines below.',
     doneAction: 'Done',
     addSearchEngine: 'Add search engine',
     setDefaultEngine: 'Make default',
@@ -657,7 +655,6 @@ const i18nData = {
     quicklinkCopied: 'Quicklink copied',
     quicklinkDeleted: 'Quicklink deleted',
     quicklinkDeletedNamed: 'Deleted "{name}" quicklink',
-    quicklinkRestored: 'Quicklink restored',
     clickToUndo: 'Undo',
     searchTools: 'Search tools',
     searchToolsDesc: 'Choose the search engine for this search from the plus button on the left of the search box.',
@@ -839,7 +836,7 @@ const i18nData = {
     customEngineTitle: 'カスタム検索エンジン',
     searchEngine: '検索エンジン',
     editEnginesTitle: '検索エンジンを管理',
-    editEnginesDesc: '以下から検索エンジンの並び替えと編集を行えます。',
+    editEnginesDesc: '以下でドラッグして検索エンジンの並び替えと編集を行えます。',
     doneAction: '完了',
     addSearchEngine: '検索エンジンを追加',
     setDefaultEngine: 'デフォルトに設定',
@@ -877,7 +874,6 @@ const i18nData = {
     quicklinkCopied: 'クイックリンクをコピーしました',
     quicklinkDeleted: 'クイックリンクを削除しました',
     quicklinkDeletedNamed: '「{name}」クイックリンクを削除しました',
-    quicklinkRestored: 'クイックリンクを復元しました',
     clickToUndo: '元に戻す',
     searchTools: '検索ツール',
     searchToolsDesc: '検索ボックス左側のプラスボタンから今回の検索に使う検索エンジンを選べます。',
@@ -1059,7 +1055,7 @@ const i18nData = {
     customEngineTitle: 'Пользовательский поиск',
     searchEngine: 'Поисковая система',
     editEnginesTitle: 'Управление поисковиками',
-    editEnginesDesc: 'Измените порядок и настройки поисковых систем ниже.',
+    editEnginesDesc: 'Перетаскивайте поисковые системы ниже для сортировки и редактирования.',
     doneAction: 'Готово',
     addSearchEngine: 'Добавить поисковик',
     setDefaultEngine: 'По умолчанию',
@@ -1096,7 +1092,6 @@ const i18nData = {
     quicklinkCopied: 'Быстрая ссылка скопирована',
     quicklinkDeleted: 'Быстрая ссылка удалена',
     quicklinkDeletedNamed: 'Быстрая ссылка «{name}» удалена',
-    quicklinkRestored: 'Быстрая ссылка восстановлена',
     clickToUndo: 'Отменить',
     searchTools: 'Инструменты поиска',
     searchToolsDesc: 'Выберите поисковую систему для этого поиска с помощью кнопки «плюс» слева от поисковой строки.',
@@ -1633,6 +1628,21 @@ function ensureEngineListListeners(container) {
     if (!id) return;
     document.dispatchEvent(new CustomEvent('engine-list-menu', {
       detail: { id, anchor: btn, viaKeyboard: e.detail === 0 }
+    }));
+  });
+
+  // 列表项右键在右侧操作按钮处展开菜单
+  container.addEventListener('contextmenu', (e) => {
+    const row = e.target instanceof Element ? e.target.closest('.engine-list-item') : null;
+    if (!row) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (dragCtx && dragCtx.active) return;
+    const id = row.dataset.id;
+    const btn = row.querySelector('.engine-item-menu-btn');
+    if (!id || !btn) return;
+    document.dispatchEvent(new CustomEvent('engine-list-menu', {
+      detail: { id, anchor: btn, viaKeyboard: false, keepOpen: true }
     }));
   });
 
@@ -3759,6 +3769,12 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
         (scheme.primaryPalette ? MCU_API.hexFromArgb(scheme.primaryPalette.tone(dark ? 95 : 58)) : c('primary')) +
         ' 50%, ' + c('primary') + ' 100%)',
       '--about-badge-bg': c('primary') + (dark ? '12' : '14'),
+      '--drop-overlay-bg': (scheme.primaryPalette
+        ? MCU_API.hexFromArgb(scheme.primaryPalette.tone(dark ? 8 : 12))
+        : c('surface')) + 'DF',
+      '--drop-overlay-fg': scheme.primaryPalette
+        ? MCU_API.hexFromArgb(scheme.primaryPalette.tone(95))
+        : c('onSurface'),
       /* 按钮与控件 */
       '--btn-secondary-bg': c('secondaryContainer'),
       '--btn-secondary-hover': layer('secondaryContainer', 'onSecondaryContainer', 0.08),
@@ -4566,10 +4582,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
   }
 
-  function openEngineActionMenu(id, anchor, viaKeyboard = false) {
+  function openEngineActionMenu(id, anchor, viaKeyboard = false, keepOpen = false) {
     if (!engineActionMenu || !anchor) return;
     if (engineActionMenu.classList.contains('active') && engineActionTargetId === id) {
-      hideEngineActionMenu(viaKeyboard);
+      if (!keepOpen) hideEngineActionMenu(viaKeyboard);
       return;
     }
     hideEngineActionMenu(false);
@@ -4687,8 +4703,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   }
 
   document.addEventListener('engine-list-menu', (e) => {
-    const { id, anchor, viaKeyboard } = (e && e.detail) || {};
-    if (id && anchor) openEngineActionMenu(id, anchor, !!viaKeyboard);
+    const { id, anchor, viaKeyboard, keepOpen } = (e && e.detail) || {};
+    if (id && anchor) openEngineActionMenu(id, anchor, !!viaKeyboard, !!keepOpen);
   });
   document.addEventListener('engine-list-menu-close', () => hideEngineActionMenu(false));
 
@@ -6984,8 +7000,8 @@ function onDrop(e) {
 
   // ===== 拖入链接保存为快速链接 =====
   const toastOverlay = document.getElementById('toast-overlay');
+  const dropLinkOverlay = document.getElementById('drop-link-overlay');
   const activeToastEntries = [];
-  let activeHintToast = null;
   let isInternalDrag = false;
   const TOAST_EXIT_MS = 190;
   const TOAST_MAX_COUNT = 5;
@@ -6997,6 +7013,10 @@ function onDrop(e) {
     add: {
       viewBox: '0 -960 960 960',
       path: 'M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z'
+    },
+    check: {
+      viewBox: '0 -960 960 960',
+      path: 'm382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z'
     },
     copy: {
       viewBox: '0 -960 960 960',
@@ -7077,7 +7097,6 @@ function onDrop(e) {
   function removeToastEntryNode(entry) {
     clearTimeout(entry.removeTimer);
     entry.removeTimer = 0;
-    if (activeHintToast === entry) activeHintToast = null;
     if (entry.el.isConnected) {
       reflowToasts(() => entry.el.remove());
     }
@@ -7093,7 +7112,6 @@ function onDrop(e) {
     entry.undo = null;
     const idx = activeToastEntries.indexOf(entry);
     if (idx !== -1) activeToastEntries.splice(idx, 1);
-    if (activeHintToast === entry) activeHintToast = null;
 
     entry.removed = true;
     entry.el.classList.add('is-exiting');
@@ -7105,8 +7123,15 @@ function onDrop(e) {
   }
 
   function hideQuicklinkDropHint({ immediate = false } = {}) {
-    if (!activeHintToast) return;
-    dismissToastEntry(activeHintToast, { immediate });
+    if (!dropLinkOverlay || !dropLinkOverlay.classList.contains('active')) return;
+    if (immediate) {
+      dropLinkOverlay.classList.add('no-transition');
+      dropLinkOverlay.classList.remove('active');
+      void dropLinkOverlay.offsetHeight;
+      dropLinkOverlay.classList.remove('no-transition');
+      return;
+    }
+    dropLinkOverlay.classList.remove('active');
   }
 
   function scheduleToastExpiry(entry, duration) {
@@ -7135,11 +7160,10 @@ function onDrop(e) {
     }
   }, true);
 
-  function openToast(messageKey, iconKind, duration, { textOverride = null, isHint = false } = {}) {
+  function openToast(messageKey, iconKind, duration, { textOverride = null } = {}) {
     if (!toastOverlay) return null;
     const messageText = textOverride !== null ? textOverride : (currentDict()[messageKey] || '');
     const { card, title } = buildToastCard(messageText, iconKind);
-    if (isHint) card.classList.add('is-hint');
     const entry = {
       el: card,
       title,
@@ -7152,13 +7176,11 @@ function onDrop(e) {
       undo: null
     };
 
-    if (!isHint) {
-      card.addEventListener('click', (e) => {
-        if (entry.removed) return;
-        if (e.target instanceof Element && e.target.closest('.toast-action')) return;
-        pinToastEntry(entry);
-      });
-    }
+    card.addEventListener('click', (e) => {
+      if (entry.removed) return;
+      if (e.target instanceof Element && e.target.closest('.toast-action')) return;
+      pinToastEntry(entry);
+    });
 
     while (activeToastEntries.length >= TOAST_MAX_COUNT) {
       dismissToastEntry(activeToastEntries[activeToastEntries.length - 1]);
@@ -7175,11 +7197,10 @@ function onDrop(e) {
     return entry;
   }
 
-  // 拖入过程中只显示提示文案，链接地址在松开后才可读取
+  // 拖入过程中显示全屏遮罩提示，链接地址在松开后读取
   function showQuicklinkDropHint() {
-    if (!toastOverlay || (activeHintToast && !activeHintToast.removed)) return;
-    const hintText = currentDict().dropQuicklinkHint || '松开以保存为快速链接';
-    activeHintToast = openToast('dropQuicklinkHint', 'add', 0, { textOverride: hintText, isHint: true });
+    if (!dropLinkOverlay || dropLinkOverlay.classList.contains('active')) return;
+    dropLinkOverlay.classList.add('active');
   }
 
   function showToast(messageKey, iconKind = 'add') {
@@ -7196,7 +7217,6 @@ function onDrop(e) {
       Storage.set('ntp_quicklinks_list', quicklinksList);
       renderQuicklinks();
     }
-    openToast('quicklinkRestored', 'add', TOAST_DEFAULT_TIMEOUT);
   }
 
   function formatToastQuicklinkName(item) {
@@ -7246,11 +7266,10 @@ function onDrop(e) {
     actionBtn.addEventListener('click', () => undoDeletedQuicklink(entry));
   }
 
-  // 仅接管外部拖入的链接，排除页内拖拽、模态弹窗与文本输入框
+  // 仅接管外部拖入的链接，排除页内拖拽与模态弹窗
   function isExternalLinkDrag(e) {
     if (draggedId || isInternalDrag) return false;
     if (document.querySelector('.modal-overlay.active')) return false;
-    if (e.target instanceof Element && e.target.closest('input, textarea, [contenteditable="true"]')) return false;
     const dt = e.dataTransfer;
     if (!dt) return false;
     const types = Array.from(dt.types || []);
@@ -7297,7 +7316,7 @@ function onDrop(e) {
     const normalized = normalizeLinkUrl(url);
     const exists = quicklinksList.some(item => normalizeLinkUrl(item.url) === normalized);
     if (exists) {
-      showToast('dropQuicklinkDuplicate');
+      showToast('dropQuicklinkDuplicate', 'info');
       return;
     }
     const newItem = {
@@ -7311,7 +7330,7 @@ function onDrop(e) {
     quicklinksList.push(newItem);
     Storage.set('ntp_quicklinks_list', quicklinksList);
     renderQuicklinks();
-    showToast('dropQuicklinkSaved');
+    showToast('dropQuicklinkSaved', 'check');
   }
 
   document.addEventListener('dragstart', () => {
@@ -7351,7 +7370,7 @@ function onDrop(e) {
   }, true);
 
   document.addEventListener('dragleave', (e) => {
-    if (!activeHintToast) return;
+    if (!dropLinkOverlay?.classList.contains('active')) return;
     if (!e.relatedTarget ||
         e.clientX <= 0 || e.clientY <= 0 ||
         e.clientX >= window.innerWidth || e.clientY >= window.innerHeight) {
@@ -7366,7 +7385,7 @@ function onDrop(e) {
     hideQuicklinkDropHint({ immediate: true });
     const url = readDroppedLinkUrl(e.dataTransfer);
     if (!isWebLinkUrl(url)) {
-      showToast('dropQuicklinkUnsupported');
+      showToast('dropQuicklinkUnsupported', 'info');
       return;
     }
     saveDroppedQuicklink(url);
