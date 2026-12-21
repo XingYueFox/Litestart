@@ -50,6 +50,7 @@ const i18nData = {
     searchSettings: '搜索设置',
     custom: '自定义',
     editCustomEngine: '编辑自定义搜索引擎',
+    searchOptionsSection: '搜索选项',
     saveHistory: '保存搜索历史记录',
     inspirational: '展望',
     focused: '聚焦',
@@ -94,9 +95,9 @@ const i18nData = {
     wallpaper: '背景样式',
     color: '颜色',
     themeMode: '主题模式',
-    themeIcons: '自适应图标',
+    themeIcons: '自适应图标色',
     experimentalTag: '实验性',
-    mdColor: '自适应颜色',
+    mdColor: '自适应主题色',
     mdColorCustom: '手动',
     mdPresetDefault: '默认',
     mdPresetBlue: '淡蓝',
@@ -186,6 +187,7 @@ const i18nData = {
     bingCN: '必应中国',
     enhancedVisibility: '增强元素可见性',
     enhancedBlur: '衬底启用模糊',
+    bgOtherOptions: '其他选项',
     bgVignette: '深色模式边角晕影',
     editBackgroundEntry: '编辑背景',
     newQuicklink: '新建快速链接',
@@ -206,7 +208,7 @@ const i18nData = {
 
     // 搜索与备份
     searchTools: '搜索工具',
-    searchToolsDesc: '开启后可通过搜索框左侧的加号选择本次搜索使用的搜索引擎。',
+    searchToolsDesc: '可通过搜索框左侧的加号选择本次搜索使用的搜索引擎。',
     searchToolSelectEngine: '选择搜索引擎',
     searchToolPrivate: '隐私搜索',
     searchToolMultiEngine: '多引擎搜索',
@@ -283,6 +285,7 @@ const i18nData = {
     searchSettings: '搜尋設定',
     custom: '自訂',
     editCustomEngine: '編輯自訂搜尋引擎',
+    searchOptionsSection: '搜尋選項',
     saveHistory: '儲存搜尋紀錄',
     inspirational: '展望',
     focused: '聚焦',
@@ -327,9 +330,9 @@ const i18nData = {
     wallpaper: '背景樣式',
     color: '顏色',
     themeMode: '主題模式',
-    themeIcons: '自適應圖示',
+    themeIcons: '自適應圖示色',
     experimentalTag: '實驗性',
-    mdColor: '自適應顏色',
+    mdColor: '自適應主題色',
     mdColorCustom: '手動',
     mdPresetDefault: '預設',
     mdPresetBlue: '淡藍',
@@ -418,6 +421,7 @@ const i18nData = {
     bingCN: 'Bing 中國',
     enhancedVisibility: '增強元素可見性',
     enhancedBlur: '襯底啟用模糊',
+    bgOtherOptions: '其他選項',
     bgVignette: '深色模式邊角暈影',
     editBackgroundEntry: '編輯背景',
     newQuicklink: '新建快速連結',
@@ -436,7 +440,7 @@ const i18nData = {
     quicklinkRestored: '快速連結已還原',
     clickToUndo: '復原',
     searchTools: '搜尋工具',
-    searchToolsDesc: '開啟後可透過搜尋框左側的加號選擇本次搜尋使用的搜尋引擎。',
+    searchToolsDesc: '可透過搜尋框左側的加號選擇本次搜尋使用的搜尋引擎。',
     searchToolSelectEngine: '選擇搜尋引擎',
     searchToolPrivate: '隱私搜尋',
     searchToolMultiEngine: '多引擎搜尋',
@@ -501,6 +505,7 @@ const i18nData = {
     searchSettings: 'Search settings',
     custom: 'Custom',
     editCustomEngine: 'Edit custom search engine',
+    searchOptionsSection: 'Search options',
     saveHistory: 'Save search history',
     inspirational: 'Inspirational',
     focused: 'Focused',
@@ -545,9 +550,9 @@ const i18nData = {
     wallpaper: 'Background style',
     color: 'Color',
     themeMode: 'Theme mode',
-    themeIcons: 'Adaptive icons',
+    themeIcons: 'Adaptive icon color',
     experimentalTag: 'Beta',
-    mdColor: 'Adaptive color',
+    mdColor: 'Adaptive theme color',
     mdColorCustom: 'Manual',
     mdPresetDefault: 'Default',
     mdPresetBlue: 'Pastel blue',
@@ -636,6 +641,7 @@ const i18nData = {
     bingCN: 'Bing China',
     enhancedVisibility: 'Enhance Element Visibility',
     enhancedBlur: 'Enable backdrop blur',
+    bgOtherOptions: 'Other options',
     bgVignette: 'Dark mode vignette',
     editBackgroundEntry: 'Edit background',
     newQuicklink: 'New quicklink',
@@ -654,7 +660,7 @@ const i18nData = {
     quicklinkRestored: 'Quicklink restored',
     clickToUndo: 'Undo',
     searchTools: 'Search tools',
-    searchToolsDesc: 'Turn on to choose the search engine for this search from the plus button on the left of the search box.',
+    searchToolsDesc: 'Choose the search engine for this search from the plus button on the left of the search box.',
     searchToolSelectEngine: 'Select search engine',
     searchToolPrivate: 'Private search',
     searchToolMultiEngine: 'Multi-engine search',
@@ -719,6 +725,7 @@ const i18nData = {
     searchSettings: '検索設定',
     custom: 'カスタム',
     editCustomEngine: 'カスタム検索エンジンを編集',
+    searchOptionsSection: '検索オプション',
     saveHistory: '検索履歴を保存',
     inspirational: 'シンプル',
     focused: 'フォーカス',
@@ -763,9 +770,9 @@ const i18nData = {
     wallpaper: '背景スタイル',
     color: '色',
     themeMode: 'テーマモード',
-    themeIcons: 'アダプティブアイコン',
+    themeIcons: 'アダプティブアイコン色',
     experimentalTag: 'Beta',
-    mdColor: 'アダプティブカラー',
+    mdColor: 'アダプティブテーマカラー',
     mdColorCustom: '手動',
     mdPresetDefault: '既定',
     mdPresetBlue: 'ペールブルー',
@@ -854,6 +861,7 @@ const i18nData = {
     bingCN: 'Bing 中国版',
     enhancedVisibility: '要素の視認性を向上',
     enhancedBlur: '下地のぼかしを有効化',
+    bgOtherOptions: 'その他のオプション',
     bgVignette: 'ダークモードのビネット',
     editBackgroundEntry: '背景を編集',
     newQuicklink: 'クイックリンクを新規作成',
@@ -872,7 +880,7 @@ const i18nData = {
     quicklinkRestored: 'クイックリンクを復元しました',
     clickToUndo: '元に戻す',
     searchTools: '検索ツール',
-    searchToolsDesc: '有効にすると、検索ボックス左側のプラスボタンから今回の検索に使う検索エンジンを選べます。',
+    searchToolsDesc: '検索ボックス左側のプラスボタンから今回の検索に使う検索エンジンを選べます。',
     searchToolSelectEngine: '検索エンジンを選択',
     searchToolPrivate: 'プライベート検索',
     searchToolMultiEngine: 'マルチエンジン検索',
@@ -937,6 +945,7 @@ const i18nData = {
     searchSettings: 'Настройки поиска',
     custom: 'Пользовательская',
     editCustomEngine: 'Изменить поисковую систему',
+    searchOptionsSection: 'Параметры поиска',
     saveHistory: 'Сохранять историю поиска',
     inspirational: 'Вдохновение',
     focused: 'Фокус',
@@ -981,9 +990,9 @@ const i18nData = {
     wallpaper: 'Стиль фона',
     color: 'Цвет',
     themeMode: 'Режим темы',
-    themeIcons: 'Адаптивные значки',
+    themeIcons: 'Адаптивный цвет значков',
     experimentalTag: 'Beta',
-    mdColor: 'Адаптивный цвет',
+    mdColor: 'Адаптивный цвет темы',
     mdColorCustom: 'Вручную',
     mdPresetDefault: 'По умолчанию',
     mdPresetBlue: 'Бледно-синий',
@@ -1071,6 +1080,7 @@ const i18nData = {
     bingCN: 'Bing China',
     enhancedVisibility: 'Повысить видимость элементов',
     enhancedBlur: 'Размытие подложки',
+    bgOtherOptions: 'Другие параметры',
     bgVignette: 'Виньетка тёмной темы',
     editBackgroundEntry: 'Изменить фон',
     newQuicklink: 'Создать быструю ссылку',
@@ -1089,7 +1099,7 @@ const i18nData = {
     quicklinkRestored: 'Быстрая ссылка восстановлена',
     clickToUndo: 'Отменить',
     searchTools: 'Инструменты поиска',
-    searchToolsDesc: 'Включите, чтобы выбрать поисковую систему для этого поиска с помощью кнопки «плюс» слева от поисковой строки.',
+    searchToolsDesc: 'Выберите поисковую систему для этого поиска с помощью кнопки «плюс» слева от поисковой строки.',
     searchToolSelectEngine: 'Выбрать поисковую систему',
     searchToolPrivate: 'Приватный поиск',
     searchToolMultiEngine: 'Поиск в нескольких системах',
@@ -2187,9 +2197,7 @@ function quicklinkPresetBody(id, style) {
 }
 
 // ===== 站点图标覆盖 =====
-// 有些站点自动解析出的 favicon 在深色主题下不可用（GitHub 的图标是纯黑，
-// 深色主题下还是黑的）。这里为这些域名备一份 fill="currentColor" 的官方标记，
-// 颜色跟随 .quicklink-site-icon 的强调色，于是在深色主题下自动变成浅色。
+// 为特定域名提供 fill="currentColor" 的矢量标记，常态随明暗主题保持中性深/浅色，开启自适应图标色时随主题色着色。
 const SITE_ICON_OVERRIDES = {
   "github.com": {
     viewBox: "-8 -8 528 528",
@@ -3286,7 +3294,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const nextEl = pickRowEntryItem(rows[nextRowIdx]);
       if (nextEl) {
         nextEl.focus({ preventScroll: true });
-        (nextEl.closest('.setting-row, .settings-nav-row, .engine-list-item, .settings-card, .settings-header') || nextEl)
+        (nextEl.closest('.setting-row, .settings-action-row, .engine-list-item, .settings-card, .settings-header') || nextEl)
           .scrollIntoView({ block: 'nearest' });
       }
       return;
@@ -3621,6 +3629,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 不改变任何现有变量名与选择器结构（最小侵入）。
   const MD_MODE_KEY = 'ntp_md_color_mode';   // wallpaper | custom | off
   const MD_PREV_MODE_KEY = 'ntp_md_prev_mode'; // 进入壁纸取色前的模式，用于关闭开关时还原
+  const MD_BG_OFF_MODE_KEY = 'ntp_md_bg_off_mode'; // 自适应主题色因背景不可用被禁用期间的手动配色（custom | off）
   const MD_SEED_KEY = 'ntp_md_seed';         // 自定义种子色（hex，如 #6750a4）
   const toggleMdDynamic = document.getElementById('toggle-md-dynamic');
   const mdHueSlider = document.getElementById('md-hue-slider');
@@ -3747,6 +3756,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--logo-color': c('onSurfaceVariant'),
       /* 强调色 */
       '--accent-foreground-rest': c('primary'),
+      '--action-text-color': c('primary'),
       '--theme-icon-strong': c('primary'),
       '--theme-icon-soft': scheme.primaryPalette
         ? MCU_API.hexFromArgb(scheme.primaryPalette.tone(dark ? 30 : 65))
@@ -3845,21 +3855,31 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 壁纸取色的持久缓存：壁纸标识 → 种子色，跨会话复用，命中即无需采样
   const MD_WALLPAPER_SEED_KEY = 'ntp_md_wallpaper_seed';
 
-  // 壁纸标识：内置壁纸固定；远程壁纸按 URL（URL 不变即同一张图）；本地壁纸取保存时生成的内容标识
+  // 当前明暗主题对应的内置默认壁纸路径
+  function getDefaultWallpaperUrl() {
+    return document.documentElement.getAttribute('data-theme') === 'dark'
+      ? 'img/wallpaper_d.webp'
+      : 'img/wallpaper_l.webp';
+  }
+
+  // 壁纸标识：内置壁纸按明暗区分；远程壁纸按 URL（URL 不变即同一张图）；本地壁纸取保存时生成的内容标识
   function mdWallpaperSeedId() {
     const meta = Storage.get('ntp_custom_wallpaper', null);
-    if (!meta) return 'default';
+    if (!meta) return document.documentElement.getAttribute('data-theme') === 'dark' ? 'default-dark' : 'default-light';
     if (isRemoteWallpaper(meta) && meta.url) return 'url|' + meta.url;
     return 'local|' + (meta.mdId || 'legacy');
   }
 
-  // 内置壁纸的取色结果（img/background.webp 固定不变，首次加载即可上色）；图片替换后需重新取值
-  const MD_DEFAULT_WALLPAPER_SEED = '#a5bad5';
+  // 内置壁纸的取色结果（浅色 img/wallpaper_l.webp、深色 img/wallpaper_d.webp）
+  const MD_DEFAULT_WALLPAPER_SEEDS = {
+    'default-light': '#9ec1d5',
+    'default-dark': '#2e65a1'
+  };
 
   function readMdWallpaperSeed(id) {
     const rec = Storage.get(MD_WALLPAPER_SEED_KEY, null);
     if (rec && rec.v === MD_SEED_CACHE_VERSION && rec.id === id && rec.seed) return rec.seed;
-    if (id === 'default') return MD_DEFAULT_WALLPAPER_SEED;
+    if (MD_DEFAULT_WALLPAPER_SEEDS[id]) return MD_DEFAULT_WALLPAPER_SEEDS[id];
     return null;
   }
 
@@ -3914,8 +3934,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   }
 
   function applyMdColor() {
-    const storedMode = Storage.get(MD_MODE_KEY, 'off');
-    // 模式优先级：off（原生主题）> wallpaper（壁纸取色，需背景启用且非视频）> custom（色板种子色）
+    const storedMode = Storage.get(MD_MODE_KEY, 'wallpaper');
+    // 模式优先级：wallpaper（壁纸取色，不可用时回退原生黑白主题） / custom（色板种子色） / off（原生黑白主题）
     let wallpaperAvailable = false;
     let isVideoWallpaper = false;
     try {
@@ -3925,18 +3945,27 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
         : Storage.get('ntp_custom_wallpaper', null)?.type === 'video');
     } catch (e) {
       // 初始化阶段 bgEnabled 尚未声明，退回读取存储值
-      wallpaperAvailable = !!Storage.get('ntp_bg_enabled', false);
+      wallpaperAvailable = !!Storage.get('ntp_bg_enabled', true);
       isVideoWallpaper = Storage.get('ntp_custom_wallpaper', null)?.type === 'video';
     }
     wallpaperAvailable = wallpaperAvailable && !isVideoWallpaper;
-    const mode = storedMode === 'off' ? 'off'
-               : (storedMode === 'wallpaper' && wallpaperAvailable ? 'wallpaper' : 'custom');
+    let mode;
+    if (storedMode === 'wallpaper') {
+      if (wallpaperAvailable) {
+        mode = 'wallpaper';
+        Storage.remove(MD_BG_OFF_MODE_KEY);
+      } else {
+        mode = Storage.get(MD_BG_OFF_MODE_KEY, 'off') === 'custom' ? 'custom' : 'off';
+      }
+    } else {
+      mode = storedMode === 'custom' ? 'custom' : 'off';
+    }
     // 非壁纸取色时同步记录当前模式，保证关闭开关时能还原到同一档
     if (storedMode !== 'wallpaper' && Storage.get(MD_PREV_MODE_KEY) !== storedMode) {
       Storage.set(MD_PREV_MODE_KEY, storedMode);
     }
     syncMdWallpaperOption(wallpaperAvailable);
-    if (toggleMdDynamic) toggleMdDynamic.checked = (mode === 'wallpaper');
+    if (toggleMdDynamic) toggleMdDynamic.checked = (storedMode === 'wallpaper');
     let styleEl = document.getElementById('md-color-style');
     if (mode === 'off' || !MCU_API) {
       // 默认模式：不接管配色，回到页面原生黑白主题
@@ -4054,6 +4083,15 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   }
 
 
+  // 自适应主题色因背景不可用被禁用时，手动选色只写入临时回退状态，不改变自适应开关本身
+  function setManualMdMode(targetMode) {
+    if (Storage.get(MD_MODE_KEY, 'wallpaper') === 'wallpaper' && !mdWallpaperAvailable) {
+      Storage.set(MD_BG_OFF_MODE_KEY, targetMode);
+    } else {
+      Storage.set(MD_MODE_KEY, targetMode);
+    }
+  }
+
   // 滑块拖动：实时重着色（rAF 合帧），松手才落盘
   if (mdHueSlider) {
     let raf = null;
@@ -4062,8 +4100,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       raf = requestAnimationFrame(() => {
         const seed = mdHueToSeed(Number(mdHueSlider.value));
         Storage.set(MD_SEED_KEY, seed);
-        // 拖滑块属于手动取色
-        Storage.set(MD_MODE_KEY, 'custom');
+        setManualMdMode('custom');
         applyMdColor();
       });
     });
@@ -4088,7 +4125,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     const hue = mdSeedToHue(getMdSeed());
     const seed = mdHueToSeed(hue);
     Storage.set(MD_SEED_KEY, seed);
-    Storage.set(MD_MODE_KEY, 'custom');
+    setManualMdMode('custom');
     if (mdHueSlider) mdHueSlider.value = hue;
     setCustomPanelOpen(true);
     applyMdColor();
@@ -4099,13 +4136,13 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (sw.hasAttribute('data-custom')) return;
     sw.addEventListener('click', () => {
       if (sw.getAttribute('data-mode') === 'off') {
-        Storage.set(MD_MODE_KEY, 'off');
+        setManualMdMode('off');
         setCustomPanelOpen(false);
         applyMdColor();
         return;
       }
       Storage.set(MD_SEED_KEY, sw.getAttribute('data-seed'));
-      Storage.set(MD_MODE_KEY, 'custom');
+      setManualMdMode('custom');
       if (mdHueSlider) mdHueSlider.value = mdSeedToHue(sw.getAttribute('data-seed'));
       setCustomPanelOpen(false);
       applyMdColor();
@@ -4120,7 +4157,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     }
     if (toggleMdDynamic.checked) {
       // 记录进入壁纸取色前的模式，关闭开关时原样还原（含「默认」这一档）
-      const cur = Storage.get(MD_MODE_KEY, 'off');
+      const cur = Storage.get(MD_MODE_KEY, 'wallpaper');
       if (cur !== 'wallpaper') Storage.set(MD_PREV_MODE_KEY, cur);
       Storage.set(MD_MODE_KEY, 'wallpaper');
     } else {
@@ -4139,7 +4176,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     const onReady = (e) => {
       const t = e.target;
       if (!t || t.tagName !== 'IMG') return;
-      if (Storage.get(MD_MODE_KEY, 'off') !== 'wallpaper') return;
+      if (Storage.get(MD_MODE_KEY, 'wallpaper') !== 'wallpaper') return;
       // 图片已解码后再取色，避免读到空画布
       if (t.decode) t.decode().catch(() => {}).then(refreshMdColorFromWallpaper);
       else refreshMdColorFromWallpaper();
@@ -4207,6 +4244,14 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (typeof renderMdSwatches === 'function') renderMdSwatches();
     // 配色变量按当前主题生成，切主题后需要按新主题重建一次
     if (typeof applyMdColor === 'function') applyMdColor();
+
+    // 切换明暗主题时，默认壁纸同步切换为浅/深色版本
+    try {
+      if (!customWallpaperData) {
+        renderWallpaperPreview();
+        if (bgEnabled) renderWallpaper();
+      }
+    } catch (e) { /* 初始化阶段壁纸模块尚未就绪，由后续 applyBackgroundState 统一渲染 */ }
   }
 
   themeOptionEls.forEach(el => {
@@ -4428,7 +4473,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   const SEARCH_TOOLS_INTRO_NOTICED_KEY = 'ntp_search_tools_intro_noticed';
   let pendingEmptySearchHomeUrl = null;
   
-  let bgEnabled = Storage.get('ntp_bg_enabled', false);
+  let bgEnabled = Storage.get('ntp_bg_enabled', true);
   let customWallpaperData = null;
   let enhancedVisibility = Storage.get('ntp_enhanced_visibility', false);
   // 默认开启
@@ -4941,7 +4986,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (customWallpaperData) {
       renderPreview(customWallpaperData.url, '背景预览', customWallpaperData.type === 'video');
     } else {
-      renderPreview('img/background.webp', '默认背景预览', false);
+      renderPreview(getDefaultWallpaperUrl(), '默认背景预览', false);
     }
   }
 
@@ -5102,9 +5147,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   function renderWallpaper() {
     // 每次进入背景设置页都会调用本函数。若壁纸没变，重设 src 会让浏览器重新加载，
     // 所以要能识别出"还是同一张"并跳过重设。
+    const defaultUrl = getDefaultWallpaperUrl();
     const wpKey = customWallpaperData
       ? (customWallpaperData.type || 'image') + '|' + (customWallpaperData.url || '')
-      : 'default';
+      : 'default|' + defaultUrl;
     // 元素当前是否真的显示着壁纸：关闭背景时会被 display:none，
     // 但壁纸标识不变，只比对 key 会把"重新开启背景"误判成重复渲染而跳过。
     const wallpaperShown =
@@ -5123,7 +5169,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
           cancelReveal(bgImage);
           bgImage.classList.add('pending');
           bgImage.style.display = 'block';
-          bgImage.src = 'img/background.webp';
+          bgImage.src = defaultUrl;
           revealWhenReady(bgImage, 15000);
         }
       }
@@ -5248,6 +5294,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_theme_icons',
     'ntp_md_color_mode',
     'ntp_md_prev_mode',
+    'ntp_md_bg_off_mode',
     'ntp_md_seed',
     'ntp_md_wallpaper_seed',
     'ntp_search_visible',
@@ -5661,7 +5708,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 壁纸切换后的取色触发（供 commitWallpaperAsActive 与图片 load 两路调用）
   function refreshMdColorFromWallpaper() {
     if (typeof applyMdColor !== 'function') return;
-    if (Storage.get(MD_MODE_KEY, 'off') !== 'wallpaper') return;
+    if (Storage.get(MD_MODE_KEY, 'wallpaper') !== 'wallpaper') return;
     // 等下一帧，确保 renderWallpaper 已把新 src 写到 <img> 上
     requestAnimationFrame(() => {
       const img = pickWallpaperImageEl();
@@ -7464,7 +7511,7 @@ function onDrop(e) {
 
   // 下载壁纸图像：fetch 转 blob 以指定文件名保存；跨域等导致 fetch 失败时退回新标签页另存
   async function downloadWallpaperImage() {
-    const url = customWallpaperData ? customWallpaperData.url : 'img/background.webp';
+    const url = customWallpaperData ? customWallpaperData.url : getDefaultWallpaperUrl();
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -8543,13 +8590,13 @@ searchInput?.addEventListener('input', () => {
   const searchToolPills = document.getElementById('search-tool-pills');
   const searchToolMenu = document.getElementById('search-tool-menu');
   const toggleSearchTools = document.getElementById('toggle-search-tools');
-  let searchToolsEnabled = Storage.get('ntp_search_tools', false);
+  let searchToolsEnabled = Storage.get('ntp_search_tools', true);
   let searchToolEngineIds = [];
   let searchToolMultiEngine = false;
   let searchToolPrivate = false;
   const SEARCH_TOOL_VISIBLE_COUNT = 5;
   const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg>';
-  const SEARCH_TOOL_DOT_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><circle cx="480" cy="-480" r="133"/></svg>';
+  const SEARCH_TOOL_DOT_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><rect x="400" y="-853" width="160" height="746" rx="80"/></svg>';
   const SEARCH_TOOL_ICON_SLOT = '<svg width="18" height="18" viewBox="0 -960 960 960" aria-hidden="true"></svg>';
   // 通用悬浮滚动条控制器：挂载于 wrapEl，联动 scrollEl 滚动与上下边界柔化
   function createOverlayScrollbar(wrapEl, scrollEl, { inset = 4, hideDelay = 1500, hoverZone = 16 } = {}) {
@@ -9254,7 +9301,7 @@ searchInput?.addEventListener('input', () => {
   document.addEventListener('click', (e) => {
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
-    if (target.closest('.switch-container, .custom-select-wrapper, .custom-select-dropdown, .settings-nav-row, button, a, input, label, .tooltip-icon')) return;
+    if (target.closest('.switch-container, .custom-select-wrapper, .custom-select-dropdown, .settings-action-row, button, a, input, label, .tooltip-icon')) return;
     const row = target.closest('.setting-row');
     if (!row || row.closest('.disabled, [inert]')) return;
     const input = row.querySelector(':scope > .switch-container input[type="checkbox"]');
@@ -9334,8 +9381,7 @@ searchInput?.addEventListener('input', () => {
 // 起步有阈值（DRAG_THRESHOLD）：pointerdown 时只记下候选，不立刻改状态也不加类，
 // 位移超过阈值才真正开始拖。这样手抖、误触、想点击却略微移动一下都不会误拖。
 //
-// 拖动时把进度写进内联的 --p（样式里用 @property 注册过，是真正可插值的数值），
-// 两侧胶囊宽度跟着手柄走，间隙仍恒为 2px；松手移除内联值，交回 CSS 的 0 / 1。
+// 拖动时把进度写进内联的 --p 驱动手柄位移，松手后移除内联值并由 CSS 原生 transform 过渡收尾。
 function initSwitchDrag() {
   const root = document.documentElement;
   if (root.dataset.switchDragReady) return;
@@ -9440,15 +9486,18 @@ function initSwitchDrag() {
     const { sw, input, dragging } = ctx;
 
     if (dragging) {
-      // 按最终位置提交
+      // 按最终位置提交：先恢复过渡再移除内联 --p，确保从当前拖放位置平滑过渡到目标端
       const p = progressAt(sw, e.clientX);
-      clearCtx();
       const next = p >= 0.5;
+      sw.classList.remove('dragging');
+      void sw.offsetWidth;
+      ctx = null;
       if (next !== input.checked) {
         input.checked = next;
         // 程序改 checked 不会派发 change，此处补发以触发设置项保存
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
+      sw.style.removeProperty('--p');
     } else {
       // 按下后位移未超过阈值：按点击切换
       clearCtx();
