@@ -575,7 +575,8 @@
       font-size: 18px;
       font-weight: 600;
       line-height: 1.3;
-      padding-bottom: 1px;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
       color: var(--settings-text-primary);
       margin: 0;
     }
@@ -655,7 +656,8 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     .custom-select-preset-icon {
@@ -738,7 +740,8 @@
 
     .setting-row .custom-select-text {
       white-space: nowrap;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     /* 含下拉或开关的整行：整行可点击，悬停与按下底色与跳转行一致 */
@@ -853,13 +856,18 @@
     /* 选项样式：左侧预留选中指示条位，使全部选项文字左缘对齐 */
     .custom-select-option {
       position: relative;
-      padding: 8px 12px 8px 24px;
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      min-height: 34px;
+      padding: 0 12px 0 24px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 13px;
       color: var(--settings-text-primary);
       white-space: nowrap;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       transition: background-color 0.08s ease, color 0.08s ease;
     }
 
@@ -937,15 +945,27 @@
       font-weight: 500;
     }
 
+    .setting-label-group:not(:has(*)) {
+      display: block;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
+    }
+
+    .setting-label-group > span:not(.tooltip-icon):not(.setting-tag) {
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
+    }
+
     /* 设置行内的功能状态标签 */
     .setting-tag {
       flex-shrink: 0;
-      padding: 1px 6px;
+      padding: 6px 6px 5px;
       border-radius: 4px;
       background-color: var(--about-badge-bg);
       font-size: 11px;
       font-weight: 500;
       line-height: 1.4;
+      text-box: trim-both cap alphabetic;
       color: var(--settings-text-secondary);
     }
 
@@ -967,7 +987,7 @@
     .setting-label-stack {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 5px;
       min-width: 0;
     }
 
@@ -1186,14 +1206,19 @@
     }
 
     .marquee-clip {
-      display: block;
+      display: flex;
+      align-items: center;
       width: 100%;
-      overflow: hidden;
+      min-width: 0;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     .is-overflowing {
       --fade-l: 0px;
       --fade-r: 8px;
+      padding-block: 6px;
+      margin-block: -6px;
       -webkit-mask-image: linear-gradient(
         to right,
         transparent 0,
@@ -1215,6 +1240,8 @@
       display: inline-block;
       white-space: nowrap;
       flex-shrink: 0;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
     }
 
     .marquee-inner.overflowing {
@@ -1264,8 +1291,11 @@
 
     /* 主题模式文字裁切窗口（不含图标） */
     .theme-option-label {
+      display: flex;
+      align-items: center;
       min-width: 0;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     .theme-option svg {
@@ -1361,16 +1391,20 @@
       font-size: 12px;
       font-weight: 500;
       line-height: 1.2;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
       white-space: nowrap;
     }
 
     .preset-card-label {
       display: block;
       width: 100%;
+      padding-block: 2px;
       font-size: 11px;
       color: var(--settings-text-primary);
       text-align: center;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     /* 操作行 */
@@ -1722,15 +1756,16 @@
 
     /* 通用文字链接控件 */
     .ui-link {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 6px;
+      display: inline-block;
+      align-content: center;
+      padding: 7px 6px 6px;
       margin: 0;
       border-radius: 5px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       line-height: 1.4;
+      text-box: trim-both cap alphabetic;
       color: var(--action-text-color);
       text-decoration: none;
       white-space: nowrap;
@@ -1866,7 +1901,8 @@
       grid-template-columns: minmax(96px, 132px) minmax(0, 1fr);
       align-items: baseline;
       gap: 12px;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     .engine-item-name {
@@ -1874,7 +1910,10 @@
       font-size: 14px;
       font-weight: 400;
       line-height: 1.4;
-      overflow: hidden;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
+      overflow-x: clip;
+      overflow-y: visible;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -1883,8 +1922,11 @@
       min-width: 0;
       font-size: 12px;
       line-height: 1.4;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
       color: var(--settings-text-secondary);
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -1899,6 +1941,8 @@
       flex: 0 0 auto;
       font-size: 12px;
       line-height: 1;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
       color: var(--accent-foreground-rest);
       font-weight: 500;
     }
@@ -2011,13 +2055,17 @@
       align-items: center;
       gap: 8px;
       margin: 8px 0 0;
-      padding: 3px 10px;
+      padding: 7px 10px 6px;
       border-radius: 4px;
       background-color: var(--about-badge-bg);
       font-size: 12px;
       line-height: 1.5;
       font-variant-numeric: tabular-nums;
       color: var(--settings-text-secondary);
+    }
+
+    .about-version > span:not(.about-version-sep) {
+      text-box: trim-both cap alphabetic;
     }
 
     .about-version-sep {
@@ -2054,6 +2102,11 @@
       color: var(--settings-text-secondary);
     }
 
+    .about-credits > span {
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
+    }
+
     .about-license-note {
       margin: 0;
       padding: 2px 0;
@@ -2082,11 +2135,20 @@
     }
 
     .btn.about-github-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-box: normal;
       box-sizing: border-box;
       margin: 0;
       padding: 0 14px;
       gap: 8px;
       white-space: nowrap;
+    }
+
+    .btn.about-github-link > span {
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
     }
 
     .about-github-link svg {
@@ -2391,13 +2453,14 @@
       flex: 0 0 auto;
       min-width: 0;
       max-width: 100px;
-      padding: 2px 10px;
+      padding: 7px 10px 6px;
       border-radius: 999px;
       background-color: var(--about-badge-bg);
       color: var(--accent-foreground-rest);
       font-size: 13px;
       font-weight: 500;
       line-height: 1.45;
+      text-box: trim-both cap alphabetic;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -2430,6 +2493,9 @@
 
     #fakebox #placeholder {
       flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
       color: var(--placeholder-color);
       font-family: var(--font-family);
       font-size: 16px;
@@ -2437,7 +2503,8 @@
       line-height: 24px;
       margin: 0;
       white-space: nowrap;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     #search-input {
@@ -2446,6 +2513,7 @@
       right: 10px;
       top: 0;
       bottom: 0;
+      padding: 0 2px 1px;
       border: none;
       outline: none;
       background: transparent;
@@ -2566,8 +2634,11 @@
     .suggestion-text {
       flex: 1;
       min-width: 0;
+      display: flex;
+      align-items: center;
       white-space: nowrap;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     /* 词条右侧「填入搜索框」按钮：平时隐形但保留占位，悬停/键盘选中时淡入。
@@ -2821,7 +2892,8 @@
       background: none;
       
       font-size: 13px;          /* 比 .quicklink-item 继承来的 12px 大一号 */
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       white-space: nowrap;
       text-align: center;
       /* 名称只是展示，不允许被选中或拖动 */
@@ -2888,6 +2960,7 @@
       justify-content: flex-start;   /* 图标与文字一律靠左 */
       gap: 8px;
       width: 100%;
+      min-height: 36px;
       padding: var(--ql-menu-item-pad-y) var(--ql-menu-item-pad-x);
       box-sizing: border-box;
       border: none;
@@ -2909,8 +2982,11 @@
     .context-menu-item > span:last-child {
       flex: 1 1 auto;
       min-width: 0;
+      display: flex;
+      align-items: center;
       margin-right: var(--ql-menu-item-pad-x);
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       white-space: nowrap;
     }
 
@@ -3337,7 +3413,7 @@
       border: none;
       background-color: var(--input-rest-bg);
       color: var(--neutral-foreground-rest);
-      padding: 0 12px;
+      padding: 0 12px 1px;
       font-size: 14px;
       outline: none;
       box-sizing: border-box;
@@ -3384,6 +3460,11 @@
       display: flex;
     }
 
+    .error-tip > span {
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
+    }
+
     @keyframes slideDownError {
       from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -3405,15 +3486,17 @@
     }
 
     .btn {
+      box-sizing: border-box;
       height: 36px;
-      padding: 0 24px;
+      padding: 1px 24px 0;
       border-radius: 8px;
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-block;
+      align-content: center;
+      text-align: center;
+      text-box: trim-both cap alphabetic;
       transition: background-color 0.08s ease, filter 0.08s ease, transform 0.08s ease;
     }
 
@@ -3517,7 +3600,7 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 2px;
+      gap: 5px;
       margin-left: 3px;
       padding: 0 4px;
       color: var(--neutral-foreground-rest);
@@ -3535,6 +3618,8 @@
       font-size: 16px;
       font-weight: 600;
       line-height: 1;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
       letter-spacing: 0.3px;
     }
 
@@ -3543,6 +3628,7 @@
       font-weight: 400;
       color: var(--neutral-foreground-rest);
       line-height: 1;
+      text-box: trim-both cap alphabetic;
     }
 
     /* ===== 拖拽排序样式 ===== */
@@ -3602,7 +3688,8 @@
 
     /* 紧凑型工具提示（单行名称或简短标签） */
     .tooltip-content.tooltip-compact {
-      padding: 6px 10px;
+      padding: 10px 10px 9px;
+      text-box: trim-both cap alphabetic;
     }
 
     /* ===== 管理配置文件：操作选择列表 ===== */
@@ -3687,6 +3774,8 @@
 
     .manage-option-label {
       line-height: 1.25;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
     }
 
     /* 关闭搜索栏时隐藏搜索框，保留网格占位且不引起位移 */
@@ -3738,7 +3827,7 @@
     .btn.update-action-btn {
       box-sizing: border-box;
       height: 30px;
-      padding: 0 12px;
+      padding: 1px 12px 0;
       font-size: 13px;
       text-decoration: none;
       white-space: nowrap;
@@ -3958,13 +4047,14 @@
     }
 
     .toast-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-block;
+      align-content: center;
+      text-align: center;
+      box-sizing: border-box;
       flex-shrink: 0;
       height: 24px;
       margin-left: 4px;
-      padding: 0 10px;
+      padding: 1px 10px 0;
       border: none;
       border-radius: 6px;
       background: transparent;
@@ -3973,6 +4063,7 @@
       font-size: 13px;
       font-weight: 600;
       line-height: 1;
+      text-box: trim-both cap alphabetic;
       white-space: nowrap;
       cursor: pointer;
       transition: background-color 0.12s ease;
@@ -4009,6 +4100,8 @@
       font-size: 14px;
       font-weight: 600;
       line-height: 1.4;
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
     }
 
     @media (prefers-reduced-motion: reduce) {
