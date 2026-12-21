@@ -246,8 +246,8 @@ const i18nData = {
     restoreDoneTitle: '配置恢复完成',
     restoreDoneDesc: '配置已恢复，页面即将刷新以应用所有设置。',
 
-    // 页面布局
-    editLayout: '页面布局',
+    // 布局
+    editLayout: '布局',
     layoutSectionSearch: '搜索框',
     layoutSectionQuicklinks: '快速链接',
     layoutSectionOther: '其他元素',
@@ -263,7 +263,7 @@ const i18nData = {
     showAddButton: '显示添加按钮',
     hideAddButton: '隐藏此按钮',
     addButtonHiddenTitle: '添加按钮已隐藏',
-    addButtonHiddenDesc: '添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 页面布局 中重新开启此按钮。',
+    addButtonHiddenDesc: '添加按钮已隐藏，可右键空白处新建快速链接。<br>也可在 设置 - 布局 中重新开启此按钮。',
 
     // 自定义搜索引擎图片部分
     selectImageFile: '选择图片',
@@ -467,7 +467,7 @@ const i18nData = {
     refreshNow: '立即重新整理',
     restoreDoneTitle: '設定還原完成',
     restoreDoneDesc: '設定已還原，頁面即將重新整理以套用所有設定。',
-    editLayout: '頁面佈局',
+    editLayout: '佈局',
     layoutSectionSearch: '搜尋框',
     layoutSectionQuicklinks: '快速連結',
     layoutSectionOther: '其他元素',
@@ -483,7 +483,7 @@ const i18nData = {
     showAddButton: '顯示新增按鈕',
     hideAddButton: '隱藏此按鈕',
     addButtonHiddenTitle: '新增按鈕已隱藏',
-    addButtonHiddenDesc: '新增按鈕已隱藏，可右鍵空白處新增快速連結。<br>也可在 設定 - 頁面佈局 中重新開啟此按鈕。',
+    addButtonHiddenDesc: '新增按鈕已隱藏，可右鍵空白處新增快速連結。<br>也可在 設定 - 佈局 中重新開啟此按鈕。',
     selectImageFile: '選擇圖片',
     changeImage: '修改圖片',
     removeImage: '刪除圖片',
@@ -685,7 +685,7 @@ const i18nData = {
     refreshNow: 'Refresh Now',
     restoreDoneTitle: 'Restore Complete',
     restoreDoneDesc: 'Configuration restored. The page will refresh to apply all settings.',
-    editLayout: 'Page Layout',
+    editLayout: 'Layout',
     layoutSectionSearch: 'Search box',
     layoutSectionQuicklinks: 'Quick links',
     layoutSectionOther: 'Other elements',
@@ -701,7 +701,7 @@ const i18nData = {
     showAddButton: 'Show add button',
     hideAddButton: 'Hide this button',
     addButtonHiddenTitle: 'Add button hidden',
-    addButtonHiddenDesc: 'The add button is hidden. Right-click the background to create a quicklink.<br>You can also re-enable it in Settings - Page Layout.',
+    addButtonHiddenDesc: 'The add button is hidden. Right-click the background to create a quicklink.<br>You can also re-enable it in Settings - Layout.',
     selectImageFile: 'Select Image',
     changeImage: 'Change Image',
     removeImage: 'Remove Image',
@@ -903,7 +903,7 @@ const i18nData = {
     refreshNow: '今すぐ更新',
     restoreDoneTitle: '設定の復元が完了しました',
     restoreDoneDesc: '設定を復元しました。すべての設定を反映するためページを更新します。',
-    editLayout: 'ページレイアウト',
+    editLayout: 'レイアウト',
     layoutSectionSearch: '検索ボックス',
     layoutSectionQuicklinks: 'クイックリンク',
     layoutSectionOther: 'その他の要素',
@@ -919,7 +919,7 @@ const i18nData = {
     showAddButton: '追加ボタンを表示',
     hideAddButton: 'このボタンを非表示',
     addButtonHiddenTitle: '追加ボタンを非表示にしました',
-    addButtonHiddenDesc: '追加ボタンは非表示です。背景を右クリックしてクイックリンクを作成できます。<br>「設定 - ページレイアウト」で再度有効にできます。',
+    addButtonHiddenDesc: '追加ボタンは非表示です。背景を右クリックしてクイックリンクを作成できます。<br>「設定 - レイアウト」で再度有効にできます。',
     selectImageFile: '画像を選択',
     changeImage: '画像を変更',
     removeImage: '画像を削除',
@@ -1120,7 +1120,7 @@ const i18nData = {
     refreshNow: 'Обновить сейчас',
     restoreDoneTitle: 'Восстановление завершено',
     restoreDoneDesc: 'Настройки восстановлены. Страница будет обновлена для применения всех параметров.',
-    editLayout: 'Макет страницы',
+    editLayout: 'Макет',
     layoutSectionSearch: 'Поисковая строка',
     layoutSectionQuicklinks: 'Быстрые ссылки',
     layoutSectionOther: 'Другие элементы',
@@ -1136,7 +1136,7 @@ const i18nData = {
     showAddButton: 'Показать кнопку добавления',
     hideAddButton: 'Скрыть кнопку',
     addButtonHiddenTitle: 'Кнопка добавления скрыта',
-    addButtonHiddenDesc: 'Кнопка добавления скрыта. Создайте быструю ссылку правым щелчком по фону.<br>Её можно снова включить в разделе «Настройки — Макет страницы».',
+    addButtonHiddenDesc: 'Кнопка добавления скрыта. Создайте быструю ссылку правым щелчком по фону.<br>Её можно снова включить в разделе «Настройки — Макет».',
     bing: 'Bing',
     selectImageFile: 'Выбрать изображение',
     changeImage: 'Изменить изображение',
@@ -2228,8 +2228,7 @@ function decodeInput(str) {
 // ===== 重写下拉菜单(Custom Select) =====
 
 
-  // 清除下拉面板的内联样式（transform/visibility），
-  // 这些样式由 activateDropdown() 临时设置用于动画起始状态
+  // 清除下拉面板的内联样式（transform/visibility），保留 --dd-clip-closed 使收起动画沿原选中项收回
   function clearDropdownInlineStyles(dd) {
     dd.style.transform = '';
     dd.style.visibility = '';
@@ -2289,42 +2288,45 @@ function decodeInput(str) {
     panel.style.top = top + 'px';
   }
 
-  // 按可用空间摆放下拉面板：宽度贴合内容、与触发器右边缘对齐、必要时向上展开。
-  // 返回是否向上展开，供展开动画决定起始位移方向
-  function placeDropdown(display, dd) {
-    const rect = display.getBoundingClientRect();
+  // 原位展开定位：使当前选中项与触发器原位重合，容器 6px 内边距外扩包裹触发器；
+  // 返回收起态紧包选中项的 clip-path 蒙版值
+  function placeDropdown(display, dd, { centerSelected = true } = {}) {
+    const anchor = display.closest('.custom-select-wrapper') || display;
+    const rect = anchor.getBoundingClientRect();
+    const surface = dd.querySelector('.custom-select-surface') || dd;
+    const pad = 6;
     dd.style.width = 'auto';
-    // 菜单不窄于触发器本身，也不窄于 100px（与 CSS 的 min-width 一致）
-    dd.style.minWidth = Math.max(100, Math.round(rect.width)) + 'px';
-    const dropdownHeight = dd.offsetHeight;
+    dd.style.minWidth = Math.max(100, Math.round(rect.width) + pad * 2) + 'px';
+    const dropdownHeight = surface.offsetHeight;
     const dropdownWidth = dd.offsetWidth;
-    const left = Math.max(4, Math.min(rect.right - dropdownWidth, window.innerWidth - dropdownWidth - 4));
-    const spaceBelow = window.innerHeight - rect.bottom - 4;
-    const spaceAbove = rect.top - 4;
+    const preferredLeft = display.closest('.form-row')
+      ? (rect.left - pad)
+      : (rect.right + pad - dropdownWidth);
+    const left = Math.max(4, Math.min(preferredLeft, window.innerWidth - dropdownWidth - 4));
 
-    let top;
-    let openingUp = false;
-    if (spaceBelow >= dropdownHeight) {
-      top = rect.bottom + 4;
-    } else if (spaceAbove > spaceBelow && spaceAbove > 0) {
-      top = Math.max(4, rect.top - dropdownHeight - 4);
-      openingUp = true;
-    } else {
-      // 空间都不足时，选择可见区域更大的方向，并夹紧到视口内
-      const belowClamped = Math.min(rect.bottom + 4, window.innerHeight - dropdownHeight - 4);
-      const aboveClamped = Math.max(4, rect.top - dropdownHeight - 4);
-      const belowVisible = window.innerHeight - belowClamped - 4;
-      const aboveVisible = aboveClamped + dropdownHeight;
-      if (belowVisible >= aboveVisible) {
-        top = belowClamped;
-      } else {
-        top = aboveClamped;
-        openingUp = true;
-      }
+    const selectedEl = surface.querySelector('.custom-select-option.selected')
+      || surface.querySelector('.custom-select-option');
+    if (centerSelected && selectedEl && surface.scrollHeight > surface.clientHeight) {
+      surface.scrollTop = Math.max(
+        0,
+        selectedEl.offsetTop + selectedEl.offsetHeight / 2 - surface.clientHeight / 2
+      );
     }
-    dd.style.top = top + 'px';
-    dd.style.left = left + 'px';
-    return openingUp;
+
+    const displayCenterY = rect.top + rect.height / 2;
+    const selTop = selectedEl ? (selectedEl.offsetTop - surface.scrollTop) : pad;
+    const selBottom = selectedEl ? (selTop + selectedEl.offsetHeight) : (dropdownHeight - pad);
+    const selectedCenterInDd = (selTop + selBottom) / 2;
+    const rawTop = displayCenterY - selectedCenterInDd;
+    const maxTop = Math.max(4, window.innerHeight - dropdownHeight - 4);
+    const top = Math.max(4, Math.min(rawTop, maxTop));
+
+    dd.style.top = Math.round(top) + 'px';
+    dd.style.left = Math.round(left) + 'px';
+
+    const clipTop = Math.max(0, Math.round(selTop - pad));
+    const clipBottom = Math.max(0, Math.round(dropdownHeight - (selBottom + pad)));
+    return `inset(${clipTop}px 0px ${clipBottom}px 0px round 12px)`;
   }
 
   function initCustomSelects() {
@@ -2360,26 +2362,33 @@ function decodeInput(str) {
         }
       }
 
-      // 根据可用空间计算下拉面板的位置和展开方向
-      // 返回值：dropdown._openingUp = true 表示向上展开
+      // 根据当前选中项计算下拉面板原位对齐的位置与蒙版起点
       function positionDropdown() {
         if (!dropdown) return;
-        dropdown._openingUp = placeDropdown(display, dropdown);
+        dropdown._closedClip = placeDropdown(display, dropdown, { centerSelected: true });
       }
 
-      // 激活下拉面板
+      // 激活下拉面板：以选中项为蒙版起点向四周展开，文字原位不动
       function activateDropdown() {
-        const openingUp = dropdown._openingUp;
-        dropdown.style.transform = openingUp ? 'translateY(4px)' : 'translateY(-4px)';
+        const surface = dropdown.querySelector('.custom-select-surface');
+        const closedClip = dropdown._closedClip || 'inset(0px 0px 0px 0px round 12px)';
+        dropdown.style.setProperty('--dd-clip-closed', closedClip);
+        if (surface) {
+          surface.style.transition = 'none';
+          surface.style.clipPath = closedClip;
+        }
         dropdown.style.visibility = 'visible';
 
-        // 强制重排，让上述 transform 生效，确保 transition 起点正确
+        // 强制重排，确保剪裁蒙版起点生效
         void dropdown.offsetHeight;
 
+        if (surface) {
+          surface.style.transition = '';
+          surface.style.clipPath = '';
+        }
         display.classList.add('active');
         display.setAttribute('aria-expanded', 'true');
         dropdown.classList.add('active');
-        dropdown.style.transform = '';
         syncOverflowScroll(dropdown);
       }
 
@@ -2388,10 +2397,10 @@ function decodeInput(str) {
         if (!dropdown || !dropdown.isConnected) {
           buildDropdown();
         } else {
-          positionDropdown();
           dropdown.querySelectorAll('.custom-select-option').forEach((optEl) => {
             optEl.classList.toggle('selected', optEl.getAttribute('data-value') === nativeSelect.value);
           });
+          positionDropdown();
         }
         activateDropdown();
         if (focusOption && dropdown) {
@@ -2405,9 +2414,13 @@ function decodeInput(str) {
       function buildDropdown() {
         if (dropdown) dropdown.remove();
         dropdown = document.createElement('div');
-        dropdown.className = 'custom-select-dropdown';
+        dropdown.className = 'custom-select-dropdown select-reveal-dropdown';
         dropdown._display = display;
         dropdown.setAttribute('data-for-select', selectId);
+
+        const surface = document.createElement('div');
+        surface.className = 'custom-select-surface';
+        dropdown.appendChild(surface);
 
         Array.from(nativeSelect.options).forEach((opt, index) => {
           // 隐藏选项（如「动态颜色」的默认态）只在原生 select 里用于回显，不进下拉面板
@@ -2420,7 +2433,7 @@ function decodeInput(str) {
           if (index === nativeSelect.selectedIndex) {
             optionEl.classList.add('selected');
           }
-          dropdown.appendChild(optionEl);
+          surface.appendChild(optionEl);
           // 原生 option 被禁用时：只展示、不选中，但依然要吃掉这次点击，
           // 否则事件会冒泡到 document，被当成"点击面板外部"而把设置面板收起来
           if (opt.disabled || opt.hasAttribute('data-md-disabled')) {
@@ -2578,7 +2591,8 @@ function decodeInput(str) {
 
     // 滚动/窗口大小变化时重新定位下拉面板
     // 如果触发器已不可见则直接关闭
-    function repositionOrClose() {
+    function repositionOrClose(e) {
+      if (e && e.target instanceof Element && e.target.closest('.custom-select-dropdown')) return;
       const activeDropdowns = document.querySelectorAll('.custom-select-dropdown.active');
       if (!activeDropdowns.length) return;
       let presetPanel = null;
@@ -2601,7 +2615,8 @@ function decodeInput(str) {
           display.classList.remove('active');
           return;
         }
-        placeDropdown(display, dd);
+        dd._closedClip = placeDropdown(display, dd, { centerSelected: false });
+        dd.style.setProperty('--dd-clip-closed', dd._closedClip);
       });
       if (presetPanel) {
         const anchor = presetPanel._anchor;
@@ -3191,7 +3206,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function getPopoverNavRows(ctx) {
     if (!ctx || !ctx.scope) return [];
     const containers = ctx.isMainSettings
-      ? Array.from(ctx.panel.querySelectorAll(':scope > .settings-content, :scope > .settings-footer'))
+      ? Array.from(ctx.panel.querySelectorAll(':scope > .settings-content'))
       : [ctx.scope];
     const items = [];
     containers.forEach((box) => {
@@ -3228,7 +3243,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (row.groupEl?.matches('.segmented-control, .md-preset-grid')) {
       return row.items.find((el) => el.classList.contains('active') || el.classList.contains('selected')) || row.items[0];
     }
-    if (row.groupEl?.classList.contains('setting-row') && !row.groupEl.querySelector(':scope > .settings-nav-row')) {
+    if (row.groupEl?.classList.contains('setting-row')) {
       const primary = row.items.find((el) => !el.classList.contains('tooltip-icon'));
       if (primary) return primary;
     }
@@ -3493,7 +3508,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let tempEngineLogo = ''; // 弹窗内的临时标题图片（DataURL）
 
   // 背景/壁纸控制DOM元素
-  const toggleBgSwitch = document.getElementById('toggle-bg-switch');
   const btnOpenBgModal = document.getElementById('btn-open-bg-modal');
   const toggleEnhancedVisibility = document.getElementById('toggle-enhanced-visibility');
   const toggleEnhancedBlur = document.getElementById('toggle-enhanced-blur');
@@ -3570,10 +3584,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('btn-about')?.addEventListener('click', openAboutModal);
-  document.getElementById('btn-footer-about')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    openAboutModal();
-  });
 
   document.getElementById('btn-about-close')?.addEventListener('click', () => {
     document.getElementById('modal-about')?.classList.remove('active');
@@ -3714,10 +3724,11 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--enhanced-visibility-bg': c('surface') + (dark ? '73' : '99'),
       '--enhanced-visibility-bg-hover': c('surface') + (dark ? 'A6' : 'C7'),
       '--enhanced-visibility-logo-bg': c('surface') + (dark ? '99' : 'B8'),
-      '--input-rest-bg': c('surfaceContainer'),
-      '--input-hover-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
+      '--input-rest-bg': dark ? layer('surfaceContainerHighest', 'onSurface', 0.06) : c('surfaceContainerHighest'),
+      '--input-hover-bg': layer('surfaceContainerHighest', 'onSurface', dark ? 0.11 : 0.05),
+      '--input-active-bg': layer('surfaceContainerHighest', 'primary', dark ? 0.18 : 0.14),
       '--input-focus-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
-      '--input-focus-border': c('primary'),
+      '--input-focus-border': c('primary') + (dark ? '40' : '33'),
       '--settings-thumb-bg': c('surfaceContainer'),
       /* 描边 */
       '--modal-border': c('outlineVariant'),
@@ -3731,7 +3742,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--neutral-foreground-secondary': c('onSurfaceVariant'),
       '--settings-text-primary': c('onSurface'),
       '--settings-text-secondary': c('onSurfaceVariant'),
-      '--placeholder-color': c('outline'),
+      '--placeholder-color': c('onSurfaceVariant') + (dark ? '99' : '94'),
       '--logo-color': c('onSurfaceVariant'),
       /* 强调色 */
       '--accent-foreground-rest': c('primary'),
@@ -3745,6 +3756,8 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--btn-secondary-bg': c('secondaryContainer'),
       '--btn-secondary-hover': layer('secondaryContainer', 'onSecondaryContainer', 0.08),
       '--btn-secondary-text': c('onSecondaryContainer'),
+      '--btn-neutral-bg': dark ? layer('surfaceContainerHighest', 'onSurface', 0.06) : c('surfaceContainerHighest'),
+      '--btn-neutral-hover': layer('surfaceContainerHighest', 'onSurface', dark ? 0.11 : 0.05),
       '--md-hue-thumb': c('primary'),
       '--btn-primary-bg': c('primary'),
       '--btn-primary-text': c('onPrimary'),
@@ -4697,7 +4710,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 背景显隐及渲染逻辑
   function applyBackgroundState() {
-    if (toggleBgSwitch) toggleBgSwitch.checked = bgEnabled;
     if (toggleBgMaster) toggleBgMaster.checked = bgEnabled;
 
     if (bgEnabled) {
@@ -5469,7 +5481,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     if (bgEnabled) ensureBingDailyFresh();
   }
 
-  toggleBgSwitch?.addEventListener('change', onBgEnabledToggle);
   toggleBgMaster?.addEventListener('change', onBgEnabledToggle);
 
   toggleEnhancedVisibility?.addEventListener('change', (e) => {
@@ -5643,7 +5654,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     resetBgVignette();
     setEnhancedVisibility(true);
     applyBackgroundState();
-    if (toggleBgSwitch) toggleBgSwitch.checked = true;
     refreshMdColorFromWallpaper();
   }
 
@@ -9239,13 +9249,13 @@ searchInput?.addEventListener('input', () => {
   // 初始化悬浮滚动条
   updateSettingsScrollbar();
 
-  // 开关设置行整行可点：点击非子控件区域时切换同行开关（组合跳转行除外）
+  // 开关设置行整行可点：点击非子控件区域时切换同行开关
   document.addEventListener('click', (e) => {
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
     if (target.closest('.switch-container, .custom-select-wrapper, .custom-select-dropdown, .settings-nav-row, button, a, input, label, .tooltip-icon')) return;
     const row = target.closest('.setting-row');
-    if (!row || row.closest('.disabled, [inert]') || row.querySelector(':scope > .settings-nav-row')) return;
+    if (!row || row.closest('.disabled, [inert]')) return;
     const input = row.querySelector(':scope > .switch-container input[type="checkbox"]');
     if (!input || input.disabled) return;
     input.click();
