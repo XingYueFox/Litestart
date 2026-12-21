@@ -1,4 +1,4 @@
-const APP_VERSION = '27.0.294';      // 发行版本
+const APP_VERSION = '27.1.300';      // 发行版本
 const GITHUB_REPO = 'XingYueFox/Litestart';
 
 const logos = {
@@ -76,7 +76,7 @@ const i18nData = {
     updateAvailable: '可用更新',
     aboutDesc: '一个简洁、快速的浏览器起始页。',
     aboutLicenseNotice: '本开源项目采用 Apache License 2.0 协议',
-    litever: '版本：27.0.294',
+    litever: '版本：27.1.300',
     liteverDate: '更新时间：2026-12-21',
     searchPlaceholder: '今天想用 {name} 搜索什么？',
     searchPlaceholderNight: '今晚想用 {name} 搜索什么？',
@@ -311,7 +311,7 @@ const i18nData = {
     updateAvailable: '可用更新',
     aboutDesc: '一個簡潔、快速的瀏覽器起始頁。',
     aboutLicenseNotice: '本開源專案採用 Apache License 2.0 授權',
-    litever: '版本：27.0.294',
+    litever: '版本：27.1.300',
     liteverDate: '更新時間：2026-12-21',
     searchPlaceholder: '今天想用 {name} 搜尋什麼？',
     searchPlaceholderNight: '今晚想用 {name} 搜尋什麼？',
@@ -531,7 +531,7 @@ const i18nData = {
     updateAvailable: 'Update available',
     aboutDesc: 'A simple and fast browser start page.',
     aboutLicenseNotice: 'Licensed under the Apache License 2.0',
-    litever: 'Version: 27.0.294',
+    litever: 'Version: 27.1.300',
     liteverDate: 'Updated: 2026-12-21',
     searchPlaceholder: 'What do you want to search with {name} today?',
     searchPlaceholderNight: 'What do you want to search with {name} tonight?',
@@ -751,7 +751,7 @@ const i18nData = {
     updateAvailable: 'アップデートがあります',
     aboutDesc: 'シンプルで高速なブラウザスタートページです。',
     aboutLicenseNotice: 'Apache License 2.0 のもとで公開されています',
-    litever: 'バージョン: 27.0.294',
+    litever: 'バージョン: 27.1.300',
     liteverDate: '更新日: 2026-12-21',
     searchPlaceholder: '今日は {name} で何を検索しますか？',
     searchPlaceholderNight: '今夜は {name} で何を検索しますか？',
@@ -971,7 +971,7 @@ const i18nData = {
     updateAvailable: 'Доступно обновление',
     aboutDesc: 'Простая и быстрая страница запуска браузера.',
     aboutLicenseNotice: 'Распространяется по лицензии Apache License 2.0',
-    litever: 'Версия: 27.0.294',
+    litever: 'Версия: 27.1.300',
     liteverDate: 'Обновлено: 2026-12-21',
     searchPlaceholder: 'Что поищем сегодня через {name}?',
     searchPlaceholderNight: 'Что поищем вечером через {name}?',
