@@ -42,12 +42,10 @@
       --settings-thumb-bg: #d5d9de;
 
       /* ===== 边框与描边 ===== */
-      --modal-border: #e0e0e0;
       --settings-card-border: #d4d4d4;
       --settings-thumb-border: #d4d4d4;   /* ※ 与 --settings-card-border 同值（浅色/深色均是） */
       --scrollbar-thumb: rgba(0, 0, 0, 0.22);
       --scrollbar-thumb-hover: rgba(0, 0, 0, 0.38);
-      --input-border: #e8e8e8;
       --input-rest-bg: #e5e5e5;
       --input-hover-bg: #dcdcdc;
       --input-active-bg: #d4d4d4;
@@ -74,8 +72,7 @@
       --btn-primary-bg: #262320;
       --btn-primary-text: #f0f0f0;
       --btn-primary-hover: #3a3733;
-      --btn-secondary-bg: #EEEEEE;   /* 次级按钮背景 */
-      --btn-secondary-text: #262626;
+      --btn-secondary-bg: #EEEEEE;   /* 下拉框触发器背景 */
       --btn-secondary-hover: #e0e0e0;
       --btn-neutral-bg: #EEEEEE;   /* 中性次级按钮背景 */
       --btn-neutral-hover: #e0e0e0;
@@ -145,7 +142,6 @@
 
         --modal-bg: #242424;
         --modal-card-bg: #383838;   /* 模态窗口内卡片底色 */
-        --modal-border: #454545;
         --modal-mask: rgba(0, 0, 0, 0.65);
         --input-bg: #202020;
         --btn-danger-color: #ff6b6b;
@@ -160,8 +156,7 @@
         --btn-primary-bg: #ffffff;
         --btn-primary-text: #000000;
         --btn-primary-hover: #E0E0E0;
-        --btn-secondary-bg: #3a3a3a;             /* 次级按钮背景 */
-        --btn-secondary-text: #f5f5f5;
+        --btn-secondary-bg: #3a3a3a;             /* 下拉框触发器背景 */
         --btn-secondary-hover: #454545;
         --btn-neutral-bg: #3a3a3a;               /* 中性次级按钮背景 */
         --btn-neutral-hover: #454545;
@@ -179,7 +174,6 @@
         --settings-thumb-border: #3d3d3d;
         --scrollbar-thumb: rgba(255, 255, 255, 0.24);
         --scrollbar-thumb-hover: rgba(255, 255, 255, 0.40);
-      --input-border: #333333;
       --input-rest-bg: #383838;
       --input-hover-bg: #404040;
       --input-active-bg: #474747;
@@ -330,7 +324,7 @@
     body.bg-enabled[data-enhanced-visibility="true"] .header-button {
       background-color: var(--enhanced-visibility-bg);
       border-radius: 8px;
-      transition: background-color 0.08s ease, transform 0.12s ease;
+      transition: background-color 0.08s ease, transform 0.12s ease, opacity 0.15s ease;
     }
 
     body.bg-enabled[data-enhanced-visibility="true"] .header-button:hover {
@@ -429,10 +423,10 @@
     }
 
     #header {
-      height: var(--header-height);
+      height: 74px;
       display: flex;
       align-items: center;
-      padding: 0 26px 0 22px;
+      padding: 17px 26px 17px 22px;
       box-sizing: border-box;
       position: absolute;
       inset-inline-start: 0;
@@ -446,7 +440,6 @@
     #header > div {
       flex: 1;
       display: flex;
-      margin-top: 24px;
       position: relative;
     }
 
@@ -462,9 +455,20 @@
       align-items: center;
       justify-content: center;
       color: var(--neutral-foreground-rest);
-      transition: background-color 0.08s ease, transform 0.12s ease;
+      transition: background-color 0.08s ease, transform 0.12s ease, opacity 0.15s ease;
       /* 提前提升为合成层，缩放的插值和栅格化更稳定 */
       will-change: transform;
+    }
+
+    /* 隐藏顶部按钮：仅隐藏按钮，不影响时间显示；移入顶栏、面板展开或键盘聚焦时渐显 */
+    body[data-hide-header-buttons="true"] #header .header-button {
+      opacity: 0;
+    }
+
+    body[data-hide-header-buttons="true"] #header:hover .header-button,
+    body[data-hide-header-buttons="true"] #header .header-button.active,
+    body[data-hide-header-buttons="true"] #header .header-button:focus-visible {
+      opacity: 1;
     }
 
     /* 按下时轻微缩小；面板展开期间保持该状态 */
@@ -1430,7 +1434,7 @@
       transition: background-color 0.08s ease;
     }
 
-    /* 整行悬停底色：负外边距让底色铺满卡片宽度 */
+    /* 整行悬停底色 */
     .settings-action-row:hover {
       background-color: var(--neutral-fill-rest);
     }
@@ -2143,7 +2147,18 @@
       margin: 0;
       padding: 0 14px;
       gap: 8px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--neutral-foreground-rest);
       white-space: nowrap;
+    }
+
+    .btn.about-github-link:hover {
+      background-color: var(--neutral-fill-hover);
+    }
+
+    .btn.about-github-link:active {
+      background-color: var(--neutral-fill-hover-active);
     }
 
     .btn.about-github-link > span {
@@ -3577,7 +3592,7 @@
 
     @media (max-width: 643px) {
       #search-container { --search-width: 343px; }
-      #header { padding: 0 12px; }
+      #header { padding-inline: 12px; }
       #logo-text { width: 100px; }
       #logo-icon { height: 32px; }
     }
@@ -4219,6 +4234,7 @@
                     <svg width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
                     <span data-i18n="aboutTitle">关于 Litestart</span>
                   </span>
+                  <svg class="settings-nav-chevron" width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z"/></svg>
                 </button>
               </div>
 
@@ -4476,6 +4492,15 @@
                     <div class="switch-container">
                       <label class="switch">
                         <input type="checkbox" id="toggle-time-capsule-switch">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-label-group" data-i18n="hideHeaderButtons">隐藏顶部按钮</div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-hide-header-buttons">
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -4969,7 +4994,7 @@
         <div class="about-hero">
           <h2 class="about-name" data-tooltip="Litestart~" data-tooltip-placement="cursor-once">Litestart</h2>
           <p class="about-desc" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
-          <p class="about-version"><span data-i18n="litever">版本：27.0.290</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-20</span></p>
+          <p class="about-version"><span data-i18n="litever">版本：27.0.294</span><span class="about-version-sep" aria-hidden="true"></span><span data-i18n="liteverDate">更新时间：2026-12-21</span></p>
         </div>
 
         <div class="about-meta">
@@ -4983,7 +5008,7 @@
         </div>
 
         <div class="about-footer">
-          <a class="btn btn-secondary about-github-link" href="https://github.com/XingYueFox/Litestart" target="_blank" rel="noopener">
+          <a class="btn about-github-link" href="https://github.com/XingYueFox/Litestart" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
             </svg>

@@ -1,4 +1,4 @@
-const APP_VERSION = '27.0.290';      // 发行版本
+const APP_VERSION = '27.0.294';      // 发行版本
 const GITHUB_REPO = 'XingYueFox/Litestart';
 
 const logos = {
@@ -47,6 +47,7 @@ const i18nData = {
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '显示时间',
+    hideHeaderButtons: '隐藏顶部按钮',
     searchSettings: '搜索设置',
     custom: '自定义',
     editCustomEngine: '编辑自定义搜索引擎',
@@ -75,8 +76,8 @@ const i18nData = {
     updateAvailable: '可用更新',
     aboutDesc: '一个简洁、快速的浏览器起始页。',
     aboutLicenseNotice: '本开源项目采用 Apache License 2.0 协议',
-    litever: '版本：27.0.290',
-    liteverDate: '更新时间：2026-12-20',
+    litever: '版本：27.0.294',
+    liteverDate: '更新时间：2026-12-21',
     searchPlaceholder: '今天想用 {name} 搜索什么？',
     searchPlaceholderNight: '今晚想用 {name} 搜索什么？',
     searchPlaceholderTemp: '{time}想用 {name} 搜索什么？',
@@ -194,7 +195,6 @@ const i18nData = {
     dontRemindAgain: '不再提醒',
     gotIt: '好',
     enhancedBlurTip: '此选项可能会对设备功耗有轻微影响。',
-    addlink: '添加',
     addQuicklink: '添加快速链接',
     dropQuicklinkHint: '松开以保存为快速链接',
     dropQuicklinkSaved: '已保存为快速链接',
@@ -282,6 +282,7 @@ const i18nData = {
     rows1: '一行',
     rows2: '多行',
     showTimeCapsule: '顯示時間',
+    hideHeaderButtons: '隱藏頂部按鈕',
     searchSettings: '搜尋設定',
     custom: '自訂',
     editCustomEngine: '編輯自訂搜尋引擎',
@@ -310,8 +311,8 @@ const i18nData = {
     updateAvailable: '可用更新',
     aboutDesc: '一個簡潔、快速的瀏覽器起始頁。',
     aboutLicenseNotice: '本開源專案採用 Apache License 2.0 授權',
-    litever: '版本：27.0.290',
-    liteverDate: '更新時間：2026-12-20',
+    litever: '版本：27.0.294',
+    liteverDate: '更新時間：2026-12-21',
     searchPlaceholder: '今天想用 {name} 搜尋什麼？',
     searchPlaceholderNight: '今晚想用 {name} 搜尋什麼？',
     searchPlaceholderTemp: '{time}想用 {name} 搜尋什麼？',
@@ -428,7 +429,6 @@ const i18nData = {
     dontRemindAgain: '不再提醒',
     gotIt: '好',
     enhancedBlurTip: '此選項可能會對裝置耗電有輕微影響。',
-    addlink: '新增',
     addQuicklink: '新增快速連結',
     dropQuicklinkHint: '鬆開以儲存為快速連結',
     dropQuicklinkSaved: '已儲存為快速連結',
@@ -502,6 +502,7 @@ const i18nData = {
     rows1: 'One row',
     rows2: 'Multiple rows',
     showTimeCapsule: 'Show Time',
+    hideHeaderButtons: 'Hide Top Buttons',
     searchSettings: 'Search settings',
     custom: 'Custom',
     editCustomEngine: 'Edit custom search engine',
@@ -530,8 +531,8 @@ const i18nData = {
     updateAvailable: 'Update available',
     aboutDesc: 'A simple and fast browser start page.',
     aboutLicenseNotice: 'Licensed under the Apache License 2.0',
-    litever: 'Version: 27.0.290',
-    liteverDate: 'Updated: 2026-12-20',
+    litever: 'Version: 27.0.294',
+    liteverDate: 'Updated: 2026-12-21',
     searchPlaceholder: 'What do you want to search with {name} today?',
     searchPlaceholderNight: 'What do you want to search with {name} tonight?',
     searchPlaceholderTemp: 'What do you want to search with {name} {time}?',
@@ -648,7 +649,6 @@ const i18nData = {
     dontRemindAgain: "Don't remind again",
     gotIt: 'OK',
     enhancedBlurTip: 'This option may slightly increase power consumption.',
-    addlink: 'Add',
     addQuicklink: 'Add quick link',
     dropQuicklinkHint: 'Drop to save as a quicklink',
     dropQuicklinkSaved: 'Saved as a quicklink',
@@ -722,6 +722,7 @@ const i18nData = {
     rows1: '1 行',
     rows2: '複数行',
     showTimeCapsule: '時間を表示',
+    hideHeaderButtons: '上部ボタンを隠す',
     searchSettings: '検索設定',
     custom: 'カスタム',
     editCustomEngine: 'カスタム検索エンジンを編集',
@@ -750,8 +751,8 @@ const i18nData = {
     updateAvailable: 'アップデートがあります',
     aboutDesc: 'シンプルで高速なブラウザスタートページです。',
     aboutLicenseNotice: 'Apache License 2.0 のもとで公開されています',
-    litever: 'バージョン: 27.0.290',
-    liteverDate: '更新日: 2026-12-20',
+    litever: 'バージョン: 27.0.294',
+    liteverDate: '更新日: 2026-12-21',
     searchPlaceholder: '今日は {name} で何を検索しますか？',
     searchPlaceholderNight: '今夜は {name} で何を検索しますか？',
     searchPlaceholderTemp: '{time} {name} で何を検索しますか？',
@@ -868,7 +869,6 @@ const i18nData = {
     dontRemindAgain: '今後表示しない',
     gotIt: 'OK',
     enhancedBlurTip: 'このオプションは消費電力にわずかな影響を与える可能性があります。',
-    addlink: '追加',
     addQuicklink: 'クイックリンクを追加',
     dropQuicklinkHint: '離してクイックリンクとして保存',
     dropQuicklinkSaved: 'クイックリンクとして保存しました',
@@ -942,6 +942,7 @@ const i18nData = {
     rows1: 'Одна строка',
     rows2: 'Несколько строк',
     showTimeCapsule: 'Показать время',
+    hideHeaderButtons: 'Скрыть верхние кнопки',
     searchSettings: 'Настройки поиска',
     custom: 'Пользовательская',
     editCustomEngine: 'Изменить поисковую систему',
@@ -970,8 +971,8 @@ const i18nData = {
     updateAvailable: 'Доступно обновление',
     aboutDesc: 'Простая и быстрая страница запуска браузера.',
     aboutLicenseNotice: 'Распространяется по лицензии Apache License 2.0',
-    litever: 'Версия: 27.0.290',
-    liteverDate: 'Обновлено: 2026-12-20',
+    litever: 'Версия: 27.0.294',
+    liteverDate: 'Обновлено: 2026-12-21',
     searchPlaceholder: 'Что поищем сегодня через {name}?',
     searchPlaceholderNight: 'Что поищем вечером через {name}?',
     searchPlaceholderTemp: 'Что поищем {time} через {name}?',
@@ -1087,7 +1088,6 @@ const i18nData = {
     dontRemindAgain: 'Больше не напоминать',
     gotIt: 'Хорошо',
     enhancedBlurTip: 'Эта опция может незначительно увеличить энергопотребление.',
-    addlink: 'Добавить',
     addQuicklink: 'Добавить быструю ссылку',
     dropQuicklinkHint: 'Отпустите, чтобы сохранить как быструю ссылку',
     dropQuicklinkSaved: 'Сохранено как быстрая ссылка',
@@ -1225,11 +1225,7 @@ function applyLanguage(langConfig) {
   // 11.刷新自定义下拉选项文本
   refreshCustomSelects();
 
-  // 注：「添加」按钮的文案由第 1 步的 [data-i18n="addlink"] 扫描覆盖，
-  // 不必在这里再调 syncQuicklinksLanguage —— 它定义在 DOMContentLoaded 回调内，
-  // 顶层函数访问不到该标识符（typeof 返回 'undefined'，调用永不执行）。
-
-  // 13.搜索框提示与"自定义"选项都含引擎名，要在上面刷完后再覆盖一次
+  // 12.搜索框提示与"自定义"选项都含引擎名，要在上面刷完后再覆盖一次
   try {
     applySearchPlaceholder();
     if (typeof window.refreshSearchToolUI === 'function') window.refreshSearchToolUI();
@@ -3741,12 +3737,10 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--input-focus-border': c('primary') + (dark ? '40' : '33'),
       '--settings-thumb-bg': c('surfaceContainer'),
       /* 描边 */
-      '--modal-border': c('outlineVariant'),
       '--settings-card-border': c('outlineVariant'),
       '--settings-thumb-border': c('outlineVariant'),
       '--scrollbar-thumb': c('onSurface') + (dark ? '3D' : '38'),
       '--scrollbar-thumb-hover': c('onSurface') + (dark ? '66' : '61'),
-      '--input-border': c('outlineVariant'),
       /* 文字 */
       '--neutral-foreground-rest': c('onSurface'),
       '--neutral-foreground-secondary': c('onSurfaceVariant'),
@@ -3761,12 +3755,13 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--theme-icon-soft': scheme.primaryPalette
         ? MCU_API.hexFromArgb(scheme.primaryPalette.tone(dark ? 30 : 65))
         : c('primary'),
-      '--about-title-gradient': 'linear-gradient(100deg, ' + c('primary') + ' 0%, ' + c('onSurfaceVariant') + ' 50%, ' + c('primary') + ' 100%)',
+      '--about-title-gradient': 'linear-gradient(100deg, ' + c('primary') + ' 0%, ' +
+        (scheme.primaryPalette ? MCU_API.hexFromArgb(scheme.primaryPalette.tone(dark ? 95 : 58)) : c('primary')) +
+        ' 50%, ' + c('primary') + ' 100%)',
       '--about-badge-bg': c('primary') + (dark ? '12' : '14'),
       /* 按钮与控件 */
       '--btn-secondary-bg': c('secondaryContainer'),
       '--btn-secondary-hover': layer('secondaryContainer', 'onSecondaryContainer', 0.08),
-      '--btn-secondary-text': c('onSecondaryContainer'),
       '--btn-neutral-bg': dark ? layer('surfaceContainerHighest', 'onSurface', 0.06) : c('surfaceContainerHighest'),
       '--btn-neutral-hover': layer('surfaceContainerHighest', 'onSurface', dark ? 0.11 : 0.05),
       '--md-hue-thumb': c('primary'),
@@ -4468,10 +4463,12 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     Storage.set('ntp_search_history', searchHistory);
   }
   let showTimeCapsule = Storage.get('ntp_show_time_capsule', false);
+  let hideHeaderButtons = Storage.get('ntp_hide_header_buttons', false);
   let emptySearchHomeEnabled = Storage.get('ntp_empty_search_home', true);
   const EMPTY_SEARCH_HOME_NOTICED_KEY = 'ntp_empty_search_home_noticed';
   const SEARCH_TOOLS_INTRO_NOTICED_KEY = 'ntp_search_tools_intro_noticed';
   let pendingEmptySearchHomeUrl = null;
+  let pendingEmptySearchHomeBackground = false;
   
   let bgEnabled = Storage.get('ntp_bg_enabled', true);
   let customWallpaperData = null;
@@ -4483,7 +4480,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   let searchVisible = Storage.get('ntp_search_visible', true);
   // 默认关闭
   let showLogo = Storage.get('ntp_show_logo', false);
-  // 快速链接区"添加"按钮的显隐（默认关闭）
+  // 快速链接区"添加"按钮的显隐（默认开启）
   let showAddButton = Storage.get('ntp_show_add_button', true);
 
   // 获取今天的日期字符串，如 "2026-09-03"，用于判断壁纸是否过期
@@ -5286,6 +5283,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_search_history',
     'ntp_search_tools',
     'ntp_show_time_capsule',
+    'ntp_hide_header_buttons',
     'ntp_show_logo',
     'ntp_show_add_button',
     'ntp_add_button_notice_muted',
@@ -5298,7 +5296,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     'ntp_md_seed',
     'ntp_md_wallpaper_seed',
     'ntp_search_visible',
-    'ntp_search_tools',
     'ntp_search_tools_intro_noticed',
     'ntp_empty_search_home',
     'ntp_empty_search_home_noticed',
@@ -5941,14 +5938,10 @@ inputOnlineUrl?.addEventListener('input', () => {
     }
     // 下拉回显存储的选择；非悬挂布局下"居中"的实际效果与默认相同
     if (selectQuicklinkPosition) {
-      // 回显实际生效的位置：展望模式下会显示为默认
       selectQuicklinkPosition.value = (quicklinkPosition === 'bottom' || quicklinkPosition === 'middle')
         ? quicklinkPosition
         : 'auto';
     }
-    // 禁用状态变了，已建好的下拉丢掉，下次展开时按新状态重建
-    discardCustomSelectDropdown('select-quicklinks');
-    discardCustomSelectDropdown('select-quicklink-position');
     refreshCustomSelects();
     syncLayoutSelectAvailability();
   }
@@ -6166,8 +6159,14 @@ inputOnlineUrl?.addEventListener('input', () => {
     Storage.set(EMPTY_SEARCH_HOME_NOTICED_KEY, true);
     modalEmptySearchHome?.classList.remove('active');
     const targetUrl = pendingEmptySearchHomeUrl || getEngineHomeUrl();
+    const openInBackground = pendingEmptySearchHomeBackground;
     pendingEmptySearchHomeUrl = null;
-    window.location.href = targetUrl;
+    pendingEmptySearchHomeBackground = false;
+    if (openInBackground) {
+      openInBackgroundTab(targetUrl);
+    } else {
+      window.location.href = targetUrl;
+    }
   });
 
   selectQuicklinks?.addEventListener('change', (e) => {
@@ -6199,6 +6198,29 @@ inputOnlineUrl?.addEventListener('input', () => {
       applyTimeCapsuleVisibility();
     });
   }
+
+  // 隐藏顶部按钮开关
+  const toggleHideHeaderButtons = document.getElementById('toggle-hide-header-buttons');
+
+  function applyHideHeaderButtons() {
+    if (hideHeaderButtons) {
+      document.body.setAttribute('data-hide-header-buttons', 'true');
+    } else {
+      document.body.removeAttribute('data-hide-header-buttons');
+    }
+  }
+
+  if (toggleHideHeaderButtons) {
+    toggleHideHeaderButtons.checked = hideHeaderButtons;
+
+    toggleHideHeaderButtons.addEventListener('change', (e) => {
+      hideHeaderButtons = e.target.checked;
+      Storage.set('ntp_hide_header_buttons', hideHeaderButtons);
+      applyHideHeaderButtons();
+    });
+  }
+
+  applyHideHeaderButtons();
 
     // "显示搜索框"开关：控制搜索栏显隐（原"关闭"选项改由它承担）
   if (toggleSearchSwitch) {
@@ -6297,7 +6319,7 @@ inputOnlineUrl?.addEventListener('input', () => {
     tipEngineUrl?.classList.remove('active');
     // 仅非当前引擎的已存在自定义引擎允许删除
     const isCurrentEngine = Boolean(eng && getCurrentEngine(sourceList)?.id === eng.id);
-    if (btnEngineDelete) btnEngineDelete.style.display = (eng && !isCurrentEngine) ? 'inline-flex' : 'none';
+    if (btnEngineDelete) btnEngineDelete.style.display = (eng && !isCurrentEngine) ? '' : 'none';
     hideContextMenu(engineLogoMenu);
     customEngineModal?.classList.add('active');
     setTimeout(() => inputEngineName?.focus(), 50);
@@ -7875,7 +7897,7 @@ function onDrop(e) {
     hideIconPresetPanel();
     updateIconPresetOption();
     clearErrors();
-    if (btnDelete) btnDelete.style.display = 'inline-flex';
+    if (btnDelete) btnDelete.style.display = '';
     modalOverlay?.classList.add('active');
     setTimeout(() => inputName?.focus(), 50);
   }
@@ -8559,12 +8581,13 @@ searchInput?.addEventListener('input', () => {
       }
     } else if (e.key === 'Enter') {
       e.preventDefault();
+      const background = e.ctrlKey || e.metaKey;
       if (selectedSuggestionIndex >= 0 && items[selectedSuggestionIndex]) {
         const text = items[selectedSuggestionIndex].querySelector('.suggestion-text').textContent;
         if (searchInput) searchInput.value = text;
-        doSearch(text);
+        doSearch(text, { background });
       } else {
-        doSearch(searchInput.value.trim());
+        doSearch(searchInput.value.trim(), { background });
       }
     } else if (e.key === 'Escape') {
       e.preventDefault();
@@ -8595,7 +8618,7 @@ searchInput?.addEventListener('input', () => {
   let searchToolMultiEngine = false;
   let searchToolPrivate = false;
   const SEARCH_TOOL_VISIBLE_COUNT = 5;
-  const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg>';
+  const SEARCH_TOOL_CHECK_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path transform="translate(-120 120) scale(1.25)" d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg>';
   const SEARCH_TOOL_DOT_SVG = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><rect x="400" y="-853" width="160" height="746" rx="80"/></svg>';
   const SEARCH_TOOL_ICON_SLOT = '<svg width="18" height="18" viewBox="0 -960 960 960" aria-hidden="true"></svg>';
   // 通用悬浮滚动条控制器：挂载于 wrapEl，联动 scrollEl 滚动与上下边界柔化
@@ -9220,8 +9243,19 @@ searchInput?.addEventListener('input', () => {
     return engineHome(getActiveSearchEngine());
   }
 
+  // 后台新标签页打开链接
+  function openInBackgroundTab(url) {
+    if (typeof chrome !== 'undefined' && chrome.tabs && typeof chrome.tabs.create === 'function') {
+      try {
+        chrome.tabs.create({ url, active: false });
+        return;
+      } catch (e) {}
+    }
+    window.open(url, '_blank', 'noopener');
+  }
+
   // 执行搜索逻辑；搜索与跳转使用本次选定的引擎，未选时取列表第一项
-  function doSearch(queryText = searchInput ? searchInput.value.trim() : '') {
+  function doSearch(queryText = searchInput ? searchInput.value.trim() : '', { background = false } = {}) {
     if (isMultiEngineEmpty()) {
       closeSearchToolMenu();
       closeSuggestions();
@@ -9241,11 +9275,16 @@ searchInput?.addEventListener('input', () => {
       }
       if (!Storage.get(EMPTY_SEARCH_HOME_NOTICED_KEY, false)) {
         pendingEmptySearchHomeUrl = engineHome(eng);
+        pendingEmptySearchHomeBackground = background;
         searchInput?.blur();
         modalEmptySearchHome?.classList.add('active');
         return;
       }
-      window.location.href = engineHome(eng);
+      if (background) {
+        openInBackgroundTab(engineHome(eng));
+      } else {
+        window.location.href = engineHome(eng);
+      }
       return;
     }
 
@@ -9257,18 +9296,12 @@ searchInput?.addEventListener('input', () => {
       const tpl = (engine && engine.url) || BUILTIN_ENGINES[0].url;
       return tpl.includes('%s') ? tpl.replace('%s', encoded) : tpl + encoded;
     };
+    if (background) {
+      engines.forEach(engine => openInBackgroundTab(buildSearchUrl(engine)));
+      return;
+    }
     const searchUrl = buildSearchUrl(eng);
-    engines.slice(1).forEach(extra => {
-      const extraUrl = buildSearchUrl(extra);
-      // 扩展环境用 chrome.tabs 创建后台标签页，避免浏览器弹窗拦截只放行第一个窗口
-      if (typeof chrome !== 'undefined' && chrome.tabs && typeof chrome.tabs.create === 'function') {
-        try {
-          chrome.tabs.create({ url: extraUrl, active: false });
-          return;
-        } catch (e) {}
-      }
-      window.open(extraUrl, '_blank', 'noopener');
-    });
+    engines.slice(1).forEach(extra => openInBackgroundTab(buildSearchUrl(extra)));
     window.location.href = searchUrl;
   }
 
