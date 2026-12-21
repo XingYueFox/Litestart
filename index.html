@@ -31,6 +31,7 @@
       --plain-quicklink-hover-bg: #f5f5f5;
       --search-box-hover-bg: #fbfbfb;   /* 搜索框悬停底色：比浮动层更弱 */
       --modal-bg: #ffffff;   /* ※ 深色下比卡片更暗一档，与上面几个不同值 */
+      --modal-card-bg: #f2f2f2;   /* 模态窗口内卡片底色 */
       --settings-panel-bg: #EEEEEE;   /* ※ 与 --btn-secondary-bg 同值（浅色 #EEEEEE / 深色不同） */
       --settings-card-bg: #ffffff;   /* ※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
       --settings-card-hover: #e5e5e5;
@@ -144,6 +145,7 @@
         --dropdown-drop-shadow: drop-shadow(0 0 11px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.22));
 
         --modal-bg: #242424;
+        --modal-card-bg: #383838;   /* 模态窗口内卡片底色 */
         --modal-border: #454545;
         --modal-mask: rgba(0, 0, 0, 0.65);
         --input-bg: #202020;
@@ -596,6 +598,10 @@
       padding: 0;
       overflow: hidden;
       box-sizing: border-box;
+    }
+
+    .modal-dialog .settings-card {
+      background-color: var(--modal-card-bg);
     }
 
     .settings-section-title {
@@ -1419,6 +1425,12 @@
       border-bottom-right-radius: 12px;
     }
 
+    /* 二级页内的点击执行/跳转行使用强调色文字 */
+    .settings-page .settings-nav-row,
+    .settings-page .settings-nav-row .setting-label-group {
+      color: var(--accent-foreground-rest);
+    }
+
     /* ===== MD3 预设色板 =====
        每个色块不是直接铺种子色（饱和原色很刺眼），
        而是按 M3 的做法用「 tonal 容器色 + 同色系圆点」表达：
@@ -1770,8 +1782,8 @@
       flex: 0 1 auto;
       min-height: 0;
       overflow-y: auto;
-      border-radius: 8px;
-      background-color: var(--input-rest-bg);
+      border-radius: 12px;
+      background-color: var(--modal-card-bg);
     }
 
     .engine-manager-list-scroll::-webkit-scrollbar {
@@ -1793,13 +1805,6 @@
 
     .engine-manager-add-card {
       flex: 0 0 auto;
-      border-radius: 8px;
-      background-color: var(--input-rest-bg);
-    }
-
-    .engine-manager-add-card > .settings-nav-row:first-child,
-    .engine-manager-add-card > .settings-nav-row:last-child {
-      border-radius: 8px;
     }
 
     .engine-list {
@@ -1807,7 +1812,7 @@
       display: flex;
       flex-direction: column;
       gap: 0;
-      border-radius: 8px;
+      border-radius: 12px;
       background-color: transparent;
       overflow: hidden;
     }
@@ -1849,7 +1854,7 @@
       z-index: 2;
       background-color: var(--settings-card-bg);
       box-shadow: var(--dropdown-shadow);
-      border-radius: 8px;
+      border-radius: 12px;
       cursor: grabbing;
       will-change: transform;
     }

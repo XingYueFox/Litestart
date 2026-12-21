@@ -3707,6 +3707,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--search-box-hover-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
       '--quicklink-glow': c('primary') + (dark ? '24' : '38'),
       '--modal-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
+      '--modal-card-bg': dark ? layer('surfaceContainerHighest', 'onSurface', 0.06) : c('surfaceContainerHigh'),
       '--settings-panel-bg': c(dark ? 'surfaceContainerLow' : 'surfaceContainerHigh'),
       '--settings-card-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--settings-card-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
