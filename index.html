@@ -92,17 +92,15 @@
       --shadow16: 0 0 2px rgba(0, 0, 0, 0.12), 0 0 16px rgba(0, 0, 0, 0.14);
       --dropdown-shadow: 0 0 12px rgba(0, 0, 0, 0.12);
       --dropdown-drop-shadow: drop-shadow(0 0 10px rgba(0, 0, 0, 0.12));
-      --search-box-shadow: 0 0 14px rgba(0, 0, 0, 0.04);
+      --search-box-shadow: 0 0 14px rgba(0, 0, 0, 0.18);
       /* 搜索框悬停光晕：浅色底用深色光 */
       --search-box-glow: rgba(0, 0, 0, 0.13);
       /* 快速链接悬停光晕：与搜索框同源配色 */
       --quicklink-glow: rgba(0, 0, 0, 0.13);
-      /* 快速链接胶囊：与搜索框同系阴影，半径略小 */
-      --quicklink-shadow: 0 0 8px rgba(0, 0, 0, 0.03);
+      /* 开启背景时的快速链接阴影 */
+      --quicklink-shadow: 0 0 8px rgba(0, 0, 0, 0.12);
       --search-box-shadow-active: 0 0 14px rgba(0, 0, 0, 0.10);
-      /* 增强可见性下的搜索框阴影：半径与常态一致，浓度更高 */
-      --search-box-shadow-enhanced: 0 0 14px rgba(0, 0, 0, 0.18);
-      /* 无背景时的搜索框阴影：纯色底上需要比壁纸场景更实一点 */
+      /* 无背景时的搜索框阴影 */
       --search-box-shadow-plain: 0 0 14px rgba(0, 0, 0, 0.09);
       --suggestions-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
       /* 搜索框悬停底色：浅色略深，深色略浅 */
@@ -194,12 +192,10 @@
         --suggestion-text-color: var(--neutral-foreground-rest);
         --suggestion-hover: #454545;
 
-        --search-box-shadow: 0 0 14px rgba(0, 0, 0, 0.09);
+        --search-box-shadow: 0 0 14px rgba(0, 0, 0, 0.34);
         --search-box-glow: rgba(255, 255, 255, 0.13);
         --quicklink-glow: rgba(255, 255, 255, 0.13);
-        --quicklink-shadow: 0 0 8px rgba(0, 0, 0, 0.07);
         --search-box-shadow-active: 0 0 14px rgba(0, 0, 0, 0.20);
-        --search-box-shadow-enhanced: 0 0 14px rgba(0, 0, 0, 0.34);
         --search-box-shadow-plain: 0 0 14px rgba(0, 0, 0, 0.18);
         --suggestions-shadow: 0 8px 22px rgba(0, 0, 0, 0.13);
     }
@@ -612,7 +608,7 @@
       margin: 2px 0 -4px;
     }
 
-    .settings-section-title:first-child {
+    .settings-content > .settings-section-title:first-child {
       margin-top: 0;
     }
 
@@ -991,23 +987,21 @@
     .switch {
       position: relative;
       display: inline-block;
-      /* 进度值：0 = 关闭，1 = 打开。手柄位移与拖拽都靠它 */
+      /* 进度值：0 = 关闭，1 = 打开（供拖拽脚本读取与实时写入） */
       --p: 0;
+      --switch-w: 32px;
       /* 手柄直径（字面量，供脚本读取） */
-      --thumb-w: 13px;
+      --thumb-w: 14px;
       /* 手柄在两端的位置，左右独立可调 */
       --thumb-start: 2px;   /* 关闭态：圆距左边缘 */
       --thumb-end: 2px;     /* 打开态：圆距右边缘（与左端对称） */
-      /* 手柄行程。100% 相对 .slider（铺满控件） */
-      --thumb-travel: calc(100% - var(--thumb-w) - var(--thumb-start) - var(--thumb-end));
-      width: 30px;
-      /* 17px 使垂直留白为整数 3px */
-      height: 17px;                /* 轨道与控件同高 */
+      /* 手柄行程 */
+      --thumb-travel: calc(var(--switch-w) - var(--thumb-w) - var(--thumb-start) - var(--thumb-end));
+      width: var(--switch-w);
+      height: 18px;                /* 轨道与控件同高 */
       border-radius: 999px;
       cursor: pointer;
-      transition: --p 0.2s ease, opacity 0.1s ease;
-      /* 兜底：不越出控件范围 */
-      overflow: hidden;
+      transition: opacity 0.1s ease;
     }
 
     .switch input {
@@ -1015,21 +1009,6 @@
       width: 0;
       height: 0;
     }
-
-    /* 注册为 <number> 以便过渡 */
-    @property --p {
-      syntax: '<number>';
-      inherits: true;
-      initial-value: 0;
-    }
-
-    /* 悬停缩放系数，注册为 <number> 以便过渡 */
-    @property --hover-factor {
-      syntax: '<number>';
-      inherits: false;
-      initial-value: 1;
-    }
-
 
     /* 轨道：铺满控件、全圆角胶囊，与控件同高 */
     .slider {
@@ -1050,31 +1029,26 @@
     .slider::before {
       content: "";
       position: absolute;
-      /* 垂直居中。top 为整数 3px，不受亚像素圆整影响 */
+      /* 垂直居中（top 为整数 2px） */
       top: calc((100% - var(--thumb-w)) / 2);
-      left: calc(var(--thumb-start) + var(--p) * var(--thumb-travel));
+      left: var(--thumb-start);
       width: var(--thumb-w);
       height: var(--thumb-w);
-      /* 基准缩放：0.625（关闭）→ 0.85（打开），再乘 --hover-factor */
-      --hover-factor: 1;
-      transform: scale(calc((0.625 + var(--p) * 0.225) * var(--hover-factor)));
-      /* 过渡悬停系数 */
-      transition: --hover-factor 0.2s ease, background-color 0.2s ease;
+      transform: translate3d(0, 0, 0) scale(0.625);
+      will-change: transform;
+      backface-visibility: hidden;
+      transition: transform 0.2s ease, color 0.2s ease;
       border-radius: 50%;
-      /* 关闭态手柄底色 */
-      background-color: var(--settings-text-secondary);
+      /* 关闭态手柄底色（经 currentColor 过渡） */
+      color: var(--settings-text-secondary);
+      background-color: currentColor;
       /* 不拦截指针：拖拽由 .slider 接收 */
       pointer-events: none;
     }
 
     /* 悬停时手柄缩放微调 */
     .switch:hover .slider::before {
-      --hover-factor: 1.25;
-    }
-
-    /* 打开态悬停：把 0.85 放回满尺寸，系数 = 1 / 0.85 */
-    .switch:has(input:checked):hover .slider::before {
-      --hover-factor: 1.1765;
+      transform: translate3d(0, 0, 0) scale(0.78125);
     }
 
     /* 按下及拖动时的整体透明度反馈 */
@@ -1101,7 +1075,21 @@
     }
 
     .switch:has(input:checked) .slider::before {
-      background-color: var(--switch-knob-bg);
+      color: var(--switch-knob-bg);
+      transform: translate3d(var(--thumb-travel), 0, 0) scale(0.85);
+    }
+
+    .switch:has(input:checked):hover .slider::before {
+      transform: translate3d(var(--thumb-travel), 0, 0) scale(1);
+    }
+
+    /* 拖动中由内联 --p 实时驱动位置与缩放 */
+    .switch.dragging .slider::before,
+    .switch.dragging:hover .slider::before,
+    .switch.dragging:has(input:checked) .slider::before,
+    .switch.dragging:has(input:checked):hover .slider::before {
+      transition: none;
+      transform: translate3d(calc(var(--p) * var(--thumb-travel)), 0, 0) scale(calc(0.78125 + var(--p) * 0.21875));
     }
 
     /* 通用分段滑块控件（主题模式 / 布局预设共用） */
@@ -1383,7 +1371,8 @@
       overflow: hidden;
     }
 
-    .settings-nav-row {
+    /* 操作行 */
+    .settings-action-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1406,28 +1395,29 @@
     }
 
     /* 整行悬停底色：负外边距让底色铺满卡片宽度 */
-    .settings-nav-row:hover {
+    .settings-action-row:hover {
       background-color: var(--neutral-fill-rest);
     }
 
-    .settings-nav-row:active {
+    .settings-action-row:active {
       background-color: var(--neutral-fill-rest-active);
     }
 
     /* 与 .settings-card 的 12px 圆角贴合，避免 :focus-visible 直角外框被卡片裁切 */
-    .settings-card > .settings-nav-row:first-child {
+    .settings-card > .settings-action-row:first-child {
       border-top-left-radius: 12px;
       border-top-right-radius: 12px;
     }
 
-    .settings-card > .settings-nav-row:last-child {
+    .settings-card > .settings-action-row:last-child,
+    .settings-card > #wallpaper-file-row:last-child > .settings-action-row {
       border-bottom-left-radius: 12px;
       border-bottom-right-radius: 12px;
     }
 
-    /* 二级页内的点击执行/跳转行使用强调色文字 */
-    .settings-page .settings-nav-row,
-    .settings-page .settings-nav-row .setting-label-group {
+    /* 二级页内的操作行使用强调色文字 */
+    .settings-page .settings-action-row,
+    .settings-page .settings-action-row .setting-label-group {
       color: var(--accent-foreground-rest);
     }
 
@@ -2492,18 +2482,7 @@
       box-shadow: var(--quicklink-shadow);
     }
 
-    /* 增强可见性下壁纸更复杂，阴影加深一档 */
-    body.bg-enabled[data-enhanced-visibility="true"] .quicklink-item {
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.12);
-    }
-
-    /* 开启背景与增强可见性时搜索框阴影 */
-    body.bg-enabled[data-enhanced-visibility="true"] #fakebox {
-      box-shadow: var(--search-box-shadow-enhanced);
-    }
-
-
-    /* 无背景时纯色底上需要更实的阴影；选中态由上方规则覆盖 */
+    /* 无背景时的搜索框阴影；选中态由上方规则覆盖 */
     body:not(.bg-enabled) #fakebox {
       box-shadow: var(--search-box-shadow-plain);
     }
@@ -3464,29 +3443,6 @@
       background-color: var(--btn-neutral-hover);
     }
 
-    /* 卡片内满宽次级按钮（编辑自定义搜索引擎 / 选择文件 / 编辑自定义链接） */
-    .btn-card {
-      height: 36px;
-      padding: 0 12px;
-      gap: 6px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 400;
-      border: 1px solid transparent;
-      background-color: var(--btn-secondary-bg);
-      color: var(--settings-text-primary);
-    }
-
-    .btn-card:hover {
-      background-color: var(--btn-secondary-hover);
-    }
-
-    .settings-card > .btn-card {
-      display: flex;
-      width: calc(100% - 24px);
-      margin: 6px 12px;
-    }
-
     .btn-danger {
       background-color: transparent;
       color: var(--btn-danger-color);
@@ -4113,7 +4069,7 @@
             <div class="settings-content">
               <!-- 界面设置 -->
               <div class="settings-card">
-                <button id="btn-open-layout-modal" class="settings-nav-row" type="button">
+                <button id="btn-open-layout-modal" class="settings-action-row" type="button">
                   <span class="setting-label-group">
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160q-33 0-56.5-23.5T80-240Zm720-280v-200H160v200h640ZM400-240h400v-200H400v200Zm-240 0h160v-200H160v200Z"/></svg>
                     <span data-i18n="editLayout">布局</span>
@@ -4121,7 +4077,7 @@
                   <svg class="settings-nav-chevron" width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z"/></svg>
                 </button>
 
-                <button id="btn-open-bg-modal" class="settings-nav-row" type="button">
+                <button id="btn-open-bg-modal" class="settings-action-row" type="button">
                   <span class="setting-label-group">
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0 0v-560 560Zm80-80h400q12 0 18-11t-2-21L586-459q-6-8-16-8t-16 8L450-320l-74-99q-6-8-16-8t-16 8l-80 107q-8 10-2 21t18 11Z"/></svg>
                     <span data-i18n="background">背景</span>
@@ -4129,7 +4085,7 @@
                   <svg class="settings-nav-chevron" width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z"/></svg>
                 </button>
 
-                <button id="btn-open-color-modal" class="settings-nav-row" type="button">
+                <button id="btn-open-color-modal" class="settings-action-row" type="button">
                   <span class="setting-label-group">
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z"/></svg>
                     <span data-i18n="color">颜色</span>
@@ -4140,7 +4096,7 @@
 
               <!-- 搜索设置入口 -->
               <div class="settings-card">
-                <button id="btn-open-search-modal" class="settings-nav-row" type="button">
+                <button id="btn-open-search-modal" class="settings-action-row" type="button">
                   <span class="setting-label-group">
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M796-148 568-376q-12-13-25.5-26.5T516-428q38-24 61-64t23-88q0-75-52.5-127.5T420-760q-75 0-127.5 52.5T240-580q0 6 .5 11.5T242-557q-18 2-39.5 8T164-535q-2-11-3-22t-1-23q0-109 75.5-184.5T420-840q109 0 184.5 75.5T680-580q0 43-13.5 81.5T629-428l223 224q11 11 11.5 27.5T852-148q-11 11-28 11t-28-11Zm-516-52q33 0 56.5-23.5T360-280q0-33-23.5-56.5T280-360q-33 0-56.5 23.5T200-280q0 33 23.5 56.5T280-200Zm-96 36-29 9q-13 4-25.5-1T110-172l-8-14q-7-12-5-26t13-23l22-19q-2-13-2-26t2-26l-22-19q-11-9-13-22.5t5-25.5l9-15q7-11 19-16t25-1l29 9q11-8 21.5-13.5T228-420l6-29q3-14 13.5-22.5T272-480h16q14 0 24.5 9t13.5 23l6 28q12 5 22.5 10.5T376-396l29-9q13-4 25.5 1t19.5 16l8 14q7 12 5 26t-13 23l-22 19q2 13 2 26t-2 26l22 19q11 9 13 22.5t-5 25.5l-9 15q-7 11-19 16t-25 1l-29-9q-11 8-21.5 13.5T332-140l6 29q3 14-13.5 22.5T288-80h-16q-14 0-24.5-9T234-112l-6-28q-12-5-22.5-10.5T184-164Z"/></svg>
                     <span data-i18n="searchSettings">搜索设置</span>
@@ -4151,7 +4107,7 @@
 
               <!-- 其他设置与关于 -->
               <div class="settings-card">
-                <button id="btn-open-other-modal" class="settings-nav-row" type="button">
+                <button id="btn-open-other-modal" class="settings-action-row" type="button">
                   <span class="setting-label-group">
                     <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
                     <span data-i18n="otherSettings">其他设置</span>
@@ -4159,7 +4115,7 @@
                   <svg class="settings-nav-chevron" width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z"/></svg>
                 </button>
 
-                <button type="button" class="settings-nav-row" id="btn-about">
+                <button type="button" class="settings-action-row" id="btn-about">
                   <span class="setting-label-group">
                     <svg width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
                     <span data-i18n="aboutTitle">关于 Litestart</span>
@@ -4184,7 +4140,7 @@
                     <div class="setting-label-group" data-i18n="enableBackground">启用背景</div>
                     <div class="switch-container">
                       <label class="switch">
-                        <input type="checkbox" id="toggle-bg-master">
+                        <input type="checkbox" id="toggle-bg-master" checked>
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -4194,7 +4150,7 @@
                 <!-- 壁纸卡片：预览 + 来源下拉 -->
                 <div class="settings-card" id="wallpaper-source-card">
                   <div class="wallpaper-preview-box" id="wallpaper-preview-container">
-                    <img src="img/background.webp" alt="默认背景预览" style="width:100%;height:100%;object-fit:cover;">
+                    <img src="img/wallpaper_l.webp" alt="默认背景预览" style="width:100%;height:100%;object-fit:cover;">
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
                   <div class="setting-row">
@@ -4216,14 +4172,19 @@
                   </div>
                   <input type="file" id="input-wallpaper-file" class="file-input-hidden" accept="image/*,video/*">
                   <!-- 「本地文件」显示选择文件；「自定义在线链接」显示编辑链接；恢复默认由下拉选「默认」完成 -->
-                  <div id="wallpaper-file-row" class="panel-collapsible" hidden style="display: flex; gap: 8px; margin: 6px 0 12px; padding: 0 12px;">
-                    <button type="button" class="btn btn-card" id="btn-upload-wallpaper" style="flex: 1;" data-i18n="uploadFile">选择文件</button>
-                    <button type="button" class="btn btn-card" id="btn-edit-online-wallpaper" style="flex: 1; display: none;" data-i18n="editCustomLink">编辑自定义链接</button>
+                  <div id="wallpaper-file-row" class="panel-collapsible" hidden>
+                    <button type="button" class="settings-action-row" id="btn-upload-wallpaper">
+                      <span class="setting-label-group" data-i18n="uploadFile">选择文件</span>
+                    </button>
+                    <button type="button" class="settings-action-row" id="btn-edit-online-wallpaper" style="display: none;">
+                      <span class="setting-label-group" data-i18n="editCustomLink">编辑自定义链接</span>
+                    </button>
                   </div>
                 </div>
 
                 <!-- 以下设置依赖背景开启：关闭时整体置灰且不可交互 -->
                 <div id="bg-dependent-settings">
+                  <div class="settings-section-title" data-i18n="bgOtherOptions">其他选项</div>
                   <!-- 第一组：元素可见性（增强元素可见性 + 衬底模糊） -->
                   <div class="settings-card">
                     <div class="setting-row">
@@ -4459,13 +4420,25 @@
                   </div>
                 </div>
 
-                <!-- 动态颜色开关：开启时从壁纸取色 -->
+                <!-- 自适应主题色与自适应图标色 -->
                 <div class="settings-card">
                   <div class="setting-row">
-                    <div class="setting-label-group" data-i18n="mdColor">自适应颜色</div>
+                    <div class="setting-label-group" data-i18n="mdColor">自适应主题色</div>
                     <div class="switch-container">
                       <label class="switch">
-                        <input type="checkbox" id="toggle-md-dynamic">
+                        <input type="checkbox" id="toggle-md-dynamic" checked>
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-label-group">
+                      <span data-i18n="themeIcons">自适应图标色</span>
+                      <span class="setting-tag" data-i18n="experimentalTag">实验性</span>
+                    </div>
+                    <div class="switch-container">
+                      <label class="switch">
+                        <input type="checkbox" id="toggle-theme-icons">
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -4488,22 +4461,6 @@
                       <svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
                       <span class="theme-option-label"><span class="marquee-inner" data-i18n="themeDark">深色</span></span>
                     </button>
-                  </div>
-                </div>
-
-                <!-- 自适应图标：快速链接位图图标跟随主题色 -->
-                <div class="settings-card">
-                  <div class="setting-row">
-                    <div class="setting-label-group">
-                      <span data-i18n="themeIcons">自适应图标</span>
-                      <span class="setting-tag" data-i18n="experimentalTag">实验性</span>
-                    </div>
-                    <div class="switch-container">
-                      <label class="switch">
-                        <input type="checkbox" id="toggle-theme-icons">
-                        <span class="slider"></span>
-                      </label>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -4546,15 +4503,15 @@
                 <div class="settings-section-title" data-i18n="backupRestoreSection">备份与恢复</div>
                 <div class="settings-card">
                   <!-- 配置备份与恢复 -->
-                  <button type="button" class="settings-nav-row" id="btn-manage-profiles">
+                  <button type="button" class="settings-action-row" id="btn-manage-profiles">
                     <span class="setting-label-group" data-i18n="manageProfiles">配置备份与恢复</span>
                   </button>
                   <!-- 重置首次提示 -->
-                  <button type="button" class="settings-nav-row" id="btn-reset-guides">
+                  <button type="button" class="settings-action-row" id="btn-reset-guides">
                     <span class="setting-label-group" data-i18n="resetGuidesAction">重置首次提示</span>
                   </button>
                   <!-- 重置 -->
-                  <button type="button" class="settings-nav-row" id="btn-reset-settings">
+                  <button type="button" class="settings-action-row" id="btn-reset-settings">
                     <span class="setting-label-group" data-i18n="resetAction">重置</span>
                   </button>
                 </div>
@@ -4584,10 +4541,11 @@
                       </div>
                     </div>
                   </div>
-                  <button id="btn-edit-engines" class="settings-nav-row" type="button">
+                  <button id="btn-edit-engines" class="settings-action-row" type="button">
                     <span class="setting-label-group" data-i18n="editEnginesTitle">管理搜索引擎</span>
                   </button>
                 </div>
+                <div class="settings-section-title" data-i18n="searchOptionsSection">搜索选项</div>
                 <!-- 搜索历史记录开关 -->
                 <div class="settings-card">
                   <div class="setting-row">
@@ -4605,11 +4563,11 @@
                   <div class="setting-row setting-row-with-desc">
                     <div class="setting-label-stack">
                       <div class="setting-label-group" data-i18n="searchTools">搜索工具</div>
-                      <div class="setting-desc" data-i18n="searchToolsDesc">开启后可通过搜索框左侧的加号选择本次搜索使用的搜索引擎。</div>
+                      <div class="setting-desc" data-i18n="searchToolsDesc">可通过搜索框左侧的加号选择本次搜索使用的搜索引擎。</div>
                     </div>
                     <div class="switch-container">
                       <label class="switch">
-                        <input type="checkbox" id="toggle-search-tools">
+                        <input type="checkbox" id="toggle-search-tools" checked>
                         <span class="slider"></span>
                       </label>
                     </div>
@@ -4824,7 +4782,7 @@
             <div id="engine-list" class="engine-list"></div>
           </div>
           <div class="settings-card engine-manager-add-card">
-            <button id="btn-add-engine" class="settings-nav-row" type="button">
+            <button id="btn-add-engine" class="settings-action-row" type="button">
               <span class="setting-label-group">
                 <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
                 <span data-i18n="addSearchEngine">添加搜索引擎</span>
