@@ -1465,6 +1465,14 @@
       color: var(--action-text-color);
     }
 
+    /* 重置与配置备份与恢复行保持中性文字 */
+    #btn-reset-settings,
+    #btn-reset-settings .setting-label-group,
+    #btn-manage-profiles,
+    #btn-manage-profiles .setting-label-group {
+      color: var(--settings-text-primary);
+    }
+
     /* ===== MD3 预设色板 =====
        每个色块不是直接铺种子色（饱和原色很刺眼），
        而是按 M3 的做法用「 tonal 容器色 + 同色系圆点」表达：
@@ -4775,13 +4783,13 @@
                   <button type="button" class="settings-action-row" id="btn-manage-profiles">
                     <span class="setting-label-group" data-i18n="manageProfiles">配置备份与恢复</span>
                   </button>
-                  <!-- 重置首次提示 -->
-                  <button type="button" class="settings-action-row" id="btn-reset-guides">
-                    <span class="setting-label-group" data-i18n="resetGuidesAction">重置首次提示</span>
-                  </button>
                   <!-- 重置 -->
                   <button type="button" class="settings-action-row" id="btn-reset-settings">
                     <span class="setting-label-group" data-i18n="resetAction">重置</span>
+                  </button>
+                  <!-- 重置引导 -->
+                  <button type="button" class="settings-action-row" id="btn-reset-guides">
+                    <span class="setting-label-group" data-i18n="resetGuidesAction">重置引导</span>
                   </button>
                 </div>
               </div>
@@ -5196,12 +5204,12 @@
     <input type="file" id="file-input-restore" accept=".json,application/json" style="display: none;">
 
 
-    <!-- 重置首次提示确认弹窗 -->
+    <!-- 重置引导确认弹窗 -->
     <div id="modal-reset-guides-confirm" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-guides-title">
       <div class="modal-dialog">
-        <div class="modal-header" id="reset-guides-title" data-i18n="resetGuidesAction">重置首次提示</div>
+        <div class="modal-header" id="reset-guides-title" data-i18n="resetGuidesAction">重置引导</div>
         <div class="modal-text">
-          <p style="margin: 0;" data-i18n="resetGuidesDesc">此操作将会重置所有首次提示，使其重新显示一次。</p>
+          <p style="margin: 0;" data-i18n="resetGuidesDesc">此操作将会重置所有引导，使其重新显示一次。</p>
         </div>
         <div class="modal-footer">
           <div class="modal-footer-right">

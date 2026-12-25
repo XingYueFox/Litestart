@@ -221,9 +221,9 @@ const i18nData = {
     emptySearchHomeNoticeDesc: '您刚刚在空白搜索框时按下了回车。此操作将会访问当前搜索引擎的主页。<br>您可以在 设置 &gt; 搜索设置 中关闭此功能。',
     confirmOk: '确定',
     manageProfiles: '配置备份与恢复',
-    resetGuidesAction: '重置首次提示',
-    resetGuidesDesc: '此操作将会重置所有首次提示，使其重新显示一次。',
-    resetGuidesDone: '已重置首次提示',
+    resetGuidesAction: '重置引导',
+    resetGuidesDesc: '此操作将会重置所有引导，使其重新显示一次。',
+    resetGuidesDone: '已重置引导',
     resetAction: '重置',
 
     // 配置备份与恢复弹窗
@@ -452,9 +452,9 @@ const i18nData = {
     emptySearchHomeNoticeDesc: '您剛剛在空白搜尋框時按下了 Enter。此操作將會造訪目前搜尋引擎的主頁。<br>您可以在 設定 &gt; 搜尋設定 中關閉此功能。',
     confirmOk: '確定',
     manageProfiles: '設定備份與還原',
-    resetGuidesAction: '重設首次提示',
-    resetGuidesDesc: '此操作將會重設所有首次提示，使其重新顯示一次。',
-    resetGuidesDone: '已重設首次提示',
+    resetGuidesAction: '重設引導',
+    resetGuidesDesc: '此操作將會重設所有引導，使其重新顯示一次。',
+    resetGuidesDone: '已重設引導',
     resetAction: '重設',
     manageProfilesTitle: '設定備份與還原',
     selectOperation: '選擇要執行的操作',
@@ -671,9 +671,9 @@ const i18nData = {
     emptySearchHomeNoticeDesc: 'You just pressed Enter in an empty search box. This will open the current search engine\'s homepage.<br>You can turn this off in Settings &gt; Search settings.',
     confirmOk: 'OK',
     manageProfiles: 'Backup & Restore',
-    resetGuidesAction: 'Reset first-time prompts',
-    resetGuidesDesc: 'This will reset all first-time prompts so they appear again once.',
-    resetGuidesDone: 'First-time prompts reset',
+    resetGuidesAction: 'Reset guides',
+    resetGuidesDesc: 'This will reset all guides so they appear again once.',
+    resetGuidesDone: 'Guides reset',
     resetAction: 'Reset',
     manageProfilesTitle: 'Backup & Restore',
     selectOperation: 'Select an action',
@@ -890,9 +890,9 @@ const i18nData = {
     emptySearchHomeNoticeDesc: '空の検索ボックスで Enter キーが押されました。この操作により、現在の検索エンジンのホームページが開きます。<br>この機能は「設定 &gt; 検索設定」からオフにできます。',
     confirmOk: 'OK',
     manageProfiles: 'バックアップと復元',
-    resetGuidesAction: '初回ヒントをリセット',
-    resetGuidesDesc: 'この操作により、すべての初回ヒント表示がリセットされ、もう一度表示されるようになります。',
-    resetGuidesDone: '初回ヒントをリセットしました',
+    resetGuidesAction: 'ガイドをリセット',
+    resetGuidesDesc: 'この操作により、すべてのガイドがリセットされ、もう一度表示されるようになります。',
+    resetGuidesDone: 'ガイドをリセットしました',
     resetAction: 'リセット',
     manageProfilesTitle: 'バックアップと復元',
     selectOperation: '実行する操作を選択',
@@ -1108,9 +1108,9 @@ const i18nData = {
     emptySearchHomeNoticeDesc: 'Вы нажали Enter в пустой поисковой строке. Это действие откроет главную страницу текущей поисковой системы.<br>Эту функцию можно отключить в разделе «Настройки &gt; Настройки поиска».',
     confirmOk: 'ОК',
     manageProfiles: 'Резервное копирование и восстановление',
-    resetGuidesAction: 'Сбросить первые подсказки',
-    resetGuidesDesc: 'Это действие сбросит все первые подсказки, чтобы они снова показались один раз.',
-    resetGuidesDone: 'Первые подсказки сброшены',
+    resetGuidesAction: 'Сбросить подсказки',
+    resetGuidesDesc: 'Это действие сбросит все подсказки, чтобы они снова показались один раз.',
+    resetGuidesDone: 'Подсказки сброшены',
     resetAction: 'Сброс',
     manageProfilesTitle: 'Резервное копирование и восстановление',
     selectOperation: 'Выберите действие',
@@ -5374,7 +5374,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   const btnResetGuidesCancel = document.getElementById('btn-reset-guides-cancel');
   const btnResetGuidesConfirm = document.getElementById('btn-reset-guides-confirm');
 
-  // 重置首次提示入口：关闭面板并弹出确认窗口
+  // 重置引导入口：关闭面板并弹出确认窗口
   document.getElementById('btn-reset-guides')?.addEventListener('click', () => {
     popoverSettings?.classList.remove('active');
     modalResetGuidesConfirm?.classList.add('active');
