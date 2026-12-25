@@ -524,7 +524,7 @@
       background-color: var(--settings-panel-bg);
       /* 纯平风格：去掉描边，层次由 .popover-panel 的 box-shadow 承担 */
       border: 1px solid transparent;
-      border-radius: 16px;
+      border-radius: 14px;
       max-height: 85vh;
       overflow-y: auto;
 
@@ -601,7 +601,7 @@
     .settings-card {
       background-color: var(--settings-card-bg);
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 0;
       overflow: hidden;
       box-sizing: border-box;
@@ -2981,7 +2981,7 @@
       color: var(--settings-text-primary);
       /* 显式取全局字体：本菜单挂在 <body> 下，而全局字体只设在 ntp-shell 上，inherit 拿不到 */
       font-family: var(--font-family);
-      font-size: 13px;
+      font-size: 14px;
       text-align: left;
       white-space: nowrap;
       cursor: pointer;
@@ -3037,6 +3037,35 @@
 
     .menu-group-fixed {
       flex-shrink: 0;
+    }
+
+    /* 搜索工具菜单 */
+    .context-menu.menu-grouped.search-tool-menu {
+      gap: 0;
+      border-radius: 12px;
+      background-color: var(--fill-popup-color);
+      box-shadow: var(--dropdown-shadow);
+      overflow: hidden;
+    }
+
+    .context-menu.menu-grouped.search-tool-menu .menu-group {
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    .context-menu.menu-grouped.search-tool-menu .menu-group-fixed {
+      position: relative;
+    }
+
+    .context-menu.menu-grouped.search-tool-menu .menu-group-fixed::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 6px;
+      right: 6px;
+      height: 1px;
+      background-color: var(--settings-card-border);
     }
 
     .menu-group-scroll-wrap {
@@ -3285,7 +3314,7 @@
       background-color: var(--modal-bg);
       /* 纯平风格：无描边，层次由 box-shadow: var(--shadow16) 承担 */
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
       width: 420px;
       max-width: 90vw;
       padding: 20px 20px 0;
@@ -3498,7 +3527,7 @@
 
     .btn {
       box-sizing: border-box;
-      height: 36px;
+      height: 32px;
       padding: 1px 24px 0;
       border-radius: 8px;
       font-size: 14px;
@@ -3513,7 +3542,7 @@
 
     .modal-footer .btn,
     .about-footer .btn {
-      border-radius: 10px;
+      border-radius: 8px;
     }
 
     .btn:active {
