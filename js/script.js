@@ -7785,9 +7785,25 @@ function onDrop(e) {
     return name;
   }
 
-  // 下载壁纸图像：fetch 转 blob 以指定文件名保存；跨域等导致 fetch 失败时退回新标签页另存
+  // 下载壁纸图像：扩展环境用下载接口保存远程图片；网页环境 fetch 转 blob 保存，跨域失败时退回直链
   async function downloadWallpaperImage() {
     const url = customWallpaperData ? customWallpaperData.url : getDefaultWallpaperUrl();
+    const isExtensionEnv = typeof chrome !== 'undefined' && Boolean(chrome.runtime && chrome.runtime.id);
+    if (isExtensionEnv && chrome.downloads && typeof chrome.downloads.download === 'function') {
+      const filename = wallpaperFilename(url, 'image/jpeg');
+      try {
+        await new Promise((resolve, reject) => {
+          chrome.downloads.download({ url, filename }, (id) => {
+            const err = chrome.runtime.lastError;
+            if (err || id === undefined) reject(new Error(err ? err.message : 'download failed'));
+            else resolve(id);
+          });
+        });
+        return;
+      } catch (e) {
+        console.warn('下载背景图像失败:', e);
+      }
+    }
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error('HTTP ' + res.status);
