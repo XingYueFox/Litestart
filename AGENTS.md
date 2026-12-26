@@ -11,7 +11,7 @@
 | 位置 | 存放内容 |
 | --- | --- |
 | 根目录 | `index.html`、`manifest.json`、`README.md`、`LICENSE`、`NOTICE`、`AGENTS.md` |
-| `js/` | 全部脚本：`early.js`（首帧前置）、`script.js`（主逻辑）、`background.js`（搜索联想代理 Service Worker）、`mcu.js`（Material Color Utilities，第三方，不改） |
+| `js/` | 全部脚本：`early.js`（首帧前置）、`i18n.js`（六语种字典）、`preset-icons.js`（预置图标数据）、`core.js` / `engines.js` / `media.js` / `custom-select.js`（基础模块）、`app-*.js`（按功能划分的页面逻辑：设置、主题、壁纸、备份与布局、快速链接、弹窗与联想、搜索工具）、`background.js`（搜索联想代理 Service Worker）、`mcu.js`（Material Color Utilities，第三方，不改） |
 | `img/` | 图标、壁纸、界面图片 |
 | `_locales/` | 多语言文案 |
 | `docs/` | 文档与信息文件：`README_EN.md`、`legal/`（隐私政策及历史许可证）、`pics/`（截图）、`get/`（商店下载图） |
@@ -68,7 +68,7 @@
 
 界面所有会被动态取色影响的颜色都定义为变量，浅色/深色各一套。写样式时只用 `var(--x)`，不要内联色值。
 
-**② 动态取色映射**（`js/script.js` 的 `mdBuildVarText`）
+**② 动态取色映射**（`js/app-theme.js` 的 `mdBuildVarText`）
 
 开启动态取色后，上述变量由该函数按 Material 3 角色重新赋值。**新增颜色变量时必须同步在此映射**，否则开启取色后该处颜色不跟随。
 
@@ -163,11 +163,11 @@
 
 | 位置 | 说明 |
 | --- | --- |
-| `js/script.js` 的 `APP_VERSION` | 一处 |
-| `js/script.js` 五语种 `litever` / `liteverDate` | 版本与更新日期分两项，日期取发布当天 |
+| `js/core.js` 的 `APP_VERSION` | 一处 |
+| `js/i18n.js` 六语种 `litever` / `liteverDate` | 版本与更新日期分两项，日期取发布当天 |
 | `index.html` 关于弹窗版本行 | 与 `litever` / `liteverDate` 同格式 |
 
 替换时注意：
 
-- `index.html` 与 `js/script.js` 的 Logo `<path>` 数据里含形如 `1.8.1`、`1.8.2` 的绘图坐标，不能按版本号替换
+- `index.html` 与 `js/core.js` 的 Logo `<path>` 数据里含形如 `1.8.1`、`1.8.2` 的绘图坐标，不能按版本号替换
 - 逐文件断言出现次数后再替换，避免误伤
