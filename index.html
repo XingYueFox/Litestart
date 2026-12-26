@@ -349,7 +349,7 @@
 
     body.bg-enabled[data-enhanced-visibility="true"] .header-button {
       background-color: var(--enhanced-visibility-bg);
-      border-radius: 8px;
+      border-radius: 10px;
       transition: background-color 0.08s ease, transform 0.12s ease, opacity 0.15s ease;
     }
 
@@ -365,7 +365,7 @@
 
     body.bg-enabled[data-enhanced-visibility="true"] #time-display {
       background-color: var(--enhanced-visibility-bg);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 4px 10px;
       transition: background-color 0.08s ease;
     }
@@ -1320,7 +1320,7 @@
       box-sizing: border-box;
       border-radius: 4px;
       background-color: var(--settings-thumb-bg);
-      border: 1px solid var(--settings-thumb-border);
+      border: none;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -2271,9 +2271,16 @@
     }
 
     .google-logo-img, .baidu-logo-img {
-      height: 90px;
       max-width: 400px;
       object-fit: contain;
+    }
+
+    .google-logo-img {
+      height: 108px;
+    }
+
+    .baidu-logo-img {
+      height: 90px;
     }
 
     /* 内置引擎 Logo 分深浅两套，跟随 <html data-theme> */
@@ -3940,7 +3947,7 @@
       justify-content: center;
       width: 32px;
       height: 32px;
-      border-radius: 4px;
+      border-radius: 10px;
       /* 图标已居中，用负外边距压缩与标题的视觉间距 */
       margin-right: -4px;
       color: var(--settings-text-secondary);
