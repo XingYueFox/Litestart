@@ -24,12 +24,15 @@
   // 1) 按系统主题设置标签页图标（深色用 icon_d，浅色用 icon_l）
   try {
     var isDark = matchMedia('(prefers-color-scheme: dark)').matches;
-    var link = document.createElement('link');
-    link.rel = 'icon';
-    link.id = 'favicon';
-    link.type = 'image/svg+xml';
+    var link = document.getElementById('favicon');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      link.id = 'favicon';
+      link.type = 'image/svg+xml';
+      document.head.appendChild(link);
+    }
     link.href = (isDark ? 'img/icon_d.svg' : 'img/icon_l.svg') + '?r=' + Math.random();
-    document.head.appendChild(link);
   } catch (e) {
     /* 图标设置失败不应影响页面 */
   }

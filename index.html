@@ -9,10 +9,28 @@
     <!-- Material Design 3 配色引擎（material-color-utilities，IIFE 打包，暴露全局 MCU） -->
     <script src="js/mcu.js"></script>
     <title data-i18n="pageTitle">新标签页</title>
-    <meta name="description" content="可定制的浏览器类原生起始页-简洁无需多言" />
+    <link rel="icon" id="favicon" type="image/svg+xml" href="img/icon_l.svg" />
+    <meta name="description" content="轻一点，快一点，简单点。Litestart 就好。" />
+    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d1d1d" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://litestart.xingyuefox.com/" />
+    <!-- Open Graph 分享信息 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Litestart" />
+    <meta property="og:title" content="Litestart" />
+    <meta property="og:description" content="可定制的浏览器类原生起始页-简洁无需多言" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://litestart.xingyuefox.com/img/icon.png" />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="Litestart 图标" />
+    <meta property="og:url" content="https://litestart.xingyuefox.com/" />
+    <meta name="twitter:card" content="summary" />
     <style>
     /* 配色系统与全局 CSS 变量 */
     :root {
+      /* 原生控件配色 */
+      color-scheme: light;
       /* ===== 字体与尺寸 ===== */
       --font-family: 'Segoe UI', Segoe UI Midlevel, Segoe WP, Arial, sans-serif;
       --header-height: 50px;
@@ -117,6 +135,7 @@
 
     /* 暗色主题颜色库（由 <html data-theme> 驱动，见设置里的「主题模式」） */
     :root[data-theme="dark"] {
+        color-scheme: dark;
         --fill-color: #1d1d1d;
         --fill-popup-color: #2b2b2b;
         --neutral-layer-floating: #2b2b2b;

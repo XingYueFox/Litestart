@@ -39,6 +39,7 @@ function getSavedLang() {
 const i18nData = {
   'zh-CN': {
     pageTitle: '新标签页',
+    metaDescription: '轻一点，快一点，简单点。Litestart 就好。',
     settingsTitle: '设置',
     close: '关闭',
     back: '返回',
@@ -273,6 +274,7 @@ const i18nData = {
   },
   'zh-TW': {
     pageTitle: '新分頁',
+    metaDescription: '輕一點，快一點，簡單點。有 Litestart，就好。',
     settingsTitle: '設定',
     close: '關閉',
     back: '返回',
@@ -492,6 +494,7 @@ const i18nData = {
  },
   'en': {
     pageTitle: 'New Tab',
+    metaDescription: 'Light. Fast. Simple. Litestart.',
     settingsTitle: 'Settings',
     close: 'Close',
     back: 'Back',
@@ -711,6 +714,7 @@ const i18nData = {
   },
   'ja': {
     pageTitle: '新しいタブ',
+    metaDescription: '軽やかで、速い、シンプルで。Litestart なら。',
     settingsTitle: '設定',
     close: '閉じる',
     back: '戻る',
@@ -930,6 +934,7 @@ const i18nData = {
   },
   'ru': {
     pageTitle: 'Новая вкладка',
+    metaDescription: 'Легче. Быстрее. Проще. Litestart — и всё.',
     settingsTitle: 'Настройки',
     close: 'Закрыть',
     back: 'Назад',
@@ -1174,6 +1179,11 @@ function applyLanguage(langConfig) {
   window._i18nDict = dict; // 暴露翻译表给外部作用域使用
 
   document.documentElement.lang = langCode.startsWith('zh') ? (langCode === 'zh-TW' ? 'zh-TW' : 'zh-CN') : langCode;
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && dict.metaDescription) {
+    metaDesc.setAttribute('content', dict.metaDescription);
+  }
 
   // 1.替换 innerText（新增diff，内容一致时跳过重排）
   document.querySelectorAll('[data-i18n]').forEach(el => {
