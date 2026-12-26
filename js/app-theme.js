@@ -640,11 +640,10 @@ function applyTheme() {
   // 选中项会加粗，文字宽度随之变化，重新量一次
   syncOverflowScroll(popoverSettings);
 
-  // 明暗切换后色板的 tonal 底色要跟着换一套（renderMdSwatches 定义在下方，
-  // 用 typeof 兜住首次调用的时序）
-  if (typeof renderMdSwatches === 'function') renderMdSwatches();
+  // 明暗切换后重新渲染色板的 tonal 底色
+  renderMdSwatches();
   // 配色变量按当前主题生成，切主题后需要按新主题重建一次
-  if (typeof applyMdColor === 'function') applyMdColor();
+  applyMdColor();
 
   // 切换明暗主题时，默认壁纸同步切换为浅/深色版本
   try {
@@ -722,7 +721,7 @@ btnSettings?.addEventListener('click', (e) => {
     updateSettingsScrollbar();
     revealSettingsScrollbar();
   }
-  if (typeof syncQuicklinksLanguage === 'function') syncQuicklinksLanguage();
+  syncQuicklinksLanguage();
 });
 
 document.addEventListener('click', (e) => {

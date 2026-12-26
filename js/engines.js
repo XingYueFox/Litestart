@@ -118,14 +118,10 @@ function renderSearchEngineSelect() {
     select.appendChild(opt);
   });
   select.value = curId;
-  if (typeof discardCustomSelectDropdown === 'function') {
-    discardCustomSelectDropdown('select-search-engine');
-  }
-  if (typeof refreshCustomSelects === 'function') {
-    refreshCustomSelects();
-  }
+  discardCustomSelectDropdown('select-search-engine');
+  refreshCustomSelects();
   const display = document.querySelector('.custom-select-display[data-for="select-search-engine"]');
-  if (display && typeof syncOverflowScroll === 'function') {
+  if (display) {
     syncOverflowScroll(display);
   }
 }
@@ -134,10 +130,10 @@ function renderSearchEngineSelect() {
 function engineName(engine) {
   if (!engine) return 'Bing';
   if (engine.builtin) {
-    const dict = (typeof currentDict === 'function') ? currentDict() : (window._i18nDict || {});
+    const dict = currentDict();
     return (dict && dict[engine.i18nKey]) || engine.name || engine.i18nKey || 'Bing';
   }
-  return (typeof decodeInput === 'function' ? decodeInput(engine.name || '') : (engine.name || '')) || 'Custom';
+  return decodeInput(engine.name || '') || 'Custom';
 }
 
 // 自定义引擎主页：优先取 home，否则从搜索 URL 推断站点根路径
@@ -364,7 +360,7 @@ function renderEngineList(listOverride) {
 
   const list = Array.isArray(listOverride) ? listOverride : getEngineList();
   const currentId = getCurrentEngine(list)?.id;
-  const dict = (typeof currentDict === 'function') ? currentDict() : (window._i18nDict || {});
+  const dict = currentDict();
   const currentLabel = dict.currentEngine || '当前';
   const moreLabel = dict.moreActions || '更多操作';
   const moreVertSvg = '<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg>';

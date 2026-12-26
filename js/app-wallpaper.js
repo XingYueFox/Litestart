@@ -450,8 +450,7 @@ function applyBackgroundState() {
   // 预览不受背景开关影响，始终显示当前选择的壁纸
   renderWallpaperPreview();
   // 背景启停影响「跟随壁纸」是否可用，并决定 MD 配色是否需要回退到默认种子色
-  // （用 typeof 防御：本函数可能在 MD 配色模块定义之前就被调用）
-  if (typeof applyMdColor === 'function') applyMdColor();
+  applyMdColor();
 }
 
 // 根据"增强可见性"设置与背景开关，切换 body 的 data 属性

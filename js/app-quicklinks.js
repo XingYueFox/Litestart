@@ -180,7 +180,7 @@ function createQuicklinkNode(item) {
 
 // 创建"添加"按钮项（withLabel 为 true 时显示文字胶囊，否则显示纯加号圆形）
 function createQuicklinkAddNode(withLabel = false) {
-  const labelText = (window._i18nDict && window._i18nDict.addQuicklink) || '添加快速链接';
+  const labelText = currentDict().addQuicklink || '添加快速链接';
   const addElem = document.createElement('div');
   addElem.className = withLabel
     ? 'quicklink-item quicklink-add-btn quicklink-add-btn-labeled'
@@ -229,9 +229,7 @@ function syncQuicklinksLanguage() {
   if (!quicklinksElem) return;
   const addBtn = quicklinksElem.querySelector('.quicklink-add-btn');
   if (addBtn) {
-    const dict = window._i18nDict
-      || i18nData[getResolvedLanguageCode(localStorage.getItem(LANG_KEY) || 'auto')]
-      || i18nData['zh-CN'];
+    const dict = currentDict();
     if (dict && dict.addQuicklink !== undefined) {
       addBtn.setAttribute('aria-label', dict.addQuicklink);
       const label = addBtn.querySelector('.quicklink-title');

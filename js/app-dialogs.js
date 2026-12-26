@@ -384,7 +384,7 @@ function renderSuggestions(historyItems, suggestionItems) {
     fillBtn.type = 'button';
     fillBtn.tabIndex = -1;
     fillBtn.className = 'suggestion-fill';
-    const fillLabel = (window._i18nDict && window._i18nDict.fillSuggestion) || '填入搜索框';
+    const fillLabel = currentDict().fillSuggestion || '填入搜索框';
     fillBtn.setAttribute('data-tooltip', fillLabel);
     fillBtn.setAttribute('aria-label', fillLabel);
     fillBtn.innerHTML = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M280-624v224q0 17-11.5 28.5T240-360q-17 0-28.5-11.5T200-400v-320q0-17 11.5-28.5T240-760h320q17 0 28.5 11.5T600-720q0 17-11.5 28.5T560-680H336l436 436q11 11 11 28t-11 28q-11 11-28 11t-28-11L280-624Z"/></svg>`;
@@ -412,7 +412,7 @@ function renderSuggestions(historyItems, suggestionItems) {
       delBtn.type = 'button';
       delBtn.tabIndex = -1;
       delBtn.className = 'suggestion-fill suggestion-delete';
-      const delLabel = (window._i18nDict && window._i18nDict.delete) || '删除';
+      const delLabel = currentDict().delete || '删除';
       delBtn.setAttribute('data-tooltip', delLabel);
       delBtn.setAttribute('aria-label', delLabel);
       delBtn.innerHTML = `<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>`;
@@ -722,7 +722,7 @@ if (quicklinksElem) {
       if (item.classList.contains('menu-open') || item.classList.contains('dragging')) return '';
       if (item.classList.contains('quicklink-add-btn')) {
         if (item.classList.contains('quicklink-add-btn-labeled')) return '';
-        return (window._i18nDict && window._i18nDict.addQuicklink) || '添加快速链接';
+        return currentDict().addQuicklink || '添加快速链接';
       }
       const titleEl = item.querySelector('.quicklink-title.is-overflowing');
       return titleEl ? titleEl.textContent.trim() : '';

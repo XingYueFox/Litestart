@@ -1,7 +1,6 @@
 // 图片压缩、壁纸二进制存储（IndexedDB）与站点图标工具
-// 通过 Canvas 将图片压缩/重编码为 JPEG Blob（限制最大宽度，避免 IndexedDB 占用过大）
-function compressImage(file, options = {}) {
-  const { maxWidth = 2560, quality = 0.85 } = options;
+// 读取图片并按最大宽度等比缩放绘制到 canvas
+function loadResizedCanvas(file, maxWidth) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -15,14 +14,8 @@ function compressImage(file, options = {}) {
         const canvas = document.createElement('canvas');
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-        const mime = file.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
-        canvas.toBlob(
-          (blob) => blob ? resolve(blob) : reject(new Error('图片压缩失败')),
-          mime,
-          quality
-        );
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        resolve(canvas);
       };
       img.onerror = () => reject(new Error('图片加载失败'));
       img.src = e.target.result;
@@ -32,36 +25,25 @@ function compressImage(file, options = {}) {
   });
 }
 
+// 通过 Canvas 将图片压缩/重编码为 JPEG / WebP Blob（限制最大宽度，避免 IndexedDB 占用过大）
+function compressImage(file, options = {}) {
+  const { maxWidth = 2560, quality = 0.85 } = options;
+  return loadResizedCanvas(file, maxWidth).then(
+    (canvas) => new Promise((resolve, reject) => {
+      const mime = file.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
+      canvas.toBlob(
+        (blob) => blob ? resolve(blob) : reject(new Error('图片压缩失败')),
+        mime,
+        quality
+      );
+    })
+  );
+}
+
 // 压缩自定义标题图片为 PNG DataURL（保留透明通道，适合 Logo 类图片）
 function compressLogoImage(file, options = {}) {
   const { maxWidth = 600 } = options;
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        let { width, height } = img;
-        if (width > maxWidth) {
-          height = Math.round(height * (maxWidth / width));
-          width = maxWidth;
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-        try {
-          resolve(canvas.toDataURL('image/png'));
-        } catch (err) {
-          reject(err);
-        }
-      };
-      img.onerror = () => reject(new Error('图片加载失败'));
-      img.src = e.target.result;
-    };
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
+  return loadResizedCanvas(file, maxWidth).then((canvas) => canvas.toDataURL('image/png'));
 }
 
 // IndexedDB 封装：用 Blob 直接存壁纸二进制（配额远大于 localStorage 的 5MB，且无 base64 膨胀）

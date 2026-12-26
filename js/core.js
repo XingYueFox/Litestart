@@ -62,7 +62,6 @@ function getResolvedLanguageCode(langConfig) {
 function applyLanguage(langConfig) {
   const langCode = getResolvedLanguageCode(langConfig);
   const dict = i18nData[langCode] || i18nData['zh-CN'];
-  window._i18nDict = dict; // 暴露翻译表给外部作用域使用
 
   document.documentElement.lang = langCode;
 
@@ -854,7 +853,7 @@ function applySearchPlaceholder() {
 
 // 语言切换后重绘引擎列表与自定义下拉
 function updateCustomEngineOption() {
-  if (typeof renderSearchEngineSelect === 'function') renderSearchEngineSelect();
-  if (typeof renderEngineList === 'function') renderEngineList();
-  if (typeof refreshCustomSelects === 'function') refreshCustomSelects();
+  renderSearchEngineSelect();
+  renderEngineList();
+  refreshCustomSelects();
 }
