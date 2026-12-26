@@ -4714,6 +4714,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   
   let bgEnabled = Storage.get('ntp_bg_enabled', true);
   let customWallpaperData = null;
+  // 当前页在线图片壁纸的快照：随机链接每次请求会返回不同图片，显示与下载共用同一份
+  let wallpaperSnapshot = null;        // { sourceUrl, blob, objectUrl }
+  let wallpaperSnapshotRequest = null; // { sourceUrl, token, promise }
   let enhancedVisibility = Storage.get('ntp_enhanced_visibility', false);
   // 默认开启
   let enhancedBlur = Storage.get('ntp_enhanced_blur', true);
@@ -4729,6 +4732,86 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   function getTodayStr() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  // 在线图片壁纸：自定义 http(s) 图片链接（不含必应每日壁纸）
+  function isOnlineImageWallpaper(data) {
+    return !!data && data.type === 'image' && /^https?:/i.test(data.url || '');
+  }
+
+  // 释放当前页的在线壁纸快照
+  function releaseWallpaperSnapshot() {
+    wallpaperSnapshotRequest = null;
+    if (!wallpaperSnapshot) return;
+    revokeBlobUrl(wallpaperSnapshot.objectUrl);
+    wallpaperSnapshot = null;
+  }
+
+  // 取回当前页在线壁纸的快照；同地址复用同一次请求，确保显示与下载为同一张图
+  function getWallpaperSnapshot(sourceUrl) {
+    if (wallpaperSnapshot && wallpaperSnapshot.sourceUrl === sourceUrl) {
+      return Promise.resolve(wallpaperSnapshot);
+    }
+    if (wallpaperSnapshotRequest && wallpaperSnapshotRequest.sourceUrl === sourceUrl) {
+      return wallpaperSnapshotRequest.promise;
+    }
+    if (wallpaperSnapshot) {
+      revokeBlobUrl(wallpaperSnapshot.objectUrl);
+      wallpaperSnapshot = null;
+    }
+    const token = {};
+    const promise = fetch(sourceUrl)
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(blob => {
+        if (!wallpaperSnapshotRequest || wallpaperSnapshotRequest.token !== token) return null;
+        const objectUrl = URL.createObjectURL(blob);
+        wallpaperSnapshot = { sourceUrl, blob, objectUrl };
+        return wallpaperSnapshot;
+      })
+      .catch(err => {
+        console.warn('在线壁纸快照获取失败:', err);
+        return null;
+      })
+      .finally(() => {
+        if (wallpaperSnapshotRequest && wallpaperSnapshotRequest.token === token) {
+          wallpaperSnapshotRequest = null;
+        }
+      });
+    wallpaperSnapshotRequest = { sourceUrl, token, promise };
+    return promise;
+  }
+
+  // 扩展环境按壁纸站点申请读取权限，使页面内可以取回并缓存当前图片
+  function requestWallpaperHostPermission(url) {
+    return new Promise((resolve) => {
+      if (typeof chrome === 'undefined' || !chrome.permissions || typeof chrome.permissions.request !== 'function') {
+        resolve(false);
+        return;
+      }
+      let origin = '';
+      try {
+        const u = new URL(url);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+          resolve(false);
+          return;
+        }
+        origin = u.origin + '/*';
+      } catch (e) {
+        resolve(false);
+        return;
+      }
+      try {
+        chrome.permissions.request({ origins: [origin] }, (granted) => {
+          void chrome.runtime.lastError;
+          resolve(!!granted);
+        });
+      } catch (e) {
+        resolve(false);
+      }
+    });
   }
 
   // 从必应壁纸 API 拉取图片 URL、标题、版权信息
@@ -5158,6 +5241,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 当前已经渲染到页面上的壁纸标识（类型 + 地址）。
   // 用它判断"这次渲染是否只是重复渲染同一张壁纸"，避免重播加载动画。
   let renderedWallpaperKey = null;
+  let wallpaperPreviewSeq = 0;
 
   const PREVIEW_FADE_MS = 200;
 
@@ -5235,7 +5319,18 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 预览展示当前选择的壁纸，与背景是否启用无关
   function renderWallpaperPreview() {
+    const seq = ++wallpaperPreviewSeq;
     if (customWallpaperData) {
+      if (isOnlineImageWallpaper(customWallpaperData)) {
+        const sourceUrl = customWallpaperData.url;
+        setPreviewLoading();
+        getWallpaperSnapshot(sourceUrl).then(snap => {
+          if (seq !== wallpaperPreviewSeq) return;
+          if (!customWallpaperData || customWallpaperData.url !== sourceUrl) return;
+          renderPreview(snap ? snap.objectUrl : sourceUrl, '背景预览', false);
+        });
+        return;
+      }
       renderPreview(customWallpaperData.url, '背景预览', customWallpaperData.type === 'video');
     } else {
       renderPreview(getDefaultWallpaperUrl(), '默认背景预览', false);
@@ -5400,6 +5495,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
     // 每次进入背景设置页都会调用本函数。若壁纸没变，重设 src 会让浏览器重新加载，
     // 所以要能识别出"还是同一张"并跳过重设。
     const defaultUrl = getDefaultWallpaperUrl();
+    if (!isOnlineImageWallpaper(customWallpaperData)) releaseWallpaperSnapshot();
     const wpKey = customWallpaperData
       ? (customWallpaperData.type || 'image') + '|' + (customWallpaperData.url || '')
       : 'default|' + defaultUrl;
@@ -5456,8 +5552,18 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
           cancelReveal(bgImage);
           bgImage.classList.add('pending');
           bgImage.style.display = 'block';
-          bgImage.src = customWallpaperData.url;
-          revealWhenReady(bgImage, 15000);
+          const sourceUrl = customWallpaperData.url;
+          if (isOnlineImageWallpaper(customWallpaperData)) {
+            const expectedKey = wpKey;
+            getWallpaperSnapshot(sourceUrl).then(snap => {
+              if (renderedWallpaperKey !== expectedKey) return;
+              bgImage.src = snap ? snap.objectUrl : sourceUrl;
+              revealWhenReady(bgImage, 15000);
+            });
+          } else {
+            bgImage.src = sourceUrl;
+            revealWhenReady(bgImage, 15000);
+          }
         }
       }
     }
@@ -5985,6 +6091,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
   // 应用一个自定义链接作为壁纸
   async function applyOnlineWallpaperUrl(url) {
     const isVideo = /\.(mp4|webm|ogg|mov|avi|mkv)$/i.test(url);
+    if (!isVideo) await requestWallpaperHostPermission(url);
     revokeBlobUrl(customWallpaperData?.url);
     customWallpaperData = { type: isVideo ? 'video' : 'image', url: url };
     await saveWallpaperData(customWallpaperData);
@@ -6101,6 +6208,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
 
   // 判断类型（根据文件扩展名）
   const isVideo = /\.(mp4|webm|ogg|mov|avi|mkv)$/i.test(url);
+  if (!isVideo) await requestWallpaperHostPermission(url);
   revokeBlobUrl(customWallpaperData?.url);
   customWallpaperData = { type: isVideo ? 'video' : 'image', url: url };
   Storage.set(ONLINE_WALLPAPER_KEY, url);
@@ -7785,9 +7893,22 @@ function onDrop(e) {
     return name;
   }
 
-  // 下载壁纸图像：扩展环境用下载接口保存远程图片；网页环境 fetch 转 blob 保存，跨域失败时退回直链
+  // 下载壁纸图像：优先保存当前页缓存的在线壁纸快照；
+  // 否则扩展环境用下载接口保存远程图片，网页环境 fetch 转 blob 保存，跨域失败时退回直链
   async function downloadWallpaperImage() {
     const url = customWallpaperData ? customWallpaperData.url : getDefaultWallpaperUrl();
+    if (wallpaperSnapshot && wallpaperSnapshot.sourceUrl === url) {
+      const mime = wallpaperSnapshot.blob.type || 'image/jpeg';
+      const objUrl = URL.createObjectURL(wallpaperSnapshot.blob);
+      const a = document.createElement('a');
+      a.href = objUrl;
+      a.download = wallpaperFilename(url, mime);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+      return;
+    }
     const isExtensionEnv = typeof chrome !== 'undefined' && Boolean(chrome.runtime && chrome.runtime.id);
     if (isExtensionEnv && chrome.downloads && typeof chrome.downloads.download === 'function') {
       const filename = wallpaperFilename(url, 'image/jpeg');

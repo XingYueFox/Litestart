@@ -29,6 +29,10 @@
     "https://api.github.com/repos/XingYueFox/Litestart/tags"
   ],
 
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+
   "icons": {
     "16": "img/icon.png",
     "48": "img/icon.png",
