@@ -1463,9 +1463,11 @@
       color: var(--action-text-color);
     }
 
-    /* 重置与配置备份与恢复行保持中性文字 */
+    /* 重置引导、重置与配置备份与恢复行保持中性文字 */
     #btn-reset-settings,
     #btn-reset-settings .setting-label-group,
+    #btn-reset-guides,
+    #btn-reset-guides .setting-label-group,
     #btn-manage-profiles,
     #btn-manage-profiles .setting-label-group {
       color: var(--settings-text-primary);
@@ -4792,13 +4794,13 @@
                   <button type="button" class="settings-action-row" id="btn-manage-profiles">
                     <span class="setting-label-group" data-i18n="manageProfiles">配置备份与恢复</span>
                   </button>
-                  <!-- 重置 -->
-                  <button type="button" class="settings-action-row" id="btn-reset-settings">
-                    <span class="setting-label-group" data-i18n="resetAction">重置</span>
-                  </button>
                   <!-- 重置引导 -->
                   <button type="button" class="settings-action-row" id="btn-reset-guides">
                     <span class="setting-label-group" data-i18n="resetGuidesAction">重置引导</span>
+                  </button>
+                  <!-- 重置 -->
+                  <button type="button" class="settings-action-row" id="btn-reset-settings">
+                    <span class="setting-label-group" data-i18n="resetAction">重置</span>
                   </button>
                 </div>
               </div>
