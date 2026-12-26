@@ -1189,7 +1189,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      min-height: 44px;
+      min-height: 36px;
       padding: 0 6px;
       font-size: 13px;
     }
@@ -2276,7 +2276,7 @@
     }
 
     .google-logo-img {
-      height: 108px;
+      height: 112px;
     }
 
     .baidu-logo-img {
@@ -3168,6 +3168,7 @@
       height: 18px;                  /* 定宽，保证各项文字左边缘对齐 */
       flex-shrink: 0;
       display: block;
+      color: var(--accent-foreground-rest);
       transition: color 0.08s ease;
     }
 
@@ -3186,9 +3187,15 @@
       background-color: var(--neutral-fill-rest-active);
     }
 
-    /* 删除项：文字与图标用危险色，悬停底色与其它项一致 */
+    /* 删除项：文字用危险色，悬停底色与其它项一致 */
     .context-menu-item[data-action="delete"] {
       color: var(--btn-danger-color);
+    }
+
+    /* 删除类操作图标跟随项文字色 */
+    .context-menu-item[data-action="delete"] svg,
+    .context-menu-item[data-action="remove"] svg {
+      color: inherit;
     }
 
     .context-menu-item:disabled {
