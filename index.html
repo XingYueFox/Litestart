@@ -37,7 +37,7 @@
       --header-height: 50px;
 
       /* ===== 表面／背景层（从页面底色到浮层，由低到高） ===== */
-      --fill-color: #f5f5f5;   /* 页面主背景色 */
+      --fill-color: #ffffff;   /* 页面主背景色 */
       --fill-popup-color: #ffffff;   /* 下拉菜单/弹窗主背景色；※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
       --neutral-layer-floating: #ffffff;   /* 浮动层背景色 (搜索框/图标) */
       --neutral-layer-floating-hover: #f5f5f5;   /* 浮动层悬停底色：浅色略深 */
@@ -48,10 +48,11 @@
       /* 无背景浅色模式下快速链接底色与悬停底色 */
       --plain-quicklink-bg: #ffffff;
       --plain-quicklink-hover-bg: #f5f5f5;
+      --quicklink-bg: #EDF2FA;   /* 快速链接胶囊背景 */
       --search-box-hover-bg: #fbfbfb;   /* 搜索框悬停底色：比浮动层更弱 */
       --modal-bg: #ffffff;   /* ※ 深色下比卡片更暗一档，与上面几个不同值 */
-      --modal-card-bg: #f2f2f2;   /* 模态窗口内卡片底色 */
-      --settings-panel-bg: #EEEEEE;   /* ※ 与 --btn-secondary-bg 同值（浅色 #EEEEEE / 深色不同） */
+      --modal-card-bg: #EDF2FA;   /* 模态窗口内卡片底色 */
+      --settings-panel-bg: #EDF2FA;   /* 设置面板底色 */
       --settings-card-bg: #ffffff;   /* ※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
       --settings-card-hover: #e5e5e5;
       --suggestion-bg: #ffffff;   /* ※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
@@ -80,30 +81,30 @@
       --logo-color: #737373;   /* Bing/系统 Logo 主色 */
 
       /* ===== 强调色 ===== */
-      --accent-foreground-rest: #262320;    /* 强调色 */
-      --action-text-color: #366385;         /* 操作行与链接文字色 */
-      --theme-icon-strong: #262320;         /* 自适应图标暗部色 */
-      --theme-icon-soft: #918c84;           /* 自适应图标亮部色 */
-      --about-title-gradient: linear-gradient(100deg, #262320 0%, #5b5750 50%, #262320 100%);   /* 关于弹窗标题渐变 */
-      --about-badge-bg: rgba(0, 0, 0, 0.04); /* 关于弹窗版本标签底色 */
+      --accent-foreground-rest: #0B57D0;    /* 强调色 */
+      --action-text-color: #0B57D0;         /* 操作行与链接文字色 */
+      --theme-icon-strong: #0B57D0;         /* 自适应图标暗部色 */
+      --theme-icon-soft: #A8C7FA;           /* 自适应图标亮部色 */
+      --about-title-gradient: linear-gradient(100deg, #0B57D0 0%, #5b8fe6 50%, #0B57D0 100%);   /* 关于弹窗标题渐变 */
+      --about-badge-bg: #EDF2FA; /* 关于弹窗版本标签底色 */
 
       /* ===== 按钮与交互填充 ===== */
-      --btn-primary-bg: #262320;
-      --btn-primary-text: #f0f0f0;
-      --btn-primary-hover: #3a3733;
-      --btn-secondary-bg: #EEEEEE;   /* 下拉框触发器背景 */
-      --btn-secondary-hover: #e0e0e0;
-      --btn-neutral-bg: #EEEEEE;   /* 中性次级按钮背景 */
-      --btn-neutral-hover: #e0e0e0;
-      --md-hue-thumb: #262320;
+      --btn-primary-bg: #0B57D0;
+      --btn-primary-text: #ffffff;
+      --btn-primary-hover: #1F64D4;
+      --btn-secondary-bg: #D3E3FD;   /* 下拉框触发器背景 */
+      --btn-secondary-hover: #C3D7F7;
+      --btn-neutral-bg: #EDF2FA;   /* 中性次级按钮背景 */
+      --btn-neutral-hover: #DFE9F8;
+      --md-hue-thumb: #0B57D0;
       --switch-knob-bg: #ffffff;   /* 开关打开态手柄底色（= 卡片底色） */
       --switch-track-off-bg: #e8e8e8;   /* 开关关闭态轨道底色 */
       --btn-danger-color: #d13438;   /* 危险/删除操作文字色 */
       --btn-danger-hover: #fde8e8;   /* 危险按钮 Hover 背景 */
-      --neutral-fill-rest: rgba(0, 0, 0, 0.04);   /* 按钮常规浅灰填充 */
-      --neutral-fill-rest-active: rgba(0, 0, 0, 0.02);   /* 浅灰填充按下态 */
-      --neutral-fill-hover: rgba(0, 0, 0, 0.11);   /* 按钮 Hover 填充 */
-      --neutral-fill-hover-active: rgba(0, 0, 0, 0.07);   /* Hover 填充按下态 */
+      --neutral-fill-rest: rgba(11, 87, 208, 0.06);   /* 按钮常规填充 */
+      --neutral-fill-rest-active: rgba(11, 87, 208, 0.03);   /* 常规填充按下态 */
+      --neutral-fill-hover: rgba(11, 87, 208, 0.12);   /* 按钮 Hover 填充 */
+      --neutral-fill-hover-active: rgba(11, 87, 208, 0.08);   /* Hover 填充按下态 */
 
       /* ===== 阴影与遮罩 ===== */
       --shadow16: 0 0 2px rgba(0, 0, 0, 0.12), 0 0 16px rgba(0, 0, 0, 0.14);
@@ -145,6 +146,7 @@
         --plain-search-hover-bg: #2f2f2f;
         --plain-quicklink-bg: #2b2b2b;
         --plain-quicklink-hover-bg: #333333;
+        --quicklink-bg: #2b2b2b;
         --search-box-hover-bg: #2f2f2f;
         
         --neutral-foreground-rest: #f5f5f5;
@@ -152,10 +154,10 @@
         --logo-color: #f5f5f5;
         --placeholder-color: rgba(255, 255, 255, 0.45);
 
-        --neutral-fill-rest: rgba(255, 255, 255, 0.06);
-        --neutral-fill-rest-active: rgba(255, 255, 255, 0.03);
-        --neutral-fill-hover: rgba(255, 255, 255, 0.16);
-        --neutral-fill-hover-active: rgba(255, 255, 255, 0.10);
+        --neutral-fill-rest: rgba(168, 199, 250, 0.08);
+        --neutral-fill-rest-active: rgba(168, 199, 250, 0.04);
+        --neutral-fill-hover: rgba(168, 199, 250, 0.16);
+        --neutral-fill-hover-active: rgba(168, 199, 250, 0.10);
 
         --shadow16: 0 0 2px rgba(0, 0, 0, 0.24), 0 0 16px rgba(0, 0, 0, 0.28);
 
@@ -171,20 +173,20 @@
         --btn-danger-color: #ff6b6b;
         --btn-danger-hover: #3d1a1a;
 
-        --accent-foreground-rest: #ffffff;       /* 强调色 */
-        --action-text-color: #aacae9;            /* 操作行与链接文字色 */
-        --theme-icon-strong: #f5f5f5;            /* 自适应图标暗部色 */
-        --theme-icon-soft: #3a3a3a;              /* 自适应图标亮部色 */
-        --about-title-gradient: linear-gradient(100deg, #ffffff 0%, #b8b3ad 50%, #ffffff 100%);   /* 关于弹窗标题渐变 */
-        --about-badge-bg: rgba(255, 255, 255, 0.06); /* 关于弹窗版本标签底色 */
-        --btn-primary-bg: #ffffff;
-        --btn-primary-text: #000000;
-        --btn-primary-hover: #E0E0E0;
-        --btn-secondary-bg: #3a3a3a;             /* 下拉框触发器背景 */
-        --btn-secondary-hover: #454545;
+        --accent-foreground-rest: #A8C7FA;       /* 强调色 */
+        --action-text-color: #A8C7FA;            /* 操作行与链接文字色 */
+        --theme-icon-strong: #A8C7FA;            /* 自适应图标暗部色 */
+        --theme-icon-soft: #003F66;              /* 自适应图标亮部色 */
+        --about-title-gradient: linear-gradient(100deg, #A8C7FA 0%, #D3E3FD 50%, #A8C7FA 100%);   /* 关于弹窗标题渐变 */
+        --about-badge-bg: rgba(168, 199, 250, 0.12); /* 关于弹窗版本标签底色 */
+        --btn-primary-bg: #A8C7FA;
+        --btn-primary-text: #062E6F;
+        --btn-primary-hover: #9BBEF7;
+        --btn-secondary-bg: #004A77;             /* 下拉框触发器背景 */
+        --btn-secondary-hover: #003F66;
         --btn-neutral-bg: #3a3a3a;               /* 中性次级按钮背景 */
         --btn-neutral-hover: #454545;
-        --md-hue-thumb: #ffffff;
+        --md-hue-thumb: #A8C7FA;
         --switch-knob-bg: #2b2b2b;
         --switch-track-off-bg: #333333;
 
@@ -1617,18 +1619,18 @@
     }
 
     /* ===== 首位「默认」卡片 =====
-       代表关闭 MD 取色时的原生黑白主题：
-       浅色为灰顶 + 白/黑两块，深色反转。*/
+       代表关闭 MD 取色的原生主题：
+       上方为主题色，左下为明暗相反的主题色，右下为灰色。*/
     .md-swatch-default {
-      --swatch-c1: #8a867f;
-      --swatch-c2: #f5f3f0;
-      --swatch-c3: #262320;
+      --swatch-c1: #0842A0;
+      --swatch-c2: #A8C7FA;
+      --swatch-c3: #C7C7C7;
     }
 
     :root[data-theme="dark"] .md-swatch-default {
-      --swatch-c1: #6f6a64;
-      --swatch-c2: #262320;
-      --swatch-c3: #f5f3f0;
+      --swatch-c1: #A8C7FA;
+      --swatch-c2: #0842A0;
+      --swatch-c3: #757575;
     }
 
     /* 浅色模式色板兜底色（MD3E 2025 TonalSpot） */
@@ -2786,7 +2788,7 @@
       padding: 4px 18px 4px 9px;
       box-sizing: border-box;
       border-radius: 999px;
-      background-color: var(--neutral-layer-floating);
+      background-color: var(--quicklink-bg);
       text-decoration: none;
       color: var(--neutral-foreground-rest);
       font-size: 12px;

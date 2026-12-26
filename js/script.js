@@ -3950,6 +3950,7 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--neutral-layer-floating': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--neutral-layer-floating-hover': c(dark ? 'surfaceContainerHighest' : 'surfaceContainerHigh'),
       '--plain-quicklink-bg': c('surfaceContainerHigh'),
+      '--quicklink-bg': c(dark ? 'surfaceContainerHigh' : 'surfaceContainerLow'),
       '--plain-quicklink-hover-bg': dark ? c('surfaceContainerHighest') : layer('surfaceContainerHigh', 'onSurface', 0.08),
       '--search-box-glow': c('primary') + (dark ? '24' : '38'),
       '--search-box-hover-bg': c(dark ? 'surfaceContainerHighest' : 'surfaceContainer'),
