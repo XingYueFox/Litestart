@@ -4473,14 +4473,6 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       el.setAttribute('aria-checked', on ? 'true' : 'false');
     });
 
-    // 滑块位置：由 --seg-idx 驱动 .segmented-control::before 平滑位移
-    const themeSwitchEl = document.getElementById('theme-switch');
-    if (themeSwitchEl) {
-      const idx = ({ auto: 0, light: 1, dark: 2 })[pref] ?? 0;
-      themeSwitchEl.style.setProperty('--seg-idx', String(idx));
-    }
-
-
     // 选中项会加粗，文字宽度随之变化，重新量一次
     syncOverflowScroll(popoverSettings);
 
@@ -6337,21 +6329,17 @@ inputOnlineUrl?.addEventListener('input', () => {
     return null;
   }
 
-  // 刷新预设卡片选中态：与某个预设完全一致才选中，否则隐藏滑块并显示自定义覆盖层
+  // 刷新预设卡片选中态：与某个预设完全一致才选中，否则显示自定义覆盖层
   function syncLayoutPresetSelection() {
     const matched = matchLayoutPreset();
     document.querySelectorAll('.preset-card').forEach(card => {
       card.classList.toggle('active', card.dataset.layoutVal === matched);
     });
 
-    // 滑块位置：由 --seg-idx 驱动 .segmented-control::before 平滑位移；无匹配时隐藏滑块
+    // 无匹配预设时显示自定义覆盖层
     const presetsEl = document.querySelector('.layout-presets');
     if (presetsEl) {
-      const idx = ['inspirational', 'focused', 'appreciate'].indexOf(matched);
-      presetsEl.classList.toggle('no-thumb', idx < 0);
-      if (idx >= 0) {
-        presetsEl.style.setProperty('--seg-idx', String(idx));
-      }
+      presetsEl.classList.toggle('no-thumb', matched === null);
     }
     // 选中项会加粗，文字宽度随之变化，重新测量溢出距离
     syncOverflowScroll(presetsEl);
