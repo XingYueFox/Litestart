@@ -1069,9 +1069,16 @@ function wallpaperFilename(url, mime) {
 // 否则扩展环境用下载接口保存远程图片，网页环境 fetch 转 blob 保存，跨域失败时退回直链
 async function downloadWallpaperImage() {
   const url = customWallpaperData ? customWallpaperData.url : getDefaultWallpaperUrl();
-  if (wallpaperSnapshot && wallpaperSnapshot.sourceUrl === url) {
-    const mime = wallpaperSnapshot.blob.type || 'image/jpeg';
-    const objUrl = URL.createObjectURL(wallpaperSnapshot.blob);
+  const isExtensionEnv = typeof chrome !== 'undefined' && Boolean(chrome.runtime && chrome.runtime.id);
+  let snapshot = (wallpaperSnapshot && wallpaperSnapshot.sourceUrl === url) ? wallpaperSnapshot : null;
+  if (!snapshot && isExtensionEnv && isOnlineImageWallpaper(customWallpaperData)) {
+    if (await requestWallpaperHostPermission(url)) {
+      snapshot = await getWallpaperSnapshot(url);
+    }
+  }
+  if (snapshot) {
+    const mime = snapshot.blob.type || 'image/jpeg';
+    const objUrl = URL.createObjectURL(snapshot.blob);
     const a = document.createElement('a');
     a.href = objUrl;
     a.download = wallpaperFilename(url, mime);
@@ -1081,7 +1088,6 @@ async function downloadWallpaperImage() {
     setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
     return;
   }
-  const isExtensionEnv = typeof chrome !== 'undefined' && Boolean(chrome.runtime && chrome.runtime.id);
   if (isExtensionEnv && chrome.downloads && typeof chrome.downloads.download === 'function') {
     const filename = wallpaperFilename(url, 'image/jpeg');
     try {

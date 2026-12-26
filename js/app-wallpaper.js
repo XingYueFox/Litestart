@@ -91,16 +91,20 @@ function getWallpaperSnapshot(sourceUrl) {
     wallpaperSnapshot = null;
   }
   const token = {};
-  const promise = fetch(sourceUrl)
-    .then(res => {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.blob();
-    })
-    .then(blob => {
-      if (!wallpaperSnapshotRequest || wallpaperSnapshotRequest.token !== token) return null;
-      const objectUrl = URL.createObjectURL(blob);
-      wallpaperSnapshot = { sourceUrl, blob, objectUrl };
-      return wallpaperSnapshot;
+  const promise = hasWallpaperHostPermission(sourceUrl)
+    .then(hasPermission => {
+      if (!hasPermission) return null;
+      return fetch(sourceUrl)
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.blob();
+        })
+        .then(blob => {
+          if (!wallpaperSnapshotRequest || wallpaperSnapshotRequest.token !== token) return null;
+          const objectUrl = URL.createObjectURL(blob);
+          wallpaperSnapshot = { sourceUrl, blob, objectUrl };
+          return wallpaperSnapshot;
+        });
     })
     .catch(err => {
       console.warn('在线壁纸快照获取失败:', err);
@@ -113,6 +117,29 @@ function getWallpaperSnapshot(sourceUrl) {
     });
   wallpaperSnapshotRequest = { sourceUrl, token, promise };
   return promise;
+}
+
+// 扩展环境检查是否已获得壁纸站点的读取权限；网页环境不受扩展权限限制
+function hasWallpaperHostPermission(url) {
+  return new Promise((resolve) => {
+    if (typeof chrome === 'undefined' || !chrome.permissions || typeof chrome.permissions.contains !== 'function') {
+      resolve(true);
+      return;
+    }
+    try {
+      const u = new URL(url);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+        resolve(false);
+        return;
+      }
+      chrome.permissions.contains({ origins: [u.origin + '/*'] }, (granted) => {
+        void chrome.runtime.lastError;
+        resolve(!!granted);
+      });
+    } catch (e) {
+      resolve(false);
+    }
+  });
 }
 
 // 扩展环境按壁纸站点申请读取权限，使页面内可以取回并缓存当前图片
