@@ -768,6 +768,19 @@ function setLogo(engineId) {
 
   // 时间开关相关函数
 let timeCapsuleTimer = null;
+const TIME_FORMAT_KEY = 'ntp_time_format';
+let timeFormat = Storage.get(TIME_FORMAT_KEY, '24') === '12' ? '12' : '24';
+
+// 12 小时制带 AM/PM 后缀，24 小时制保持两位小时
+function formatTimeText(date) {
+  const hours24 = date.getHours();
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  if (timeFormat === '12') {
+    const hours12 = String(hours24 % 12 || 12).padStart(2, '0');
+    return hours12 + ':' + minutes + (hours24 < 12 ? ' AM' : ' PM');
+  }
+  return String(hours24).padStart(2, '0') + ':' + minutes;
+}
 
 // 更新时间显示的当前时间与日期文本
 function updateTimeCapsule() {
@@ -775,9 +788,7 @@ function updateTimeCapsule() {
   if (!display) return;
   if (!display.classList.contains('active')) return;
   const now = new Date();
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
-  const timeStr = hours + ':' + minutes;
+  const timeStr = formatTimeText(now);
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
@@ -788,6 +799,20 @@ function updateTimeCapsule() {
   if (timeValue && timeValue.textContent !== timeStr) timeValue.textContent = timeStr;
   if (timeDate && timeDate.textContent !== dateStr) timeDate.textContent = dateStr;
 }
+
+// 点击时钟切换 12/24 小时制
+const timeDisplay = document.getElementById('time-display');
+function toggleTimeFormat() {
+  timeFormat = timeFormat === '12' ? '24' : '12';
+  Storage.set(TIME_FORMAT_KEY, timeFormat);
+  updateTimeCapsule();
+}
+timeDisplay?.addEventListener('click', toggleTimeFormat);
+timeDisplay?.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  toggleTimeFormat();
+});
 
 // 根据设置控制时间的显示/隐藏与定时器启停
 function applyTimeCapsuleVisibility() {
