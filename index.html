@@ -625,7 +625,7 @@
       gap: 8px;
       box-sizing: border-box;
       min-height: 40px;
-      margin: 12px 12px 0;
+      margin: 0;
       padding: 8px 12px;
       border: 1px solid transparent;
       border-radius: 8px;
@@ -657,8 +657,7 @@
       text-box: trim-both cap alphabetic;
     }
 
-    .settings-update-link[hidden],
-    #popover-settings.in-subpage > .settings-update-link {
+    .settings-update-link[hidden] {
       display: none;
     }
 
@@ -3047,6 +3046,10 @@
       transition: background-color 0.08s ease, color 0.08s ease;
     }
 
+    .context-menu:not(.search-tool-menu) .context-menu-item {
+      font-size: 13px;
+    }
+
     /* 文字右侧保留与左右内边距相同的距离，超宽时作为裁切滚动窗口 */
     .context-menu-item > span:last-child {
       flex: 1 1 auto;
@@ -3900,7 +3903,7 @@
       margin: 0 0 16px 0;
       border: none;
       border-radius: 8px;
-      background-color: var(--neutral-fill-rest);
+      background-color: var(--btn-secondary-bg);
     }
 
     .update-notice-info {
@@ -4387,15 +4390,15 @@
           <div id="popover-settings" class="popover-panel">
             <!-- 悬浮滚动条：不占内容宽度，位置与长度由脚本同步 -->
             <div id="settings-scrollbar" aria-hidden="true"><div id="settings-scrollbar-thumb"></div></div>
-            <a id="settings-update-link" class="settings-update-link" href="https://github.com/XingYueFox/Litestart/releases" target="_blank" rel="noopener" hidden>
-              <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>
-              <span data-i18n="updateLitestart">更新 Litestart</span>
-            </a>
             <div class="settings-header">
               <h2 class="settings-title" data-i18n="settingsTitle">设置</h2>
             </div>
 
             <div class="settings-content">
+              <a id="settings-update-link" class="settings-update-link" href="https://github.com/XingYueFox/Litestart/releases" target="_blank" rel="noopener" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.8 21.75q-3.425-.775-5.613-3.5T2 12t2.188-6.25T9.8 2.25q.475-.125.838.175t.362.8q0 .35-.2.625t-.55.35Q7.5 4.825 5.75 7T4 12t1.75 5t4.5 2.8q.35.075.55.35t.2.625q0 .5-.362.8t-.838.175m4.4 0q-.475.125-.837-.175t-.363-.8q0-.35.2-.625t.55-.35q.675-.15 1.313-.413t1.212-.637q.275-.2.613-.15t.587.3q.35.35.3.813t-.45.737q-.725.45-1.513.775t-1.612.525m4.7-4.25q-.25-.25-.3-.587t.15-.613q.375-.575.638-1.225t.412-1.325q.075-.35.35-.537t.625-.188q.5 0 .8.363t.175.837q-.2.825-.525 1.613t-.775 1.512q-.275.4-.737.45t-.813-.3m1.875-6.5q-.35 0-.625-.2t-.35-.55q-.15-.675-.413-1.312t-.637-1.213q-.2-.3-.15-.637t.3-.588q.35-.35.813-.3t.737.475q.45.725.775 1.513T21.75 9.8q.125.475-.175.838t-.8.362m-4.5-5.75q-.575-.375-1.212-.638T13.75 4.2q-.35-.075-.55-.35t-.2-.625q0-.5.363-.8t.837-.175q.825.2 1.613.525t1.512.775q.425.275.475.738t-.3.812q-.25.25-.587.3t-.638-.15m-5.012 11.463q-.288-.288-.288-.713v-5.125l-1.875 1.9q-.3.3-.712.3t-.713-.3t-.312-.712t.287-.713l3.625-3.65q.275-.275.7-.275t.7.275l3.575 3.575q.3.3.313.725t-.288.725t-.725.3t-.725-.3l-1.85-1.85V16q0 .425-.287.713t-.713.287t-.712-.288"/></svg>
+                <span data-i18n="updateLitestart">更新 Litestart</span>
+              </a>
               <!-- 界面设置 -->
               <div class="settings-card">
                 <button id="btn-open-layout-modal" class="settings-action-row" type="button">
@@ -5074,7 +5077,7 @@
         <span data-i18n="editBackgroundEntry">编辑背景</span>
       </button>
       <button type="button" class="context-menu-item" data-action="download-image" role="menuitem">
-        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 17.2l-.9-.9q-.275-.275-.7-.275t-.7.275t-.275.7t.275.7l2.6 2.6q.3.3.7.3t.7-.3l2.6-2.6q.275-.275.275-.7t-.275-.7t-.7-.275t-.7.275l-.9.9v-3.175q0-.425-.288-.712T18 13.025t-.712.288t-.288.712zM15 22h6q.425 0 .713.288T22 23t-.288.713T21 24h-6q-.425 0-.712-.288T14 23t.288-.712T15 22m-9-2q-.825 0-1.412-.587T4 18V4q0-.825.588-1.412T6 2h6.175q.4 0 .763.15t.637.425l4.85 4.85q.275.275.425.638t.15.762v1.2q0 .425-.288.712t-.712.288t-.712-.288t-.288-.712V9h-3.5q-.625 0-1.062-.437T12 7.5V4H6v14h5q.425 0 .713.288T12 19t-.288.713T11 20zm0-2V4z"/></svg>
+        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.625 15.513q-.175-.063-.325-.213l-3.6-3.6q-.3-.3-.288-.7t.288-.7q.3-.3.713-.312t.712.287L11 12.15V5q0-.425.288-.712T12 4t.713.288T13 5v7.15l1.875-1.875q.3-.3.713-.288t.712.313q.275.3.288.7t-.288.7l-3.6 3.6q-.15.15-.325.213t-.375.062t-.375-.062M6 20q-.825 0-1.412-.587T4 18v-2q0-.425.288-.712T5 15t.713.288T6 16v2h12v-2q0-.425.288-.712T19 15t.713.288T20 16v2q0 .825-.587 1.413T18 20z"/></svg>
         <span data-i18n="downloadImage">下载背景图像</span>
       </button>
     </div>

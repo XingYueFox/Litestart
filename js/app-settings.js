@@ -283,7 +283,7 @@ function setPanelItemVisible(el, open, { clipPath = 'inset(0)' } = {}) {
 
 const settingsHeightCtrl = observePopoverHeight(
   popoverSettings,
-  ':scope > .settings-update-link, :scope > .settings-content, :scope > .settings-page',
+  ':scope > .settings-content, :scope > .settings-page',
   {
     shouldSkip: () => Boolean(settingsPageAnimTimer),
     hideOverflowY: true,
@@ -451,10 +451,6 @@ function getPopoverNavRows(ctx) {
       items.push(el);
     });
   });
-  if (ctx.isMainSettings && settingsUpdateLink && !settingsUpdateLink.hidden && settingsUpdateLink.offsetParent !== null) {
-    items.unshift(settingsUpdateLink);
-  }
-
   // 同行横向控件合并为一行，↑/↓ 按行切换，←/→ 在行内左右切换
   const rows = [];
   const groupMap = new Map();
