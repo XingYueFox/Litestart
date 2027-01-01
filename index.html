@@ -619,6 +619,49 @@
       box-sizing: border-box;
     }
 
+    .settings-update-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+      min-height: 40px;
+      margin: 12px 12px 0;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background-color: var(--btn-secondary-bg);
+      color: var(--settings-text-primary);
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .settings-update-link:hover {
+      background-color: var(--btn-secondary-hover);
+    }
+
+    .settings-update-link:active {
+      transform: scale(0.98);
+    }
+
+    .settings-update-link > svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--accent-foreground-rest);
+    }
+
+    .settings-update-link > span {
+      padding-top: 1px;
+      text-box: trim-both cap alphabetic;
+    }
+
+    .settings-update-link[hidden],
+    #popover-settings.in-subpage > .settings-update-link {
+      display: none;
+    }
+
     /* 设置卡片样式 */
     .settings-card {
       background-color: var(--settings-card-bg);
@@ -4344,6 +4387,10 @@
           <div id="popover-settings" class="popover-panel">
             <!-- 悬浮滚动条：不占内容宽度，位置与长度由脚本同步 -->
             <div id="settings-scrollbar" aria-hidden="true"><div id="settings-scrollbar-thumb"></div></div>
+            <a id="settings-update-link" class="settings-update-link" href="https://github.com/XingYueFox/Litestart/releases" target="_blank" rel="noopener" hidden>
+              <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>
+              <span data-i18n="updateLitestart">更新 Litestart</span>
+            </a>
             <div class="settings-header">
               <h2 class="settings-title" data-i18n="settingsTitle">设置</h2>
             </div>

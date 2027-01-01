@@ -720,6 +720,7 @@ btnSettings?.addEventListener('click', (e) => {
     syncOverflowScroll(popoverSettings);
     updateSettingsScrollbar();
     revealSettingsScrollbar();
+    refreshUpdateNotice();
   }
   syncQuicklinksLanguage();
 });

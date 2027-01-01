@@ -2,6 +2,7 @@
 // DOM元素引用
 const btnSettings = document.getElementById('settings');
 const popoverSettings = document.getElementById('popover-settings');
+const settingsUpdateLink = document.getElementById('settings-update-link');
 
 // 面板展开期间，让触发按钮保持悬停高亮，直到面板关闭
 function syncHeaderButtonActive() {
@@ -282,7 +283,7 @@ function setPanelItemVisible(el, open, { clipPath = 'inset(0)' } = {}) {
 
 const settingsHeightCtrl = observePopoverHeight(
   popoverSettings,
-  ':scope > .settings-content, :scope > .settings-page',
+  ':scope > .settings-update-link, :scope > .settings-content, :scope > .settings-page',
   {
     shouldSkip: () => Boolean(settingsPageAnimTimer),
     hideOverflowY: true,
@@ -450,6 +451,9 @@ function getPopoverNavRows(ctx) {
       items.push(el);
     });
   });
+  if (ctx.isMainSettings && settingsUpdateLink && !settingsUpdateLink.hidden && settingsUpdateLink.offsetParent !== null) {
+    items.unshift(settingsUpdateLink);
+  }
 
   // 同行横向控件合并为一行，↑/↓ 按行切换，←/→ 在行内左右切换
   const rows = [];
@@ -763,7 +767,7 @@ const bgVideo = document.getElementById('bg-video');
 let bgImage = document.getElementById('bg-image');
 const bgOverlay = document.getElementById('bg-overlay');
 
-// ===== 关于弹窗的更新提示 =====
+// ===== 设置面板与关于弹窗的更新提示 =====
 // 「暂时忽略」的记录：存忽略当天的日期与当时看到的版本号。
 // 按「发生日」而非固定 24 小时计算，跨天零点即恢复提醒；
 // 记录版本号是为了日后出现更新的版本时不再被旧的忽略状态挡住。
@@ -787,17 +791,18 @@ const updateDownloadBtn = document.getElementById('update-download-btn');
 const updateSkipBtn = document.getElementById('update-skip-btn');
 
 async function refreshUpdateNotice() {
-  if (!updateNotice) return;
-  updateNotice.style.display = 'none';   // 先隐藏，避免上次结果残留
+  if (updateNotice) updateNotice.style.display = 'none';   // 先隐藏，避免上次结果残留
 
   // 仅在存在未忽略的新版本时展示提示，检查失败或无更新时保持隐藏
   const result = await checkForUpdate();
-  if (!result?.hasUpdate) return;
+  const shouldShowUpdate = Boolean(result?.hasUpdate) && getSkippedUpdateVersion() !== result.latest;
 
-  const skippedVersion = getSkippedUpdateVersion();
-  if (skippedVersion !== null && skippedVersion === result.latest) {
-    return;
+  if (settingsUpdateLink) {
+    settingsUpdateLink.hidden = !shouldShowUpdate;
+    if (shouldShowUpdate) settingsUpdateLink.href = result.url;
+    if (popoverSettings?.classList.contains('active')) updateSettingsScrollbar();
   }
+  if (!shouldShowUpdate || !updateNotice) return;
 
   updateVersionText.textContent = result.latest;
   updateDownloadBtn.href = result.url;
@@ -809,6 +814,8 @@ updateSkipBtn?.addEventListener('click', () => {
   const ver = (updateVersionText?.textContent || '').trim().split(' ')[0];
   Storage.set(UPDATE_SKIP_KEY, { date: getLocalDateStr(), version: ver });
   if (updateNotice) updateNotice.style.display = 'none';
+  if (settingsUpdateLink) settingsUpdateLink.hidden = true;
+  if (popoverSettings?.classList.contains('active')) updateSettingsScrollbar();
 });
 
 function openAboutModal() {
