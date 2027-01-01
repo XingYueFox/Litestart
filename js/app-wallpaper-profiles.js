@@ -77,6 +77,7 @@ const CONFIG_KEYS = [
   'ntp_show_logo',
   'ntp_show_add_button',
   'ntp_add_button_notice_muted',
+  'ntp_restore_prompt_dismissed',
   'ntp_show_quicklinks',
   'ntp_theme',
   'ntp_theme_icons',
@@ -128,6 +129,7 @@ btnManageProfiles?.addEventListener('click', () => {
 // 持久化的首次提示与一次性提示键
 const FIRST_TIME_NOTICE_KEYS = [
   'ntp_add_button_notice_muted',
+  'ntp_restore_prompt_dismissed',
   'ntp_search_tools_intro_noticed',
   'ntp_empty_search_home_noticed'
 ];
@@ -148,6 +150,7 @@ btnResetGuidesCancel?.addEventListener('click', () => {
 
 btnResetGuidesConfirm?.addEventListener('click', () => {
   FIRST_TIME_NOTICE_KEYS.forEach(key => Storage.remove(key));
+  syncRestorePromptCard();
   modalResetGuidesConfirm?.classList.remove('active');
   showToast('resetGuidesDone', 'info');
 });
@@ -201,10 +204,14 @@ manageProfileOptions?.addEventListener('keydown', (e) => {
 // 下一步：按所选操作执行
 btnManageProfilesNext?.addEventListener('click', runManageProfilesAction);
 
+function openRestoreConfigFlow() {
+  modalRestoreWarn?.classList.add('active');
+}
+
 function runManageProfilesAction() {
   if (manageSelectedAction === 'import') {
     // 先弹风险提示，用户点「继续」才打开文件选择器
-    modalRestoreWarn?.classList.add('active');
+    openRestoreConfigFlow();
   } else {
     exportConfigFile();
     closeManageProfilesModal();
@@ -288,6 +295,7 @@ fileInputRestore?.addEventListener('change', (e) => {
       });
 
       // 恢复完成：弹出应用内提示弹窗（由用户点击“立即刷新”后再刷新，不使用浏览器原生提示）
+      markRestorePromptDismissed();
       modalRestoreDone?.classList.add('active');
     } catch (err) {
       alert('配置文件格式错误，请确保选择的是正确的 JSON 备份文件。');

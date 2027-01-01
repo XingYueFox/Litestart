@@ -5,6 +5,9 @@ const popoverSettings = document.getElementById('popover-settings');
 const settingsUpdateCard = document.getElementById('settings-update-card');
 const settingsUpdateLink = document.getElementById('settings-update-link');
 const settingsUpdateClose = document.getElementById('settings-update-close');
+const settingsRestoreCard = document.getElementById('settings-restore-card');
+const settingsRestoreAction = document.getElementById('settings-restore-action');
+const settingsRestoreClose = document.getElementById('settings-restore-close');
 
 // 面板展开期间，让触发按钮保持悬停高亮，直到面板关闭
 function syncHeaderButtonActive() {
@@ -457,7 +460,7 @@ function getPopoverNavRows(ctx) {
   const rows = [];
   const groupMap = new Map();
   items.forEach((el) => {
-    const groupEl = el.closest('.segmented-control, .md-preset-grid, .setting-row, .engine-list-item, #wallpaper-file-row, .settings-update-card');
+    const groupEl = el.closest('.segmented-control, .md-preset-grid, .setting-row, .engine-list-item, #wallpaper-file-row, .settings-notice-card');
     if (groupEl) {
       let row = groupMap.get(groupEl);
       if (!row) {
@@ -764,6 +767,39 @@ const bgVideo = document.getElementById('bg-video');
 // 换壁纸时会重建 <img>，以便再次触发 Element Timing 的首次绘制上报
 let bgImage = document.getElementById('bg-image');
 const bgOverlay = document.getElementById('bg-overlay');
+
+// ===== 设置面板的恢复配置提示 =====
+// 未点关闭或完成恢复前一直显示，关闭后不再出现；重置配置或引导后会再次出现
+const RESTORE_PROMPT_DISMISSED_KEY = 'ntp_restore_prompt_dismissed';
+
+function syncRestorePromptCard() {
+  if (!settingsRestoreCard) return;
+  const shouldShow = !Storage.get(RESTORE_PROMPT_DISMISSED_KEY, false);
+  if (settingsRestoreCard.hidden === !shouldShow) return;
+  settingsRestoreCard.hidden = !shouldShow;
+  if (popoverSettings?.classList.contains('active')) updateSettingsScrollbar();
+}
+
+function markRestorePromptDismissed() {
+  Storage.set(RESTORE_PROMPT_DISMISSED_KEY, true);
+  if (settingsRestoreCard) settingsRestoreCard.hidden = true;
+  if (popoverSettings?.classList.contains('active')) updateSettingsScrollbar();
+}
+
+settingsRestoreClose?.addEventListener('click', () => {
+  markRestorePromptDismissed();
+  if (document.activeElement === settingsRestoreClose) {
+    const nextFocus = popoverSettings?.querySelector(':scope > .settings-content .settings-action-row');
+    (nextFocus || btnSettings)?.focus({ preventScroll: true });
+  }
+});
+
+settingsRestoreAction?.addEventListener('click', () => {
+  popoverSettings?.classList.remove('active');
+  openRestoreConfigFlow();
+});
+
+syncRestorePromptCard();
 
 // ===== 设置面板与关于弹窗的更新提示 =====
 // 「暂时忽略」的记录：存忽略当天的日期与当时看到的版本号。

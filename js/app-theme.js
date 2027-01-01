@@ -718,6 +718,7 @@ btnSettings?.addEventListener('click', (e) => {
   togglePopover(popoverSettings);
   if (popoverSettings?.classList.contains('active')) {
     syncOverflowScroll(popoverSettings);
+    syncRestorePromptCard();
     updateSettingsScrollbar();
     revealSettingsScrollbar();
     refreshUpdateNotice();
