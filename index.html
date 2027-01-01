@@ -657,21 +657,9 @@
       border-radius: 0 8px 0 0;
     }
 
-    /* 下方卡片：只保留底部圆角，顶边绘制分隔线 */
+    /* 下方卡片：只保留底部圆角 */
     .settings-notice-stack > .settings-notice-card:not([hidden]) + .settings-notice-card:not([hidden]) {
-      position: relative;
       border-radius: 0 0 8px 8px;
-    }
-
-    .settings-notice-stack > .settings-notice-card:not([hidden]) + .settings-notice-card:not([hidden])::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background-color: var(--btn-secondary-hover);
-      pointer-events: none;
     }
 
     .settings-notice-stack > .settings-notice-card:not([hidden]) + .settings-notice-card:not([hidden]) .settings-notice-action {
