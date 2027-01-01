@@ -2,7 +2,9 @@
 // DOM元素引用
 const btnSettings = document.getElementById('settings');
 const popoverSettings = document.getElementById('popover-settings');
+const settingsUpdateCard = document.getElementById('settings-update-card');
 const settingsUpdateLink = document.getElementById('settings-update-link');
+const settingsUpdateClose = document.getElementById('settings-update-close');
 
 // 面板展开期间，让触发按钮保持悬停高亮，直到面板关闭
 function syncHeaderButtonActive() {
@@ -455,7 +457,7 @@ function getPopoverNavRows(ctx) {
   const rows = [];
   const groupMap = new Map();
   items.forEach((el) => {
-    const groupEl = el.closest('.segmented-control, .md-preset-grid, .setting-row, .engine-list-item, #wallpaper-file-row');
+    const groupEl = el.closest('.segmented-control, .md-preset-grid, .setting-row, .engine-list-item, #wallpaper-file-row, .settings-update-card');
     if (groupEl) {
       let row = groupMap.get(groupEl);
       if (!row) {
@@ -785,6 +787,7 @@ const updateNotice = document.getElementById('update-notice');
 const updateVersionText = document.getElementById('update-version-text');
 const updateDownloadBtn = document.getElementById('update-download-btn');
 const updateSkipBtn = document.getElementById('update-skip-btn');
+let latestUpdateVersion = '';
 
 async function refreshUpdateNotice() {
   if (updateNotice) updateNotice.style.display = 'none';   // 先隐藏，避免上次结果残留
@@ -792,9 +795,10 @@ async function refreshUpdateNotice() {
   // 仅在存在未忽略的新版本时展示提示，检查失败或无更新时保持隐藏
   const result = await checkForUpdate();
   const shouldShowUpdate = Boolean(result?.hasUpdate) && getSkippedUpdateVersion() !== result.latest;
+  latestUpdateVersion = shouldShowUpdate ? result.latest : '';
 
-  if (settingsUpdateLink) {
-    settingsUpdateLink.hidden = !shouldShowUpdate;
+  if (settingsUpdateCard) {
+    settingsUpdateCard.hidden = !shouldShowUpdate;
     if (shouldShowUpdate) settingsUpdateLink.href = result.url;
     if (popoverSettings?.classList.contains('active')) updateSettingsScrollbar();
   }
@@ -805,13 +809,26 @@ async function refreshUpdateNotice() {
   updateNotice.style.display = 'flex';
 }
 
+// 忽略该版本并收起设置与关于两处更新提示
+function dismissUpdateNotice(version) {
+  const fromClose = Boolean(settingsUpdateClose && document.activeElement === settingsUpdateClose);
+  if (version) Storage.set(UPDATE_SKIP_KEY, { date: getLocalDateStr(), version });
+  if (updateNotice) updateNotice.style.display = 'none';
+  if (settingsUpdateCard) settingsUpdateCard.hidden = true;
+  if (popoverSettings?.classList.contains('active')) updateSettingsScrollbar();
+  if (fromClose) {
+    const nextFocus = popoverSettings?.querySelector(':scope > .settings-content .settings-action-row');
+    (nextFocus || btnSettings)?.focus({ preventScroll: true });
+  }
+}
+
 // 「暂时忽略」：记录今天已忽略该版本并收起提示框
 updateSkipBtn?.addEventListener('click', () => {
-  const ver = (updateVersionText?.textContent || '').trim().split(' ')[0];
-  Storage.set(UPDATE_SKIP_KEY, { date: getLocalDateStr(), version: ver });
-  if (updateNotice) updateNotice.style.display = 'none';
-  if (settingsUpdateLink) settingsUpdateLink.hidden = true;
-  if (popoverSettings?.classList.contains('active')) updateSettingsScrollbar();
+  dismissUpdateNotice((updateVersionText?.textContent || '').trim().split(' ')[0]);
+});
+
+settingsUpdateClose?.addEventListener('click', () => {
+  dismissUpdateNotice(latestUpdateVersion);
 });
 
 function openAboutModal() {
