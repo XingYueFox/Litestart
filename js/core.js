@@ -1,6 +1,6 @@
 // 全局常量、Logo、语言应用、工具提示、本地存储、版本检查与通用界面工具
 
-const APP_VERSION = '27.1.300';      // 发行版本
+const APP_VERSION = '27.1.400';      // 发行版本
 const GITHUB_REPO = 'XingYueFox/Litestart';
 
 const logos = {
