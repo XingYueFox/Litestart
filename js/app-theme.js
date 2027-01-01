@@ -771,13 +771,12 @@ let timeCapsuleTimer = null;
 const TIME_FORMAT_KEY = 'ntp_time_format';
 let timeFormat = Storage.get(TIME_FORMAT_KEY, '24') === '12' ? '12' : '24';
 
-// 12 小时制带 AM/PM 后缀，24 小时制保持两位小时
+// 12 小时制带 AM/PM 后缀且小时不补零，24 小时制保持两位小时
 function formatTimeText(date) {
   const hours24 = date.getHours();
   const minutes = String(date.getMinutes()).padStart(2, '0');
   if (timeFormat === '12') {
-    const hours12 = String(hours24 % 12 || 12).padStart(2, '0');
-    return hours12 + ':' + minutes + (hours24 < 12 ? ' AM' : ' PM');
+    return (hours24 % 12 || 12) + ':' + minutes + (hours24 < 12 ? ' AM' : ' PM');
   }
   return String(hours24).padStart(2, '0') + ':' + minutes;
 }
