@@ -3793,16 +3793,33 @@
       justify-content: center;
       gap: 5px;
       margin-left: 3px;
-      padding: 0 4px;
+      padding: 4px 10px;
+      border-radius: 10px;
       color: var(--neutral-foreground-rest);
       user-select: none;
       white-space: nowrap;
       height: 40px;
       box-sizing: border-box;
+      cursor: pointer;
+      transition: background-color 0.08s ease;
     }
 
     #time-display.active {
       display: inline-flex;
+    }
+
+    #time-display:hover {
+      background-color: var(--enhanced-visibility-bg);
+    }
+
+    body.bg-enabled[data-enhanced-visibility="true"] #time-display:hover {
+      background-color: var(--enhanced-visibility-bg-hover);
+    }
+
+    #time-display:focus-visible {
+      outline: 2px solid var(--accent-foreground-rest);
+      outline-offset: 2px;
+      border-radius: 10px;
     }
 
     #time-display .time-value {
@@ -4458,7 +4475,7 @@
       <div id="header">
         <div>
           <!-- 时间显示 -->
-          <div id="time-display">
+          <div id="time-display" role="button" tabindex="0" aria-label="切换 12/24 小时制">
             <span class="time-value"></span>
             <span class="time-date"></span>
           </div>

@@ -73,6 +73,7 @@ const CONFIG_KEYS = [
   'ntp_search_history',
   'ntp_search_tools',
   'ntp_show_time_capsule',
+  'ntp_time_format',
   'ntp_hide_header_buttons',
   'ntp_show_logo',
   'ntp_show_add_button',
