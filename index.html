@@ -641,6 +641,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 12px;
+      border-radius: 8px 0 0 8px;
       color: var(--settings-text-primary);
       font-size: 14px;
       text-decoration: none;
@@ -673,7 +674,7 @@
       justify-content: center;
       padding: 0;
       border: none;
-      border-radius: 0;
+      border-radius: 0 8px 8px 0;
       background-color: transparent;
       color: var(--settings-text-secondary);
       cursor: pointer;
@@ -1532,16 +1533,16 @@
       background-color: var(--neutral-fill-rest-active);
     }
 
-    /* 与 .settings-card 的 12px 圆角贴合，避免 :focus-visible 直角外框被卡片裁切 */
+    /* 与 .settings-card 的 10px 圆角贴合，避免 :focus-visible 直角外框被卡片裁切 */
     .settings-card > .settings-action-row:first-child {
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
     }
 
     .settings-card > .settings-action-row:last-child,
     .settings-card > #wallpaper-file-row:last-child > .settings-action-row {
-      border-bottom-left-radius: 12px;
-      border-bottom-right-radius: 12px;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
     }
 
     /* 二级页内的操作行使用强调色文字 */
